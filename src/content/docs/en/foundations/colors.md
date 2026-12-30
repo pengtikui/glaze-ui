@@ -63,7 +63,7 @@ The 9 colors are `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `peri
 | `700` | Labels, links, icons on light tints | `text-glaze-accent-700` |
 | `900` | Headings and body text on light tints | `text-glaze-accent-900` |
 
-A `100` fill paired with `700` or `900` text keeps contrast in both light and dark mode. Text on solid `500` fills uses `text-glaze-on-accent` (white in both modes).
+A `100` fill paired with `700` or `900` text keeps contrast in both light and dark mode. White text on a `500` fill only reaches about 3:1, so small text does not go there: a filled chip with text uses `bg-glaze-<hue>-700 text-glaze-on-inverse`; icons and switch thumbs on a `500` fill use `text-glaze-on-accent` (white in both modes).
 
 ## Card Tones & Multi-Tone Bento Recipes
 
@@ -75,13 +75,14 @@ Pick one of three color modes based on the product domain and reuse one of the 6
 | --- | --- | --- | --- | --- |
 | **Restrained (`restrained`)** | ~70% | `monochrome-pro` | `accent` + `ink` (≤2 deep) | Finance terminals, enterprise admin, cloud ops, settings |
 | **Harmonious (`harmonious`)** | ~55% | `mineral-cool`, `glaze-studio` | 2–3 analogous pastels + matching `*-dark` (1 deep) | AI studios, engineering workspaces, SaaS analytics, productivity |
-| **Expressive (`expressive`)** | ~35–45% | `botanical`, `warm-editorial`, `pastel-bento` | 4–5 coordinated pastels + `ink` / `aqua-dark` (1–2 deep) | Personal life OS, smart home, creator hubs, Bento showcases |
+| **Expressive (`expressive`)** | ~40–45% | `botanical`, `warm-editorial`, `pastel-bento` | 3 coordinated pastels + `ink` / `aqua-dark` (1 deep) | Personal life OS, smart home, creator hubs, Bento showcases |
 
-Four rules keep multi-tone grids clean and legible:
+Five rules keep multi-tone grids clean and legible:
 
 - **Area-inverse saturation**: Keep dense or large cards (`L`, `T`, `F` tables, forms, long lists, complex charts) on `tone="white"`; apply pastel tones to smaller `S` / `W` highlight cards.
-- **No adjacent same-tone touching**: Avoid placing identical pastel tones side by side or stacked vertically; keep deep tiles to 1–2 per page and separated.
-- **White breathing floor**: Keep at least 35% `white` cards even in `expressive` mode.
+- **No adjacent same-tone touching**: Avoid placing identical pastel tones side by side or stacked vertically; one screen shows at most 3 pastel hues; expressive and harmonious pages take 1 deep tile, restrained pages up to 2, kept apart.
+- **Blocks follow the page**: Cards inside a block use `white`, `accent` and at most one deep tile instead of fixed hues; any other hue only carries status (`mint` healthy, `peach` warning, `coral` failure).
+- **White breathing floor**: Keep at least 40% `white` cards even in `expressive` mode.
 - **Inner-card restraint**: Use `glaze-glass-60` or `glass(0.6)` for translucent white blocks inside pastel cards (never `bg-white/60`), avoid stacking unrelated saturated tags on colored tiles, and avoid decorative `coral` / `mint` on ops or finance pages where status and market trends take priority.
 
 ## Neutrals
@@ -91,9 +92,9 @@ Four rules keep multi-tone grids clean and legible:
 | Group | Tokens | Use |
 | --- | --- | --- |
 | Background | `canvas` | Page background |
-| Surfaces | `n0`, `n25`, `n50` | Cards, inner blocks & inputs, tracks & secondary buttons |
+| Surfaces | `n0`, `n25`, `n50` | Cards, inner blocks & inputs, soft fills |
 | Borders & disabled | `n100`, `n150`, `n300`, `n400` | Overlay borders, list dividers, disabled state, control borders |
-| Text | `n900`, `n800`, `n700`, `n600`, `n500` | Headings & body, secondary body, labels, captions, placeholders |
+| Text | `n900`, `n800`, `n700`, `n600`, `n500` | Headings & body, secondary body, labels, captions, meta text & placeholders |
 
 Page titles use `text-glaze-n900`, not accent colors.
 

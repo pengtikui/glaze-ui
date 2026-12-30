@@ -119,7 +119,7 @@ export function InputGroupText({ className, ...props }: React.ComponentProps<'sp
   return (
     <span
       data-slot="input-group-text"
-      className={cn('flex items-center gap-1 text-xs font-medium text-glaze-n600', className)}
+      className={cn('flex items-center gap-1 text-xs font-medium text-glaze-n500', className)}
       {...props}
     />
   )

@@ -157,7 +157,7 @@ export function LifeClinicBookingBlock({
       className={cn('glaze-accent-aqua flex w-full flex-col gap-3 text-glaze-n900', className)}
       {...props}
     >
-      <div className="grid grid-cols-1 overflow-hidden rounded-tile bg-glaze-n0 md:grid-cols-[13rem_1fr]">
+      <div className="grid grid-cols-1 overflow-hidden rounded-tile border border-glaze-hairline bg-glaze-n0 md:grid-cols-[13rem_1fr]">
         <div className="min-w-0 bg-glaze-aqua-100 p-3 md:py-5">
           <Listbox
             value={departmentId}

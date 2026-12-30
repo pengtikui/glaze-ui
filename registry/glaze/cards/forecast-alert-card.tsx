@@ -54,7 +54,7 @@ export function ForecastAlertCard({
           <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
             {title}
           </span>
-          <span className="font-glaze-mono text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
+          <span className="text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
             {usageText}
           </span>
         </div>

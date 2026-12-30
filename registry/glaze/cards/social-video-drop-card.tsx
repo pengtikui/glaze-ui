@@ -99,7 +99,7 @@ export function SocialVideoDropCard({
             <PlayIcon size={18} weight="fill" className="translate-x-0.5" />
           </span>
           <span
-            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n0"
+            className="glaze-on-dark absolute right-2 bottom-2 rounded-full bg-glaze-ink/72 px-2 py-0.5 text-xs font-medium text-glaze-n0"
           >
             {duration}
           </span>
@@ -154,7 +154,7 @@ export function SocialVideoDropCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
+          <div className="flex items-center gap-3 text-xs font-medium" style={{ color: theme.soft }}>
             <span className="inline-flex items-center gap-1">
               <EyeIcon size={14} weight="bold" />
               <span>{views}</span>

@@ -229,7 +229,7 @@ export function AiAgentOpsBlock({
           value={activeAgentCount}
           unit="个"
           icon={<RobotIcon size={18} weight="duotone" />}
-          tone="periwinkle"
+          tone="accent"
           className="min-h-40"
         />
         <MetricCard
@@ -245,7 +245,7 @@ export function AiAgentOpsBlock({
           usage={tokenUsage}
           cacheHitRate={cacheHitRate}
           hue="mint"
-          tone="mint"
+          tone="white"
           className="min-h-40"
         />
       </div>
@@ -287,7 +287,7 @@ export function AiAgentOpsBlock({
           <Tile size="f" tone="white" className="justify-start gap-3">
             <div className="flex items-center justify-between">
               <span className="font-glaze-display text-base font-semibold">运行中代理</span>
-              <span className="text-xs text-glaze-n600">{agents.length} 个实例</span>
+              <span className="text-xs text-glaze-n500">{agents.length} 个实例</span>
             </div>
             <div className="flex flex-col gap-2">
               {agents.map((agent) => (
@@ -297,9 +297,9 @@ export function AiAgentOpsBlock({
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-semibold text-glaze-n900">{agent.name}</div>
-                    <div className="truncate text-xs text-glaze-n600">{agent.task}</div>
+                    <div className="truncate text-xs text-glaze-n500">{agent.task}</div>
                   </div>
-                  <div className="flex items-center gap-3 font-glaze-mono text-xs text-glaze-n600 tabular-nums">
+                  <div className="flex items-center gap-3 text-xs text-glaze-n500 tabular-nums">
                     <span>{agent.tokens} tok</span>
                     <span>{agent.latency}</span>
                     <StatusPill status={agent.status} size="sm">{agent.statusLabel}</StatusPill>

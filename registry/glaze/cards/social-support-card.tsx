@@ -84,7 +84,7 @@ export function SocialSupportCard({
           )}
           {supporters !== undefined && (
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
               <HeartIcon size={14} weight="fill" style={{ color: HUE_PALETTES.rose[500] }} />
@@ -99,7 +99,7 @@ export function SocialSupportCard({
           {title}
         </span>
         {subtitle && (
-          <span className="truncate text-xs" style={{ color: theme.soft }}>
+          <span className="truncate text-sm" style={{ color: theme.soft }}>
             {subtitle}
           </span>
         )}

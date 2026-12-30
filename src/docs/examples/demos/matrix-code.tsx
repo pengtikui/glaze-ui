@@ -22,7 +22,7 @@ function MatrixCodeFormatsDemo() {
             aria-label={label}
             className={format === 'pdf417' ? 'w-60' : 'size-28'}
           />
-          <span className="text-xs text-glaze-n600">{label}</span>
+          <span className="text-xs text-glaze-n500">{label}</span>
         </div>
       ))}
     </div>
@@ -64,7 +64,7 @@ export function Example() {
             aria-label={label}
             className={format === 'pdf417' ? 'w-60' : 'size-28'}
           />
-          <span className="text-xs text-glaze-n600">{label}</span>
+          <span className="text-xs text-glaze-n500">{label}</span>
         </div>
       ))}
     </div>

@@ -740,7 +740,7 @@ export function VideoEditorPage() {
               >
                 {Array.from({ length: Math.floor((total + 4) / step) + 1 }, (_, index) => index * step).map((second) => (
                   <span key={second} aria-hidden className="absolute bottom-0 h-2 border-s border-glaze-n300" style={{ left: second * zoom }}>
-                    <span className="absolute bottom-1 left-1 text-2xs text-glaze-n600">{Math.floor(second / 60)}:{String(second % 60).padStart(2, '0')}</span>
+                    <span className="absolute bottom-1 left-1 text-2xs text-glaze-n500">{Math.floor(second / 60)}:{String(second % 60).padStart(2, '0')}</span>
                   </span>
                 ))}
               </div>

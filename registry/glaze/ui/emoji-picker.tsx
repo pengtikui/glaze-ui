@@ -109,7 +109,7 @@ const COMPONENTS: Picker.PickerComponents = {
     return (
       <h3
         {...props}
-        className={cn(className, 'flex items-center bg-glaze-n0 text-xs font-medium text-glaze-n600')}
+        className={cn(className, 'flex items-center bg-glaze-n0 text-xs font-medium text-glaze-n500')}
       />
     )
   },

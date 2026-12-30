@@ -69,7 +69,7 @@ export function HoldActionCard({
             )}
           </ItemIcon>
           <span
-            className="font-glaze-mono text-xs font-medium tabular-nums"
+            className="text-xs font-medium tabular-nums"
             style={{ color: theme.soft }}
           >
             长按 {seconds}s

@@ -293,7 +293,7 @@ export function AnalyticsGrowthBlock({
       <Grid>
         <SparkMetricCard
           size="s"
-          tone="sky"
+          tone="accent"
           label="新增激活"
           value={dataset.activatedValue}
           unit="k"
@@ -303,7 +303,7 @@ export function AnalyticsGrowthBlock({
 
         <SparkMetricCard
           size="s"
-          tone="mint"
+          tone="white"
           label="次月留存"
           value={dataset.retentionValue}
           unit="%"
@@ -326,7 +326,7 @@ export function AnalyticsGrowthBlock({
 
         <FunnelCard
           size="t"
-          tone="periwinkle"
+          tone="white"
           title={`转化漏斗 · ${RANGE_LABELS[range]}`}
           steps={dataset.funnelSteps}
         />

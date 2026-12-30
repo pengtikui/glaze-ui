@@ -306,7 +306,7 @@ export function FileBrowserBlock({
                         <div className="truncate text-sm font-semibold text-glaze-n900">
                           {file.name}
                         </div>
-                        <div className="mt-0.5 text-xs text-glaze-n600">
+                        <div className="mt-0.5 text-xs text-glaze-n500">
                           {file.size} · {file.updatedAt}
                         </div>
                       </div>
@@ -336,7 +336,7 @@ export function FileBrowserBlock({
                           {file.name}
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-3 font-glaze-mono text-xs text-glaze-n600">
+                      <div className="flex shrink-0 items-center gap-3 text-xs text-glaze-n500">
                         <span>{file.size}</span>
                         <span>{file.updatedAt}</span>
                       </div>

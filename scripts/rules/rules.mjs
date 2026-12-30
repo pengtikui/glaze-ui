@@ -117,10 +117,19 @@ export const RULES = [
     id: 'muted-text',
     scope: ['registry', 'app'],
     message:
-      '`text-glaze-n500` is for placeholders and decorative icons. Text is `text-glaze-n600` (notes), `n700` (labels) or `n900`.',
+      '`text-glaze-n500` is the meta color: times, counts and units at `text-xs` or smaller, plus placeholders and decorative icons. Text at `text-sm` and above is `text-glaze-n600` (notes), `n700` (labels) or `n900`.',
     check: 'muted-text',
-    bad: 'text-xs text-glaze-n500',
-    good: 'text-xs text-glaze-n600',
+    bad: 'text-sm text-glaze-n500',
+    good: 'text-sm text-glaze-n600',
+  },
+  {
+    id: 'mono-figures',
+    scope: ['registry', 'app'],
+    message:
+      'Figures (amounts, percentages, counts, times) use the body font; tabular figures are on globally. `font-glaze-mono` is for code, commands, hashes and IDs, and needs no `tabular-nums`.',
+    patterns: ['font-glaze-mono[^\'"`\\n]*tabular-nums', 'tabular-nums[^\'"`\\n]*font-glaze-mono'],
+    bad: 'font-glaze-mono text-sm tabular-nums',
+    good: 'text-sm font-semibold tabular-nums',
   },
   {
     id: 'accent-ring',
@@ -143,7 +152,7 @@ export const RULES = [
     id: 'radius-scale',
     scope: ['registry', 'app'],
     message:
-      'Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 16, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px.',
+      'Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 20, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px.',
     patterns: [
       '(?<![\\w-])rounded(?:-[trblse]{1,2})?-(?:md|lg|xl|2xl|3xl)(?![\\w-])',
       '(?<![\\w-])rounded(?:-[trblse]{1,2})?-\\[(?:[6-9]|\\d{2,})(?:\\.\\d+)?px\\]',

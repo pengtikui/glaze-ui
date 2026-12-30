@@ -189,7 +189,7 @@ export function AuditLogBlock({
       helper.columns([
         helper.accessor('time', {
           header: '时间',
-          cell: (info) => <span className="font-glaze-mono text-glaze-n600">{info.getValue()}</span>,
+          cell: (info) => <span className="text-glaze-n600">{info.getValue()}</span>,
         }),
         helper.accessor('actor', {
           header: '操作人',

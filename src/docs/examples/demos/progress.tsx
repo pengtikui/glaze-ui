@@ -134,7 +134,7 @@ export function Example() {
             <ProgressRing aria-label="归档配额" value={360} max={500} size={88} strokeWidth={8} hue="ink">
               <div className="flex flex-col items-center leading-tight">
                 <span className="font-glaze-display text-lg font-semibold">360</span>
-                <span className="text-2xs text-glaze-n600">/ 500 GB</span>
+                <span className="text-2xs text-glaze-n500">/ 500 GB</span>
               </div>
             </ProgressRing>
             <div className="flex flex-1 flex-col gap-2">
@@ -166,7 +166,7 @@ export function Example() {
         <ProgressRing aria-label="归档配额" value={360} max={500} size={88} strokeWidth={8} hue="ink">
           <div className="flex flex-col items-center leading-tight">
             <span className="font-glaze-display text-lg font-semibold">360</span>
-            <span className="text-2xs text-glaze-n600">/ 500 GB</span>
+            <span className="text-2xs text-glaze-n500">/ 500 GB</span>
           </div>
         </ProgressRing>
       </Tile>

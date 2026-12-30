@@ -94,7 +94,7 @@ const DEFAULT_PLANS: PricingPlan[] = [
   {
     id: 'enterprise',
     name: '企业版',
-    tone: 'periwinkle',
+    tone: 'accent',
     monthlyPrice: 369,
     desc: '适合需要私有化部署的组织',
     features: ['SAML SSO 与 SCIM 同步', '独立集群与 VPC 对等连接', '自定义数据保留期与合规报告', '7×24 技术支持'],

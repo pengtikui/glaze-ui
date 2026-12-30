@@ -170,7 +170,7 @@ export function AiCodeReviewBlock({
     <section
       data-slot="ai-code-review-block"
       className={cn(
-        'grid grid-cols-1 overflow-hidden rounded-tile bg-glaze-n0 lg:h-180 lg:grid-cols-[13rem_minmax(0,1fr)_17rem]',
+        'grid grid-cols-1 overflow-hidden rounded-tile border border-glaze-hairline bg-glaze-n0 lg:h-180 lg:grid-cols-[13rem_minmax(0,1fr)_17rem]',
         className,
       )}
       {...props}
@@ -215,7 +215,7 @@ export function AiCodeReviewBlock({
       <div ref={listRef} className="flex min-w-0 flex-col gap-6 p-4 sm:p-6 lg:overflow-y-auto">
         <header className="flex flex-col gap-2">
           <h2 className="m-0 text-2xl font-semibold tracking-tight">{title}</h2>
-          <span dir="ltr" className="flex flex-wrap items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
+          <span dir="ltr" className="flex flex-wrap items-center gap-2 font-glaze-mono text-xs text-glaze-n500">
             {branch}
             <ArrowRightIcon size={12} />
             {base}
@@ -306,7 +306,7 @@ export function AiCodeReviewBlock({
 
         <div className="mt-auto flex flex-col gap-2.5">
           {merged ? (
-            <span className="flex items-center gap-2.5 rounded-inner bg-glaze-mint-500 px-4 py-3.5 text-sm font-medium text-glaze-on-accent">
+            <span className="flex items-center gap-2.5 rounded-inner bg-glaze-mint-700 px-4 py-3.5 text-sm font-medium text-glaze-on-inverse">
               <GitMergeIcon size={18} weight="bold" />
               已合并 {accepted} 处改动
             </span>

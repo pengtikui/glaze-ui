@@ -66,7 +66,7 @@ function AutocompleteEmailDemo() {
           </AutocompleteList>
         </AutocompleteContent>
       </Autocomplete>
-      <div className="text-xs text-glaze-n600">当前输入：{val || '空'}</div>
+      <div className="text-xs text-glaze-n500">当前输入：{val || '空'}</div>
     </div>
   )
 }

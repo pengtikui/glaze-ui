@@ -271,7 +271,7 @@ export function GymDashboardPage() {
                   <li key={coach.name} className="flex items-center gap-3 rounded-inner bg-glaze-n0 p-3 text-sm text-glaze-n900">
                     <Avatar size="sm" hue="periwinkle"><AvatarFallback>{coach.name.slice(-1)}</AvatarFallback></Avatar>
                     <span className="min-w-0 flex-1 truncate font-medium">{coach.name}</span>
-                    <span className="text-xs text-glaze-n600">{busy ? '上课中' : '有空'}</span>
+                    <span className="text-xs text-glaze-n500">{busy ? '上课中' : '有空'}</span>
                   </li>
                 )
               })}
@@ -323,7 +323,7 @@ export function GymDashboardPage() {
                     <Avatar><AvatarFallback>{coach.name.slice(-1)}</AvatarFallback></Avatar>
                     <span className="flex flex-col text-sm">
                       <span className="font-medium">{coach.name}</span>
-                      <span className="text-xs text-glaze-n600">{coach.skill}</span>
+                      <span className="text-xs text-glaze-n500">{coach.skill}</span>
                     </span>
                   </span>
                   <ToggleGroup
@@ -362,7 +362,7 @@ export function GymDashboardPage() {
                       <Avatar size="sm" hue="peach"><AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback></Avatar>
                       <span className="flex min-w-0 flex-1 flex-col text-sm">
                         <span className="truncate font-medium">{member.name}</span>
-                        <span className="text-xs text-glaze-n600">{item.plan} · {item.day}</span>
+                        <span className="text-xs text-glaze-n500">{item.plan} · {item.day}</span>
                       </span>
                       <Button
                         variant={done ? 'ghost' : 'soft'}
@@ -511,7 +511,7 @@ function PeopleNow({ members, onLeave }: { members: Member[]; onLeave: (id: numb
             <Avatar size="sm"><AvatarFallback>{member.name.slice(0, 1)}</AvatarFallback></Avatar>
             <span className="flex min-w-0 flex-1 flex-col text-sm">
               <span className="truncate font-medium">{member.name}</span>
-              <span className="text-xs text-glaze-n600">尾号 {member.tail} · {member.visits} 次</span>
+              <span className="text-xs text-glaze-n500">尾号 {member.tail} · {member.visits} 次</span>
             </span>
             <Button variant="ghost" size="icon" className="size-8 [--glaze-hit-size:40px]" aria-label={`${member.name} 离场`} onClick={() => onLeave(member.id)}>
               <SignOutIcon size={16} className="rtl:-scale-x-100" />

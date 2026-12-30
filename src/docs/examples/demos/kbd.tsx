@@ -46,16 +46,16 @@ export function Example() {
             <div className="flex items-center gap-2">
               <Kbd variant="soft">⌘</Kbd>
               <Kbd variant="soft">S</Kbd>
-              <span className="text-xs text-glaze-n600">soft</span>
+              <span className="text-xs text-glaze-n500">soft</span>
             </div>
             <div className="flex items-center gap-2">
               <Kbd variant="raised">⌘</Kbd>
               <Kbd variant="raised">Enter</Kbd>
-              <span className="text-xs text-glaze-n600">raised</span>
+              <span className="text-xs text-glaze-n500">raised</span>
             </div>
             <div className="flex items-center gap-2">
               <Kbd variant="ghost">Esc</Kbd>
-              <span className="text-xs text-glaze-n600">ghost</span>
+              <span className="text-xs text-glaze-n500">ghost</span>
             </div>
           </div>
           <div className="flex items-center gap-4">

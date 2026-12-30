@@ -1873,9 +1873,9 @@ export function MiniThumb({ slug, tone }: { slug: string; tone: TileTone }) {
           <svg viewBox="0 0 240 144" preserveAspectRatio="xMidYMid meet" className="h-full w-full" aria-hidden="true">
             <rect x="14" y="10" width="54" height="8" rx="3" fill="var(--glaze-n900)" />
             <rect x="200" y="8" width="26" height="12" rx="6" fill="var(--glaze-n900)" />
-            <rect x="14" y="26" width="106" height="44" rx="8" fill="var(--glaze-lemon-300)" />
-            <rect x="21" y="32" width="34" height="10" rx="3" fill="var(--glaze-lemon-900)" />
-            <path d="M21 62C32 66 36 52 48 56S66 48 76 54S92 48 113 58" fill="none" stroke="var(--glaze-lemon-500)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <rect x="14" y="26" width="106" height="44" rx="8" fill="var(--glaze-peach-300)" />
+            <rect x="21" y="32" width="34" height="10" rx="3" fill="var(--glaze-peach-900)" />
+            <path d="M21 62C32 66 36 52 48 56S66 48 76 54S92 48 113 58" fill="none" stroke="var(--glaze-peach-500)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             <rect x="126" y="26" width="100" height="44" rx="8" fill="var(--glaze-n0)" />
             <rect x="134" y="34" width="4.2" height="4.2" rx="1" fill="var(--glaze-n100)" />
             <rect x="139.4" y="34" width="4.2" height="4.2" rx="1" fill="var(--glaze-mint-500)" />

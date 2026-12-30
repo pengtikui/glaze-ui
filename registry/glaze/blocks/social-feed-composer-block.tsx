@@ -182,7 +182,7 @@ const DEFAULT_POSTS: FeedPostItem[] = [
     replies: '26',
     reposts: '11',
     views: '3.6K',
-    tone: 'sky',
+    tone: 'white',
   },
 ]
 
@@ -417,7 +417,7 @@ export function SocialFeedComposerBlock({
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="font-glaze-mono text-xs text-glaze-n600 tabular-nums">
+                <span className="text-xs text-glaze-n500 tabular-nums">
                   {draft.length} / 280
                 </span>
                 <Button size="sm" onClick={handlePublish} disabled={draft.trim().length === 0}>
@@ -481,7 +481,7 @@ export function SocialFeedComposerBlock({
             memberCount={community.memberCount}
             members={community.members}
             inviteUrl={community.inviteUrl}
-            tone="periwinkle"
+            tone="accent"
             size="s"
             onJoinChange={(joined) => {
               toast({

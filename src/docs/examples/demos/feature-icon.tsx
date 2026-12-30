@@ -33,21 +33,21 @@ function FeatureIconMotionDemo() {
         <FeatureIcon hue="accent" surface="tinted"><RocketIcon hover={hovered} /></FeatureIcon>
         <div>
           <div className="text-sm font-semibold">受控联动</div>
-          <div className="text-xs text-glaze-n600">悬停整张卡片触发</div>
+          <div className="text-xs text-glaze-n500">悬停整张卡片触发</div>
         </div>
       </div>
       <div data-kubai-trigger="" className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
         <FeatureIcon hue="accent" surface="tinted"><BellIcon trigger="parent" /></FeatureIcon>
         <div>
           <div className="text-sm font-semibold">trigger=&quot;parent&quot;</div>
-          <div className="text-xs text-glaze-n600">悬停整行触发</div>
+          <div className="text-xs text-glaze-n500">悬停整行触发</div>
         </div>
       </div>
       <div className="flex items-center gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
         <FeatureIcon hue="accent" surface="tinted"><WalletIcon trigger="none" /></FeatureIcon>
         <div>
           <div className="text-sm font-semibold">trigger=&quot;none&quot;</div>
-          <div className="text-xs text-glaze-n600">关闭悬停动效</div>
+          <div className="text-xs text-glaze-n500">关闭悬停动效</div>
         </div>
       </div>
     </div>
@@ -112,7 +112,7 @@ export function Example() {
             <div key={label} className="flex flex-col items-center gap-3">
               <FeatureIcon hue="peach" surface="tinted" size="xl"><Wallet /></FeatureIcon>
               <FeatureIcon hue="accent" surface="solid" size="xl"><Rocket /></FeatureIcon>
-              <span className="text-xs text-glaze-n600">{label}</span>
+              <span className="text-xs text-glaze-n500">{label}</span>
             </div>
           ))}
         </div>
@@ -141,16 +141,16 @@ export function Example() {
           {(['outline', 'line-duo', 'fill', 'solid-tint'] as const).map((variant) => (
             <div key={variant} className="flex flex-col items-center gap-1.5">
               <FeatureIcon size="xl"><WalletLine variant={variant} /></FeatureIcon>
-              <span className="text-2xs text-glaze-n600">{variant}</span>
+              <span className="text-2xs text-glaze-n500">{variant}</span>
             </div>
           ))}
           <div className="flex flex-col items-center gap-1.5">
             <FeatureIcon size="xl"><WalletLine strokeWidth={1.5} /></FeatureIcon>
-            <span className="text-2xs text-glaze-n600">1.5</span>
+            <span className="text-2xs text-glaze-n500">1.5</span>
           </div>
           <div className="flex flex-col items-center gap-1.5">
             <FeatureIcon size="xl"><WalletIcon variant="soft" /></FeatureIcon>
-            <span className="text-2xs text-glaze-n600">soft</span>
+            <span className="text-2xs text-glaze-n500">soft</span>
           </div>
         </div>
       ),
@@ -180,7 +180,7 @@ export function Example() {
           {(['soft', 'tinted', 'solid', 'none'] as const).map((surface) => (
             <div key={surface} className="flex flex-col items-center gap-1.5">
               <FeatureIcon hue="accent" surface={surface} size={surface === 'none' ? 'md' : 'xl'}><RocketIcon /></FeatureIcon>
-              <span className="text-2xs text-glaze-n600">{surface}</span>
+              <span className="text-2xs text-glaze-n500">{surface}</span>
             </div>
           ))}
         </div>

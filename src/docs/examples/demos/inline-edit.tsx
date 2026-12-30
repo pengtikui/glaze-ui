@@ -17,7 +17,7 @@ function InlineEditDemo() {
         <InlineEditInput />
         <InlineEditControls />
       </InlineEdit>
-      <span className="text-xs text-glaze-n600">当前值：{title}</span>
+      <span className="text-sm text-glaze-n600">当前值：{title}</span>
     </div>
   )
 }

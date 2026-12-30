@@ -519,7 +519,7 @@ export function CodeReviewPage() {
         {here.map((thread) => (
           <section key={thread.id} aria-label={`${thread.comments[0]!.who} 的评论`} data-mark={thread.resolved ? undefined : 'thread'} className={cn('rounded-inner bg-glaze-accent-50 px-4', thread.resolved ? 'py-2' : 'py-4')}>
             {thread.resolved ? (
-              <p className="m-0 flex flex-wrap items-center gap-x-2 text-sm text-glaze-n700">
+              <p className="m-0 flex flex-wrap items-center gap-x-2 text-sm text-glaze-n600">
                 <CheckCircleIcon size={16} weight="fill" aria-hidden className="text-glaze-accent-700" />
                 {thread.suggestion?.applied ? `已采用${thread.comments[0]!.who}的建议` : `${thread.comments[0]!.who}的评论已解决`}
                 <Button size="sm" variant="ghost" className="glaze-hit-area h-7" onClick={() => updateThread(thread.id, (item) => ({ ...item, resolved: false }))}>
@@ -535,7 +535,7 @@ export function CodeReviewPage() {
                     </Avatar>
                     <div className="min-w-0 flex-1 text-sm">
                       <span className="font-medium">{comment.who}</span>
-                      <span className="ms-2 text-xs text-glaze-n600">{comment.time}</span>
+                      <span className="ms-2 text-xs text-glaze-n500">{comment.time}</span>
                       <p className="m-0 mt-0.5 leading-6 whitespace-pre-wrap">{comment.text}</p>
                     </div>
                   </div>
@@ -693,7 +693,7 @@ export function CodeReviewPage() {
             <div className="flex flex-col gap-3">
               <h2 className="m-0 flex items-baseline justify-between text-lg font-semibold">
                 {files.length} 个文件
-                <span className="text-xs font-normal text-glaze-n600">已看 {viewed.length}</span>
+                <span className="text-xs font-normal text-glaze-n500">已看 {viewed.length}</span>
               </h2>
               <Progress aria-label="已看的文件" value={(viewed.length / files.length) * 100} />
             </div>

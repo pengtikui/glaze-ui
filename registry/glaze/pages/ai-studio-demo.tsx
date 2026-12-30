@@ -676,7 +676,7 @@ export function AiStudioDemoPage() {
       {workspaceMode === 'studio' ? (
         <main className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 gap-4 p-4 sm:p-6 lg:grid-cols-12">
           {/* Left Session Rail */}
-          <aside aria-label="会话" className="flex flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
+          <aside aria-label="会话" className="flex flex-col justify-between gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-4 lg:col-span-3 xl:col-span-2">
             <div className="flex flex-col gap-3">
               <Button
                 variant="primary"
@@ -693,7 +693,7 @@ export function AiStudioDemoPage() {
               </Button>
 
               <div className="flex flex-col gap-1">
-                <span className="px-2 text-xs font-medium tracking-wide text-glaze-n600 uppercase">
+                <span className="px-2 text-xs font-medium tracking-wide text-glaze-n500 uppercase">
                   最近会话
                 </span>
                 {SESSIONS.map((s) => {
@@ -736,7 +736,7 @@ export function AiStudioDemoPage() {
                 </span>
                 <StatusDot status="normal" mode="ripple" size="sm" />
               </div>
-              <span className="text-xs text-glaze-n600">
+              <span className="text-xs text-glaze-n500">
                 3 个子智能体在线 · 平均首字延迟 0.42s
               </span>
             </div>
@@ -746,8 +746,8 @@ export function AiStudioDemoPage() {
           <section
             className={
               inspectorOpen
-                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-6'
-                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile bg-glaze-n0 lg:col-span-9 xl:col-span-10'
+                ? 'flex min-h-[700px] flex-col overflow-hidden rounded-tile border border-glaze-hairline bg-glaze-n0 lg:col-span-9 xl:col-span-6'
+                : 'flex min-h-[700px] flex-col overflow-hidden rounded-tile border border-glaze-hairline bg-glaze-n0 lg:col-span-9 xl:col-span-10'
             }
           >
             <div className="flex items-center justify-between gap-2 border-b border-glaze-n150 px-5 py-3">
@@ -757,7 +757,7 @@ export function AiStudioDemoPage() {
                 </span>
                 <StatusPill status={promptStatus === 'streaming' ? 'info' : 'normal'} size="sm">{promptStatus === 'streaming' ? '正在生成' : '就绪'}</StatusPill>
               </div>
-              <span className="text-xs text-glaze-n600">
+              <span className="text-xs text-glaze-n500">
                 {STUDIO_MODELS.find((m) => m.id === model)?.name}
               </span>
             </div>
@@ -1087,7 +1087,7 @@ export function AiStudioDemoPage() {
 
           {/* Right Inspector Panel */}
           {inspectorOpen && (
-            <aside aria-label="工作区" className="flex flex-col gap-3 rounded-tile bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
+            <aside aria-label="工作区" className="flex flex-col gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-4 lg:col-span-12 xl:col-span-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-base font-semibold text-glaze-n900">
                   工作区

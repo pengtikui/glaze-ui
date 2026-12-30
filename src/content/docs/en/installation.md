@@ -46,12 +46,12 @@ Import the stylesheet in your app entry:
 import './styles/glaze.css'
 ```
 
-Load the default fonts in your HTML `<head>` (falls back to system fonts if omitted):
+Load the default Latin fonts in your HTML `<head>` (falls back to system fonts if omitted; Chinese always uses the system font and needs no download):
 
 ```html
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400..700&display=swap"
 />
 ```
 

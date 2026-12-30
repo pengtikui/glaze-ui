@@ -190,7 +190,7 @@ export function MediaMagazineBlock({
                   <a href={item.href} className={cn(HEADLINE_LINK, 'text-lg font-semibold')}>
                     {item.title}
                   </a>
-                  <span className="text-xs text-glaze-n600">{item.minutes} 分钟</span>
+                  <span className="text-xs text-glaze-n500">{item.minutes} 分钟</span>
                 </span>
               </li>
             ))}
@@ -242,7 +242,7 @@ export function MediaMagazineBlock({
                 {story.title}
               </a>
             </h4>
-            <p className="m-0 text-sm text-glaze-n700">{story.summary}</p>
+            <p className="m-0 text-sm text-glaze-n600">{story.summary}</p>
             {byline(story)}
           </article>
         ))}

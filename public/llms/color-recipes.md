@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- |
 | `restrained` | ~70% | `accent` only (~20%) | 1–2 (`ink` or matching `*-dark`) | Finance terminals, enterprise admin, cloud ops, audit & settings |
 | `harmonious` | ~55% | 2–3 analogous hues (~30–35%) | 1 matching `*-dark` | AI studios, engineering workspaces, SaaS analytics, creative tools |
-| `expressive` | ~35–45% | 4–5 coordinated pastel hues (~45–55%) | 1–2 (`ink` or `aqua-dark`) | Personal life OS, smart home consoles, creator hubs, Bento landing showcases |
+| `expressive` | ~40–45% | 3 coordinated pastel hues (~45–50%) | 1 (`ink` or `aqua-dark`) | Personal life OS, smart home consoles, creator hubs, Bento landing showcases |
 
 ## 2. Six Curated Palettes (`BENTO_PALETTES` in `@/lib/tokens`)
 
@@ -16,10 +16,10 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | `monochrome-pro` | `restrained` | `glaze-accent-periwinkle` (or any hue) | `accent` | `ink` | 70% | Finance terminals, enterprise admin, cloud observability, settings |
 | `mineral-cool` | `harmonious` | `glaze-accent-sky` | `sky`, `aqua`, `periwinkle` | `sky-dark` | 55% | DevOps consoles, homelab dashboards, analytics, technical productivity |
-| `glaze-studio` | `harmonious` | `glaze-accent-lilac` | `lilac`, `periwinkle`, `sky`, `peach` | `lilac-dark` | 55% | AI studios, engineering workspaces, creative SaaS, product showcases |
-| `botanical` | `expressive` | `glaze-accent-aqua` | `mint`, `aqua`, `lemon`, `peach` | `aqua-dark` | 40% | Smart home consoles, solar & energy monitoring, health & wellness |
-| `warm-editorial` | `expressive` | `glaze-accent-coral` | `peach`, `lemon`, `rose`, `coral` | `ink` | 40% | Creator hubs, social profiles, lifestyle apps, editorial landing pages |
-| `pastel-bento` | `expressive` | `glaze-accent-periwinkle` | `sky`, `peach`, `mint`, `lilac`, `lemon` | `ink` | 35% | Personal life OS, multi-topic daily dashboards, expressive Bento portfolios |
+| `glaze-studio` | `harmonious` | `glaze-accent-lilac` | `lilac`, `periwinkle`, `sky` | `lilac-dark` | 55% | AI studios, engineering workspaces, creative SaaS, product showcases |
+| `botanical` | `expressive` | `glaze-accent-aqua` | `mint`, `aqua`, `lemon` | `aqua-dark` | 40% | Smart home consoles, solar & energy monitoring, health & wellness |
+| `warm-editorial` | `expressive` | `glaze-accent-coral` | `peach`, `lemon`, `rose` | `ink` | 40% | Creator hubs, social profiles, lifestyle apps, editorial landing pages |
+| `pastel-bento` | `expressive` | `glaze-accent-periwinkle` | `sky`, `peach`, `mint` | `ink` | 40% | Personal life OS, multi-topic daily dashboards, expressive Bento portfolios |
 
 ## 3. Assign Card Tones by Semantic Role
 
@@ -41,7 +41,7 @@
 
 1. **Area-Inverse Saturation**: Put pastel tones on smaller tiles (`S` 1×1, `W` 2×1); keep large tiles (`L` 2×2, `T` 1×2 dense lists, `F` full-width tables) on `white`. The winning rhythm is **calm white anchors + crisp pastel accents**.
 2. **No Adjacent Same-Tone Touching**: In the 4-column `<Grid>`, avoid placing two tiles with the same pastel `tone` next to each other horizontally or vertically. Never place two deep tiles adjacent — limit deep tiles to 1–2 per page and separate them diagonally or across sections.
-3. **White Breathing Floor**: Even in `expressive` mode, keep at least **35% `white` tiles** and never pack an entire 4-column row with dark tiles.
+3. **White Breathing Floor**: Even in `expressive` mode, keep at least **40% `white` tiles** and never pack an entire 4-column row with dark tiles.
 4. **Inner-Card Restraint**: Inside a pastel or deep `<Tile>`, never stack unrelated saturated `HueTag` clusters or `DATAVIZ_PALETTES.categorical` rainbows. Use `glaze-glass-60` / `glass(0.6)` for inner blocks and let text/charts inherit `useTileTheme()`.
 
 ## 5. Usage in Code

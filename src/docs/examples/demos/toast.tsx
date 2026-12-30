@@ -341,7 +341,7 @@ function ToastCloseDemo() {
           关闭全部（{openIds.length}）
         </Button>
       </div>
-      <div className="min-h-[20px] font-glaze-mono text-xs text-glaze-n600">
+      <div className="min-h-[20px] font-glaze-mono text-xs text-glaze-n500">
         {logs.length ? logs.join('  ·  ') : '暂无回调'}
       </div>
     </div>

@@ -92,7 +92,7 @@ export function AlertDialogDescription({
   return (
     <BaseAlertDialog.Description
       data-slot="alert-dialog-description"
-      className={cn('text-sm leading-relaxed text-glaze-n700', className)}
+      className={cn('text-sm text-glaze-n600', className)}
       {...props}
     />
   )

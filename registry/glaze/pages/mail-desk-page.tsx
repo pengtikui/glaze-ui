@@ -244,7 +244,7 @@ export function MailDeskPage() {
                 <div className="truncate font-glaze-display text-base font-semibold text-glaze-n900">
                   团队邮箱
                 </div>
-                <div className="truncate text-xs text-glaze-n600">desk@yunfan.io</div>
+                <div className="truncate text-xs text-glaze-n500">desk@yunfan.io</div>
               </div>
             </div>
             <Button
@@ -362,7 +362,7 @@ export function MailDeskPage() {
               <Avatar size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 group-data-[collapsible=icon]/sidebar:hidden">
                 <div className="truncate text-sm font-semibold text-glaze-n900">林知夏</div>
-                <div className="truncate text-xs text-glaze-n600">在线 · 值班中</div>
+                <div className="truncate text-xs text-glaze-n500">在线 · 值班中</div>
               </div>
             </div>
           </SidebarFooter>
@@ -405,9 +405,9 @@ export function MailDeskPage() {
                 }
               >
                 <ResizablePanel defaultSize="38%" minSize="26%">
-                  <div className="flex h-full flex-col rounded-tile bg-glaze-n0 p-3">
+                  <div className="flex h-full flex-col rounded-tile border border-glaze-hairline bg-glaze-n0 p-3">
                     <div className="flex items-center justify-between px-2 pb-2.5">
-                      <span className="text-xs font-medium text-glaze-n600">
+                      <span className="text-xs font-medium text-glaze-n500">
                         {filtered.length} 封
                       </span>
                       {query && (
@@ -477,7 +477,7 @@ export function MailDeskPage() {
 
                 <ResizablePanel defaultSize="62%" minSize="38%">
                   {activeMail ? (
-                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile bg-glaze-n0 p-4 md:p-6">
+                    <div className="flex h-full flex-col justify-between gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-4 md:p-6">
                       <div className="flex min-h-0 flex-1 flex-col gap-4">
                         <Button
                           size="sm"
@@ -495,7 +495,7 @@ export function MailDeskPage() {
                               <h1 className="m-0 font-glaze-display text-xl font-semibold text-glaze-n900">
                                 {activeMail.subject}
                               </h1>
-                              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-glaze-n600">
+                              <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-glaze-n500">
                                 <span className="font-medium text-glaze-n900">
                                   {activeMail.sender}
                                 </span>
@@ -596,7 +596,7 @@ export function MailDeskPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="flex h-full items-center justify-center rounded-tile bg-glaze-n0 text-sm text-glaze-n600">
+                    <div className="flex h-full items-center justify-center rounded-tile border border-glaze-hairline bg-glaze-n0 text-sm text-glaze-n600">
                       没有邮件
                     </div>
                   )}

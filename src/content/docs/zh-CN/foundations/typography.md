@@ -9,13 +9,13 @@ interactiveWidget: foundations-typography
 
 ## 默认字体栈
 
-默认字体全部采用 SIL OFL 开源协议，未加载 Web 字体时自动回退到系统原生字体：
+默认字体全部采用 SIL OFL 开源协议。西文和数字用 Inter，中文用系统字体；没有加载 Inter 时回退到系统界面字体：
 
 | 用途 | 变量 | 类名 | 字体 | 字重 |
 | --- | --- | --- | --- | --- |
-| 标题与数字 | `--font-display` | `font-glaze-display` | IBM Plex Sans + Noto Sans SC | `600`（标题）/ `700`（大号数字） |
-| 正文与控件 | `--font-sans` | 默认 | IBM Plex Sans + Noto Sans SC | `400` / `500` / `600` |
-| 代码与等宽 | `--font-mono` | `font-glaze-mono` | IBM Plex Mono + Noto Sans SC | `400` / `500` / `600`（含斜体） |
+| 标题与数字 | `--font-display` | `font-glaze-display` | Inter + 系统中文字体 | `600`（标题）/ `700`（大号数字） |
+| 正文与控件 | `--font-sans` | 默认 | Inter + 系统中文字体 | `400` / `500` / `600` |
+| 代码与等宽 | `--font-mono` | `font-glaze-mono` | IBM Plex Mono + 系统中文字体 | `400` / `500` / `600`（含斜体） |
 
 `--font-mono` 带中文字体回退，行内中文注释不会落到宋体。
 
@@ -25,9 +25,9 @@ interactiveWidget: foundations-typography
 
 | 类名 | 字号 / 行高 | 常见用途 |
 | --- | --- | --- |
-| `text-2xs` | `11px / 14px` | 角标、键帽、图表坐标轴 |
-| `text-xs` | `12px / 16px` | 元信息：时间、计数、单位、标签内文字 |
-| `text-sm` | `14px / 20px` | 正文、描述、列表第二行、按钮、输入框、表格 |
+| `text-2xs` | `11px / 16px` | 角标、键帽、图表坐标轴 |
+| `text-xs` | `12px / 18px` | 元信息：时间、计数、单位、标签内文字 |
+| `text-sm` | `14px / 22px` | 正文、描述、列表第二行、按钮、输入框、表格 |
 | `text-base` | `16px / 24px` | 小标题 |
 | `text-lg` | `18px / 28px` | 分组标题 |
 | `text-xl` | `20px / 28px` | 卡片标题 |
@@ -54,8 +54,8 @@ interactiveWidget: foundations-typography
 | --- | --- |
 | `text-glaze-n900` | 正文、数字、页面标题、卡片标题 |
 | `text-glaze-n700` | 表单标签、次级强调 |
-| `text-glaze-n600` | 说明、时间、单位、副信息（`12px` 至少用这一档） |
-| `text-glaze-n500` | 仅用于占位符和装饰图标 |
+| `text-glaze-n600` | 说明、描述、提示，标题下面的副文案 |
+| `text-glaze-n500` | 12px 及以下的元信息（时间、计数、单位），占位符和装饰图标 |
 
 - 页面标题和卡片标题统一用 `text-glaze-n900`，不单独上彩色。
 - 全局已开启等宽数字（`tabular-nums`），指标和表格数字直接用正文字体，列对齐不会跳动。
@@ -65,8 +65,9 @@ interactiveWidget: foundations-typography
 
 `glaze.css` 在全局开启了以下排版细节，无需手动处理：
 
-- **1x 低分屏保护**：屏幕低于 `1.5dppx` 时，拉丁字符与数字保留 `IBM Plex Sans`，中文自动回退到带像素微调的系统字体（苹方 / 微软雅黑），并保持原生亚像素渲染。
-- **高分屏与暗色**：`>= 1.5dppx` 使用 `Noto Sans SC`；`>= 2dppx` 以及 `.dark`、`.glaze-on-dark` 区域自动开启 `antialiased`。
+- **中文用系统字体**：西文和数字用 Inter，中文始终走系统字体（苹方 / 微软雅黑），不加载中文 Web 字体，也就没有换字闪动。
+- **中文标点**：`<html lang="zh-…">` 的页面里，弯引号、破折号和省略号取自系统中文字体，占一个字宽；`tracking-tight` 在中文页面里是 `0`，标题不压字距。
+- **字体平滑**：浅色背景用系统默认渲染，只有 `.dark`、`.glaze-on-dark` 区域开启 `antialiased`。
 - **中英混排**：全局启用 `font-optical-sizing: auto`、`text-autospace: normal`（中英文之间自动留隙）和 `font-synthesis-style: none`（禁止浏览器强行拉斜中文）。
 
 ## 替换字体
@@ -76,8 +77,8 @@ interactiveWidget: foundations-typography
 ```css
 /* Google Fonts / @fontsource / 自托管 @font-face */
 @theme {
-  --font-display: "Your Brand Display", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
-  --font-sans: "Your Brand Sans", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-display: "Your Brand Display", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: "Your Brand Sans", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "Your Brand Mono", ui-monospace, "PingFang SC", monospace;
 }
 ```
@@ -86,8 +87,8 @@ interactiveWidget: foundations-typography
 
 ```css
 @theme inline {
-  --font-display: var(--font-geist), "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
-  --font-sans: var(--font-geist), "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-display: var(--font-geist), -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: var(--font-geist), -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
 }
 ```

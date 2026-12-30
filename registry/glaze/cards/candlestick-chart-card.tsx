@@ -266,7 +266,7 @@ export function CandlestickChartCard({
                     {s.label}
                   </dt>
                   <dd
-                    className="m-0 font-glaze-mono text-xs leading-5 font-medium whitespace-nowrap tabular-nums"
+                    className="m-0 text-xs leading-5 font-medium whitespace-nowrap tabular-nums"
                     style={{ color: s.color ?? theme.ink }}
                   >
                     {s.value}
@@ -403,7 +403,7 @@ export function CandlestickChartCard({
               {plot.grid.map((g) => (
                 <span
                   key={g.y}
-                  className="absolute right-0 -translate-y-1/2 font-glaze-mono text-xs leading-4 whitespace-nowrap tabular-nums"
+                  className="absolute right-0 -translate-y-1/2 text-xs leading-4 whitespace-nowrap tabular-nums"
                   style={{ top: `${g.y}%`, color: theme.soft }}
                 >
                   {fmt(g.price)}

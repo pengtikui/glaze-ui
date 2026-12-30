@@ -405,7 +405,7 @@ export function ContractSignPage() {
                 </section>
                 <section aria-label="乙方" className="flex flex-col gap-4 rounded-inner bg-glaze-n25 p-5">
                   <div className="flex flex-col gap-1">
-                    <span className="text-xs text-glaze-n600">乙方（设计方）</span>
+                    <span className="text-xs text-glaze-n500">乙方（设计方）</span>
                     <span className="text-base font-semibold">归云设计工作室</span>
                   </div>
                   <Filled label="代表">邵一帆</Filled>

@@ -206,7 +206,7 @@ const SEVERITY_META: Record<
 > = {
   P0: { hue: 'coral', status: 'error', tone: 'coral', label: 'P0 严重中断' },
   P1: { hue: 'peach', status: 'warning', tone: 'peach', label: 'P1 核心降级' },
-  P2: { hue: 'sky', status: 'info', tone: 'sky', label: 'P2 局部告警' },
+  P2: { hue: 'sky', status: 'info', tone: 'accent', label: 'P2 局部告警' },
 }
 
 const LIFECYCLE_META: Record<IncidentLifecycleState, { status: Status; label: string }> = {
@@ -460,7 +460,7 @@ export function OpsIncidentCommandBlock({
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-4 py-3">
             <div className="min-w-0 flex-1">
               <p className="m-0 text-sm leading-5 text-glaze-n800">{activeIncident.summary}</p>
-              <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-glaze-n600">
+              <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-glaze-n500">
                 <span>影响服务：{activeIncident.service}</span>
                 <span>触发时间：{activeIncident.time}</span>
               </div>

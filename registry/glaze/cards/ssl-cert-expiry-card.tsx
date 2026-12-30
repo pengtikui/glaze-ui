@@ -94,7 +94,7 @@ export function SslCertExpiryCard({
         />
         <div className="flex items-center justify-between gap-2 text-2xs text-(--tile-soft)">
           <span className="truncate">{issuer}</span>
-          <span className="shrink-0 font-glaze-mono whitespace-nowrap tabular-nums">
+          <span className="shrink-0 whitespace-nowrap tabular-nums">
             {expiresAt}
           </span>
         </div>

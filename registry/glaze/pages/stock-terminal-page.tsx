@@ -222,7 +222,7 @@ export function StockTerminalPage() {
                 <HueTag hue="accent" size="sm">
                   沪深 A 股
                 </HueTag>
-                <span className="text-xs text-glaze-n600 tabular-nums">{`共 ${SCREENER_STOCKS.length} 只`}</span>
+                <span className="text-xs text-glaze-n500 tabular-nums">{`共 ${SCREENER_STOCKS.length} 只`}</span>
               </div>
             </div>
             <StockScreenerCard
@@ -240,7 +240,7 @@ export function StockTerminalPage() {
           />
         )}
 
-        <p className="m-0 text-center text-xs text-glaze-n600">
+        <p className="m-0 text-center text-sm text-glaze-n600">
           模拟行情，不构成投资建议
         </p>
       </div>

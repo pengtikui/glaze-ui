@@ -22,7 +22,7 @@ export function Example() {
         <Checkbox defaultChecked />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">Automatic snapshots</span>
-          <span className="text-xs text-glaze-n600">Daily at 03:00</span>
+          <span className="text-sm text-glaze-n600">Daily at 03:00</span>
         </span>
       </label>
       <label className="flex items-center gap-2.5 text-sm font-medium">

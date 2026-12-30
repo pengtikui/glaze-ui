@@ -398,7 +398,7 @@ export function CommerceOrderFulfillmentBlock({
               <PackageIcon size={18} weight="duotone" className="text-glaze-periwinkle-700" />
               <span className="font-glaze-display text-base font-semibold">订单列表</span>
             </div>
-            <span className="text-xs tabular-nums text-glaze-n600">
+            <span className="text-xs tabular-nums text-glaze-n500">
               显示 {filteredOrders.length} / {orders.length}
             </span>
           </div>
@@ -452,7 +452,7 @@ export function CommerceOrderFulfillmentBlock({
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2.5">
-                      <span className="font-glaze-mono text-base font-semibold tabular-nums">
+                      <span className="text-base font-semibold tabular-nums">
                         ¥{order.amount.toLocaleString()}
                       </span>
                       <Button
@@ -476,7 +476,7 @@ export function CommerceOrderFulfillmentBlock({
             <>
               <OrderTrackingCard
                 size="f"
-                tone="sky"
+                tone="accent"
                 orderNo={selectedOrder.orderNo}
                 carrier={selectedOrder.carrier}
                 status={STATUS_META[selectedOrder.fulfillmentStatus].status}
@@ -489,14 +489,14 @@ export function CommerceOrderFulfillmentBlock({
               <Tile size="f" tone="white" className="justify-between gap-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-glaze-n500">
                       <MapPinIcon size={14} weight="bold" className="text-glaze-periwinkle-700" />
                       <span>收件信息</span>
                     </div>
                     <div className="mt-1 text-base font-semibold text-glaze-n900">
                       {selectedOrder.customer} · {selectedOrder.phone}
                     </div>
-                    <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">
+                    <p className="m-0 mt-1 text-sm leading-5 text-glaze-n900">
                       {selectedOrder.address}
                     </p>
                   </div>
@@ -574,7 +574,7 @@ export function CommerceOrderFulfillmentBlock({
                             {item.spec} × {item.qty}
                           </div>
                         </div>
-                        <span className="shrink-0 font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
+                        <span className="shrink-0 text-sm font-semibold tabular-nums text-glaze-n900">
                           ¥{(item.price * item.qty).toLocaleString()}
                         </span>
                       </div>

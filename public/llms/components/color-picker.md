@@ -17,7 +17,7 @@ import * as React from 'react'
 import { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'
 
 export function Example() {
-  const [color, setColor] = React.useState('#7E84EB')
+  const [color, setColor] = React.useState('#7C80F8')
 
   return (
     <ColorPicker value={color} onValueChange={setColor}>
@@ -115,7 +115,7 @@ import {
 
 export function Example() {
   return (
-    <ColorPicker defaultValue="#7E84EB">
+    <ColorPicker defaultValue="#7C80F8">
       <ColorPickerPanel className="w-72">
         <ColorPickerArea />
         <ColorPickerHue />
@@ -161,7 +161,7 @@ import { getContrastRatio } from '@/lib/color'
 
 export function Example() {
   const [text, setText] = React.useState('#FFFFFF')
-  const [background, setBackground] = React.useState('#4949A1')
+  const [background, setBackground] = React.useState('#4843B2')
   const ratio = getContrastRatio(text, background)
 
   return (
@@ -218,7 +218,7 @@ Also takes the props of [Popover](https://raw.githubusercontent.com/pengtikui/gl
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value?` | `string` | — | Color (controlled). Reads hex, `rgb()`, `hsl()` and `oklch()` |
-| `defaultValue?` | `string` | `'#7E84EB'` | Initial color when uncontrolled |
+| `defaultValue?` | `string` | `'#7C80F8'` | Initial color when uncontrolled |
 | `onValueChange?` | `(value: string, eventDetails: ColorPickerChangeEventDetails) => void` | — | Called while the color changes |
 | `onValueCommitted?` | `(value: string, eventDetails: ColorPickerCommitEventDetails) => void` | — | Called once a drag, key press or typed color is done |
 | `valueFormat?` | `ColorFormat` | `'hex'` | Notation of the value handed to the callbacks and the form |

@@ -184,12 +184,12 @@ function HoldingsTile({
     <Tile tone="white" size="l" className="justify-start gap-3">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-base leading-6 font-semibold">持仓明细</span>
-        <span className="shrink-0 text-xs leading-4 text-glaze-n600">
+        <span className="shrink-0 text-xs leading-4 text-glaze-n500">
           {holdings.length} 只 · 单位 {currency}
         </span>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_86px_86px] gap-x-2 sm:gap-x-3 px-2.5 text-xs leading-4 font-medium text-glaze-n600 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
+      <div className="grid grid-cols-[minmax(0,1fr)_86px_86px] gap-x-2 sm:gap-x-3 px-2.5 text-xs leading-4 font-medium text-glaze-n500 sm:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_88px]">
         <span>标的 / 持仓</span>
         <span className="text-end">市值</span>
         <span className="text-end">浮动盈亏</span>
@@ -221,17 +221,17 @@ function HoldingsTile({
                     </span>
                   </span>
                 </span>
-                <span className="truncate text-end font-glaze-mono text-sm leading-5 font-semibold text-glaze-n900 tabular-nums">
+                <span className="truncate text-end text-sm leading-5 font-semibold text-glaze-n900 tabular-nums">
                   {holding.marketValue}
                 </span>
                 <span className="flex min-w-0 flex-col items-end" style={{ color: ink }}>
-                  <span dir="ltr" className="truncate font-glaze-mono text-sm leading-5 font-semibold tabular-nums">{holding.pnl}</span>
-                  <span className="font-glaze-mono text-xs leading-4 font-medium tabular-nums">
+                  <span dir="ltr" className="truncate text-sm leading-5 font-semibold tabular-nums">{holding.pnl}</span>
+                  <span className="text-xs leading-4 font-medium tabular-nums">
                     <bdi dir="ltr">{rising ? '+' : ''}{holding.pnlPct.toFixed(2)}%</bdi>
                   </span>
                 </span>
                 <span className="hidden flex-col items-end gap-1 sm:flex">
-                  <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n900 tabular-nums">
+                  <span className="text-xs leading-4 font-medium text-glaze-n900 tabular-nums">
                     {holding.weight.toFixed(1)}%
                   </span>
                   <span className="h-1.5 w-full overflow-hidden rounded-full bg-glaze-n50">
@@ -307,7 +307,7 @@ export function PortfolioOverviewBlock({
       <Grid>
         <PortfolioSummaryCard
           key={`summary-${account.id}`}
-          tone="periwinkle"
+          tone="accent"
           title={`${account.label}总资产`}
           currency={account.currency}
           periods={account.periods}

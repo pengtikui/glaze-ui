@@ -122,7 +122,7 @@ export function WebhookRetryCard({
                     <ClockIcon size={12} weight="bold" style={{ color: isActive ? undefined : theme.soft }} />
                   )}
                 </span>
-                <span className="font-glaze-mono text-2xs leading-none whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
+                <span className="text-2xs leading-none whitespace-nowrap tabular-nums" style={{ color: theme.soft }}>
                   {a.delay}
                 </span>
               </div>

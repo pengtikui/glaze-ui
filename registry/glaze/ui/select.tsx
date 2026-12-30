@@ -218,7 +218,7 @@ export function SelectItem({ className, children, description, ...props }: Selec
     <BaseSelect.Item
       data-slot="select-item"
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-item px-3 py-2 text-sm text-glaze-n900 select-none outline-none',
+        'flex cursor-pointer items-center justify-between gap-3 rounded-inner px-3 py-2 text-sm text-glaze-n900 select-none outline-none',
         'transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
         'data-highlighted:bg-glaze-n50',
         'data-selected:bg-glaze-accent-100/70 data-selected:font-semibold data-selected:text-glaze-accent-900',

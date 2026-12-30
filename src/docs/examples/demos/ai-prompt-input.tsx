@@ -130,7 +130,7 @@ export function Example() {
           {(['ready', 'submitted', 'streaming', 'error'] as const).map((st) => (
             <div key={st} className="flex flex-col items-center gap-1.5">
               <AiPromptInputSubmit status={st} />
-              <span className="font-glaze-mono text-2xs text-glaze-n600">{st}</span>
+              <span className="font-glaze-mono text-2xs text-glaze-n500">{st}</span>
             </div>
           ))}
         </div>
@@ -181,7 +181,7 @@ export function Example() {
                   <span>运维知识库</span>
                 </HueTag>
               </div>
-              <span className="font-glaze-mono text-2xs text-glaze-n600">Enter 提交</span>
+              <span className="font-glaze-mono text-2xs text-glaze-n500">Enter 提交</span>
             </AiPromptInputFooter>
           </AiPromptInput>
         </div>

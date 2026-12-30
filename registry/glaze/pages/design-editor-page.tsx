@@ -337,7 +337,7 @@ export function DesignEditorPage() {
   }
 
   return (
-    <main className="glaze-accent-lilac flex h-svh flex-col overflow-hidden bg-glaze-lilac-dark text-glaze-n900" onKeyDown={handleKeyDown}>
+    <main className="glaze-accent-lilac flex h-svh flex-col overflow-hidden bg-glaze-lilac-dark [--glaze-rail:var(--glaze-n50)] [--glaze-rail-hover:var(--glaze-n100)] text-glaze-n900" onKeyDown={handleKeyDown}>
       <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5">
         <Menubar>
           <MenubarMenu>

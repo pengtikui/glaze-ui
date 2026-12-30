@@ -71,7 +71,7 @@ export function NodeHealthChainCard({
                   <StatusDot status={node.status} className="size-1.5" />
                 </span>
                 <span
-                  className="font-glaze-mono text-xs tabular-nums"
+                  className="text-xs tabular-nums"
                   style={{ color: theme.soft }}
                 >
                   {node.latency}

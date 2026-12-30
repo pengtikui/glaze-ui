@@ -21,6 +21,7 @@ const QUARTER: DateUnit = {
     count: 4,
     columns: 2,
     years: 1,
+    tall: true,
     pageStart: startOfYear,
     add: addQuarters,
     label(date, locale) {

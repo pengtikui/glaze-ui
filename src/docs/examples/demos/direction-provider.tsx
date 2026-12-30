@@ -127,7 +127,7 @@ export function Example() {
         <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
           <DirectionProvider direction="ltr">
             <div dir="ltr" className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-4">
-              <span className="text-xs font-medium text-glaze-n600">从左到右</span>
+              <span className="text-xs font-medium text-glaze-n500">从左到右</span>
               <Slider defaultValue={70}>
                 <div className="flex items-center justify-between">
                   <SliderLabel>进度</SliderLabel>
@@ -139,7 +139,7 @@ export function Example() {
           </DirectionProvider>
           <DirectionProvider direction="rtl">
             <div dir="rtl" className="flex flex-col gap-3 rounded-inner bg-glaze-n25 p-4">
-              <span className="text-xs font-medium text-glaze-n600">从右到左</span>
+              <span className="text-xs font-medium text-glaze-n500">从右到左</span>
               <Slider defaultValue={70}>
                 <div className="flex items-center justify-between">
                   <SliderLabel>التقدم</SliderLabel>

@@ -60,7 +60,7 @@ export function ServerRackCard({
                 )}
               />
             </div>
-            <span className="w-10 shrink-0 text-end font-glaze-mono text-xs whitespace-nowrap">{b.temp}</span>
+            <span className="w-10 shrink-0 text-end text-xs whitespace-nowrap">{b.temp}</span>
           </div>
         ))}
       </div>

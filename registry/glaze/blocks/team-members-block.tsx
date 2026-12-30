@@ -167,7 +167,7 @@ export function TeamMembersBlock({
           members={members.slice(0, 5).map((m) => ({ label: m.initials, hue: m.hue }))}
         />
         <ProgressCard
-          tone="periwinkle"
+          tone="accent"
           label="席位"
           used={members.length}
           total={seatLimit}
@@ -224,7 +224,7 @@ export function TeamMembersBlock({
                       <Avatar hue={m.hue} size="sm"><AvatarFallback>{m.initials}</AvatarFallback></Avatar>
                       <div className="flex flex-col">
                         <span className="font-semibold text-glaze-n900">{m.name}</span>
-                        <span className="text-xs text-glaze-n600">{m.email}</span>
+                        <span className="text-xs text-glaze-n500">{m.email}</span>
                       </div>
                     </div>
                   </TableCell>

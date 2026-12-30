@@ -145,7 +145,7 @@ export function AiConversationDivider({
       {...props}
     >
       <span className="h-px flex-1 bg-glaze-n100" />
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n600">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-glaze-n25 px-3 py-1 text-xs font-medium text-glaze-n500">
         {children}
       </span>
       <span className="h-px flex-1 bg-glaze-n100" />
@@ -295,7 +295,7 @@ export function AiMessageQuote({ className, children, ...props }: React.Componen
     <blockquote
       data-slot="ai-message-quote"
       className={cn(
-        'm-0 flex items-start gap-2 rounded-control px-3 py-1.5 text-xs leading-relaxed',
+        'm-0 flex items-start gap-2 rounded-control px-3 py-1.5 text-sm leading-relaxed',
         from === 'user'
           ? 'bg-glaze-n0/12 text-glaze-n0/85'
           : 'bg-glaze-n50 text-glaze-n700',
@@ -572,7 +572,7 @@ export function AiQueuedMessage({
     <div
       data-slot="ai-queued-message"
       className={cn(
-        'flex items-center justify-between gap-2 rounded-control bg-glaze-accent-50 px-3 py-1.5 text-xs font-medium text-glaze-accent-900',
+        'flex items-center justify-between gap-2 rounded-control bg-glaze-accent-50 px-3 py-1.5 text-sm font-medium text-glaze-accent-900',
         className,
       )}
       {...props}

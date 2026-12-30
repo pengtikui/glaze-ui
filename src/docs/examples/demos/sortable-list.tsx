@@ -41,7 +41,7 @@ function SortableListHeroDemo() {
         <SortableListItem key={stop.id} value={stop.id}>
           <SortableListHandle />
           <span className="flex-1 font-medium">{stop.name}</span>
-          <span className="text-xs text-glaze-n600">{stop.time}</span>
+          <span className="text-xs text-glaze-n500">{stop.time}</span>
         </SortableListItem>
       ))}
     </SortableList>
@@ -134,7 +134,7 @@ export function Example() {
         <SortableListItem key={stop.id} value={stop.id}>
           <SortableListHandle />
           <span className="flex-1 font-medium">{stop.name}</span>
-          <span className="text-xs text-glaze-n600">{stop.time}</span>
+          <span className="text-xs text-glaze-n500">{stop.time}</span>
         </SortableListItem>
       ))}
     </SortableList>

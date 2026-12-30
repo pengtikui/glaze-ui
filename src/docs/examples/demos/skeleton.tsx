@@ -37,19 +37,19 @@ export function Example() {
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex flex-col items-center gap-1.5">
               <Skeleton shape="pill" className="h-6 w-20" />
-              <span className="text-2xs text-glaze-n600">pill</span>
+              <span className="text-2xs text-glaze-n500">pill</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <Skeleton shape="box" className="h-12 w-24" />
-              <span className="text-2xs text-glaze-n600">box</span>
+              <span className="text-2xs text-glaze-n500">box</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <Skeleton shape="circle" className="h-12 w-12" />
-              <span className="text-2xs text-glaze-n600">circle</span>
+              <span className="text-2xs text-glaze-n500">circle</span>
             </div>
             <div className="flex flex-col items-center gap-1.5">
               <Skeleton shape="tile" className="h-14 w-28" />
-              <span className="text-2xs text-glaze-n600">tile</span>
+              <span className="text-2xs text-glaze-n500">tile</span>
             </div>
           </div>
           <SkeletonText lines={3} />

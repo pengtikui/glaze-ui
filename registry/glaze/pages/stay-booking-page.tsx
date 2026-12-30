@@ -66,9 +66,9 @@ const PLACES = [
 
 const REVIEWS = [
   { name: '乔安', hue: 'coral', tone: 'bg-glaze-lemon-100 text-glaze-lemon-900', stay: '11 月住了 3 晚', text: '早上被鸟叫醒，下楼时房东已经把炉子生好了。' },
-  { name: '简宁', hue: 'sky', tone: 'bg-glaze-peach-100 text-glaze-peach-900', stay: '10 月住了 2 晚', text: '带着狗去的，院子够它跑一整天。' },
-  { name: '马骁', hue: 'mint', tone: 'bg-glaze-aqua-100 text-glaze-aqua-900', stay: '9 月住了 5 晚', text: '厨房比家里的还好用，我们一次都没出去吃。' },
-  { name: '温絮', hue: 'lilac', tone: 'bg-glaze-mint-100 text-glaze-mint-900', stay: '8 月住了 4 晚', text: '骑车到湖边很近，记得带驱蚊水。' },
+  { name: '简宁', hue: 'sky', tone: 'bg-glaze-aqua-100 text-glaze-aqua-900', stay: '10 月住了 2 晚', text: '带着狗去的，院子够它跑一整天。' },
+  { name: '马骁', hue: 'mint', tone: 'bg-glaze-lemon-100 text-glaze-lemon-900', stay: '9 月住了 5 晚', text: '厨房比家里的还好用，我们一次都没出去吃。' },
+  { name: '温絮', hue: 'lilac', tone: 'bg-glaze-aqua-100 text-glaze-aqua-900', stay: '8 月住了 4 晚', text: '骑车到湖边很近，记得带驱蚊水。' },
 ] satisfies { name: string; hue: Hue; tone: string; stay: string; text: string }[]
 
 const CLEANING_FEE = 120
@@ -153,7 +153,7 @@ export function StayBookingPage() {
           </div>
         </header>
 
-        <aside ref={panelRef} aria-label="预订" className="scroll-mt-4 lg:col-start-2 lg:row-span-5 lg:row-start-1">
+        <aside ref={panelRef} aria-label="预订" className="min-w-0 scroll-mt-4 lg:col-start-2 lg:row-span-5 lg:row-start-1">
           <div className="glaze-on-dark flex flex-col gap-5 rounded-tile bg-glaze-aqua-dark p-6 text-glaze-n0 lg:sticky lg:top-6">
             <span className="flex items-baseline gap-1.5">
               <span className="font-glaze-display text-4xl font-bold tracking-tight">{money(room.price)}</span>
@@ -301,7 +301,7 @@ export function StayBookingPage() {
                 style={{ left: `${item.x}%`, top: `${item.y}%` }}
                 className={cn(
                   'glaze-hit-area absolute flex size-9 -translate-1/2 cursor-pointer items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
-                  item.id === placeId ? 'bg-glaze-coral-500 text-glaze-on-accent' : 'bg-glaze-n0 text-glaze-n900',
+                  item.id === placeId ? 'bg-glaze-coral-700 text-glaze-on-inverse' : 'bg-glaze-n0 text-glaze-n900',
                 )}
               >
                 <MapPinIcon size={18} weight="fill" aria-hidden />

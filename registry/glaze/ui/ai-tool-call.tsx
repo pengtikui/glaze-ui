@@ -83,7 +83,7 @@ export function AiToolCallHeader({
       </div>
       <div className="flex shrink-0 items-center gap-2">
         {duration && (
-          <span className="font-glaze-mono text-xs text-glaze-n600">{duration}</span>
+          <span className="text-xs text-glaze-n600">{duration}</span>
         )}
         <StatusPill status={mapped.status} size="sm">
           {mapped.label}
@@ -126,7 +126,7 @@ export function AiToolCallInput({
 }: AiToolCallInputProps) {
   return (
     <div data-slot="ai-tool-call-input" className={cn('flex flex-col gap-1', className)} {...props}>
-      <span className="text-xs font-medium tracking-wide text-glaze-n600 uppercase">
+      <span className="text-xs font-medium tracking-wide text-glaze-n500 uppercase">
         {label}
       </span>
       {typeof input === 'string' ? (
@@ -169,7 +169,7 @@ export function AiToolCallOutput({
       <span
         className={cn(
           'text-xs font-medium tracking-wide uppercase',
-          isError ? 'text-glaze-coral-700' : 'text-glaze-n600',
+          isError ? 'text-glaze-coral-700' : 'text-glaze-n500',
         )}
       >
         {isError ? '错误信息' : label}

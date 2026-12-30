@@ -85,7 +85,7 @@ export function InvoiceHistoryCard({
                   {item.statusLabel}
                 </StatusPill>
               </div>
-              <div className="mt-1 font-glaze-mono text-xs tabular-nums text-(--tile-soft)">
+              <div className="mt-1 text-xs tabular-nums text-(--tile-soft)">
                 {item.date}
               </div>
             </div>

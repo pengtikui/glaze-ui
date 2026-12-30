@@ -49,7 +49,7 @@ export function ReceiptCard({
   return (
     <Tile size={size} tone={tone} data-slot="receipt-card" className={cn('justify-center px-7 py-5', className)} {...props}>
       <div
-        className="light -rotate-1 bg-glaze-n0 px-5 py-6 font-glaze-mono text-xs text-glaze-n900 tabular-nums"
+        className="light -rotate-1 bg-glaze-n0 px-5 py-6 font-glaze-mono text-xs text-glaze-n900"
         style={{ mask: edge }}
       >
         <div className="flex flex-col items-center gap-0.5 pb-3 text-center">
@@ -91,7 +91,7 @@ export function ReceiptCard({
         <Barcode value={number} className="w-full rounded-none p-0">
           <BarcodeBars className="h-9 w-full" />
         </Barcode>
-        <span className="mt-1 block text-center text-2xs text-glaze-n600">{number}</span>
+        <span className="mt-1 block text-center text-2xs text-glaze-n500">{number}</span>
       </div>
     </Tile>
   )

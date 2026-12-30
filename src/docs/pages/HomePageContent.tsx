@@ -923,7 +923,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 1: Components */}
           <a
             href={L('/docs/components')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex h-32 flex-col justify-between rounded-inner bg-glaze-n25 p-3.5">
               <div className="flex items-center gap-2">
@@ -966,7 +966,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 2: Cards */}
           <a
             href={L('/cards')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="grid h-32 grid-cols-4 grid-rows-2 gap-1.5 rounded-inner bg-glaze-n25 p-3">
               <span className="col-span-2 rounded-control bg-glaze-accent-100" />
@@ -998,7 +998,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 3: Blocks */}
           <a
             href={L('/blocks')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex h-32 gap-2 rounded-inner bg-glaze-n25 p-3">
               <div className="flex w-1/3 flex-col gap-1.5 rounded-control bg-glaze-n0 p-2">
@@ -1043,7 +1043,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           {/* Layer 4: Pages */}
           <a
             href={L('/pages')}
-            className="group flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-col justify-between gap-5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex h-32 gap-2 rounded-inner bg-glaze-n25 p-3">
               <div className="flex w-8 flex-col items-center gap-1.5 rounded-control glaze-on-dark bg-glaze-ink py-2">
@@ -1089,7 +1089,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <a
             href={L('/icons')}
-            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <div className="flex flex-col gap-0.5">
               <div className="flex items-baseline gap-2">
@@ -1119,7 +1119,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
           <a
             href={L('/docs/ai-agent')}
-            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            className="group flex flex-wrap items-center justify-between gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 px-6 py-5 no-underline transition-transform duration-200 hover:-translate-y-0.5"
           >
             <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               {copy.layers.aiAgent}
@@ -1449,7 +1449,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Interactive 9 × 6 Pastel Palette Explorer */}
-          <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-7">
+          <div className="flex flex-col justify-between gap-5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-6 lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-glaze-display text-base font-semibold text-glaze-n900">
                 {copy.foundations.paletteTitle}
@@ -1529,7 +1529,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
           </div>
 
           {/* Concentric Radii + 5-Size Bento Diagram */}
-          <div className="flex flex-col justify-between gap-5 rounded-tile bg-glaze-n0 p-6 lg:col-span-5">
+          <div className="flex flex-col justify-between gap-5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-6 lg:col-span-5">
             <span className="font-glaze-display text-base font-semibold text-glaze-n900">
               {copy.foundations.radiiTitle}
             </span>
@@ -1545,7 +1545,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
                   <span>{copy.foundations.overlay}</span>
                   <span className="font-glaze-mono">16px</span>
                 </div>
-                <div className="rounded-inner bg-glaze-n0 p-3">
+                <div className="rounded-inner border border-glaze-hairline bg-glaze-n0 p-3">
                   <div className="mb-2 flex items-center justify-between text-2xs font-medium text-glaze-n700">
                     <span>{copy.foundations.inner}</span>
                     <span className="font-glaze-mono">14px</span>
@@ -1626,7 +1626,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               return (
                 <div
                   key={page.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <a
                     href={`/view/pages/${page.slug}${locale === 'en' ? '?lang=en' : ''}`}
@@ -1669,7 +1669,7 @@ export function HomePageContent({ counts, featuredPages, featuredBlocks }: HomeP
               return (
                 <div
                   key={block.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-4 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <a
                     href={`/view/blocks/${block.slug}${locale === 'en' ? '?lang=en' : ''}`}

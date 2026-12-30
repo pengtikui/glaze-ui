@@ -30,7 +30,7 @@ export function Toggle({
         enablePressScale
           ? PRESS_CLASS
           : 'transition-[background-color,color] duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
-        'bg-glaze-n50 text-glaze-n700 hover:bg-glaze-n100 hover:text-glaze-n900',
+        'bg-glaze-rail text-glaze-n700 hover:bg-glaze-rail-hover hover:text-glaze-n900',
         'data-pressed:bg-glaze-inverse data-pressed:text-glaze-on-inverse',
         'focus-visible:ring-2 focus-visible:ring-glaze-accent-500 focus-visible:ring-offset-2',
         'data-disabled:pointer-events-none data-disabled:opacity-45',

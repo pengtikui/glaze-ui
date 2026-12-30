@@ -97,7 +97,7 @@ export function TopologyInspectorDescription({ className, ...props }: React.Comp
   return (
     <p
       data-slot="topology-inspector-description"
-      className={cn('m-0 mt-0.5 truncate font-glaze-mono text-xs text-glaze-n600', className)}
+      className={cn('m-0 mt-0.5 truncate font-glaze-mono text-xs text-glaze-n500', className)}
       {...props}
     />
   )
@@ -159,7 +159,7 @@ export function TopologyInspectorLabel({ className, ...props }: React.ComponentP
   return (
     <span
       data-slot="topology-inspector-label"
-      className={cn('text-xs font-medium text-glaze-n600', className)}
+      className={cn('text-xs font-medium text-glaze-n500', className)}
       {...props}
     />
   )
@@ -198,7 +198,7 @@ export function TopologyInspectorMetric({
       className={cn('rounded-control bg-glaze-n25 p-3', className)}
       {...props}
     >
-      <span className="block text-xs font-medium text-glaze-n600">{label}</span>
+      <span className="block text-xs font-medium text-glaze-n500">{label}</span>
       <span
         className="mt-0.5 block font-glaze-mono text-base font-semibold"
         style={{ color: status ? SEMANTIC_TOKENS[status].ink : 'var(--glaze-n900)' }}
@@ -334,7 +334,7 @@ function EdgeView({
         )}
 
         {d?.description && (
-          <p className="m-0 text-sm text-glaze-n700">{d.description}</p>
+          <p className="m-0 text-sm text-glaze-n600">{d.description}</p>
         )}
       </TopologyInspectorBody>
     </>
@@ -528,7 +528,7 @@ function NodeView({
         </div>
 
         {d.description && (
-          <p className="m-0 text-sm text-glaze-n700">{d.description}</p>
+          <p className="m-0 text-sm text-glaze-n600">{d.description}</p>
         )}
 
         {d.metrics && d.metrics.length > 0 && (
@@ -543,7 +543,7 @@ function NodeView({
           <div className="rounded-inner bg-glaze-n25 p-3.5">
             <div className="mb-2 flex items-center justify-between text-xs">
               <span className="font-semibold text-glaze-n700">{d.seriesLabel ?? '负载趋势'}</span>
-              <span className="font-glaze-mono text-xs text-glaze-n600">
+              <span className="font-glaze-mono text-xs text-glaze-n500">
                 {d.series[d.series.length - 1]}
                 {d.seriesUnit ?? ''}
               </span>
@@ -590,11 +590,11 @@ function NodeView({
             <TopologyInspectorLabel>最近事件</TopologyInspectorLabel>
             <div className="flex flex-col gap-1.5 rounded-inner bg-glaze-n25 p-3">
               {d.events.map((ev) => (
-                <div key={ev.id} className="flex items-start gap-2 text-xs">
+                <div key={ev.id} className="flex items-start gap-2 text-sm">
                   <StatusDot status={ev.status} size="sm" className="mt-1 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <span className="block text-glaze-n900">{ev.message}</span>
-                    <span className="font-glaze-mono text-xs text-glaze-n600">{ev.time}</span>
+                    <span className="font-glaze-mono text-xs text-glaze-n500">{ev.time}</span>
                   </div>
                 </div>
               ))}

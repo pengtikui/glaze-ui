@@ -159,7 +159,7 @@ export function PagesIndexPage({ pages }: PagesIndexPageProps) {
               return (
                 <article
                   key={page.slug}
-                  className="group flex flex-col gap-4 rounded-tile bg-glaze-n0 p-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
+                  className="group flex flex-col gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-4 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5"
                 >
                   <a
                     href={standaloneUrl}

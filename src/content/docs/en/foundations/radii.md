@@ -10,8 +10,8 @@ interactiveWidget: foundations-radii
 ## Cards & Page Background
 
 - Pages sit on `bg-glaze-canvas` and cards sit on `bg-glaze-n0`. Contrast between surfaces creates hierarchy.
-- `<Tile>` renders a built-in hairline border slightly deeper than its background (`n50` on white cards, a slightly deeper shade on tinted cards) and has no shadow.
-- Never add `border-*` or `shadow-*` classes to `<Tile>`. For a white card without `<Tile>`, write `rounded-tile bg-glaze-n0`.
+- `<Tile>` renders a built-in hairline border slightly deeper than its background (`hairline` on white cards, a slightly deeper shade on tinted cards) and has no shadow.
+- Never add `border-*` or `shadow-*` classes to `<Tile>`. For a white card without `<Tile>`, write `rounded-tile bg-glaze-n0`, plus `border border-glaze-hairline` when it needs the same edge.
 - Only floating overlays (menus, selects, popovers, dialogs, drawers, toasts) and small raised controls use shadows.
 
 ## Radius Scale
@@ -21,10 +21,10 @@ Corners step down from outer containers to inner elements across 7 fixed tiers:
 | Class | Variable | Value | Use |
 | --- | --- | --- | --- |
 | `rounded-tile` | `--radius-tile` | `24px` | `<Tile>`, Dialog, Drawer |
-| `rounded-overlay` | `--radius-overlay` | `16px` | Menu, Select, Popover, Combobox, ContextMenu, Toast |
-| `rounded-inner` | `--radius-inner` | `14px` | Inner blocks, Textarea, FieldSet, Accordion, Collapsible |
+| `rounded-overlay` | `--radius-overlay` | `20px` | Menu, Select, Popover, Combobox, ContextMenu, Toast; the curve of a 40px pill |
+| `rounded-inner` | `--radius-inner` | `14px` | Inner blocks, Textarea, FieldSet, Accordion, Collapsible; options inside a popup; cells that hold two lines |
 | `rounded-control` | `--radius-control` | `10px` | List rows, slider tracks, swatches |
-| `rounded-item` / `rounded-icon` | `--radius-item` / `--radius-icon` | `8px` | Menu items, sidebar links, icon boxes |
+| `rounded-item` / `rounded-icon` | `--radius-item` / `--radius-icon` | `8px` | Sidebar links, small inline items, icon boxes |
 | `rounded-thumb` | `--radius-thumb` | `6px` | `<Kbd>` keycaps |
 | `rounded-full` | — | Pill / circle | All single-line controls, tags, Switch, avatars, progress bars |
 

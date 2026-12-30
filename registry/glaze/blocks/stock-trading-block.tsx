@@ -378,7 +378,7 @@ export function StockTradingBlock({
           <span className="inline-flex h-8 items-center gap-1.5 rounded-full bg-glaze-n0 px-3 text-sm leading-5 text-glaze-n700">
             <WalletIcon size={14} weight="bold" />
             可用资金
-            <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">¥{money(cash)}</span>
+            <span className="font-semibold text-glaze-n900 tabular-nums">¥{money(cash)}</span>
           </span>
         </div>
       </div>

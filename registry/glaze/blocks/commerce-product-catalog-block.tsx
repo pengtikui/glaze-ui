@@ -510,7 +510,7 @@ export function CommerceProductCatalogBlock({
                     <div className="truncate text-base font-semibold text-glaze-n900">
                       {product.name}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2 font-glaze-mono text-xs text-glaze-n600">
+                    <div className="mt-0.5 flex items-center gap-2 font-glaze-mono text-xs text-glaze-n500">
                       <span>{product.sku}</span>
                       <span>·</span>
                       <span>{product.updatedAt}</span>
@@ -520,7 +520,7 @@ export function CommerceProductCatalogBlock({
 
                 <div className="flex items-center justify-between gap-3 rounded-inner bg-glaze-n25 px-3.5 py-2.5">
                   <div>
-                    <div className="text-2xs font-medium text-glaze-n600">售价（点击修改）</div>
+                    <div className="text-2xs font-medium text-glaze-n500">售价（点击修改）</div>
                     <InlineEdit
                       value={String(product.price)}
                       onValueCommitted={(val, eventDetails) => handlePriceCommit(product, val, eventDetails)}
@@ -531,14 +531,14 @@ export function CommerceProductCatalogBlock({
                       </InlineEditPreview>
                       <InlineEditInput
                         aria-label={`${product.name} 售价`}
-                        className="w-24 font-glaze-mono text-base font-semibold tabular-nums"
+                        className="w-24 text-base font-semibold tabular-nums"
                       />
                       <InlineEditControls />
                     </InlineEdit>
                   </div>
 
                   <div className="text-end tabular-nums">
-                    <div className="text-2xs font-medium text-glaze-n600">库存 / 30日销量</div>
+                    <div className="text-2xs font-medium text-glaze-n500">库存 / 30日销量</div>
                     <div className="mt-1 font-glaze-mono text-sm font-semibold text-glaze-n900">
                       {product.stock} 件 · {product.sales30d}
                     </div>
@@ -546,7 +546,7 @@ export function CommerceProductCatalogBlock({
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-glaze-n600">
+                  <span className="text-xs font-medium text-glaze-n500">
                     {product.active ? '在售中' : '草稿 / 已下架'}
                   </span>
                   <Switch
@@ -606,7 +606,7 @@ export function CommerceProductCatalogBlock({
                           <div className="truncate font-semibold text-glaze-n900">
                             {product.name}
                           </div>
-                          <div className="font-glaze-mono text-xs text-glaze-n600">
+                          <div className="font-glaze-mono text-xs text-glaze-n500">
                             {product.sku}
                           </div>
                         </div>
@@ -622,7 +622,7 @@ export function CommerceProductCatalogBlock({
                         value={String(product.price)}
                         onValueCommitted={(val, eventDetails) => handlePriceCommit(product, val, eventDetails)}
                       >
-                        <InlineEditPreview className="font-glaze-mono font-bold tabular-nums">
+                        <InlineEditPreview className="font-semibold tabular-nums">
                           {formatPrice(product.price)}
                         </InlineEditPreview>
                         <InlineEditInput
@@ -637,7 +637,7 @@ export function CommerceProductCatalogBlock({
                         <StatusPill status={stockMeta.status} size="sm">
                           {stockMeta.label}
                         </StatusPill>
-                        <span className="font-glaze-mono text-xs text-glaze-n600">
+                        <span className="text-xs text-glaze-n500">
                           {product.stock}
                         </span>
                       </div>
@@ -647,7 +647,7 @@ export function CommerceProductCatalogBlock({
                     </TableCell>
                     <TableCell className="text-end">
                       <div className="inline-flex items-center gap-2">
-                        <span className="text-xs text-glaze-n600">
+                        <span className="text-xs text-glaze-n500">
                           {product.active ? '在售' : '草稿'}
                         </span>
                         <Switch

@@ -123,7 +123,7 @@ function QuestionnaireProgressBar({ current, total }: QuestionnaireProgressState
       {total > 0 && (
         <span
           data-slot="questionnaire-progress-value"
-          className="shrink-0 text-xs font-medium text-glaze-n600"
+          className="shrink-0 text-xs font-medium text-glaze-n500"
         >
           {current} / {total}
         </span>
@@ -336,7 +336,7 @@ export function QuestionnaireError({
   return (
     <QuestionnairePrimitive.Error
       data-slot="questionnaire-error"
-      className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
+      className={cn('m-0 text-sm font-medium text-glaze-coral-700', className)}
       {...props}
     >
       {children ?? (required ? '请先回答这一题' : '请先回答，或跳过这一题')}

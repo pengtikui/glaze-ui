@@ -44,7 +44,7 @@ function SwitchSettingsListDemo() {
         >
           <div className="flex flex-col">
             <span className="text-sm font-semibold text-glaze-n900">{item.title}</span>
-            <span className="text-xs text-glaze-n600">{item.desc}</span>
+            <span className="text-sm text-glaze-n600">{item.desc}</span>
           </div>
           <Switch
             hue={item.hue}
@@ -86,7 +86,7 @@ export function Example() {
             ))}
             <Switch defaultChecked hue="ink" aria-label="ink" />
           </div>
-          <div className="flex items-center gap-5 text-xs text-glaze-n600">
+          <div className="flex items-center gap-5 text-xs text-glaze-n500">
             <label className="flex cursor-pointer items-center gap-2">
               <Switch defaultChecked size="sm" hue="accent" />
               <span>sm</span>
@@ -157,7 +157,7 @@ export function Example() {
     <label className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3">
       <div>
         <div className="text-sm font-semibold">每日快照备份</div>
-        <div className="text-xs text-glaze-n600">凌晨 03:00 自动归档</div>
+        <div className="text-sm text-glaze-n600">凌晨 03:00 自动归档</div>
       </div>
       <Switch checked={backup} onCheckedChange={setBackup} hue="mint" />
     </label>

@@ -72,7 +72,7 @@ function SidebarHeroDemo() {
                 <div className="truncate font-glaze-display text-sm font-medium text-glaze-n900">
                   云帆科技
                 </div>
-                <div className="truncate text-2xs text-glaze-n600">企业版</div>
+                <div className="truncate text-2xs text-glaze-n500">企业版</div>
               </div>
             </div>
           </SidebarHeader>
@@ -143,7 +143,7 @@ function SidebarHeroDemo() {
               <Avatar size="sm"><AvatarFallback>林</AvatarFallback></Avatar>
               <div className="min-w-0 flex-1 overflow-hidden group-data-[state=collapsed]/sidebar:hidden">
                 <div className="truncate text-sm font-semibold text-glaze-n900">林一</div>
-                <div className="truncate text-2xs text-glaze-n600">管理员</div>
+                <div className="truncate text-2xs text-glaze-n500">管理员</div>
               </div>
             </div>
           </SidebarFooter>

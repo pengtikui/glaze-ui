@@ -80,7 +80,7 @@ function PriorityRow({ item, index, committed }: { item: PriorityItem; index: nu
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="truncate text-sm font-semibold text-glaze-n900">{item.title}</span>
-        <div className="flex items-center gap-2 text-xs text-glaze-n600">
+        <div className="flex items-center gap-2 text-xs text-glaze-n500">
           <HueTag hue={item.teamHue} size="xs">
             {item.team}
           </HueTag>

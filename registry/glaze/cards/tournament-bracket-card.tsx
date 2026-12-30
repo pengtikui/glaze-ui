@@ -85,7 +85,7 @@ export function TournamentBracketCard({
                         <Side side={match.home} won={homeWon} lost={played && !homeWon} />
                         <Side side={match.away} won={played && !homeWon} lost={homeWon} />
                         {match.time && !played && (
-                          <span className="absolute top-1/2 end-3 -translate-y-1/2 text-xs text-glaze-n600 tabular-nums">{match.time}</span>
+                          <span className="absolute top-1/2 end-3 -translate-y-1/2 text-xs text-glaze-n500 tabular-nums">{match.time}</span>
                         )}
                       </div>
                     </div>

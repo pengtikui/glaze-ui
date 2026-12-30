@@ -23,7 +23,7 @@ export function Menubar({ className, ...props }: React.ComponentProps<typeof Bas
   return (
     <BaseMenubar
       data-slot="menubar"
-      className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-n50 p-1', className)}
+      className={cn('inline-flex items-center gap-1 rounded-full bg-glaze-rail p-1', className)}
       {...props}
     />
   )

@@ -463,12 +463,12 @@ export function FinancePnlJournalBlock({
           >
             <bdi dir="ltr">{activeMonth.maxDrawdown}</bdi>
           </div>
-          <span className="truncate text-xs text-glaze-n600">
+          <span className="truncate text-xs text-glaze-n500">
             {activeMonth.maxDrawdownNote}
           </span>
         </Tile>
 
-        <Tile tone="periwinkle" size="s" className="justify-between gap-3">
+        <Tile tone="accent" size="s" className="justify-between gap-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm font-medium text-(--tile-soft)">夏普比率</span>
             <ScalesIcon size={18} weight="duotone" className="text-(--tile-accent)" />
@@ -489,7 +489,7 @@ export function FinancePnlJournalBlock({
           monthlyPlan={activeMonth.goal.monthlyPlan}
           eta={activeMonth.goal.eta}
           hue="sky"
-          tone="sky"
+          tone="white"
           size="s"
         />
 
@@ -531,7 +531,7 @@ export function FinancePnlJournalBlock({
               </span>
               {selectedDay && (
                 <span
-                  className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
+                  className="rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums"
                   style={{
                     backgroundColor: selectedDayColors.pillBg,
                     color: selectedDayColors.ink,
@@ -541,7 +541,7 @@ export function FinancePnlJournalBlock({
                 </span>
               )}
               {selectedDay?.label && (
-                <span className="text-xs text-glaze-n600">{selectedDay.label}</span>
+                <span className="text-xs text-glaze-n500">{selectedDay.label}</span>
               )}
             </div>
 

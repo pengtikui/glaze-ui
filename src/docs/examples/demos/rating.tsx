@@ -8,7 +8,7 @@ function RatingDemo() {
   return (
     <div className="flex items-center gap-3">
       <Rating value={score} onValueChange={setScore} allowHalf size="lg" />
-      <span className="font-glaze-mono text-sm font-semibold text-glaze-n700 tabular-nums">
+      <span className="text-sm font-semibold text-glaze-n700 tabular-nums">
         {score.toFixed(1)}
       </span>
     </div>

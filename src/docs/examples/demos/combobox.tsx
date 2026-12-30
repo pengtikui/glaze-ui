@@ -54,7 +54,7 @@ function ComboboxTagInputDemo() {
       <p role="alert" className="m-0 text-sm text-glaze-coral-700 empty:hidden">
         {error}
       </p>
-      <p className="m-0 text-xs text-glaze-n600">
+      <p className="m-0 text-sm text-glaze-n600">
         当前 {emails.length} 个收件人；空输入时连按两次 Backspace 可删掉最后一个。
       </p>
     </div>

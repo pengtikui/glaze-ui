@@ -45,7 +45,7 @@ export function BreadcrumbLink({ render, className, ...props }: BreadcrumbLinkPr
     props: {
       'data-slot': 'breadcrumb-link',
       className: cn(
-        'inline-flex cursor-pointer items-center gap-1.5 truncate font-medium text-glaze-n600 no-underline transition-colors duration-150 outline-none hover:text-glaze-n900 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+        'inline-flex cursor-pointer items-center gap-1.5 truncate text-glaze-n600 no-underline transition-colors duration-150 outline-none hover:text-glaze-n900 focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
         className,
       ),
       ...props,
@@ -61,7 +61,7 @@ export function BreadcrumbPage({ className, ...props }: React.ComponentProps<'sp
       aria-disabled="true"
       aria-current="page"
       className={cn(
-        'inline-flex min-w-0 items-center gap-1.5 truncate font-glaze-display font-semibold text-glaze-n900',
+        'inline-flex min-w-0 items-center gap-1.5 truncate font-medium text-glaze-n900',
         className,
       )}
       {...props}

@@ -86,13 +86,13 @@ export function PortfolioSummaryCard({
 
         <div className="flex min-w-0 items-center gap-2">
           <span
-            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
+            className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ backgroundColor: colors.pillBg, color: colors.ink }}
           >
             <bdi dir="ltr">{current.pnl}</bdi>
           </span>
           <span
-            className="shrink-0 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
+            className="shrink-0 text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ color: colors.ink }}
           >
             <bdi dir="ltr">{current.pnlPct}</bdi>

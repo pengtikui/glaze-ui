@@ -507,11 +507,12 @@ Glaze has 15 \`TileTone\` values (\`white\`, \`accent\`, 9 pastel hues, 4 deep t
 | --- | --- | --- | --- |
 | Restrained | ~70% | \`monochrome-pro\` | Finance, admin, cloud ops, settings |
 | Harmonious | ~55% | \`mineral-cool\`, \`glaze-studio\` | AI studios, engineering workspaces, analytics |
-| Expressive | ~35–45% | \`botanical\`, \`warm-editorial\`, \`pastel-bento\` | Personal dashboards, smart home, creator pages |
+| Expressive | ~40–45% | \`botanical\`, \`warm-editorial\`, \`pastel-bento\` | Personal dashboards, smart home, creator pages |
 
 1. Pastel tones go on small cards (\`S\`, \`W\`). Dense or large cards (\`L\`, \`T\` lists, \`F\` tables, forms, multi-series charts) stay \`tone="white"\`.
-2. No two cards of the same pastel tone side by side or stacked. At most 1–2 deep cards (\`ink\`, \`*-dark\`) per page, never adjacent.
-3. Keep at least 35% white cards.
+2. No two cards of the same pastel tone side by side or stacked. One screen shows at most 3 pastel hues and 1 deep card (\`ink\`, \`*-dark\`); restrained pages may use 2 deep cards, never adjacent.
+3. Keep at least 40% white cards.
+4. Blocks and reusable sections use \`white\`, \`accent\` and at most one deep card, so they follow the page; another hue only carries status (\`mint\` healthy, \`peach\` warning, \`coral\` failure).
 4. Inside a pastel or deep card use \`glaze-glass-60\` / \`glass(0.6)\` for inset areas and read foregrounds from \`useTileTheme()\`. In finance and ops screens \`coral\` / \`mint\` mean down / up or error / ok, never decoration.
 
 \`\`\`tsx
@@ -535,7 +536,7 @@ Read \`references/foundations.md\` for typography, dark mode, motion and Typeset
 - **Base UI 1.10, not Radix**: \`render={<Button />}\`, never \`asChild\`.
 - **Parts, not shortcut props**: \`<Drawer>\`, \`<DrawerTrigger>\`, \`<DrawerContent>\`, \`<DrawerHeader>\` … No \`title\` / \`footer\` / \`items\` / \`width\` / \`xxxClassName\` props; customize with \`className\` (merged last, \`import { cn } from 'cn'\`).
 - **Cards**: page background \`bg-glaze-canvas\`; \`<Tile>\` draws its own hairline border and has no shadow. Never add \`border-*\` or \`shadow-*\` to it.
-- **Colors**: \`bg-glaze-*\` / \`text-glaze-*\`; \`bg-glaze-inverse text-glaze-on-inverse\` for filled buttons and selected states; \`text-glaze-on-accent\` on \`500\` fills; \`glaze-on-dark\` + \`text-glaze-n0\` on always-dark areas.
+- **Colors**: \`bg-glaze-*\` / \`text-glaze-*\`; \`bg-glaze-inverse text-glaze-on-inverse\` for filled buttons and selected states; text on a colored fill goes on \`bg-glaze-<hue>-700 text-glaze-on-inverse\`, never white on a \`500\` fill (icons and knobs there use \`text-glaze-on-accent\`); \`glaze-on-dark\` + \`text-glaze-n0\` on always-dark areas.
 - **Icons**: UI icons (controls, rows, inline status; 14–20px) are \`@phosphor-icons/react\` with the \`Icon\` suffix, in \`<ItemIcon>\` when tinted. Feature icons (card hero, empty and result states; 24px+) are Kubai in \`<FeatureIcon>\`: \`import WalletIcon from 'kubai-icons-react/icons/wallet'\`. Names: ${base}/llms/icons.md
 - **Providers**: wrap the app root in \`<TooltipProvider>\` and \`<ToastProvider>\`. No \`backdrop-blur\` on dialog or drawer backdrops.
 - **Rendered Markdown / AI answers**: wrap in \`<div className="typeset typeset-docs">\` (\`@glaze/typeset\`).

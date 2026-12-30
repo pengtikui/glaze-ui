@@ -96,7 +96,7 @@ export function SocialPresenceListCard({
               <div className="shrink-0 text-end">
                 {acc.followers && (
                   <div
-                    className="font-glaze-mono text-xs font-medium tabular-nums"
+                    className="text-xs font-medium tabular-nums"
                     style={{ color: theme.ink }}
                   >
                     {acc.followers}

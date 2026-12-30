@@ -65,7 +65,7 @@ export function BulletChart({
                   </span>
                 )}
               </div>
-              <div className="flex shrink-0 items-baseline gap-2 font-glaze-mono text-xs tabular-nums">
+              <div className="flex shrink-0 items-baseline gap-2 text-xs tabular-nums">
                 <span className="font-bold" style={{ color: theme.tile.ink }}>
                   {item.value.toLocaleString()}
                   {item.unit ?? ''}

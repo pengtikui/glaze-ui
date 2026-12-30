@@ -376,7 +376,7 @@ export function OpsCicdConsoleBlock({
 
         <CodeDeployCard
           size="w"
-          tone="sky"
+          tone="accent"
           repo={initialDeployment.repo}
           branch={activeBranch}
           commit={initialDeployment.commit}
@@ -387,7 +387,7 @@ export function OpsCicdConsoleBlock({
 
         <MetricCard
           size="s"
-          tone="mint"
+          tone="white"
           label="7 日构建成功率"
           value={metrics.successRate}
           unit="%"
@@ -396,19 +396,19 @@ export function OpsCicdConsoleBlock({
 
         <ProgressCard
           size="s"
-          tone="peach"
+          tone="white"
           label="单测覆盖率"
           percent={metrics.coveragePercent}
           description={metrics.coverageNote}
         />
       </Grid>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-glaze-n600">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-glaze-n500">
         <span className="inline-flex items-center gap-1.5 font-glaze-mono">
           <GitCommitIcon size={14} weight="bold" />
           <span>{commit}</span>
         </span>
-        <span className="font-glaze-mono tabular-nums">
+        <span className="font-glaze-mono">
           {runNumber} · {activeStage?.name ?? activeBranch}
         </span>
       </div>

@@ -127,7 +127,7 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
           { name: '陈思远', initials: '陈', hue: 'sky' },
           { name: '林知夏', initials: '林', hue: 'periwinkle' },
         ],
-        tone: 'mint',
+        tone: 'accent',
       },
       {
         id: 'ms-v43',
@@ -177,7 +177,7 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
           { name: '陈思远', initials: '陈', hue: 'aqua' },
           { name: '周明哲', initials: '周', hue: 'mint' },
         ],
-        tone: 'periwinkle',
+        tone: 'accent',
       },
       {
         id: 'ms-v45',
@@ -225,7 +225,7 @@ const DEFAULT_QUARTERS: RoadmapQuarterData[] = [
           { name: '陈思远', initials: '陈', hue: 'sky' },
           { name: '林知夏', initials: '林', hue: 'periwinkle' },
         ],
-        tone: 'sky',
+        tone: 'accent',
       },
       {
         id: 'ms-v51',
@@ -382,7 +382,7 @@ export function WorkspaceRoadmapBlock({
       <Grid>
         <PhaseTimelineCard
           size="f"
-          tone="sky"
+          tone="white"
           title={`${currentQuarter.label} 关键阶段`}
           subtitle={currentQuarter.phaseSubtitle}
           phases={currentQuarter.phases}

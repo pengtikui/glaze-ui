@@ -203,7 +203,7 @@ export function OpsStatusPageBlock({
                 </Tooltip>
               ))}
             </div>
-            <div className="flex justify-between text-xs text-glaze-n600 tabular-nums">
+            <div className="flex justify-between text-xs text-glaze-n500 tabular-nums">
               <span>{service.days[0]?.date}</span>
               <span>{service.uptime}%</span>
               <span>今天</span>

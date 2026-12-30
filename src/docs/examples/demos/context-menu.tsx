@@ -229,7 +229,7 @@ export function Example() {
                 className="flex cursor-context-menu flex-col gap-1 rounded-tile bg-glaze-n0 p-4 focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
               >
                 <span className="text-sm font-semibold text-glaze-n900">{node.name}</span>
-                <span className="text-xs text-glaze-n600">延迟 {node.latency}</span>
+                <span className="text-xs text-glaze-n500">延迟 {node.latency}</span>
               </ContextMenuTrigger>
               <ContextMenuContent>
                 <ContextMenuItem>

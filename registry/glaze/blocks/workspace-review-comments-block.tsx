@@ -409,11 +409,11 @@ export function WorkspaceReviewCommentsBlock({
                             {thread.author.name}
                           </span>
                           {thread.author.role && (
-                            <span className="text-xs text-glaze-n600">
+                            <span className="text-xs text-glaze-n500">
                               {thread.author.role}
                             </span>
                           )}
-                          <span className="text-xs text-glaze-n600">
+                          <span className="text-xs text-glaze-n500">
                             {thread.createdAt}
                           </span>
                         </div>
@@ -496,7 +496,7 @@ export function WorkspaceReviewCommentsBlock({
                               <span className="truncate text-sm font-semibold text-glaze-n900">
                                 {reply.author.name}
                               </span>
-                              <span className="shrink-0 text-xs text-glaze-n600">
+                              <span className="shrink-0 text-xs text-glaze-n500">
                                 {reply.createdAt}
                               </span>
                             </div>
@@ -511,7 +511,7 @@ export function WorkspaceReviewCommentsBlock({
                               <span className="tabular-nums">{reply.likes}</span>
                             </Button>
                           </div>
-                          <div className="flex flex-wrap items-center gap-1.5 text-sm leading-5 text-glaze-n700">
+                          <div className="flex flex-wrap items-center gap-1.5 text-sm leading-5 text-glaze-n900">
                             {reply.mentions?.map((m) => (
                               <HueTag key={m.name} hue={m.hue} size="xs">
                                 @{m.name}
@@ -579,7 +579,7 @@ export function WorkspaceReviewCommentsBlock({
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-4">
-          <Tile size="f" tone="periwinkle" className="min-h-0 justify-between gap-4">
+          <Tile size="f" tone="accent" className="min-h-0 justify-between gap-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <div className="text-sm font-medium text-(--tile-soft)">评审收敛率</div>

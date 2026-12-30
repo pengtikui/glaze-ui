@@ -44,7 +44,7 @@ export function ScheduleAgendaCard({
               style={{ backgroundColor: HUE_PALETTES[ev.hue][500] }}
             />
             <div className="min-w-0 flex-1">
-              <div className="font-glaze-mono text-xs font-medium" style={{ color: theme.soft }}>
+              <div className="text-xs font-medium" style={{ color: theme.soft }}>
                 {ev.time}
               </div>
               <div className="truncate text-sm font-semibold" style={{ color: theme.ink }}>

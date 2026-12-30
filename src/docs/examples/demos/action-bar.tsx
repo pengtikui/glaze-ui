@@ -54,7 +54,7 @@ function ActionBarDemo() {
             className="flex items-center justify-between rounded-control bg-glaze-n0 px-3.5 py-2 text-sm text-glaze-n800"
           >
             <span className="font-medium">{item}</span>
-            <span className="text-xs text-glaze-n600">
+            <span className="text-xs text-glaze-n500">
               {idx < selected ? '已选中' : '未选中'}
             </span>
           </div>

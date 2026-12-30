@@ -229,10 +229,10 @@ export function AiPlanStep({
             {title}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">{duration}</span>
+            <span className="shrink-0 text-xs text-glaze-n500">{duration}</span>
           )}
         </div>
-        {detail && <div className="mt-0.5 text-xs text-glaze-n600">{detail}</div>}
+        {detail && <div className="mt-0.5 text-xs text-glaze-n500">{detail}</div>}
       </div>
     </div>
   )

@@ -9,13 +9,13 @@ interactiveWidget: foundations-typography
 
 ## Default Font Stack
 
-All default fonts use the SIL OFL license and fall back to native system fonts when web fonts are not loaded:
+All default fonts use the SIL OFL license. Latin and digits use Inter and Chinese uses the system font; without Inter the stack falls back to the OS UI font:
 
 | Role | Variable | Class | Font Family | Weights |
 | --- | --- | --- | --- | --- |
-| Headings & numbers | `--font-display` | `font-glaze-display` | IBM Plex Sans + Noto Sans SC | `600` (headings) / `700` (large numbers) |
-| Body & controls | `--font-sans` | Default | IBM Plex Sans + Noto Sans SC | `400` / `500` / `600` |
-| Code & monospace | `--font-mono` | `font-glaze-mono` | IBM Plex Mono + Noto Sans SC | `400` / `500` / `600` (with italics) |
+| Headings & numbers | `--font-display` | `font-glaze-display` | Inter + system CJK font | `600` (headings) / `700` (large numbers) |
+| Body & controls | `--font-sans` | Default | Inter + system CJK font | `400` / `500` / `600` |
+| Code & monospace | `--font-mono` | `font-glaze-mono` | IBM Plex Mono + system CJK font | `400` / `500` / `600` (with italics) |
 
 `--font-mono` includes CJK sans-serif fallbacks so inline Chinese comments never drop to serif.
 
@@ -25,9 +25,9 @@ Use only these 11 sizes—never arbitrary values like `text-[13px]`:
 
 | Class | Size / Line height | Typical use |
 | --- | --- | --- |
-| `text-2xs` | `11px / 14px` | Badges, keycaps, chart axis ticks |
-| `text-xs` | `12px / 16px` | Meta info: timestamps, counts, units, tag labels |
-| `text-sm` | `14px / 20px` | Body text, descriptions, list secondary lines, controls, tables |
+| `text-2xs` | `11px / 16px` | Badges, keycaps, chart axis ticks |
+| `text-xs` | `12px / 18px` | Meta info: timestamps, counts, units, tag labels |
+| `text-sm` | `14px / 22px` | Body text, descriptions, list secondary lines, controls, tables |
 | `text-base` | `16px / 24px` | Small headings |
 | `text-lg` | `18px / 28px` | Group headings |
 | `text-xl` | `20px / 28px` | Card titles |
@@ -54,8 +54,8 @@ Text uses 4 neutral levels:
 | --- | --- |
 | `text-glaze-n900` | Body copy, numbers, page titles, card titles |
 | `text-glaze-n700` | Form labels, secondary emphasis |
-| `text-glaze-n600` | Captions, timestamps, units, hints (minimum contrast for `12px`) |
-| `text-glaze-n500` | Placeholders and decorative icons only |
+| `text-glaze-n600` | Descriptions, hints and the line under a title |
+| `text-glaze-n500` | Meta text at 12px or smaller (times, counts, units), placeholders and decorative icons |
 
 - Page and card titles always use `text-glaze-n900`, not accent colors.
 - `font-variant-numeric: tabular-nums` is enabled globally, so metrics and table columns stay aligned using the body font.
@@ -65,8 +65,9 @@ Text uses 4 neutral levels:
 
 `glaze.css` configures rendering details globally:
 
-- **1x display fallback**: Below `1.5dppx`, Latin and digits keep `IBM Plex Sans` while CJK falls back to hinted system fonts (`PingFang SC` / `Microsoft YaHei UI`) with native subpixel rendering.
-- **HiDPI & dark**: Displays at `>= 1.5dppx` use `Noto Sans SC`. Displays at `>= 2dppx` and dark surfaces (`.dark`, `.glaze-on-dark`) enable `antialiased`.
+- **System fonts for Chinese**: Latin and digits use Inter; Chinese always falls to the system font (`PingFang SC` / `Microsoft YaHei UI`). No CJK webfont is loaded, so there is no swap flash.
+- **Chinese punctuation**: On pages with `<html lang="zh-…">`, curly quotes, dashes, and ellipses come from the system CJK font at full width, and `tracking-tight` resolves to `0` so headings are not tightened.
+- **Font smoothing**: Light surfaces keep the system default. Only dark surfaces (`.dark`, `.glaze-on-dark`) enable `antialiased`.
 - **Mixed-script defaults**: Enables `font-optical-sizing: auto`, `text-autospace: normal`, and `font-synthesis-style: none` (prevents faux-italic distortion on CJK).
 
 ## Customizing Fonts
@@ -76,8 +77,8 @@ Override `@theme` variables after importing `glaze.css`:
 ```css
 /* Google Fonts / @fontsource / self-hosted @font-face */
 @theme {
-  --font-display: "Your Brand Display", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
-  --font-sans: "Your Brand Sans", "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-display: "Your Brand Display", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: "Your Brand Sans", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: "Your Brand Mono", ui-monospace, "PingFang SC", monospace;
 }
 ```
@@ -86,8 +87,8 @@ When injecting font variables via Next.js `next/font` or Astro Fonts API, use `@
 
 ```css
 @theme inline {
-  --font-display: var(--font-geist), "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
-  --font-sans: var(--font-geist), "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
+  --font-display: var(--font-geist), -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-sans: var(--font-geist), -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
 }
 ```

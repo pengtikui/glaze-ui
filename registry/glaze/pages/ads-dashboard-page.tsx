@@ -530,7 +530,7 @@ function Campaigns({ range, settings, onSettingsChange }: CampaignsProps) {
                     <TableCell className="whitespace-nowrap">
                       <span className="inline-flex items-center gap-2">
                         <span className={cn('font-medium', !row.on && 'text-glaze-n600')}>{row.name}</span>
-                        <span className="text-xs text-glaze-n600">{row.channel}</span>
+                        <span className="text-xs text-glaze-n500">{row.channel}</span>
                         <span aria-hidden className="size-2.5 rounded-full" style={curveMark(row.id)} />
                       </span>
                     </TableCell>
@@ -538,7 +538,7 @@ function Campaigns({ range, settings, onSettingsChange }: CampaignsProps) {
                     <TableCell className="max-xl:hidden">
                       <span className="flex items-center gap-2">
                         <Meter value={share * 100} hue="accent" aria-label={`${row.name} 今日进度`} className={cn(!row.on && 'opacity-50')} />
-                        <span className="w-9 shrink-0 text-end text-xs text-glaze-n600">{Math.round(share * 100)}%</span>
+                        <span className="w-9 shrink-0 text-end text-xs text-glaze-n500">{Math.round(share * 100)}%</span>
                       </span>
                     </TableCell>
                     <TableCell className="text-end font-medium">{money(row.spend)}</TableCell>
@@ -790,7 +790,7 @@ function Creatives({ settings }: { settings: Record<string, Budget> }) {
               <div className="flex items-center justify-between gap-2">
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-semibold">{item.name}</span>
-                  <span className="block truncate text-xs text-glaze-n600">{item.campaignName}</span>
+                  <span className="block truncate text-xs text-glaze-n500">{item.campaignName}</span>
                 </span>
                 <Switch
                   size="sm"

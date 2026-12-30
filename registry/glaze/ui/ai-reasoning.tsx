@@ -210,7 +210,7 @@ export function AiReasoningContent({
     >
       <div
         className={cn(
-          'border-s-2 ps-3 text-xs leading-relaxed whitespace-pre-wrap',
+          'border-s-2 ps-3 text-sm leading-relaxed whitespace-pre-wrap',
           REASONING_TEXT[hue],
         )}
       >

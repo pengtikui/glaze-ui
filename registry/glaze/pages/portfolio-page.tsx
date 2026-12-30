@@ -241,7 +241,7 @@ export function PortfolioPage() {
         </ul>
       </section>
 
-      <section id="portfolio-contact" className="relative grid min-h-svh gap-12 bg-glaze-coral-300 px-5 py-16 text-glaze-coral-900 sm:px-10 lg:grid-cols-2 lg:gap-20">
+      <section id="portfolio-contact" className="relative grid min-h-svh gap-12 bg-glaze-coral-300 [--glaze-rail:var(--glaze-n50)] [--glaze-rail-hover:var(--glaze-n100)] px-5 py-16 text-glaze-coral-900 sm:px-10 lg:grid-cols-2 lg:gap-20">
         <div className="flex flex-col justify-between gap-10">
           <h2 className={TITLE}>有项目想聊？</h2>
           <FeatureIcon hue="periwinkle" surface="none" className="size-48 max-lg:hidden">

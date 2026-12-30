@@ -159,7 +159,7 @@ export function SettingsNotificationPreferencesBlock({
         <div className="grid items-end" style={columns}>
           <h2 className="m-0 text-lg font-semibold">{title}</h2>
           {channels.map((channel) => (
-            <span key={channel.id} className="flex flex-col items-center gap-1 text-xs text-glaze-n600">
+            <span key={channel.id} className="flex flex-col items-center gap-1 text-xs text-glaze-n500">
               <channel.icon size={20} weight="duotone" aria-hidden />
               {channel.label}
             </span>

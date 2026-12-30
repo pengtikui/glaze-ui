@@ -299,7 +299,7 @@ export function DashboardPeriodReportBlock({
           </table>
         </Section>
 
-        <footer className="mt-10 border-t border-glaze-n900 pt-4 text-xs text-glaze-n600">
+        <footer className="mt-10 border-t border-glaze-n900 pt-4 text-sm text-glaze-n600">
           <ol className="m-0 flex list-decimal flex-col gap-1 ps-4">
             <li>营业额为扣除退款后的实收金额。</li>
             <li>包含线上商城的订单。</li>

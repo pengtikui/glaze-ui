@@ -103,7 +103,7 @@ function CardCell({
   const ui = getUi(locale)
   const [ref, near] = useNearViewport<HTMLDivElement>(eager)
   const label = pickLocale(locale, card.cnName, card.enName || card.componentName)
-  const placeholder = <div aria-busy="true" className="min-h-50 rounded-tile bg-glaze-n0" />
+  const placeholder = <div aria-busy="true" className="min-h-50 rounded-tile border border-glaze-hairline bg-glaze-n0" />
 
   return (
     <div

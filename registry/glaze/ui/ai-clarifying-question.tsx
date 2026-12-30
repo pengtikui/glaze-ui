@@ -163,7 +163,7 @@ export function AiClarifyingQuestionDescription({ className, ...props }: React.C
   return (
     <span
       data-slot="ai-clarifying-question-description"
-      className={cn('text-xs leading-relaxed text-glaze-accent-700', className)}
+      className={cn('text-sm leading-relaxed text-glaze-accent-700', className)}
       {...props}
     />
   )

@@ -106,7 +106,7 @@ export function AiContextMeterTrigger({
                 strokeDashoffset={c * (1 - pct / 100)}
               />
             </svg>
-            <span className="font-glaze-mono tabular-nums">{pct}%</span>
+            <span className="tabular-nums">{pct}%</span>
           </>
         )}
       </BasePopover.Trigger>

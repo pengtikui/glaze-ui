@@ -153,7 +153,7 @@ export function StepperIndicator({
       data-slot="stepper-indicator"
       data-status={status}
       className={cn(
-        'relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-glaze-mono text-xs font-medium tabular-nums',
+        'relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium tabular-nums',
         className,
       )}
       style={{

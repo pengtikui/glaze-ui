@@ -64,7 +64,7 @@ function BlockShowcaseItem({
   const [ref, near] = useNearViewport<HTMLElement>(eager)
   const [tab, setTab] = React.useState<'preview' | 'code'>('preview')
   const [viewport, setViewport] = React.useState<ViewportMode>('desktop')
-  const placeholder = <div aria-busy="true" className="min-h-120 rounded-tile bg-glaze-n0" />
+  const placeholder = <div aria-busy="true" className="min-h-120 rounded-tile border border-glaze-hairline bg-glaze-n0" />
   const standaloneUrl = `/view/blocks/${block.slug}${locale === 'en' ? '?lang=en' : ''}`
   // Prerendered, highlighted source is only fetched once the source tab is opened.
   const source = useSource('blocks', tab === 'code' ? block.slug : null)

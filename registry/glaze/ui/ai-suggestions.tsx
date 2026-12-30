@@ -130,7 +130,7 @@ export function AiQueue({
 
       {remaining.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-xs font-medium tracking-wide text-glaze-n600 uppercase">
+          <span className="px-1 text-xs font-medium tracking-wide text-glaze-n500 uppercase">
             待执行 ({remaining.length})
           </span>
           {remaining.map((item) => (
@@ -156,7 +156,7 @@ export function AiQueue({
                 <span className="truncate">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">
+                <span className="shrink-0 font-glaze-mono text-xs text-glaze-n500">
                   {item.meta}
                 </span>
               )}
@@ -167,7 +167,7 @@ export function AiQueue({
 
       {showCompleted && completed.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="px-1 text-xs font-medium tracking-wide text-glaze-n600 uppercase">
+          <span className="px-1 text-xs font-medium tracking-wide text-glaze-n500 uppercase">
             已完成 ({completed.length})
           </span>
           {completed.map((item) => (
@@ -175,7 +175,7 @@ export function AiQueue({
               key={item.id}
               data-slot="ai-queue-item"
               data-status={item.status}
-              className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-xs text-glaze-n600"
+              className="flex items-center justify-between gap-2 rounded-icon px-2.5 py-1 text-xs text-glaze-n500"
             >
               <div className="flex min-w-0 items-center gap-2">
                 <CheckCircleIcon
@@ -187,7 +187,7 @@ export function AiQueue({
                 <span className="truncate line-through decoration-glaze-n300">{item.title}</span>
               </div>
               {item.meta && (
-                <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">
+                <span className="shrink-0 text-xs text-glaze-n500">
                   {item.meta}
                 </span>
               )}

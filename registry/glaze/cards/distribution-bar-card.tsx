@@ -169,7 +169,7 @@ export function DistributionBarCard({
                   {seg.amount ?? `${seg.percent}%`}
                 </span>
                 {seg.amount && (
-                  <span className="font-glaze-mono text-xs tabular-nums" style={{ color: theme.soft }}>
+                  <span className="text-xs tabular-nums" style={{ color: theme.soft }}>
                     {seg.percent}%
                   </span>
                 )}

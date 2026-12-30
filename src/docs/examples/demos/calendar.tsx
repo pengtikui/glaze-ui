@@ -175,7 +175,7 @@ function CalendarPresetsDemo() {
     <div className="flex flex-col overflow-hidden rounded-tile bg-glaze-n0 md:flex-row">
       <div className="flex flex-col justify-between gap-3 bg-glaze-n25 p-4 md:w-48">
         <div>
-          <div className="mb-2.5 flex items-center gap-1.5 px-2 text-xs font-medium text-glaze-n600">
+          <div className="mb-2.5 flex items-center gap-1.5 px-2 text-xs font-medium text-glaze-n500">
             <ClockIcon size={14} weight="bold" />
             <span>快捷选择</span>
           </div>
@@ -701,7 +701,7 @@ function CalendarCustomCellsDemo() {
               <div key={ev.title} className="flex items-center justify-between gap-2">
                 <div>
                   <div className="text-sm font-semibold text-glaze-n900">{ev.title}</div>
-                  <div className="font-glaze-mono text-xs text-glaze-n600">{ev.time}</div>
+                  <div className="font-glaze-mono text-xs text-glaze-n500">{ev.time}</div>
                 </div>
                 <StatusPill status={ev.status}>已安排</StatusPill>
               </div>

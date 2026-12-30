@@ -361,10 +361,10 @@ export function DateGridCell({ value, className, children, ...props }: DateGridC
       role="gridcell"
       aria-selected={inRange}
       className={cn(
-        'first:rounded-s-full last:rounded-e-full',
+        layout.tall ? 'first:rounded-s-inner last:rounded-e-inner' : 'first:rounded-s-full last:rounded-e-full',
         inRange && !(isStart && isEnd) && 'bg-(--cal-range-bg)',
-        isStart && 'rounded-s-full',
-        isEnd && 'rounded-e-full',
+        isStart && (layout.tall ? 'rounded-s-inner' : 'rounded-s-full'),
+        isEnd && (layout.tall ? 'rounded-e-inner' : 'rounded-e-full'),
       )}
     >
       <Button
@@ -376,7 +376,9 @@ export function DateGridCell({ value, className, children, ...props }: DateGridC
         disabled={disabled}
         focusableWhenDisabled
         className={cn(
-          'flex min-h-10 w-full cursor-pointer flex-col items-center justify-center rounded-full text-sm font-medium tabular-nums transition-colors duration-150 outline-none glaze-focus',
+          'flex min-h-10 w-full cursor-pointer flex-col items-center justify-center text-sm font-medium tabular-nums transition-colors duration-150 outline-none glaze-focus',
+          // A pill around two lines is rounder than the popup that holds it
+          layout.tall ? 'rounded-inner' : 'rounded-full',
           'data-disabled:cursor-default data-disabled:opacity-40',
           isStart || isEnd
             ? 'bg-(--cal-accent) text-(--cal-accent-ink)'

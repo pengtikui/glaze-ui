@@ -427,7 +427,7 @@ export function WorkspaceDemoPage() {
           />
           <PollCard
             size="w"
-            tone="peach"
+            tone="white"
             question="2.0 发版复盘会定在什么时间？"
             defaultValue="thu-pm"
             options={[

@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  --font-sans: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Noto Sans SC", "PingFang SC", monospace;
+  /* Latin and digits come from Inter; Chinese always falls to the system font (PingFang SC,
+     Microsoft YaHei UI), so there is no CJK webfont to download and no swap flash. */
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "PingFang SC", "Microsoft YaHei UI", monospace;
 
   --radius-tile: 24px;
-  --radius-overlay: 16px;
+  --radius-overlay: 20px;
   --radius-inner: 14px;
   --radius-control: 10px;
   --radius-thumb: 6px;
@@ -17,21 +19,32 @@
      `text-xl` 20 · `text-2xl` 24 · `text-3xl` 30 · `text-4xl` 36 · `text-5xl` 48 · `text-6xl` 60),
      plus one micro step for badges, keycaps and axis ticks. */
   --text-2xs: 0.6875rem;
-  --text-2xs--line-height: 0.875rem;
+  /* Small text gets more leading than Tailwind's defaults: Han characters fill the em box,
+     so 14px / 20px reads cramped. 11px / 16px, 12px / 18px, 14px / 22px. */
+  --text-2xs--line-height: calc(16 / 11);
+  --text-xs--line-height: calc(18 / 12);
+  --text-sm--line-height: calc(22 / 14);
 }
 
-/* On 1x low-DPI displays (< 1.5dppx), keep IBM Plex for Latin/digits and fall back to
-   native pixel-hinted CJK so 12–15px Chinese strokes stay crisp. Kept in `@layer theme`
-   so any user `@theme` override after `glaze.css` still wins. */
-@layer theme {
-  @media (max-resolution: 1.49dppx) {
-    :root,
-    :host {
-      --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-      --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "PingFang SC", "Microsoft YaHei UI", monospace;
-    }
-  }
+/* Curly quotes, dashes and ellipses in Chinese text: taken from the system CJK font, where they
+   are one character wide, instead of the half-width glyphs of the Latin font. Local fonts only. */
+@font-face {
+  font-family: "Glaze CJK Punct";
+  font-weight: 400;
+  src: local("PingFangSC-Regular"), local("PingFang SC Regular"), local("Microsoft YaHei UI"), local("Microsoft YaHei");
+  unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: "Glaze CJK Punct";
+  font-weight: 500;
+  src: local("PingFangSC-Medium"), local("PingFang SC Medium"), local("Microsoft YaHei UI"), local("Microsoft YaHei");
+  unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: "Glaze CJK Punct";
+  font-weight: 600 700;
+  src: local("PingFangSC-Semibold"), local("PingFang SC Semibold"), local("Microsoft YaHei UI Bold"), local("Microsoft YaHei Bold");
+  unicode-range: U+2014, U+2018-2019, U+201C-201D, U+2026;
 }
 
 /* Class-driven dark mode: add `.dark` to <html> (or any subtree); `.light` re-scopes back. */
@@ -60,6 +73,9 @@
   --color-glaze-on-accent: var(--glaze-on-accent);
   --color-glaze-raised: var(--glaze-raised);
   --color-glaze-track: var(--glaze-track);
+  --color-glaze-rail: var(--glaze-rail);
+  --color-glaze-rail-hover: var(--glaze-rail-hover);
+  --color-glaze-hairline: var(--glaze-hairline);
   --color-glaze-scrim: var(--glaze-scrim);
   --color-glaze-sky-dark: var(--glaze-sky-dark);
   --color-glaze-lilac-dark: var(--glaze-lilac-dark);
@@ -139,7 +155,7 @@
 .light,
 .glaze-on-dark {
   /* Neutrals */
-  --glaze-canvas: #F7F8FB;
+  --glaze-canvas: #F6F7FA;
   --glaze-n0: #FFFFFF;
   --glaze-n25: #F6F7F9;
   --glaze-n50: #F1F2F5;
@@ -147,9 +163,9 @@
   --glaze-n150: #E1E4E9;
   --glaze-n300: #CDD2DA;
   --glaze-n400: #A9B0BB;
-  --glaze-n500: #7F8794;
-  --glaze-n600: #5D6471;
-  --glaze-n700: #4D5460;
+  --glaze-n500: #666D7A;
+  --glaze-n600: #555C69;
+  --glaze-n700: #3E4550;
   --glaze-n800: #323843;
   --glaze-n900: #1B1F27;
 
@@ -157,73 +173,73 @@
   --glaze-sky-50: #F0F8FF;
   --glaze-sky-100: #DDF0FF;
   --glaze-sky-300: #A8D8FD;
-  --glaze-sky-500: #3D99D7;
-  --glaze-sky-700: #185C87;
-  --glaze-sky-900: #07324D;
+  --glaze-sky-500: #1F99E2;
+  --glaze-sky-700: #0E5C8A;
+  --glaze-sky-900: #05324E;
 
   /* Mint */
   --glaze-mint-50: #F1F9F1;
   --glaze-mint-100: #E0F4E0;
   --glaze-mint-300: #B1E0B3;
-  --glaze-mint-500: #53A65C;
-  --glaze-mint-700: #2A6531;
-  --glaze-mint-900: #133817;
+  --glaze-mint-500: #32AB48;
+  --glaze-mint-700: #0F6722;
+  --glaze-mint-900: #0B3912;
 
   /* Peach */
   --glaze-peach-50: #FDF5ED;
   --glaze-peach-100: #FDEAD6;
   --glaze-peach-300: #F4C99B;
-  --glaze-peach-500: #DC9038;
-  --glaze-peach-700: #7B4A00;
-  --glaze-peach-900: #452700;
+  --glaze-peach-500: #E18D21;
+  --glaze-peach-700: #89400C;
+  --glaze-peach-900: #4D2104;
 
   /* Lilac */
   --glaze-lilac-50: #FBF4FD;
   --glaze-lilac-100: #F6E7FB;
   --glaze-lilac-300: #E6C3F1;
-  --glaze-lilac-500: #B077C2;
-  --glaze-lilac-700: #6D4479;
-  --glaze-lilac-900: #3D2344;
+  --glaze-lilac-500: #BC69D5;
+  --glaze-lilac-700: #743D84;
+  --glaze-lilac-900: #3F2147;
 
   /* Rose */
   --glaze-rose-50: #FFF3F5;
   --glaze-rose-100: #FFE6EA;
   --glaze-rose-300: #FCBFC9;
-  --glaze-rose-500: #D06D82;
-  --glaze-rose-700: #823D4C;
-  --glaze-rose-900: #4A1F29;
+  --glaze-rose-500: #E4597C;
+  --glaze-rose-700: #8E324A;
+  --glaze-rose-900: #4D1C28;
 
   /* Lemon */
   --glaze-lemon-50: #FCF9EB;
   --glaze-lemon-100: #F9F2D0;
   --glaze-lemon-300: #ECDA88;
   --glaze-lemon-500: #D2AB0E;
-  --glaze-lemon-700: #665600;
-  --glaze-lemon-900: #382F00;
+  --glaze-lemon-700: #764F0C;
+  --glaze-lemon-900: #412A04;
 
   /* Aqua */
   --glaze-aqua-50: #EFF9F8;
   --glaze-aqua-100: #D9F4F0;
   --glaze-aqua-300: #A1E0D9;
   --glaze-aqua-500: #04A69D;
-  --glaze-aqua-700: #01645F;
-  --glaze-aqua-900: #013734;
+  --glaze-aqua-700: #0F635E;
+  --glaze-aqua-900: #053734;
 
   /* Periwinkle */
   --glaze-periwinkle-50: #F5F6FF;
   --glaze-periwinkle-100: #E9ECFF;
   --glaze-periwinkle-300: #C7CEFE;
-  --glaze-periwinkle-500: #7E84EB;
-  --glaze-periwinkle-700: #4949A1;
-  --glaze-periwinkle-900: #272956;
+  --glaze-periwinkle-500: #7C80F8;
+  --glaze-periwinkle-700: #4843B2;
+  --glaze-periwinkle-900: #26275C;
 
   /* Coral */
   --glaze-coral-50: #FFF4F1;
   --glaze-coral-100: #FFE7E0;
   --glaze-coral-300: #FEC1AE;
-  --glaze-coral-500: #D47152;
-  --glaze-coral-700: #85402A;
-  --glaze-coral-900: #4C2113;
+  --glaze-coral-500: #E66236;
+  --glaze-coral-700: #913616;
+  --glaze-coral-900: #501E0D;
 
   /* Accent — the one emphasis colour: focus rings, selection, links, the first data series.
      Follows periwinkle by default. Re-point it with a `glaze-accent-<hue>` class on <html>
@@ -237,8 +253,12 @@
 
   /* Semantic surfaces
      inverse    — highest-contrast fill (primary Button, Tooltip, checked Checkbox); flips with the theme
-     raised     — sliding thumbs / active pills sitting on an n50 track
+     raised     — sliding thumbs / active pills sitting on a rail
      track      — progress / meter rails on white tiles
+     rail       — the track behind Tabs, SegmentedControl, ToggleGroup, Toolbar and Menubar, and the fill
+                  of secondary buttons and toggles (rail-hover when hovered): a translucent
+                  layer of the text color, so it keeps the same step on the page, on white and on a tint
+     hairline   — the edge of white cards on the page background
      scrim      — Dialog / Drawer backdrop (never blurred)
      glass-k    — multiplier for translucent white "glass" blocks on pastel tiles */
   --glaze-inverse: #1B1F27;
@@ -246,6 +266,11 @@
   --glaze-on-inverse: #FFFFFF;
   --glaze-raised: #FFFFFF;
   --glaze-track: #E5E7ED;
+  --glaze-rail: color-mix(in srgb, var(--glaze-n900) 6%, transparent);
+  --glaze-rail-hover: color-mix(in srgb, var(--glaze-n900) 10%, transparent);
+  --glaze-hairline: #E5E8ED;
+  /* How much of a tinted card's own background its edge keeps; the rest is the text color */
+  --glaze-hairline-mix: 93%;
   --glaze-scrim: rgba(27, 31, 39, 0.38);
   --glaze-glass-k: 1;
 
@@ -297,6 +322,11 @@
 
 .glaze-on-dark {
   color-scheme: dark;
+  /* The shared light scales put near-black text color here, so a rail on a deep fill is a solid light
+     pill that keeps that text readable */
+  --glaze-rail: var(--glaze-n50);
+  --glaze-rail-hover: var(--glaze-n100);
+  --glaze-hairline-mix: 97.5%;
 }
 
 /* ================================================================
@@ -321,9 +351,9 @@
   --glaze-n150: #323842;
   --glaze-n300: #464C58;
   --glaze-n400: #5E6573;
-  --glaze-n500: #7A8291;
-  --glaze-n600: #A2A9B6;
-  --glaze-n700: #ACB3C0;
+  --glaze-n500: #9299A5;
+  --glaze-n600: #B7BECB;
+  --glaze-n700: #CED3DC;
   --glaze-n800: #CED3DC;
   --glaze-n900: #EDEFF3;
 
@@ -331,7 +361,7 @@
   --glaze-sky-50: #14222D;
   --glaze-sky-100: #1B3242;
   --glaze-sky-300: #2B5A7B;
-  --glaze-sky-500: #3D99D7;
+  --glaze-sky-500: #1F99E2;
   --glaze-sky-700: #9ED1FA;
   --glaze-sky-900: #DAEEFF;
 
@@ -339,7 +369,7 @@
   --glaze-mint-50: #182418;
   --glaze-mint-100: #213522;
   --glaze-mint-300: #38603B;
-  --glaze-mint-500: #53A65C;
+  --glaze-mint-500: #32AB48;
   --glaze-mint-700: #A7DAAA;
   --glaze-mint-900: #DCF2DD;
 
@@ -347,7 +377,7 @@
   --glaze-peach-50: #281E13;
   --glaze-peach-100: #3C2B1A;
   --glaze-peach-300: #6E4E2A;
-  --glaze-peach-500: #DC9038;
+  --glaze-peach-500: #E18D21;
   --glaze-peach-700: #F0C18F;
   --glaze-peach-900: #FCE7D2;
 
@@ -355,7 +385,7 @@
   --glaze-lilac-50: #261C29;
   --glaze-lilac-100: #38283D;
   --glaze-lilac-300: #674770;
-  --glaze-lilac-500: #B077C2;
+  --glaze-lilac-500: #BC69D5;
   --glaze-lilac-700: #E0BBEC;
   --glaze-lilac-900: #F5E5FA;
 
@@ -363,7 +393,7 @@
   --glaze-rose-50: #2C1B1E;
   --glaze-rose-100: #41262B;
   --glaze-rose-300: #78434D;
-  --glaze-rose-500: #D06D82;
+  --glaze-rose-500: #E4597C;
   --glaze-rose-700: #F8B6C1;
   --glaze-rose-900: #FFE3E7;
 
@@ -387,7 +417,7 @@
   --glaze-periwinkle-50: #1D1F2E;
   --glaze-periwinkle-100: #2A2D45;
   --glaze-periwinkle-300: #4C5080;
-  --glaze-periwinkle-500: #7E84EB;
+  --glaze-periwinkle-500: #7C80F8;
   --glaze-periwinkle-700: #BFC6FF;
   --glaze-periwinkle-900: #E7EAFF;
 
@@ -395,7 +425,7 @@
   --glaze-coral-50: #2C1C17;
   --glaze-coral-100: #41271F;
   --glaze-coral-300: #794636;
-  --glaze-coral-500: #D47152;
+  --glaze-coral-500: #E66236;
   --glaze-coral-700: #FAB9A4;
   --glaze-coral-900: #FFE5DD;
 
@@ -413,6 +443,10 @@
   --glaze-on-inverse: #14171C;
   --glaze-raised: #3E4450;
   --glaze-track: #292E37;
+  --glaze-rail: color-mix(in srgb, var(--glaze-n900) 10%, transparent);
+  --glaze-rail-hover: color-mix(in srgb, var(--glaze-n900) 16%, transparent);
+  --glaze-hairline: #242830;
+  --glaze-hairline-mix: 97.5%;
   --glaze-scrim: rgba(0, 0, 0, 0.62);
   --glaze-glass-k: 0.12;
 
@@ -573,27 +607,24 @@ body {
   text-autospace: normal;
 }
 
-/* Keep native subpixel rendering crisp on 1x displays (especially dense CJK strokes).
-   Enable grayscale smoothing only on HiDPI displays or dark surfaces. */
-@media (min-resolution: 2dppx) {
-  html,
-  body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
+/* Chinese text: full-width punctuation from the CJK font, and no negative tracking on headings
+   (Han characters sit on a fixed grid). `:lang()` follows nested `lang` attributes. */
+:root:lang(zh) {
+  font-family: "Glaze CJK Punct", var(--font-sans);
+  --tracking-tight: 0em;
 }
 
+/* Grayscale smoothing thins small dark text on light backgrounds, so light surfaces keep the
+   system default. Light text on dark surfaces blooms without it. */
 .dark,
 .glaze-on-dark {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-@media (max-resolution: 1.99dppx) {
-  .light {
-    -webkit-font-smoothing: auto;
-    -moz-osx-font-smoothing: auto;
-  }
+.light {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 /* Base UI Portal Root Isolation */
@@ -821,6 +852,9 @@ body {
 .font-glaze-display {
   font-family: var(--font-display);
 }
+.font-glaze-display:lang(zh) {
+  font-family: "Glaze CJK Punct", var(--font-display);
+}
 .font-glaze-mono {
   font-family: var(--font-mono);
 }
@@ -845,7 +879,7 @@ body {
 @supports (corner-shape: superellipse(1.6)) {
   :root {
     --radius-tile: 27px;
-    --radius-overlay: 18px;
+    --radius-overlay: 22px;
     --radius-inner: 16px;
     --radius-control: 12px;
     --radius-thumb: 7px;
@@ -1093,7 +1127,7 @@ body {
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
-  border-radius: var(--radius-overlay, 16px);
+  border-radius: var(--radius-overlay, 20px);
   border: 1px solid var(--glaze-n100);
   background: var(--glaze-n0);
   padding: 14px 16px;
@@ -1308,7 +1342,7 @@ body > .lightbox3-overlay {
   --lb-chrome-text: var(--glaze-n0);
   --lb-chrome-font-size: 0.875rem;
   --lb-chrome-border-radius: 26px;
-  --lb-image-border-radius: var(--radius-overlay, 16px);
+  --lb-image-border-radius: var(--radius-overlay, 20px);
   /* Keeps the image clear of the caption bar and the arrows */
   --lb-image-padding: 76px;
 }

@@ -609,7 +609,7 @@ function buildStylePayload(glazeCss) {
     throw new Error('build-registry: failed to parse light/dark variables from glaze.css')
   }
   const missing = Object.keys(light).filter(
-    (k) => /^glaze-(canvas|n\d+|e\d+|[a-z]+-\d+|inverse|on-inverse|on-accent|raised|track|scrim|ink|[a-z]+-dark)/.test(k) && !(k in dark),
+    (k) => /^glaze-(canvas|n\d+|e\d+|[a-z]+-\d+|inverse|on-inverse|on-accent|raised|track|rail|hairline|scrim|ink|[a-z]+-dark)/.test(k) && !(k in dark),
   )
   if (missing.length) {
     throw new Error(`build-registry: dark theme is missing variables: ${missing.join(', ')}`)
@@ -617,7 +617,7 @@ function buildStylePayload(glazeCss) {
 
   const themeColors = Object.fromEntries(
     Object.keys(light)
-      .filter((k) => !/^glaze-(dur|ease|shadow|glass|e\d)/.test(k))
+      .filter((k) => !/^glaze-(dur|ease|shadow|glass|e\d|hairline-mix)/.test(k))
       .map((k) => [`color-${k}`, `var(--${k})`]),
   )
 
@@ -625,20 +625,22 @@ function buildStylePayload(glazeCss) {
     cssVars: {
       theme: {
         'font-display':
-          '"IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif',
+          '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif',
         'font-sans':
-          '"IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif',
+          '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif',
         'font-mono':
-          '"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "Noto Sans SC", "PingFang SC", monospace',
+          '"IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, "PingFang SC", "Microsoft YaHei UI", monospace',
         'radius-tile': '24px',
-        'radius-overlay': '16px',
+        'radius-overlay': '20px',
         'radius-inner': '14px',
         'radius-control': '10px',
         'radius-thumb': '6px',
         'radius-item': '8px',
         'radius-icon': '8px',
         'text-2xs': '0.6875rem',
-        'text-2xs--line-height': '0.875rem',
+        'text-2xs--line-height': 'calc(16 / 11)',
+        'text-xs--line-height': 'calc(18 / 12)',
+        'text-sm--line-height': 'calc(22 / 14)',
         ...themeColors,
         'shadow-glaze-subtle': 'var(--glaze-shadow-subtle)',
         'shadow-glaze-knob': 'var(--glaze-shadow-knob)',
@@ -1569,14 +1571,14 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'getting-started.md'), gettingStarte
 const foundationsMd = `# Glaze Design Foundations & Strict Rules for AI Agents
 
 ## Canvas, Cards & Controls (CRITICAL)
-- Page canvas background MUST be \`bg-glaze-canvas\` (\`--glaze-canvas\`: \`#F7F8FB\` light / \`#0D0F13\` dark).
-- Cards (\`<Tile>\`) draw their own hairline border one step off their background (\`--glaze-n50\` on white cards, a slightly deeper shade of the tone on tinted ones) and have **NO box-shadow**. Do NOT add \`border-*\` or \`shadow-*\` classes to a \`<Tile>\`. A white card container that is not a \`<Tile>\` is \`rounded-tile bg-glaze-n0\`.
+- Page canvas background MUST be \`bg-glaze-canvas\` (\`--glaze-canvas\`: \`#F6F7FA\` light / \`#0D0F13\` dark).
+- Cards (\`<Tile>\`) draw their own hairline border one step off their background (\`--glaze-hairline\` on white cards, a slightly deeper shade of the tone on tinted ones) and have **NO box-shadow**. Do NOT add \`border-*\` or \`shadow-*\` classes to a \`<Tile>\`. A white card container that is not a \`<Tile>\` is \`rounded-tile bg-glaze-n0\`; when it needs the same edge, add \`border border-glaze-hairline\`.
 - Border radius scale:
   - \`rounded-tile\` (\`24px\`): \`Tile\`, \`Dialog\`, \`Drawer\`
-  - \`rounded-overlay\` (\`16px\`): floating popups (\`Menu\`, \`Select\`, \`Popover\`, \`Combobox\`, \`ContextMenu\`, \`Toast\`)
-  - \`rounded-inner\` (\`14px\`): inset blocks and multiline surfaces (\`Textarea\`, \`FieldSet\`, \`Accordion\`, \`Collapsible\`)
+  - \`rounded-overlay\` (\`20px\`, the curve of a 40px pill): floating popups (\`Menu\`, \`Select\`, \`Popover\`, \`Combobox\`, \`ContextMenu\`, \`Toast\`)
+  - \`rounded-inner\` (\`14px\`): inset blocks and multiline surfaces (\`Textarea\`, \`FieldSet\`, \`Accordion\`, \`Collapsible\`), the options inside a popup (\`MenuItem\`, \`SelectItem\`: popup radius minus its 6px padding), and any cell that holds two lines
   - \`rounded-control\` (\`10px\`): list rows, slider tracks
-  - \`rounded-item\` / \`rounded-icon\` (\`8px\`): menu items, icon boxes
+  - \`rounded-item\` / \`rounded-icon\` (\`8px\`): small inline items, icon boxes
   - \`rounded-thumb\` (\`6px\`): \`Kbd\`
   - \`rounded-full\`: ALL single-line controls — \`Button\`, \`Toggle\`, \`Input\`, \`Select\`, \`Combobox\`, \`Autocomplete\`, \`DatePicker\`, \`NumberField\` (\`PILL_CONTROL\`), and the rail and items of \`Tabs\`, \`SegmentedControl\`, \`ToggleGroup\`, \`Toolbar\`, \`Menubar\` — plus tags, \`Switch\`, avatars and progress bars.
 - Single-line controls are \`40px\` tall (\`h-10\`), small ones \`32px\` (\`h-8\`). Fields use \`PILL_CONTROL\` + \`CONTROL_SOFT\` / \`CONTROL_WHITE\` from \`@/lib/motion\`: borderless by default, with an accent focus ring.
@@ -1590,15 +1592,15 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 4. **UI Components** (\`@/components/ui/*\`): ${COMPONENTS_CATALOG.length} atomic Base UI, primitive, chart, AI, and topology components. Compose \`<Tile>\` + UI components only when no Block or Card covers the requirement.
 
 ## Typography
-- Default font stacks (all SIL OFL): \`--font-display\` and \`--font-sans\` pair \`IBM Plex Sans\` with \`Noto Sans SC\` (falling back to native OS fonts when webfonts are not loaded); \`--font-mono\` pairs \`IBM Plex Mono\` with CJK sans-serif fallbacks so inline Chinese comments never drop to Songti/serif.
-- Low-DPI protection: on 1x displays (\`max-resolution: 1.49dppx\`), \`@layer theme\` keeps \`IBM Plex Sans\` / \`IBM Plex Mono\` for Latin and numerals while falling back Chinese glyphs to native pixel-hinted CJK (\`Microsoft YaHei UI\` / \`PingFang SC\`); HiDPI displays (\`>= 1.5dppx\`) use \`Noto Sans SC\`. Users can override \`--font-display\`, \`--font-sans\`, and \`--font-mono\` via \`@theme\` (or \`@theme inline\` for \`next/font\` / Astro Fonts CSS variables) after importing \`glaze.css\`.
+- Default font stacks (all SIL OFL): \`--font-display\` and \`--font-sans\` use \`Inter\` for Latin and digits; Chinese always falls to the system font (\`PingFang SC\` / \`Microsoft YaHei UI\`), so there is no CJK webfont to load. \`--font-mono\` is \`IBM Plex Mono\` with the same CJK fallbacks. Load Inter yourself (Google Fonts, \`@fontsource-variable/inter\`, \`next/font\`); without it the stack falls back to the OS UI font. Override \`--font-display\`, \`--font-sans\` and \`--font-mono\` via \`@theme\` (or \`@theme inline\` for \`next/font\` / Astro Fonts CSS variables) after importing \`glaze.css\`.
+- Chinese pages (\`<html lang="zh-…">\`): curly quotes, dashes and ellipses come from the system CJK font at full width (the local-only \`Glaze CJK Punct\` face), and \`tracking-tight\` resolves to \`0\`. Set \`lang\` on \`<html>\`; nothing else is needed.
 - Global defaults: \`font-optical-sizing: auto\`, \`font-variant-numeric: tabular-nums\`, \`text-autospace: normal\`, and \`font-synthesis-style: none\` (prevents faux-italic distortion on CJK).
-- Font smoothing: native subpixel rendering is preserved on 1x displays so small CJK strokes stay crisp; grayscale \`antialiased\` is applied only on HiDPI (\`>= 2dppx\`) and dark surfaces (\`.dark\`, \`.glaze-on-dark\`).
+- Font smoothing: light surfaces keep the system default; grayscale \`antialiased\` is applied only on dark surfaces (\`.dark\`, \`.glaze-on-dark\`).
 - Type scale (use only these, never \`text-[13px]\`): \`text-2xs\` 11 (badges, key caps, axis ticks), \`text-xs\` 12 (meta, tag text), \`text-sm\` 14 (body, controls, tables), \`text-base\` 16 (small headings), \`text-lg\` 18, \`text-xl\` 20 (card titles), \`text-2xl\` 24, \`text-3xl\` 30 (mid-size figures), \`text-4xl\` 36 (page titles), \`text-5xl\` 48 / \`text-6xl\` 60 (hero figures).
 - Sentences (descriptions, the second line of a list row, hints) are \`text-sm\`; \`text-xs\` is for meta only (time, counts, units, tags).
 - Weights: \`400\` body, \`500\` (\`font-medium\`) labels and controls, \`600\` (\`font-semibold\`) titles, \`700\` (\`font-bold\`) only for figures at \`text-3xl\` and above. No \`font-bold\` at 14px or below, no \`font-semibold\` at 12px or below.
-- Line height comes with the size; override with a scale step (\`leading-5\`) written after the size class. Tracking is \`tracking-tight\` (titles and figures from 20px) or \`tracking-wide\` (uppercase micro labels), nothing else.
-- Text colors: \`n900\` body and titles (page titles too — never a colored title), \`n700\` labels, \`n600\` descriptions; \`n500\` only for placeholders and decorative icons.
+- Line height comes with the size (\`text-2xs\` 16px, \`text-xs\` 18px, \`text-sm\` 22px, then Tailwind's defaults); override with a scale step (\`leading-5\`) written after the size class. Tracking is \`tracking-tight\` (titles and figures from 20px) or \`tracking-wide\` (uppercase micro labels), nothing else.
+- Text colors: \`n900\` body and titles (page titles too — never a colored title), \`n700\` labels, \`n600\` descriptions, \`n500\` meta text at \`text-xs\` or smaller (times, counts, units), placeholders and decorative icons — never text at \`text-sm\` or above.
 - Numbers use the body font (tabular figures are on globally); \`font-glaze-mono\` is for code, commands, hashes and IDs.
 
 ## Color Tokens
@@ -1609,7 +1611,8 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 - **3 Bento Color Modes & Curated Palettes** (\`BENTO_PALETTES\` in \`@/lib/tokens\`, full guide in [/llms/color-recipes.md](/llms/color-recipes.md)):
   - **Restrained** (\`monochrome-pro\`): ~70% \`white\`, ~20% \`accent\`, ≤2 deep anchors — for finance terminals, enterprise admin, cloud ops, and settings.
   - **Harmonious** (\`mineral-cool\`, \`glaze-studio\`): ~55% \`white\`, 2–3 analogous pastel hues, 1 matching deep anchor — for AI studios, engineering workspaces, and analytics.
-  - **Expressive** (\`botanical\`, \`warm-editorial\`, \`pastel-bento\`): ~35–40% \`white\`, 4–5 coordinated pastel hues, 1–2 deep anchors — for personal OS, smart home, creator hubs, and Bento showcases.
+  - **Expressive** (\`botanical\`, \`warm-editorial\`, \`pastel-bento\`): ~40–45% \`white\`, 3 coordinated pastel hues, 1 deep anchor — for personal OS, smart home, creator hubs, and Bento showcases.
+  - Blocks and other reusable sections stay on \`white\`, \`accent\` and at most one deep tile so they follow the host page; another hue only carries status (\`mint\` healthy, \`peach\` warning, \`coral\` failure).
   - Keep dense cards (tables, forms, long lists, complex charts, \`L\`/\`F\` tiles) on \`tone="white"\`; assign pastel tones to \`S\`/\`W\` highlight tiles; avoid adjacent identical pastel tones or adjacent deep tiles.
 - **Charts**: series default to \`DATAVIZ_PALETTES.series\` (accent, deep accent, neutral, light accent; other hues only from the fifth series). Pass \`DATAVIZ_PALETTES.categorical\` only for unrelated categories.
 - **Status tags** (\`StatusPill\`, \`HueTag\`): at most one per card, only where the status needs attention. Write deltas (\`+18.4%\`) as colored text without a pill.
@@ -1619,9 +1622,9 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
 ## Dark Mode (class-driven, CSS variables only)
 - Toggle \`.dark\` on \`<html>\`. Inline \`THEME_INIT_SCRIPT\` from \`@/lib/theme\` in \`<head>\` to avoid a flash; read/write the preference (\`light | dark | system\`, localStorage key \`glaze-theme\`) with \`useTheme()\` or drop in \`<ThemeToggle />\` (\`@glaze/theme-toggle\`, variants \`icon\` / \`segmented\`).
 - **Mirrored scales**: neutral \`n0\` is always the tile surface and \`n900\` always body text. Hue steps \`50/100/300\` become deep low-chroma tints in dark, \`700/900\` become light text, \`500\` stays. So \`bg-glaze-<hue>-100\` + \`text-glaze-<hue>-700|900\` works in both themes.
-- **Inverse fills**: primary buttons, tooltips, checked states use \`bg-glaze-inverse text-glaze-on-inverse\` (hover \`bg-glaze-inverse-hover\`). Text on a solid \`bg-glaze-<hue>-700|900\` fill is \`text-glaze-on-inverse\`, not \`text-white\`. Text and knobs on a saturated \`500\` fill (switch thumb, active chip) use \`text-glaze-on-accent\` / \`bg-glaze-on-accent\`, white in both themes.
+- **Inverse fills**: primary buttons, tooltips, checked states use \`bg-glaze-inverse text-glaze-on-inverse\` (hover \`bg-glaze-inverse-hover\`). Inside a pastel \`<Tile>\` the inverse fill is the card's own deep color (\`theme.ink\`), so a primary \`<Button>\` there needs no extra classes. Text on a solid \`bg-glaze-<hue>-700|900\` fill is \`text-glaze-on-inverse\`, not \`text-white\`. Small text does not go on a \`500\` fill (white reaches only about 3:1 there): a chip that carries text (count badge, selected marker) is \`bg-glaze-<hue>-700 text-glaze-on-inverse\`, and text that must sit on a \`500\` fill is \`text-glaze-ink\`. Icons and knobs on a \`500\` fill (switch thumb, check mark) use \`text-glaze-on-accent\` / \`bg-glaze-on-accent\`, white in both themes.
 - **Shadows**: \`shadow-glaze-subtle\` for small controls and raised pills, \`shadow-glaze-knob\` for slider / switch thumbs, \`shadow-glaze-overlay\` / \`shadow-glaze-modal\` for floating layers. Never \`shadow-[…rgba(…)]\`.
-- **Tracks & pills**: \`bg-glaze-track\` for tracks, \`bg-glaze-raised\` for the active pill / thumb sitting on a soft track, \`bg-glaze-scrim\` for modal backdrops.
+- **Tracks & pills**: \`bg-glaze-track\` for progress and meter tracks; \`bg-glaze-rail\` for the rail behind a group of options (\`Tabs\`, \`SegmentedControl\`, \`ToggleGroup\`, \`Toolbar\`, \`Menubar\`): it is translucent, so it shows on the page background, on white cards and on pastel cards alike. \`secondary\` \`Button\` and \`Toggle\` use the same fill, with \`bg-glaze-rail-hover\` on hover. Inside \`Tile\` and \`glaze-on-dark\` it is set for you; on any other mid-tone or deep background (\`bg-glaze-<hue>-300\` and darker, \`bg-glaze-<hue>-dark\`) add \`[--glaze-rail:var(--glaze-n50)] [--glaze-rail-hover:var(--glaze-n100)]\` to that container so the fill is solid and the text stays readable. \`bg-glaze-raised\` for the active pill / thumb sitting on a rail, \`bg-glaze-scrim\` for modal backdrops.
 - **Always-dark surfaces** (deep tiles, code blocks, dark bubbles) add the \`glaze-on-dark\` class so nested scales resolve to their light values; backgrounds are \`bg-glaze-ink\`, \`bg-glaze-sky-dark\`, \`bg-glaze-lilac-dark\`, \`bg-glaze-aqua-dark\`. White text and tints inside them are \`text-glaze-n0\` / \`bg-glaze-n0/15\` (or \`theme.ink\` / \`alpha(theme.ink, 15)\` in a deep tile), never \`text-white\` / \`rgba(255,255,255,…)\`.
 - **Glass on pastel tiles**: use \`glass(0.6)\` from \`@/lib/tokens\` or the \`glaze-glass-60\` utility instead of \`bg-white/60\`. Per-tile foregrounds come from \`theme.ink\` / \`theme.onInk\`; detect the white tile with \`theme.id === 'white'\`; build translucent colors with \`alpha(color, 25)\`.
 - **Overlays** (\`.glaze-popup\`, Dialog, Drawer, Toast, \`.glaze-elevated\`) automatically use a one-step-lifted neutral scale in dark. Add \`.light\` / \`.dark\` to any container to pin a sub-tree to one theme.
@@ -2034,7 +2037,7 @@ const colorRecipesMd = `# Glaze Multi-Tone Bento Color Recipes for AI Agents
 | --- | --- | --- | --- | --- |
 | \`restrained\` | ~70% | \`accent\` only (~20%) | 1–2 (\`ink\` or matching \`*-dark\`) | Finance terminals, enterprise admin, cloud ops, audit & settings |
 | \`harmonious\` | ~55% | 2–3 analogous hues (~30–35%) | 1 matching \`*-dark\` | AI studios, engineering workspaces, SaaS analytics, creative tools |
-| \`expressive\` | ~35–45% | 4–5 coordinated pastel hues (~45–55%) | 1–2 (\`ink\` or \`aqua-dark\`) | Personal life OS, smart home consoles, creator hubs, Bento landing showcases |
+| \`expressive\` | ~40–45% | 3 coordinated pastel hues (~45–50%) | 1 (\`ink\` or \`aqua-dark\`) | Personal life OS, smart home consoles, creator hubs, Bento landing showcases |
 
 ## 2. Six Curated Palettes (\`BENTO_PALETTES\` in \`@/lib/tokens\`)
 
@@ -2042,10 +2045,10 @@ const colorRecipesMd = `# Glaze Multi-Tone Bento Color Recipes for AI Agents
 | --- | --- | --- | --- | --- | --- | --- |
 | \`monochrome-pro\` | \`restrained\` | \`glaze-accent-periwinkle\` (or any hue) | \`accent\` | \`ink\` | 70% | Finance terminals, enterprise admin, cloud observability, settings |
 | \`mineral-cool\` | \`harmonious\` | \`glaze-accent-sky\` | \`sky\`, \`aqua\`, \`periwinkle\` | \`sky-dark\` | 55% | DevOps consoles, homelab dashboards, analytics, technical productivity |
-| \`glaze-studio\` | \`harmonious\` | \`glaze-accent-lilac\` | \`lilac\`, \`periwinkle\`, \`sky\`, \`peach\` | \`lilac-dark\` | 55% | AI studios, engineering workspaces, creative SaaS, product showcases |
-| \`botanical\` | \`expressive\` | \`glaze-accent-aqua\` | \`mint\`, \`aqua\`, \`lemon\`, \`peach\` | \`aqua-dark\` | 40% | Smart home consoles, solar & energy monitoring, health & wellness |
-| \`warm-editorial\` | \`expressive\` | \`glaze-accent-coral\` | \`peach\`, \`lemon\`, \`rose\`, \`coral\` | \`ink\` | 40% | Creator hubs, social profiles, lifestyle apps, editorial landing pages |
-| \`pastel-bento\` | \`expressive\` | \`glaze-accent-periwinkle\` | \`sky\`, \`peach\`, \`mint\`, \`lilac\`, \`lemon\` | \`ink\` | 35% | Personal life OS, multi-topic daily dashboards, expressive Bento portfolios |
+| \`glaze-studio\` | \`harmonious\` | \`glaze-accent-lilac\` | \`lilac\`, \`periwinkle\`, \`sky\` | \`lilac-dark\` | 55% | AI studios, engineering workspaces, creative SaaS, product showcases |
+| \`botanical\` | \`expressive\` | \`glaze-accent-aqua\` | \`mint\`, \`aqua\`, \`lemon\` | \`aqua-dark\` | 40% | Smart home consoles, solar & energy monitoring, health & wellness |
+| \`warm-editorial\` | \`expressive\` | \`glaze-accent-coral\` | \`peach\`, \`lemon\`, \`rose\` | \`ink\` | 40% | Creator hubs, social profiles, lifestyle apps, editorial landing pages |
+| \`pastel-bento\` | \`expressive\` | \`glaze-accent-periwinkle\` | \`sky\`, \`peach\`, \`mint\` | \`ink\` | 40% | Personal life OS, multi-topic daily dashboards, expressive Bento portfolios |
 
 ## 3. Assign Card Tones by Semantic Role
 
@@ -2067,7 +2070,7 @@ const colorRecipesMd = `# Glaze Multi-Tone Bento Color Recipes for AI Agents
 
 1. **Area-Inverse Saturation**: Put pastel tones on smaller tiles (\`S\` 1×1, \`W\` 2×1); keep large tiles (\`L\` 2×2, \`T\` 1×2 dense lists, \`F\` full-width tables) on \`white\`. The winning rhythm is **calm white anchors + crisp pastel accents**.
 2. **No Adjacent Same-Tone Touching**: In the 4-column \`<Grid>\`, avoid placing two tiles with the same pastel \`tone\` next to each other horizontally or vertically. Never place two deep tiles adjacent — limit deep tiles to 1–2 per page and separate them diagonally or across sections.
-3. **White Breathing Floor**: Even in \`expressive\` mode, keep at least **35% \`white\` tiles** and never pack an entire 4-column row with dark tiles.
+3. **White Breathing Floor**: Even in \`expressive\` mode, keep at least **40% \`white\` tiles** and never pack an entire 4-column row with dark tiles.
 4. **Inner-Card Restraint**: Inside a pastel or deep \`<Tile>\`, never stack unrelated saturated \`HueTag\` clusters or \`DATAVIZ_PALETTES.categorical\` rainbows. Use \`glaze-glass-60\` / \`glass(0.6)\` for inner blocks and let text/charts inherit \`useTileTheme()\`.
 
 ## 5. Usage in Code

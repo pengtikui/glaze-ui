@@ -140,7 +140,7 @@ export function PipelineRunCard({
             {branch}
           </HueTag>
           <span className="font-glaze-mono text-xs text-(--tile-soft)">{commit}</span>
-          <span className="font-glaze-mono text-xs whitespace-nowrap tabular-nums text-(--tile-soft)">
+          <span className="font-glaze-mono text-xs whitespace-nowrap text-(--tile-soft)">
             总耗时 {totalDuration}
           </span>
           {onRerun && (
@@ -195,7 +195,7 @@ export function PipelineRunCard({
                   <span style={{ color: theme.dark ? stageToken.dot : stageToken.ink }}>
                     {stageToken.label}
                   </span>
-                  <span className="font-glaze-mono whitespace-nowrap tabular-nums text-(--tile-soft)">
+                  <span className="whitespace-nowrap tabular-nums text-(--tile-soft)">
                     {stage.duration}
                   </span>
                 </div>

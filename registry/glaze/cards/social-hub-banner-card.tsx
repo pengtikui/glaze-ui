@@ -217,7 +217,7 @@ export function SocialHubBannerCard({
             </span>
             {audienceDelta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium"
+                className="rounded-full px-2 py-0.5 text-xs font-medium"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : SEMANTIC_TOKENS.normal.pillBg,
                   color: theme.dark ? theme.ink : SEMANTIC_TOKENS.normal.ink,
@@ -360,7 +360,7 @@ export function SocialHubBannerCard({
                   </span>
                   {item.delta && (
                     <span
-                      className="font-glaze-mono text-xs font-medium"
+                      className="text-xs font-medium"
                       style={{ color: theme.dark ? alpha(theme.ink, 82) : SEMANTIC_TOKENS.normal.ink }}
                     >
                       <bdi dir="ltr">{item.delta}</bdi>
@@ -413,7 +413,7 @@ export function SocialHubBannerCard({
             </span>
             <div className="min-w-0">
               <div className="truncate text-sm font-semibold">{featured.title}</div>
-              <div className="truncate text-xs" style={{ color: theme.soft }}>
+              <div className="truncate text-sm" style={{ color: theme.soft }}>
                 {featured.subtitle}
               </div>
             </div>

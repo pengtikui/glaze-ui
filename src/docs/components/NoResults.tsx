@@ -7,7 +7,7 @@ import { useLocale } from '@/docs/router'
 export function NoResults({ title, onReset }: { title: string; onReset: () => void }) {
   const ui = getUi(useLocale())
   return (
-    <EmptyState className="rounded-tile bg-glaze-n0 py-16">
+    <EmptyState className="rounded-tile border border-glaze-hairline bg-glaze-n0 py-16">
       <EmptyStateTitle>{title}</EmptyStateTitle>
       <EmptyStateActions>
         <Button variant="secondary" size="sm" onClick={onReset}>

@@ -570,7 +570,7 @@ export function AuctionPage() {
           <Tile render={<section aria-label="价格走势" />} className="min-h-0 min-w-0 gap-6 lg:col-span-7">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="m-0 text-lg font-semibold">价格走势</h2>
-              <span className="text-xs text-glaze-n600">起拍 {money(start)}</span>
+              <span className="text-xs text-glaze-n500">起拍 {money(start)}</span>
             </div>
             <AreaChart
               data={history}
@@ -594,7 +594,7 @@ export function AuctionPage() {
           <Tile render={<section aria-label="出价记录" />} className="min-h-0 min-w-0 justify-start gap-4 lg:col-span-5">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="m-0 text-lg font-semibold">出价记录</h2>
-              <span className="text-xs text-glaze-n600">{lot.bids.length} 次</span>
+              <span className="text-xs text-glaze-n500">{lot.bids.length} 次</span>
             </div>
             <Table>
               <TableHeader>

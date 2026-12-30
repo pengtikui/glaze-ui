@@ -17,14 +17,14 @@ export function Example() {
         <Radio value="eco" />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">节能模式</span>
-          <span className="text-xs text-glaze-n600">降低同步频率</span>
+          <span className="text-sm text-glaze-n600">降低同步频率</span>
         </span>
       </label>
       <label className="flex items-start gap-2.5">
         <Radio value="balanced" />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">均衡模式</span>
-          <span className="text-xs text-glaze-n600">性能与能耗平衡</span>
+          <span className="text-sm text-glaze-n600">性能与能耗平衡</span>
         </span>
       </label>
     </RadioGroup>
@@ -55,7 +55,7 @@ export function Example() {
           <Radio value={item.value} />
           <span className="flex flex-col gap-0.5">
             <span className="text-sm font-medium">{item.label}</span>
-            <span className="text-xs text-glaze-n600">{item.description}</span>
+            <span className="text-sm text-glaze-n600">{item.description}</span>
           </span>
         </label>
       ))}
@@ -78,7 +78,7 @@ export function Example() {
                 <Radio value={item.value} />
                 <span className="flex flex-col gap-0.5">
                   <span className="text-sm font-medium text-glaze-n900">{item.label}</span>
-                  <span className="text-xs text-glaze-n600">{item.description}</span>
+                  <span className="text-sm text-glaze-n600">{item.description}</span>
                 </span>
               </label>
             ))}

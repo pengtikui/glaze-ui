@@ -648,7 +648,7 @@ export function SidebarMenuBadge({ className, ...props }: React.ComponentProps<'
     <span
       data-slot="sidebar-menu-badge"
       className={cn(
-        'ms-auto inline-flex shrink-0 items-center justify-center gap-1.5 font-glaze-mono text-xs font-medium text-glaze-n600 select-none',
+        'ms-auto inline-flex shrink-0 items-center justify-center gap-1.5 text-xs font-medium text-glaze-n600 select-none',
         className,
       )}
       {...props}

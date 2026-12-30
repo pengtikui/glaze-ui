@@ -107,7 +107,7 @@ export function SocialAppDownloadCard({
               </div>
             )}
             {(rating || reviewCount || versionInfo) && (
-              <div className="mt-1 flex items-center gap-2 font-glaze-mono text-xs" style={{ color: theme.soft }}>
+              <div className="mt-1 flex items-center gap-2 text-xs" style={{ color: theme.soft }}>
                 {rating && (
                   <span className="inline-flex items-center gap-0.5 font-bold" style={{ color: theme.ink }}>
                     <StarIcon size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />

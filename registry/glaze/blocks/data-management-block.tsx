@@ -298,7 +298,7 @@ export function DataManagementBlock({
           header: '编号',
           meta: { label: '编号' },
           cell: (c) => (
-            <span className="font-glaze-mono text-xs font-medium text-glaze-periwinkle-700">
+            <span className="font-glaze-mono text-xs font-medium whitespace-nowrap text-glaze-periwinkle-700">
               {c.getValue()}
             </span>
           ),
@@ -326,7 +326,7 @@ export function DataManagementBlock({
         col.accessor('amount', {
           header: '合同金额',
           meta: { label: '合同金额', align: 'right', numeric: true },
-          cell: (c) => <span className="font-glaze-mono font-bold">{c.getValue()}</span>,
+          cell: (c) => <span className="font-semibold">{c.getValue()}</span>,
         }),
         col.accessor('statusKey', {
           header: '状态',

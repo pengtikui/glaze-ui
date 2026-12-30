@@ -113,9 +113,9 @@ export function ActionBarCount({ count, className, children, ...props }: ActionB
     >
       <span
         className={cn(
-          'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 font-glaze-mono text-xs font-medium tabular-nums',
+          'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-2 text-xs font-medium tabular-nums',
           position === 'floating'
-            ? 'bg-glaze-accent-500 text-glaze-on-accent'
+            ? 'bg-glaze-accent-300 text-glaze-ink'
             : 'bg-glaze-accent-700 text-glaze-on-inverse',
         )}
       >

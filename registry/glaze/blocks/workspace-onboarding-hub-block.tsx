@@ -181,7 +181,7 @@ const DEFAULT_SHORTCUTS: OnboardingShortcutItem[] = [
     title: '导师配对',
     subtitle: '产研跨组结对计划',
     badge: '18 位导师',
-    tone: 'sky',
+    tone: 'white',
     icon: <CompassIcon />,
   },
   {
@@ -351,7 +351,7 @@ export function WorkspaceOnboardingHubBlock({
 
         <NpsScoreCard
           size="w"
-          tone="mint"
+          tone="accent"
           title={nps.title}
           score={nps.score}
           delta={nps.delta}
@@ -373,7 +373,7 @@ export function WorkspaceOnboardingHubBlock({
 
         <MembersCard
           size="s"
-          tone="lemon"
+          tone="white"
           label={members.label}
           countLabel={members.countLabel}
           description={members.description}

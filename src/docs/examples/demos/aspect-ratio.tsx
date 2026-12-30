@@ -38,7 +38,7 @@ export function Example() {
               <AspectRatio ratio={ratio}>
                 <img src={SCENES.sunset} alt="湖边日落" className="size-full rounded-inner object-cover" />
               </AspectRatio>
-              <span className="text-xs text-glaze-n600">{label}</span>
+              <span className="text-xs text-glaze-n500">{label}</span>
             </div>
           ))}
         </div>
@@ -76,7 +76,7 @@ export function Example() {
               <div className="flex items-end justify-between gap-3 px-1 pb-1">
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold">{stay.name}</div>
-                  <div className="truncate text-xs text-glaze-n600">{stay.meta}</div>
+                  <div className="truncate text-xs text-glaze-n500">{stay.meta}</div>
                 </div>
                 <span className="shrink-0 text-sm font-medium">{stay.price}</span>
               </div>

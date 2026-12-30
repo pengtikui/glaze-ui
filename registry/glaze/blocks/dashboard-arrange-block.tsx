@@ -70,7 +70,7 @@ export interface DashboardArrangeBlockProps
 
 const DEFAULT_WIDGETS: DashboardWidget[] = [
   { id: 'mrr', title: '月度经常性收入', kind: 'metric', size: 's', value: '¥153.4万', caption: '环比 +18.4%' },
-  { id: 'active', title: '活跃团队趋势', kind: 'spark', size: 'w', tone: 'sky', value: '3,412', caption: '近 12 周', points: [22, 26, 24, 31, 35, 33, 40, 44, 42, 51, 56, 62] },
+  { id: 'active', title: '活跃团队趋势', kind: 'spark', size: 'w', tone: 'accent', value: '3,412', caption: '近 12 周', points: [22, 26, 24, 31, 35, 33, 40, 44, 42, 51, 56, 62] },
   { id: 'quota', title: 'API 配额消耗', kind: 'progress', size: 's', value: '68%', caption: '6.8M / 10M 次调用', percent: 68 },
   { id: 'channels', title: '新签渠道占比', kind: 'bars', size: 'w', value: '684 单', bars: [
     { label: '自然流量', percent: 46, hue: 'periwinkle' },
@@ -78,8 +78,8 @@ const DEFAULT_WIDGETS: DashboardWidget[] = [
     { label: '付费投放', percent: 23, hue: 'peach' },
   ] },
   { id: 'latency', title: 'P95 接口延迟', kind: 'spark', size: 's', tone: 'ink', value: '182 ms', caption: '目标 ≤ 200 ms', points: [210, 198, 204, 190, 186, 192, 182] },
-  { id: 'tickets', title: '待处理工单', kind: 'metric', size: 's', tone: 'mint', value: '24', caption: '较昨日 -6' },
-  { id: 'nps', title: 'NPS', kind: 'metric', size: 's', tone: 'lemon', value: '62', caption: '样本 1,420 份' },
+  { id: 'tickets', title: '待处理工单', kind: 'metric', size: 's', tone: 'white', value: '24', caption: '较昨日 -6' },
+  { id: 'nps', title: 'NPS', kind: 'metric', size: 's', tone: 'white', value: '62', caption: '样本 1,420 份' },
   { id: 'churn', title: '月度流失率', kind: 'progress', size: 's', value: '0.84%', caption: '警戒线 1.5%', percent: 56 },
 ]
 
@@ -129,7 +129,7 @@ function WidgetBody({ widget }: { widget: DashboardWidget }) {
                   style={{ width: `${bar.percent}%`, backgroundColor: `var(--glaze-${bar.hue}-500)` }}
                 />
               </span>
-              <span className="w-9 shrink-0 text-end font-glaze-mono font-bold tabular-nums">{bar.percent}%</span>
+              <span className="w-9 shrink-0 text-end font-semibold tabular-nums">{bar.percent}%</span>
             </div>
           ))}
         </div>

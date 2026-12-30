@@ -335,7 +335,7 @@ export function AiEvalGuardrailBlock({
         <div className="flex flex-col gap-4 lg:col-span-5">
           <AiClarifyCard
             size="f"
-            tone="periwinkle"
+            tone="white"
             title="高风险触发后的兜底策略"
             description="选择命中护栏规则时的线上默认动作"
             options={clarifyOptions}

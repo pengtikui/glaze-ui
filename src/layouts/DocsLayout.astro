@@ -77,7 +77,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
       >
         <div class="flex flex-col gap-6 pt-8 pb-12">
           <div data-nav-group class="flex flex-col gap-1">
-            <span data-nav-title class="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+            <span data-nav-title class="px-3 text-xs font-medium text-glaze-n600">
               {ui.nav.guideSection}
             </span>
             {docsNav.map((item) => {
@@ -89,10 +89,10 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                   data-href={item.to}
                   aria-current={active ? 'page' : undefined}
                   class:list={[
-                    'glaze-focus rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                    'glaze-focus rounded-item px-3 py-1.5 text-sm text-glaze-n900 no-underline transition-colors',
                     active
-                      ? 'bg-glaze-n0 text-glaze-n900'
-                      : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
+                      ? 'bg-glaze-n0 font-medium'
+                      : 'hover:bg-glaze-n0/60',
                   ]}
                 >
                   {item.label}
@@ -103,7 +103,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
 
           {foundationsNav.length > 0 && (
             <div data-nav-group class="flex flex-col gap-1">
-              <span data-nav-title class="px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+              <span data-nav-title class="px-3 text-xs font-medium text-glaze-n600">
                 {ui.nav.foundationsSection}
               </span>
               {foundationsNav.map((item) => {
@@ -115,10 +115,10 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                     data-href={item.to}
                     aria-current={active ? 'page' : undefined}
                     class:list={[
-                      'glaze-focus rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                      'glaze-focus rounded-item px-3 py-1.5 text-sm text-glaze-n900 no-underline transition-colors',
                       active
-                        ? 'bg-glaze-n0 text-glaze-n900'
-                        : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
+                        ? 'bg-glaze-n0 font-medium'
+                        : 'hover:bg-glaze-n0/60',
                     ]}
                   >
                     {item.label}
@@ -132,7 +132,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
             const items = cat.items
             return (
               <div data-nav-group class="flex flex-col gap-0.5">
-                <span data-nav-title class="mb-1 px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+                <span data-nav-title class="mb-1 px-3 text-xs font-medium text-glaze-n600">
                   {cat.title} ({items.length})
                 </span>
                 {items.map((c) => {
@@ -145,15 +145,15 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
                       data-href={to}
                       aria-current={active ? 'page' : undefined}
                       class:list={[
-                        'glaze-focus flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
+                        'glaze-focus flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm text-glaze-n900 no-underline transition-colors',
                         active
-                          ? 'bg-glaze-n0 text-glaze-n900'
-                          : 'text-glaze-n700 hover:bg-glaze-n0/60 hover:text-glaze-n900',
+                          ? 'bg-glaze-n0 font-medium'
+                          : 'hover:bg-glaze-n0/60',
                       ]}
                     >
                       <span data-nav-label class="truncate">{c.title}</span>
                       {locale === 'zh-CN' && (
-                        <span data-nav-hint class="shrink-0 text-2xs text-glaze-n600">{c.cnTitle}</span>
+                        <span data-nav-hint class="shrink-0 text-xs font-normal text-glaze-n500">{c.cnTitle}</span>
                       )}
                     </a>
                   )
@@ -175,7 +175,7 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
       {toc.length > 0 && (
         <aside aria-label={ui.nav.tocHeading} class="docs-sidebar-scroll sticky top-16 hidden max-h-[calc(100vh-64px)] w-[210px] shrink-0 flex-col gap-5 overflow-y-auto pt-8 pr-2 pb-12 xl:flex">
           <div class="flex flex-col gap-1.5">
-            <span class="text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+            <span class="text-xs font-medium text-glaze-n600">
               {ui.nav.tocHeading}
             </span>
             <nav id="docs-toc-nav" aria-label={ui.nav.tocHeading} class="flex flex-col border-l border-glaze-n100">
@@ -288,10 +288,8 @@ const componentNav = COMPONENT_CATEGORIES.map((cat) => ({
           if (active) a.setAttribute('aria-current', 'page')
           else a.removeAttribute('aria-current')
           a.classList.toggle('bg-glaze-n0', active)
-          a.classList.toggle('text-glaze-n900', active)
-          a.classList.toggle('text-glaze-n700', !active)
+          a.classList.toggle('font-medium', active)
           a.classList.toggle('hover:bg-glaze-n0/60', !active)
-          a.classList.toggle('hover:text-glaze-n900', !active)
         })
       }
 

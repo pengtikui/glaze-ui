@@ -151,7 +151,7 @@ export function AlertDescription({ className, style, ...props }: React.Component
   return (
     <div
       data-slot="alert-description"
-      className={cn('text-sm leading-relaxed', !hue && 'text-glaze-n700', className)}
+      className={cn('text-sm', !hue && 'text-glaze-n600', className)}
       style={hue ? { color: HUE_PALETTES[hue][700], ...style } : style}
       {...props}
     />

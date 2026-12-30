@@ -31,7 +31,7 @@ function ColorSwatchCustomDemo() {
           <ColorSwatch key={item.value} value={item.value} color={item.value} aria-label={item.label} />
         ))}
       </ColorSwatchGroup>
-      <span className="font-glaze-mono text-xs text-glaze-n600">选中色值：{selected}</span>
+      <span className="font-glaze-mono text-xs text-glaze-n500">选中色值：{selected}</span>
     </div>
   )
 }

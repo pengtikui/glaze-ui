@@ -137,7 +137,7 @@ export function PollCard({
               </span>
               {hasVoted && (
                 <span
-                  className="relative z-10 shrink-0 font-glaze-mono text-xs font-medium tabular-nums"
+                  className="relative z-10 shrink-0 text-xs font-medium tabular-nums"
                   style={{ color: isSelected ? theme.ink : theme.soft }}
                 >
                   {pct}%

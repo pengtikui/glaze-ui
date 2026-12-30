@@ -332,7 +332,7 @@ export function RecruitingPage() {
                         </span>
                         <Rating readOnly size="sm" value={item.rating} />
                       </span>
-                      <p className="m-0 text-sm leading-6 text-glaze-n700">{item.text}</p>
+                      <p className="m-0 text-sm leading-6 text-glaze-n900">{item.text}</p>
                     </div>
                   </div>
                 ))}

@@ -57,7 +57,7 @@ export function SankeyFlowCard({
 
         {totalLabel && (
           <span
-            className="shrink-0 rounded-full px-3 py-1 font-glaze-mono text-xs font-medium tabular-nums"
+            className="shrink-0 rounded-full px-3 py-1 text-xs font-medium tabular-nums"
             style={{
               backgroundColor: theme.dark
                 ? alpha(theme.ink, 14)

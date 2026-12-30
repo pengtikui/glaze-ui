@@ -117,7 +117,7 @@ export function CheckoutPage() {
             <FeatureIcon hue={item.hue} surface="tinted">{item.icon}</FeatureIcon>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-sm font-medium">{item.name}</span>
-              <span className="truncate text-xs text-glaze-n600">
+              <span className="truncate text-xs text-glaze-n500">
                 {item.variant} × {item.quantity}
               </span>
             </span>

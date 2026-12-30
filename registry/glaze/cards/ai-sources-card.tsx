@@ -40,7 +40,7 @@ export function AiSourcesCard({
       </div>
 
       {queryLabel && (
-        <span className="-mt-1 text-xs" style={{ color: theme.soft }}>
+        <span className="-mt-1 text-sm" style={{ color: theme.soft }}>
           {queryLabel}
         </span>
       )}

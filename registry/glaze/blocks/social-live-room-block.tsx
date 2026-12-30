@@ -285,7 +285,7 @@ export function SocialLiveRoomBlock({
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0 }}
                 role="status"
-                className="flex w-fit items-center gap-3 rounded-full bg-glaze-rose-500 py-1.5 pe-5 ps-3 text-glaze-on-accent"
+                className="flex w-fit items-center gap-3 rounded-full bg-glaze-rose-700 py-1.5 pe-5 ps-3 text-glaze-on-inverse"
               >
                 <span className="text-3xl">{banner.gift.emoji}</span>
                 <span className="text-sm font-medium">送出{banner.gift.name}</span>

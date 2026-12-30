@@ -292,7 +292,7 @@ export function CommandFooter({ className, ...props }: React.ComponentProps<'div
     <div
       data-slot="command-footer"
       className={cn(
-        'flex items-center justify-between gap-2 border-t border-glaze-n150 bg-glaze-n25 px-4 py-2 text-xs text-glaze-n600',
+        'flex items-center justify-between gap-2 border-t border-glaze-n150 bg-glaze-n25 px-4 py-2 text-xs text-glaze-n500',
         className,
       )}
       {...props}

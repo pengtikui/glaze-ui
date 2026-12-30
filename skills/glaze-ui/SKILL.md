@@ -62,11 +62,12 @@ Glaze has 15 `TileTone` values (`white`, `accent`, 9 pastel hues, 4 deep tones).
 | --- | --- | --- | --- |
 | Restrained | ~70% | `monochrome-pro` | Finance, admin, cloud ops, settings |
 | Harmonious | ~55% | `mineral-cool`, `glaze-studio` | AI studios, engineering workspaces, analytics |
-| Expressive | ~35–45% | `botanical`, `warm-editorial`, `pastel-bento` | Personal dashboards, smart home, creator pages |
+| Expressive | ~40–45% | `botanical`, `warm-editorial`, `pastel-bento` | Personal dashboards, smart home, creator pages |
 
 1. Pastel tones go on small cards (`S`, `W`). Dense or large cards (`L`, `T` lists, `F` tables, forms, multi-series charts) stay `tone="white"`.
-2. No two cards of the same pastel tone side by side or stacked. At most 1–2 deep cards (`ink`, `*-dark`) per page, never adjacent.
-3. Keep at least 35% white cards.
+2. No two cards of the same pastel tone side by side or stacked. One screen shows at most 3 pastel hues and 1 deep card (`ink`, `*-dark`); restrained pages may use 2 deep cards, never adjacent.
+3. Keep at least 40% white cards.
+4. Blocks and reusable sections use `white`, `accent` and at most one deep card, so they follow the page; another hue only carries status (`mint` healthy, `peach` warning, `coral` failure).
 4. Inside a pastel or deep card use `glaze-glass-60` / `glass(0.6)` for inset areas and read foregrounds from `useTileTheme()`. In finance and ops screens `coral` / `mint` mean down / up or error / ok, never decoration.
 
 ```tsx
@@ -90,10 +91,11 @@ Run after writing code (`npx shadcn@latest add @glaze/check` once, then `node sc
 | `no-hardcoded-color` | `bg-white text-[#1B1F27]` | `bg-glaze-n0 text-glaze-n900` | Use `bg-glaze-*` / `text-glaze-*` utilities or `var(--glaze-*)` so the color follows light and dark mode. |
 | `type-scale` | `text-[13px] leading-[18px]` | `text-sm leading-5` | Use the type scale (`text-2xs` … `text-6xl`), scale line heights (`leading-5`), and `tracking-tight` / `tracking-wide` only. Font weights are 400, `font-medium`, `font-semibold`, `font-bold`. |
 | `font-weight-by-size` | `text-xs font-semibold` | `text-xs font-medium` | Weight follows size: no `font-semibold` or `font-bold` at `text-xs` and below, no `font-bold` below `text-3xl`. |
-| `muted-text` | `text-xs text-glaze-n500` | `text-xs text-glaze-n600` | `text-glaze-n500` is for placeholders and decorative icons. Text is `text-glaze-n600` (notes), `n700` (labels) or `n900`. |
+| `muted-text` | `text-sm text-glaze-n500` | `text-sm text-glaze-n600` | `text-glaze-n500` is the meta color: times, counts and units at `text-xs` or smaller, plus placeholders and decorative icons. Text at `text-sm` and above is `text-glaze-n600` (notes), `n700` (labels) or `n900`. |
+| `mono-figures` | `font-glaze-mono text-sm tabular-nums` | `text-sm font-semibold tabular-nums` | Figures (amounts, percentages, counts, times) use the body font; tabular figures are on globally. `font-glaze-mono` is for code, commands, hashes and IDs, and needs no `tabular-nums`. |
 | `accent-ring` | `focus-visible:ring-glaze-periwinkle-500` | `focus-visible:ring-glaze-accent-500` | Focus rings, selection rings and outlines read the accent (`ring-glaze-accent-500`). `periwinkle` is only what the accent defaults to. |
 | `hue-default` | `function Meter({ hue = 'periwinkle' }) {}` | `function Meter({ hue = 'accent' }) {}` | A `hue` prop defaults to `'accent'`, so the component follows the app's accent color. |
-| `radius-scale` | `rounded-lg rounded-[10px]` | `rounded-control` | Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 16, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px. |
+| `radius-scale` | `rounded-lg rounded-[10px]` | `rounded-control` | Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 20, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px. |
 | `hit-area` | `inline-flex h-7 w-7 cursor-pointer` | `glaze-hit-area [--glaze-hit-size:32px] inline-flex h-7 w-7 cursor-pointer` | A clickable control under 44px adds `glaze-hit-area`: touch gets a 44px target, the look stays. Tightly packed ones add `[--glaze-hit-size:32px]`. |
 | `no-arbitrary-shadow` | `shadow-[0_1px_2px_rgba(0,0,0,0.08)]` | `shadow-glaze-subtle` | Use `shadow-glaze-subtle`, `shadow-glaze-knob`, `shadow-glaze-overlay` or `shadow-glaze-modal`. |
 | `no-overlay-blur` | `bg-black/40 backdrop-blur-md` | `bg-glaze-scrim` | Dialog and drawer backdrops are a plain scrim: `bg-glaze-scrim`, no `backdrop-blur`. |
@@ -108,7 +110,7 @@ Read `references/foundations.md` for typography, dark mode, motion and Typeset. 
 - **Base UI 1.10, not Radix**: `render={<Button />}`, never `asChild`.
 - **Parts, not shortcut props**: `<Drawer>`, `<DrawerTrigger>`, `<DrawerContent>`, `<DrawerHeader>` … No `title` / `footer` / `items` / `width` / `xxxClassName` props; customize with `className` (merged last, `import { cn } from 'cn'`).
 - **Cards**: page background `bg-glaze-canvas`; `<Tile>` draws its own hairline border and has no shadow. Never add `border-*` or `shadow-*` to it.
-- **Colors**: `bg-glaze-*` / `text-glaze-*`; `bg-glaze-inverse text-glaze-on-inverse` for filled buttons and selected states; `text-glaze-on-accent` on `500` fills; `glaze-on-dark` + `text-glaze-n0` on always-dark areas.
+- **Colors**: `bg-glaze-*` / `text-glaze-*`; `bg-glaze-inverse text-glaze-on-inverse` for filled buttons and selected states; text on a colored fill goes on `bg-glaze-<hue>-700 text-glaze-on-inverse`, never white on a `500` fill (icons and knobs there use `text-glaze-on-accent`); `glaze-on-dark` + `text-glaze-n0` on always-dark areas.
 - **Icons**: UI icons (controls, rows, inline status; 14–20px) are `@phosphor-icons/react` with the `Icon` suffix, in `<ItemIcon>` when tinted. Feature icons (card hero, empty and result states; 24px+) are Kubai in `<FeatureIcon>`: `import WalletIcon from 'kubai-icons-react/icons/wallet'`. Names: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/icons.md
 - **Providers**: wrap the app root in `<TooltipProvider>` and `<ToastProvider>`. No `backdrop-blur` on dialog or drawer backdrops.
 - **Rendered Markdown / AI answers**: wrap in `<div className="typeset typeset-docs">` (`@glaze/typeset`).

@@ -66,7 +66,7 @@ export function SocialPlatformRowCard({
 
         {totalDelta && (
           <span
-            className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
+            className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap"
             style={{
               backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
               color: theme.dark ? theme.ink : sem.ink,
@@ -101,7 +101,7 @@ export function SocialPlatformRowCard({
                 <SocialPlatformBadge platform={item.platform} size="sm" />
                 {item.delta && (
                   <span
-                    className="truncate font-glaze-mono text-xs font-medium"
+                    className="truncate text-xs font-medium"
                     style={{ color: theme.dark ? alpha(theme.ink, 78) : SEMANTIC_TOKENS.normal.ink }}
                   >
                     <bdi dir="ltr">{item.delta}</bdi>

@@ -121,7 +121,7 @@ export function ExperimentCard({
                 </div>
                 <div className="flex shrink-0 items-center gap-2 whitespace-nowrap tabular-nums">
                   <span className="text-(--tile-soft)">{variant.samples}</span>
-                  <span className="font-glaze-mono font-semibold text-(--tile-ink)">
+                  <span className="font-semibold text-(--tile-ink)">
                     {variant.rate}
                   </span>
                 </div>
@@ -142,7 +142,7 @@ export function ExperimentCard({
 
       {onShip && winnerVariant && (
         <div className="flex items-center justify-between gap-2 pt-0.5">
-          <span className="truncate text-xs text-(--tile-soft)">
+          <span className="truncate text-sm text-(--tile-soft)">
             建议发布：{winnerVariant.name}
           </span>
           <Button

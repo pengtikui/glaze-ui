@@ -396,7 +396,7 @@ export function WorkspaceApprovalCenterBlock({
       {selectedPendingIds.length > 0 && (
         <Tile
           size="f"
-          tone="periwinkle"
+          tone="accent"
           className="flex-row flex-wrap items-center justify-between gap-3 py-4"
         >
           <div className="flex items-center gap-2.5">
@@ -456,10 +456,10 @@ export function WorkspaceApprovalCenterBlock({
                         onCheckedChange={(checked) => toggleSelect(item.id, Boolean(checked))}
                       />
                     )}
-                    <span className="font-glaze-mono text-xs font-medium text-glaze-n600">
+                    <span className="font-glaze-mono text-xs font-medium text-glaze-n500">
                       {item.code}
                     </span>
-                    <span className="text-xs text-glaze-n600">· {item.project}</span>
+                    <span className="text-xs text-glaze-n500">· {item.project}</span>
                   </div>
                   <Button size="sm" variant="ghost" className="ms-auto" onClick={() => openInspector(item)}>
                     <EyeIcon size={14} weight="bold" />
@@ -586,7 +586,7 @@ export function WorkspaceApprovalCenterBlock({
                           <span className="text-glaze-n700">{step.role}</span>
                         </div>
                         {step.time && (
-                          <span className="font-glaze-mono text-xs tabular-nums text-glaze-n600">
+                          <span className="text-xs tabular-nums text-glaze-n600">
                             {step.time}
                           </span>
                         )}

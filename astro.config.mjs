@@ -121,11 +121,9 @@ const clientChunkFileNames = (chunk) =>
   `_astro/${chunk.name.startsWith('motion~') ? 'motion' : chunk.name.replace(/[^\w.-]/g, '_')}.[hash].js`
 
 // Latin fonts are downloaded at build time via Astro's Fonts API and self-hosted from our own
-// origin (no render-blocking request to fonts.googleapis.com).
-// Noto Sans SC is NOT configured here: its ~100 unicode-range slices would inline ~94 KB of
-// @font-face rules into every HTML page. BaseLayout loads it from @fontsource-variable instead
-// as one cacheable, non-blocking stylesheet. Stacks are composed in src/styles/docs.css, so
-// no generic fallback is appended here (it would shadow Noto Sans SC for CJK glyphs).
+// origin (no render-blocking request to fonts.googleapis.com). Chinese uses the system font, so
+// there is no CJK webfont. Stacks are composed in src/styles/docs.css, so no generic fallback is
+// appended here (it would come before the system CJK fonts).
 const latinFont = (name, cssVariable, weights, styles = ['normal']) => ({
   provider: fontProviders.google(),
   name,
@@ -162,7 +160,7 @@ export default defineConfig({
   // Keep the floating dev toolbar out of the docs and standalone previews.
   devToolbar: { enabled: false },
   fonts: [
-    latinFont('IBM Plex Sans', '--font-ibm-plex-sans', ['400 700']),
+    latinFont('Inter', '--font-inter', ['400 700']),
     latinFont('IBM Plex Mono', '--font-ibm-plex-mono', [400, 500, 600], ['normal', 'italic']),
   ],
   // Prefetch every internal link on hover/focus (viewport prefetching would fetch all 80+

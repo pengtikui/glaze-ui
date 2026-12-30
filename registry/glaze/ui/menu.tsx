@@ -30,7 +30,7 @@ export interface MenuItemProps extends React.ComponentProps<typeof BaseMenu.Item
 }
 
 const ITEM_BASE =
-  'flex cursor-pointer items-center gap-2 rounded-item px-3 py-2 text-sm font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'
+  'flex cursor-pointer items-center gap-2 rounded-inner px-3 py-2 text-sm font-medium text-glaze-n900 select-none outline-none transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)] data-highlighted:bg-glaze-n50 data-disabled:pointer-events-none data-disabled:opacity-40 [&>svg]:shrink-0 [&>svg]:opacity-75'
 
 const ITEM_DANGER = 'text-glaze-coral-700 data-highlighted:bg-glaze-coral-100'
 

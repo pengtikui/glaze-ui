@@ -44,7 +44,7 @@ export function NotificationDigestCard({
           </HueTag>
         ))}
       </div>
-      <p className="truncate rounded-item bg-glaze-n25 px-3 py-2 text-xs text-(--tile-soft)">
+      <p className="truncate rounded-item bg-glaze-n25 px-3 py-2 text-sm text-(--tile-soft)">
         最新：{latest}
       </p>
     </Tile>

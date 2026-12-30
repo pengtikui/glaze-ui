@@ -22,14 +22,14 @@ export function Example() {
         <Radio value="eco" />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">Power saver</span>
-          <span className="text-xs text-glaze-n600">Syncs less often</span>
+          <span className="text-sm text-glaze-n600">Syncs less often</span>
         </span>
       </label>
       <label className="flex items-start gap-2.5">
         <Radio value="balanced" />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">Balanced</span>
-          <span className="text-xs text-glaze-n600">Balances performance and power</span>
+          <span className="text-sm text-glaze-n600">Balances performance and power</span>
         </span>
       </label>
     </RadioGroup>
@@ -61,7 +61,7 @@ export function Example() {
           <Radio value={item.value} />
           <span className="flex flex-col gap-0.5">
             <span className="text-sm font-medium">{item.label}</span>
-            <span className="text-xs text-glaze-n600">{item.description}</span>
+            <span className="text-sm text-glaze-n600">{item.description}</span>
           </span>
         </label>
       ))}

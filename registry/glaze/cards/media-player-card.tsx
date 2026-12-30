@@ -265,7 +265,7 @@ export function MediaPlayerCard({
       <div className="flex flex-col gap-1.5">
         <Progress aria-label={title} value={progress} />
         {(elapsedLabel || duration) && (
-          <div className="flex justify-between font-glaze-mono text-xs tabular-nums" style={{ color: theme.soft }}>
+          <div className="flex justify-between text-xs tabular-nums" style={{ color: theme.soft }}>
             <span>{elapsedLabel}</span>
             <span>{duration}</span>
           </div>

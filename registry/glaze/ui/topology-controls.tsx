@@ -187,7 +187,7 @@ export function TopologyToolbarSearch({
           data-slot="topology-toolbar-search-count"
           aria-live="polite"
           className={cn(
-            'shrink-0 px-1 font-glaze-mono text-xs tabular-nums',
+            'shrink-0 px-1 font-glaze-mono text-xs',
             matches.length === 0 ? 'text-glaze-coral-700' : 'text-glaze-n600',
           )}
         >
@@ -406,7 +406,7 @@ export function TopologyToolbarZoom({ className, ...props }: React.ComponentProp
         size="sm"
         tooltip="恢复 100%"
         aria-label={`${Math.round(zoom * 100)}% · 恢复 100% 缩放`}
-        className="w-12 px-0 font-glaze-mono text-xs tabular-nums"
+        className="w-12 px-0 font-glaze-mono text-xs"
         onClick={() => void zoomTo(1, { duration: 180 })}
       >
         {Math.round(zoom * 100)}%

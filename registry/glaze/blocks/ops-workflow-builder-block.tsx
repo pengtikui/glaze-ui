@@ -427,7 +427,7 @@ function StepNode({ id, data, selected }: TopologyNodeProps) {
       <ItemIcon hue={data.hue}>{data.icon}</ItemIcon>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-sm font-semibold">{data.label}</span>
-        {data.subtitle && <span className="truncate text-xs text-glaze-n600">{data.subtitle}</span>}
+        {data.subtitle && <span className="truncate text-xs text-glaze-n500">{data.subtitle}</span>}
       </span>
       {current ? (
         <CircleNotchIcon size={18} weight="bold" className="shrink-0 animate-spin text-glaze-accent-500" aria-label="运行中" />

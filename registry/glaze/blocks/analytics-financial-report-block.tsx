@@ -323,7 +323,7 @@ export function AnalyticsFinancialReportBlock({
 
         <TreemapCard
           size="l"
-          tone="sky"
+          tone="white"
           title="成本与费用构成"
           subtitle={`${fiscalYear} ${quarter} · 总支出拆解`}
           total={dataset.costTotal}

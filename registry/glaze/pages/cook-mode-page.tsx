@@ -67,11 +67,11 @@ const INGREDIENTS = {
 type IngredientId = keyof typeof INGREDIENTS
 
 const STEPS: Step[] = [
-  { short: '切肉', text: '牛腩切成三厘米见方的块', note: '炖完会缩小，宁可切大一点', tone: 'coral', uses: ['beef'] },
+  { short: '切肉', text: '牛腩切成三厘米见方的块', note: '炖完会缩小，宁可切大一点', tone: 'peach', uses: ['beef'] },
   {
     short: '焯水',
     text: '牛腩冷水下锅，加料酒，煮开后撇掉浮沫',
-    tone: 'peach',
+    tone: 'lemon',
     uses: ['wine'],
     timer: { name: '焯水', minutes: 5 },
   },
@@ -79,13 +79,13 @@ const STEPS: Step[] = [
     short: '炒香',
     text: '小火煎香姜片、葱白和八角，再倒进牛腩翻炒',
     note: '牛腩表面微黄就好，葱绿留着最后用',
-    tone: 'lemon',
+    tone: 'rose',
     uses: ['ginger', 'scallion', 'anise'],
   },
   {
     short: '炖',
     text: '加生抽和冰糖，倒开水没过肉两指，盖上盖子小火炖',
-    tone: 'mint',
+    tone: 'peach',
     uses: ['soy', 'sugar'],
     timer: { name: '炖牛腩', minutes: 90 },
   },
@@ -93,11 +93,11 @@ const STEPS: Step[] = [
     short: '腌黄瓜',
     text: '黄瓜拍裂切段，撒盐拌匀，放一边出水',
     note: '等牛腩剩二十分钟时再做',
-    tone: 'rose',
+    tone: 'lemon',
     uses: ['cucumber', 'salt'],
     timer: { name: '腌黄瓜', minutes: 10 },
   },
-  { short: '拌黄瓜', text: '倒掉黄瓜出的水，拌进蒜末、香醋和香油', tone: 'lemon', uses: ['garlic', 'vinegar', 'sesame'] },
+  { short: '拌黄瓜', text: '倒掉黄瓜出的水，拌进蒜末、香醋和香油', tone: 'rose', uses: ['garlic', 'vinegar', 'sesame'] },
   {
     short: '煮面',
     text: '另烧一锅水，水开下面，用筷子搅散',
@@ -106,7 +106,7 @@ const STEPS: Step[] = [
     uses: ['noodles'],
     timer: { name: '煮面', minutes: 3 },
   },
-  { short: '装碗', text: '面捞进碗里，浇上热汤，铺牛腩，撒葱花', tone: 'coral', uses: [] },
+  { short: '装碗', text: '面捞进碗里，浇上热汤，铺牛腩，撒葱花', tone: 'lemon', uses: [] },
 ]
 
 const pad = (value: number) => String(value).padStart(2, '0')

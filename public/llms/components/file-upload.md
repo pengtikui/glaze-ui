@@ -90,7 +90,7 @@ export function Example() {
     >
       <FileUploadDropzone>
         <span className="font-semibold">Images or PDF only</span>
-        <span className="text-xs text-glaze-n600">
+        <span className="text-xs text-glaze-n500">
           Up to {formatFileSize(2 * 1024 * 1024)} each, max 3 files
         </span>
       </FileUploadDropzone>

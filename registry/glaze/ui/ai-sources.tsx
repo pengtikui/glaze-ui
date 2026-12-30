@@ -152,7 +152,7 @@ export function AiSourceItem({
         <div className="flex shrink-0 items-center gap-1">
           {score !== undefined && (
             <span
-              className="rounded-full px-1.5 py-0.5 font-glaze-mono text-xs font-medium"
+              className="rounded-full px-1.5 py-0.5 text-xs font-medium"
               style={{ backgroundColor: palette[50], color: palette[700] }}
             >
               {Math.round(score * 100)}%
@@ -167,7 +167,7 @@ export function AiSourceItem({
       </div>
       <div className="line-clamp-1 text-sm font-semibold text-glaze-n900">{title}</div>
       {snippet && (
-        <p className="m-0 line-clamp-2 text-xs leading-relaxed text-glaze-n600">{snippet}</p>
+        <p className="m-0 line-clamp-2 text-sm leading-relaxed text-glaze-n600">{snippet}</p>
       )}
     </a>
   )

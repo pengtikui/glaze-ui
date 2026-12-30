@@ -131,7 +131,7 @@ const toc: TocItem[] = [
         </HueTag>
       </div>
 
-      <p class="m-0 text-sm text-glaze-n700">{compDescription}</p>
+      <p class="m-0 text-sm text-glaze-n600">{compDescription}</p>
     </header>
 
     <section id="preview">
@@ -181,17 +181,17 @@ const toc: TocItem[] = [
           {hasSelectionGuidance && (
             <div
               class:list={[
-                'flex flex-col gap-4 rounded-tile bg-glaze-n0 p-5',
+                'flex flex-col gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5',
                 hasA11yGuidance ? 'lg:col-span-7' : '',
               ]}
             >
               {whenToUsePoints.length > 0 && (
                 <div class="flex flex-col gap-2">
-                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.whenToUse}</span>
+                  <span class="text-sm font-medium text-glaze-n900">{ui.componentPage.whenToUse}</span>
                   <ul class="m-0 flex list-none flex-col gap-1.5 p-0">
                     {whenToUsePoints.map((point) => (
-                      <li class="flex items-start gap-2 text-sm leading-relaxed text-glaze-n800">
-                        <span class="mt-[7px] size-1.5 shrink-0 rounded-full bg-glaze-accent-500" />
+                      <li class="flex items-start gap-2 text-sm text-glaze-n900">
+                        <span class="mt-2 size-1.5 shrink-0 rounded-full bg-glaze-accent-500" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -201,10 +201,10 @@ const toc: TocItem[] = [
 
               {guidance.alternatives && guidance.alternatives.length > 0 && (
                 <div class="flex flex-col gap-2 border-t border-glaze-n100 pt-3.5">
-                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.alternatives}</span>
+                  <span class="text-sm font-medium text-glaze-n900">{ui.componentPage.alternatives}</span>
                   <ul class="m-0 flex list-none flex-col gap-2 p-0">
                     {guidance.alternatives.map((alt) => (
-                      <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm leading-relaxed text-glaze-n700">
+                      <li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-glaze-n900">
                         <a
                           href={localizePath(`/docs/components/${alt.slug}`, locale)}
                           class="inline-flex shrink-0 items-center rounded-full bg-glaze-accent-50 px-2.5 py-0.5 font-glaze-mono text-2xs font-medium text-glaze-accent-700 no-underline transition-colors hover:bg-glaze-accent-100"
@@ -223,20 +223,20 @@ const toc: TocItem[] = [
           {hasA11yGuidance && guidance.accessibility && (
             <div
               class:list={[
-                'flex flex-col gap-4 rounded-tile bg-glaze-n0 p-5',
+                'flex flex-col gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5',
                 hasSelectionGuidance ? 'lg:col-span-5' : '',
               ]}
             >
               {guidance.accessibility.keys && guidance.accessibility.keys.length > 0 && (
                 <div class="flex flex-col gap-2">
-                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.keyboard}</span>
+                  <span class="text-sm font-medium text-glaze-n900">{ui.componentPage.keyboard}</span>
                   <dl class="m-0 flex flex-col gap-2">
                     {guidance.accessibility.keys.map((kb) => (
                       <div class="flex items-start justify-between gap-3 text-sm">
                         <dt class="shrink-0">
                           <Kbd variant="raised">{kb.key}</Kbd>
                         </dt>
-                        <dd class="m-0 text-right leading-relaxed text-glaze-n700">
+                        <dd class="m-0 text-right text-glaze-n900">
                           {pickLocale(locale, kb.desc, kb.descEn)}
                         </dd>
                       </div>
@@ -252,8 +252,8 @@ const toc: TocItem[] = [
                     guidance.accessibility.keys?.length && 'border-t border-glaze-n100 pt-3.5',
                   ]}
                 >
-                  <span class="text-xs font-medium text-glaze-n600">{ui.componentPage.reducedMotion}</span>
-                  <p class="m-0 text-sm leading-relaxed text-glaze-n700">
+                  <span class="text-sm font-medium text-glaze-n900">{ui.componentPage.reducedMotion}</span>
+                  <p class="m-0 text-sm text-glaze-n900">
                     {pickLocale(
                       locale,
                       guidance.accessibility.reducedMotion,
@@ -287,7 +287,7 @@ const toc: TocItem[] = [
                   {ex.displayTitle}
                 </h3>
                 {ex.displayDescription && (
-                  <p class="m-0 text-sm leading-relaxed text-glaze-n700">
+                  <p class="m-0 text-sm text-glaze-n900">
                     {ex.displayDescription}
                   </p>
                 )}
@@ -321,7 +321,7 @@ const toc: TocItem[] = [
       {prev ? (
         <a
           href={localizePath(`/docs/components/${prev.slug}`, locale)}
-          class="flex items-center gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
+          class="flex items-center gap-3 rounded-inner border border-glaze-hairline bg-glaze-n0 px-4 py-3.5 no-underline transition-transform hover:-translate-y-0.5"
         >
           <span class="text-glaze-n600">←</span>
           <span class="font-glaze-display text-base font-semibold text-glaze-n900">
@@ -334,7 +334,7 @@ const toc: TocItem[] = [
       {next && (
         <a
           href={localizePath(`/docs/components/${next.slug}`, locale)}
-          class="flex items-center justify-end gap-3 rounded-inner bg-glaze-n0 px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
+          class="flex items-center justify-end gap-3 rounded-inner border border-glaze-hairline bg-glaze-n0 px-4 py-3.5 text-right no-underline transition-transform hover:-translate-y-0.5"
         >
           <span class="font-glaze-display text-base font-semibold text-glaze-n900">
             {next.title}

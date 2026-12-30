@@ -81,7 +81,7 @@ export function Example() {
               <ItemIcon hue={row.hue} size="sm" className="rounded-icon">{row.icon}</ItemIcon>
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold">{row.title}</div>
-                <div className="truncate text-xs text-glaze-n600">{row.meta}</div>
+                <div className="truncate text-xs text-glaze-n500">{row.meta}</div>
               </div>
             </div>
           ))}

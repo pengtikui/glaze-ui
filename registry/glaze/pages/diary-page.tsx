@@ -208,7 +208,7 @@ function YearPixels({ selected, getMood, written, onSelect }: YearPixelsProps) {
         const start = indexOf(month + 1, 1)
         return (
           <div key={month} className="flex min-h-5 flex-1 items-center gap-2 sm:min-h-7">
-            <span className="w-8 shrink-0 text-xs text-glaze-n600">{monthLabel(month)}</span>
+            <span className="w-8 shrink-0 text-xs text-glaze-n500">{monthLabel(month)}</span>
             <div className="grid flex-1 gap-0.5 self-stretch sm:gap-1" style={{ gridTemplateColumns: 'repeat(31, minmax(0, 1fr))' }}>
               {Array.from({ length: new Date(YEAR, month + 1, 0).getDate() }, (_, offset) => {
                 const day = start + offset

@@ -119,7 +119,7 @@ export function SocialPostHighlightCard({
             type="button"
             onClick={toggleLike}
             aria-pressed={liked}
-            className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium glaze-focus ${PRESS_CLASS}`}
+            className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-medium glaze-focus ${PRESS_CLASS}`}
             style={{
               backgroundColor: liked
                 ? theme.dark
@@ -139,7 +139,7 @@ export function SocialPostHighlightCard({
 
           {replies && (
             <span
-              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium"
+              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
               <ChatCircleIcon size={14} weight="bold" />
@@ -149,7 +149,7 @@ export function SocialPostHighlightCard({
 
           {reposts && (
             <span
-              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-glaze-mono text-xs font-medium"
+              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium"
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
               <RepeatIcon size={14} weight="bold" />
@@ -174,7 +174,7 @@ export function SocialPostHighlightCard({
 
         {views && (
           <span
-            className="inline-flex items-center gap-1 font-glaze-mono text-xs font-medium"
+            className="inline-flex items-center gap-1 text-xs font-medium"
             style={{ color: theme.soft }}
           >
             <EyeIcon size={14} weight="bold" />

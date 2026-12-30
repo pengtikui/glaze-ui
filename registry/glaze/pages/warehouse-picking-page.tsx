@@ -449,7 +449,7 @@ export function WarehousePickingPage() {
           <Tile render={<section aria-label="路线" />} className="min-h-0 min-w-0 justify-start gap-4 lg:col-span-7">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="m-0 text-lg font-semibold">路线</h2>
-              <span className="text-xs text-glaze-n600">共 {metres(LEGS.flat())} 米</span>
+              <span className="text-xs text-glaze-n500">共 {metres(LEGS.flat())} 米</span>
             </div>
             <div className="flex flex-1 items-center">
               <RouteMap index={index} />

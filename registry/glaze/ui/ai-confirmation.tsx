@@ -114,10 +114,10 @@ export function AiConfirmationHeader({
         <div className="min-w-0">{children}</div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex max-w-full flex-wrap items-center gap-x-2 gap-y-1">
         {state === 'requested' && expiresIn && (
           <span
-            className="font-glaze-mono text-xs font-medium tabular-nums"
+            className="text-xs font-medium tabular-nums"
             style={{ color: palette[700] }}
           >
             {expiresIn}
@@ -162,7 +162,7 @@ export function AiConfirmationDescription({
   return (
     <p
       data-slot="ai-confirmation-description"
-      className={cn('m-0 mt-0.5 text-xs leading-relaxed', className)}
+      className={cn('m-0 mt-0.5 text-sm leading-relaxed', className)}
       style={{ color: HUE_PALETTES[hue][700], ...style }}
       {...props}
     />

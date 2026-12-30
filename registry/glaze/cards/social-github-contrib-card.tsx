@@ -109,7 +109,7 @@ export function SocialGithubContribCard({
         <div className="flex shrink-0 items-center gap-1.5">
           {stars && (
             <span
-              className="hidden items-center gap-1 rounded-full px-2.5 py-1 font-glaze-mono text-xs font-medium sm:inline-flex"
+              className="hidden items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium sm:inline-flex"
               style={{ backgroundColor: chipBg, color: theme.ink }}
             >
               <StarIcon size={14} weight="fill" style={{ color: HUE_PALETTES.peach[500] }} />
@@ -148,7 +148,7 @@ export function SocialGithubContribCard({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3 font-glaze-mono text-xs font-medium">
+        <div className="flex items-center gap-3 text-xs font-medium">
           <span className="inline-flex items-center gap-1" style={{ color: theme.ink }}>
             <GitCommitIcon size={14} weight="bold" style={{ color: HUE_PALETTES.mint[500] }} />
             <span>{totalCommits} 次提交</span>

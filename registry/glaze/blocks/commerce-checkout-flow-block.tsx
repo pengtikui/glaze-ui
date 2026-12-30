@@ -400,7 +400,7 @@ export function CommerceCheckoutFlowBlock({
           )}
         </div>
 
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n600">
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-glaze-n500">
           <LockSimpleIcon size={14} weight="bold" className="text-glaze-mint-700" />
           <span>TLS 加密结算</span>
         </span>
@@ -444,7 +444,7 @@ export function CommerceCheckoutFlowBlock({
                         <div className="truncate text-sm font-semibold text-glaze-n900">
                           {item.name}
                         </div>
-                        <div className="mt-0.5 truncate text-xs text-glaze-n600">
+                        <div className="mt-0.5 truncate text-xs text-glaze-n500">
                           {item.spec}
                         </div>
                       </div>
@@ -463,7 +463,7 @@ export function CommerceCheckoutFlowBlock({
                         >
                           <MinusIcon size={12} weight="bold" />
                         </button>
-                        <span className="min-w-7 text-center font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
+                        <span className="min-w-7 text-center text-sm font-semibold tabular-nums text-glaze-n900">
                           {item.quantity}
                         </span>
                         <button
@@ -479,7 +479,7 @@ export function CommerceCheckoutFlowBlock({
                         </button>
                       </div>
 
-                      <span className="min-w-20 text-end font-glaze-mono text-sm font-semibold tabular-nums text-glaze-n900">
+                      <span className="min-w-20 text-end text-sm font-semibold tabular-nums text-glaze-n900">
                         ¥{(item.price * item.quantity).toLocaleString()}
                       </span>
 
@@ -637,7 +637,7 @@ export function CommerceCheckoutFlowBlock({
         </div>
 
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <Tile size="f" tone="periwinkle" className="justify-between gap-5 lg:sticky lg:top-6">
+          <Tile size="f" tone="accent" className="justify-between gap-5 lg:sticky lg:top-6">
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-glaze-display text-lg font-semibold">费用明细</span>
@@ -688,19 +688,19 @@ export function CommerceCheckoutFlowBlock({
               <div className="flex flex-col gap-2.5 rounded-inner glaze-glass-60 p-4 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-glaze-n700">商品小计</span>
-                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-n900">
+                  <span className="font-semibold tabular-nums text-glaze-n900">
                     ¥{subtotal.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-glaze-n700">优惠抵扣</span>
-                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-mint-700">
+                  <span className="font-semibold tabular-nums text-glaze-mint-700">
                     -¥{discount.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-glaze-n700">税费（{Math.round(taxRate * 100)}%）</span>
-                  <span className="font-glaze-mono font-semibold tabular-nums text-glaze-n900">
+                  <span className="font-semibold tabular-nums text-glaze-n900">
                     ¥{tax.toLocaleString()}
                   </span>
                 </div>
@@ -726,7 +726,7 @@ export function CommerceCheckoutFlowBlock({
               >
                 {paymentMethod === 'digital' ? '我已付款' : `支付 ¥${total.toLocaleString()}`}
               </Button>
-              <div className="text-center text-xs opacity-75">
+              <div className="text-center text-sm opacity-75">
                 7 天无理由退订 · 电子发票自动发送至账单邮箱
               </div>
             </div>

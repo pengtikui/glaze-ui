@@ -18,7 +18,7 @@ function AccordionControlledDemo() {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-glaze-n600">已展开 {openItems.length} / 3 项</span>
+        <span className="text-xs text-glaze-n500">已展开 {openItems.length} / 3 项</span>
         <Button
           size="sm"
           variant="secondary"

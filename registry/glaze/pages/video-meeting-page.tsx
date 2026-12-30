@@ -61,10 +61,10 @@ interface ChatMessage {
 const PEOPLE: Person[] = [
   { id: 'bai', name: '白露', initials: '白', role: '馆员', hue: 'peach', hair: 'bun', camera: true },
   { id: 'gao', name: '高远', initials: '高', role: '空间设计', hue: 'sky', hair: 'short', camera: true },
-  { id: 'ruan', name: '阮青', initials: '阮', role: '读者活动', hue: 'lilac', hair: 'long', camera: true },
-  { id: 'tao', name: '陶然', initials: '陶', role: '设备维护', hue: 'aqua', hair: 'short', camera: false },
-  { id: 'li', name: '黎川', initials: '黎', role: '街道办', hue: 'lemon', hair: 'short', camera: true },
-  { id: 'me', name: '宋知微', initials: '宋', role: '主持人', hue: 'mint', hair: 'bob', camera: true },
+  { id: 'ruan', name: '阮青', initials: '阮', role: '读者活动', hue: 'mint', hair: 'long', camera: true },
+  { id: 'tao', name: '陶然', initials: '陶', role: '设备维护', hue: 'mint', hair: 'short', camera: false },
+  { id: 'li', name: '黎川', initials: '黎', role: '街道办', hue: 'mint', hair: 'short', camera: true },
+  { id: 'me', name: '宋知微', initials: '宋', role: '主持人', hue: 'peach', hair: 'bob', camera: true },
 ]
 
 const SCRIPT: Line[] = [
@@ -240,7 +240,7 @@ function RunningCaption({ line }: { line: Line }) {
     <p className="m-0 flex items-start gap-3 text-base">
       <Avatar aria-hidden hue={person.hue} size="sm"><AvatarFallback>{person.initials}</AvatarFallback></Avatar>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-xs text-glaze-n600">{person.name}</span>
+        <span className="text-xs text-glaze-n500">{person.name}</span>
         <span className="sr-only">{line.text}</span>
         {/* The full line holds the space, so the block does not grow with the text */}
         <span aria-hidden className="grid *:col-start-1 *:row-start-1">
@@ -285,9 +285,9 @@ function Lines({ items, label, ref }: { items: { id: string; from: PersonId; at:
             <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-sm">
               <span className="flex items-baseline gap-2 font-medium">
                 {person.name}
-                <span className="text-xs font-normal text-glaze-n600">{clock(item.at)}</span>
+                <span className="text-xs font-normal text-glaze-n500">{clock(item.at)}</span>
               </span>
-              <span className="break-words text-glaze-n700">{item.text}</span>
+              <span className="break-words text-glaze-n900">{item.text}</span>
             </div>
           </div>
         )
@@ -552,7 +552,7 @@ export function VideoMeetingPage() {
                         <Avatar aria-hidden hue={person.hue}><AvatarFallback>{person.initials}</AvatarFallback></Avatar>
                         <span className="flex min-w-0 flex-1 flex-col">
                           <span className="truncate text-sm font-medium">{person.name}</span>
-                          <span className="truncate text-xs text-glaze-n600">{person.role}</span>
+                          <span className="truncate text-xs text-glaze-n500">{person.role}</span>
                         </span>
                         {hands.includes(person.id) && (
                           <Button size="sm" variant="soft" hue="lemon" onClick={() => setHands(hands.filter((id) => id !== person.id))}>

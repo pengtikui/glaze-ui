@@ -97,7 +97,7 @@ export function OnboardingChecklistCard({
           )}
         </div>
 
-        <div className="flex shrink-0 items-baseline gap-1.5 font-glaze-mono tabular-nums">
+        <div className="flex shrink-0 items-baseline gap-1.5 tabular-nums">
           <span className="text-sm font-semibold">
             {doneCount}/{totalCount}
           </span>

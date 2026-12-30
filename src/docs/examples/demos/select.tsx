@@ -117,7 +117,7 @@ function SelectControlledDemo() {
           ))}
         </SelectContent>
       </Select>
-      <div className="flex items-center justify-between text-xs text-glaze-n600">
+      <div className="flex items-center justify-between text-xs text-glaze-n500">
         <span>当前环境：{env}</span>
         <div className="flex gap-1.5">
           <Button size="sm" variant="secondary" onClick={() => setEnv('dev')}>

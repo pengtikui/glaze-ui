@@ -154,14 +154,14 @@ export function MarketSentimentCard({
               <span key={c.key} className="flex items-center gap-1.5">
                 {c.label}
                 <span
-                  className="font-glaze-mono font-bold tabular-nums"
+                  className="font-semibold tabular-nums"
                   style={{ color: theme.ink }}
                 >
                   {c.value}
                 </span>
                 {hue && (
                   <span
-                    className="inline-flex items-center gap-0.5 font-glaze-mono font-bold tabular-nums"
+                    className="inline-flex items-center gap-0.5 font-semibold tabular-nums"
                     style={{ color: theme.dark ? hue[300] : hue[700] }}
                   >
                     {diff > 0 ? (

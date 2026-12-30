@@ -13,16 +13,16 @@ const HUE_CLASSES: Record<Hue | 'ink' | 'neutral', string> = {
   ink: 'bg-glaze-inverse text-glaze-on-inverse',
   neutral: 'bg-glaze-n50 text-glaze-n700',
   // Text on solid fills is white in both color modes
-  sky: 'glaze-on-dark bg-glaze-sky-500 text-glaze-n0',
-  mint: 'glaze-on-dark bg-glaze-mint-500 text-glaze-n0',
-  peach: 'glaze-on-dark bg-glaze-peach-500 text-glaze-n0',
-  lilac: 'glaze-on-dark bg-glaze-lilac-500 text-glaze-n0',
-  rose: 'glaze-on-dark bg-glaze-rose-500 text-glaze-n0',
-  lemon: 'glaze-on-dark bg-glaze-lemon-500 text-glaze-n0',
-  aqua: 'glaze-on-dark bg-glaze-aqua-500 text-glaze-n0',
-  periwinkle: 'glaze-on-dark bg-glaze-periwinkle-500 text-glaze-n0',
-  accent: 'glaze-on-dark bg-glaze-accent-500 text-glaze-n0',
-  coral: 'glaze-on-dark bg-glaze-coral-500 text-glaze-n0',
+  sky: 'bg-glaze-sky-700 text-glaze-on-inverse',
+  mint: 'bg-glaze-mint-700 text-glaze-on-inverse',
+  peach: 'bg-glaze-peach-700 text-glaze-on-inverse',
+  lilac: 'bg-glaze-lilac-700 text-glaze-on-inverse',
+  rose: 'bg-glaze-rose-700 text-glaze-on-inverse',
+  lemon: 'bg-glaze-lemon-700 text-glaze-on-inverse',
+  aqua: 'bg-glaze-aqua-700 text-glaze-on-inverse',
+  periwinkle: 'bg-glaze-periwinkle-700 text-glaze-on-inverse',
+  accent: 'bg-glaze-accent-700 text-glaze-on-inverse',
+  coral: 'bg-glaze-coral-700 text-glaze-on-inverse',
 }
 
 export function CountBadge({ count, hue = 'coral', className, ...props }: CountBadgeProps) {

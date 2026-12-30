@@ -175,7 +175,7 @@ export function HomelabDemoPage() {
           <h1 className="m-0 font-glaze-display text-4xl font-semibold tracking-tight text-glaze-n900">
             晚上好，内网一切正常
           </h1>
-          <p className="m-0 text-base text-glaze-n700">
+          <p className="m-0 text-base text-glaze-n600">
             3 台物理主机 · 14 个在线容器 · 今日广告拦截 12,480 次
           </p>
         </div>

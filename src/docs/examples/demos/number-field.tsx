@@ -33,7 +33,7 @@ function NumberFieldControlledDemo() {
           <NumberFieldIncrement />
         </NumberFieldGroup>
       </NumberField>
-      <div className="flex items-center justify-between text-xs text-glaze-n600">
+      <div className="flex items-center justify-between text-xs text-glaze-n500">
         <span>预估并发：{(replicas ?? 0) * 2500} req/s</span>
         <Button size="sm" variant="ghost" onClick={() => setReplicas(3)}>
           重置
@@ -244,7 +244,7 @@ export function Example() {
             <NumberFieldScrubArea>
               <NumberFieldLabel>内存配额</NumberFieldLabel>
             </NumberFieldScrubArea>
-            <span className="text-xs text-glaze-n600">拖动标签可调</span>
+            <span className="text-xs text-glaze-n500">拖动标签可调</span>
           </div>
           <NumberFieldGroup>
             <NumberFieldDecrement />
@@ -274,7 +274,7 @@ export function Example() {
         <NumberFieldScrubArea>
           <NumberFieldLabel>内存配额</NumberFieldLabel>
         </NumberFieldScrubArea>
-        <span className="text-xs text-glaze-n600">拖动标签可调</span>
+        <span className="text-xs text-glaze-n500">拖动标签可调</span>
       </div>
       <NumberFieldGroup>
         <NumberFieldDecrement />

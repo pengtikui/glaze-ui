@@ -218,7 +218,7 @@ export function RolesPermissionsBlock({
             </span>
             <div>
               <h2 className="m-0 font-glaze-display text-xl font-semibold">{title}</h2>
-              <p className="m-0 text-xs text-glaze-n600">
+              <p className="m-0 text-xs text-glaze-n500">
                 {subtitle ?? `${roles.length} 个角色 · ${totalMembers} 名成员`}
               </p>
             </div>
@@ -235,7 +235,7 @@ export function RolesPermissionsBlock({
                 }}
               >
                 <span>{role.name}</span>
-                <span className="font-glaze-mono text-2xs opacity-75">{role.members}</span>
+                <span className="text-2xs opacity-75">{role.members}</span>
               </Button>
             ))}
           </div>
@@ -260,7 +260,7 @@ export function RolesPermissionsBlock({
                       <div className="truncate text-sm font-semibold text-glaze-n900">
                         {perm.label}
                       </div>
-                      <div className="truncate font-glaze-mono text-2xs text-glaze-n600">
+                      <div className="truncate font-glaze-mono text-2xs text-glaze-n500">
                         {perm.scope}
                       </div>
                     </div>

@@ -206,7 +206,7 @@ export function TripPlannerPage() {
                       <StopIcon weight="duotone" aria-label={meta.label} />
                     </ItemIcon>
                     <span className="flex min-w-0 flex-1 flex-col">
-                      <span className="text-xs text-glaze-n600 tabular-nums">{stop.time}</span>
+                      <span className="text-xs text-glaze-n500 tabular-nums">{stop.time}</span>
                       <span className="truncate text-base font-medium">{stop.title}</span>
                       {stop.detail && <span className="truncate text-sm text-glaze-n600">{stop.detail}</span>}
                     </span>

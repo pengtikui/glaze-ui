@@ -399,7 +399,7 @@ export function FormDescription({ className, id, ...props }: FormDescriptionProp
     <p
       data-slot="form-description"
       id={id ?? item?.descriptionId}
-      className={cn('m-0 text-xs text-glaze-n600', className)}
+      className={cn('m-0 text-sm text-glaze-n600', className)}
       {...props}
     />
   )
@@ -444,7 +444,7 @@ export function FormMessage({
         data-slot="form-message"
         role="alert"
         id={id ?? item?.messageId}
-        className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
+        className={cn('m-0 text-sm font-medium text-glaze-coral-700', className)}
         {...props}
       >
         {children}
@@ -458,7 +458,7 @@ export function FormMessage({
         data-slot="form-message"
         data-validating=""
         id={id ?? item?.messageId}
-        className={cn('m-0 text-xs text-glaze-n600', className)}
+        className={cn('m-0 text-sm text-glaze-n600', className)}
         {...props}
       >
         {validatingText}
@@ -477,7 +477,7 @@ export function FormMessage({
       data-slot="form-message"
       role="alert"
       id={id ?? item?.messageId}
-      className={cn('m-0 text-xs font-medium text-glaze-coral-700', className)}
+      className={cn('m-0 text-sm font-medium text-glaze-coral-700', className)}
       {...props}
     >
       {text}

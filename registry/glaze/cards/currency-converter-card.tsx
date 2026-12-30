@@ -203,7 +203,7 @@ export function CurrencyConverterCard({
           </span>
         </div>
         <span
-          className="shrink-0 font-glaze-mono text-xs whitespace-nowrap tabular-nums"
+          className="shrink-0 text-xs whitespace-nowrap tabular-nums"
           style={{ color: theme.soft }}
         >
           1 {from} = {formatRate(unitRate)} {to}

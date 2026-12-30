@@ -242,7 +242,7 @@ export function CalendarPlannerPage() {
                   <h2 className="m-0 font-glaze-display text-xl font-semibold tracking-tight text-glaze-n900">
                     2026 年 11 月第 4 周
                   </h2>
-                  <span className="text-xs text-glaze-n600 tabular-nums">{`${visibleEvents.length} 项日程`}</span>
+                  <span className="text-xs text-glaze-n500 tabular-nums">{`${visibleEvents.length} 项日程`}</span>
                 </div>
 
                 <div className="grid flex-1 grid-cols-1 gap-3 md:grid-cols-5">
@@ -257,7 +257,7 @@ export function CalendarPlannerPage() {
                           <span className="text-sm font-semibold text-glaze-n900">
                             {wd.label}
                           </span>
-                          <span className="text-xs text-glaze-n600 tabular-nums">
+                          <span className="text-xs text-glaze-n500 tabular-nums">
                             {wd.date}
                           </span>
                         </div>

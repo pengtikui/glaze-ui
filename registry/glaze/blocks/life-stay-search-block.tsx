@@ -179,7 +179,7 @@ export function LifeStaySearchBlock({
       <form
         role="search"
         onSubmit={search}
-        className="mx-auto grid w-full max-w-4xl grid-cols-1 items-center gap-1 rounded-tile bg-glaze-n0 p-2 sm:grid-cols-2 lg:flex lg:rounded-full"
+        className="mx-auto grid w-full max-w-4xl grid-cols-1 items-center gap-1 rounded-tile border border-glaze-hairline bg-glaze-n0 p-2 sm:grid-cols-2 lg:flex lg:rounded-full"
       >
         <div className="min-w-0 flex-1">
           <Autocomplete items={places} value={place} onValueChange={(next) => setPlace(next)} openOnInputClick>
@@ -396,7 +396,7 @@ export function LifeStaySearchBlock({
                   className={cn(
                     'glaze-hit-area absolute -translate-1/2 cursor-pointer rounded-full border-0 px-3 py-1.5 text-sm font-semibold shadow-glaze-subtle transition-[scale,background-color,color] duration-150 outline-none [--glaze-hit-size:32px] focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
                     current
-                      ? 'z-10 scale-115 bg-glaze-coral-500 text-glaze-on-accent'
+                      ? 'z-10 scale-115 bg-glaze-coral-700 text-glaze-on-inverse'
                       : onPage
                         ? 'bg-glaze-n0 text-glaze-n900'
                         : 'bg-glaze-n0 text-glaze-n600',

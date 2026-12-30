@@ -25,10 +25,10 @@ function SuggestionsInteractiveDemo() {
           />
         ))}
       </AiSuggestions>
-      {picked && <span className="text-xs text-glaze-n600">已选择建议：{picked}</span>}
+      {picked && <span className="text-xs text-glaze-n500">已选择建议：{picked}</span>}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs text-glaze-n600">showCompleted={String(showCompleted)}</span>
+          <span className="text-xs text-glaze-n500">showCompleted={String(showCompleted)}</span>
           <Button size="sm" variant="secondary" onClick={() => setShowCompleted((v) => !v)}>
             {showCompleted ? '隐藏已完成' : '显示已完成'}
           </Button>

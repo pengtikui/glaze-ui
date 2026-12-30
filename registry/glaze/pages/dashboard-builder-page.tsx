@@ -640,7 +640,7 @@ export function DashboardBuilderPage() {
           </DragDropProvider>
 
           {visible.length === 0 && (
-            <div className="flex flex-col items-center gap-3 rounded-tile bg-glaze-n0 py-16 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 py-16 text-center">
               <span className="text-base font-semibold text-glaze-n900">还没有卡片</span>
               <Button variant="secondary" size="sm" onClick={() => setLibraryOpen(true)}>
                 选择卡片

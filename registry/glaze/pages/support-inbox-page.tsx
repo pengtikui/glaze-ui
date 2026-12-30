@@ -279,7 +279,7 @@ export function SupportInboxPage() {
           </Button>
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-base font-semibold">{active.name}</span>
-            <span className="text-xs text-glaze-n600">{active.channel}</span>
+            <span className="text-xs text-glaze-n500">{active.channel}</span>
           </span>
           {active.queue === 'mine' && (
             <Button size="sm" variant="secondary" onClick={close}>
@@ -305,7 +305,7 @@ export function SupportInboxPage() {
               >
                 {message.text}
               </span>
-              <span className="px-1 text-xs text-glaze-n600">
+              <span className="px-1 text-xs text-glaze-n500">
                 {message.from === 'note' && '内部备注 · '}
                 {message.time}
               </span>
@@ -384,7 +384,7 @@ export function SupportInboxPage() {
           {active.orders.map((order) => (
             <div key={order.no} className="flex flex-col gap-2 rounded-inner bg-glaze-n25 p-4">
               <span className="flex items-center justify-between gap-2">
-                <span className="font-glaze-mono text-xs text-glaze-n600">{order.no}</span>
+                <span className="font-glaze-mono text-xs text-glaze-n500">{order.no}</span>
                 <StatusPill status={order.status} size="sm">
                   {order.statusLabel}
                 </StatusPill>

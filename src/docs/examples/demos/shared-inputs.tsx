@@ -28,7 +28,7 @@ export function RadioHeroDemo() {
           <Radio value={item.value} />
           <span className="flex flex-col gap-0.5">
             <span className="text-sm font-medium text-glaze-n900">{item.label}</span>
-            <span className="text-xs text-glaze-n600">{item.description}</span>
+            <span className="text-sm text-glaze-n600">{item.description}</span>
           </span>
         </label>
       ))}
@@ -53,7 +53,7 @@ export function RadioCardDemo() {
             <Radio value={item.value} />
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-medium text-glaze-n900">{item.label}</span>
-              <span className="text-xs text-glaze-n600">{item.description}</span>
+              <span className="text-sm text-glaze-n600">{item.description}</span>
             </span>
           </label>
         ))}

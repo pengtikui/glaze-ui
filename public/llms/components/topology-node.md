@@ -289,7 +289,7 @@ export function Example() {
           </ItemIcon>
           <div className="min-w-0">
             <div className="truncate text-xs font-medium text-glaze-n900">{TOPOLOGY_KIND_META[kind].label}</div>
-            <div className="truncate font-glaze-mono text-xs text-glaze-n600">{kind}</div>
+            <div className="truncate font-glaze-mono text-xs text-glaze-n500">{kind}</div>
           </div>
         </div>
       ))}

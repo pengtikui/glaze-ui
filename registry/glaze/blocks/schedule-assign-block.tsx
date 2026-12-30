@@ -134,7 +134,7 @@ function PoolMember({ member, count }: { member: ScheduleMember; count: number }
       <MemberChip
         member={member}
         trailing={
-          <span className="shrink-0 font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">
+          <span className="shrink-0 font-glaze-mono text-xs leading-4 font-medium text-glaze-n500">
             {member.role} · {count} 班
           </span>
         }
@@ -324,7 +324,7 @@ export function ScheduleAssignBlock({
       >
         <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[220px_minmax(0,1fr)]">
           <MemberPool>
-            <span className="px-1 text-xs font-medium text-glaze-n600">成员（{members.length}）</span>
+            <span className="px-1 text-xs font-medium text-glaze-n500">成员（{members.length}）</span>
             {members.map((member) => (
               <PoolMember key={member.id} member={member} count={countOf(member.id)} />
             ))}
@@ -346,7 +346,7 @@ export function ScheduleAssignBlock({
                 <React.Fragment key={shift.id}>
                   <div className="flex flex-col justify-center gap-0.5 px-1">
                     <span className="text-sm leading-5 font-semibold text-glaze-n900">{shift.label}</span>
-                    <span className="font-glaze-mono text-xs leading-4 text-glaze-n600">{shift.time}</span>
+                    <span className="font-glaze-mono text-xs leading-4 text-glaze-n500">{shift.time}</span>
                   </div>
                   {days.map((day, dayIndex) => {
                     const slotId = `${dayIndex}-${shift.id}`

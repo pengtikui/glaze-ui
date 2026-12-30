@@ -216,7 +216,7 @@ export function PosRegisterPage() {
               <li key={product.code} className="flex items-center gap-3 py-2">
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate text-sm font-medium">{product.name}</span>
-                  <span className="text-xs text-glaze-n600 tabular-nums">{money(product.price * quantity)}</span>
+                  <span className="text-xs text-glaze-n500 tabular-nums">{money(product.price * quantity)}</span>
                 </span>
                 <span className="flex items-center gap-1">
                   <Button

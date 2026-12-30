@@ -164,7 +164,7 @@ export function NotificationsInboxBlock({
             {subtitle && <span className="text-xs text-glaze-n600">{subtitle}</span>}
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-glaze-n600">
+            <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-glaze-n500">
               <BellSlashIcon size={14} weight="bold" />
               <span>免打扰</span>
               <Switch
@@ -225,9 +225,9 @@ export function NotificationsInboxBlock({
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-glaze-n900">{item.actor}</span>
                       {item.unread && <span className="h-2 w-2 rounded-full bg-glaze-accent-500" />}
-                      <span className="text-xs text-glaze-n600">{item.time}</span>
+                      <span className="text-xs text-glaze-n500">{item.time}</span>
                     </div>
-                    <p className="m-0 mt-0.5 truncate text-sm text-glaze-n700">{item.title}</p>
+                    <p className="m-0 mt-0.5 truncate text-sm text-glaze-n600">{item.title}</p>
                   </div>
                 </div>
 

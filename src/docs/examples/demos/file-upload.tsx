@@ -80,7 +80,7 @@ function FileUploadValidationDemo() {
           <span className="font-glaze-display text-sm font-semibold text-glaze-n900">
             仅支持图片或 PDF
           </span>
-          <span className="text-xs text-glaze-n600">
+          <span className="text-xs text-glaze-n500">
             单文件不超过 {formatFileSize(2 * 1024 * 1024)}，最多 3 个
           </span>
         </FileUploadDropzone>
@@ -236,7 +236,7 @@ export function Example() {
     >
       <FileUploadDropzone>
         <span className="font-semibold">仅支持图片或 PDF</span>
-        <span className="text-xs text-glaze-n600">
+        <span className="text-xs text-glaze-n500">
           单文件不超过 {formatFileSize(2 * 1024 * 1024)}，最多 3 个
         </span>
       </FileUploadDropzone>
@@ -311,7 +311,7 @@ export function Example({ files }: { files: File[] }) {
               <FileUploadTrigger render={<Button variant="soft" size="sm" />}>
                 导入表格（单文件）
               </FileUploadTrigger>
-              <span className="text-xs text-glaze-n600">支持 CSV / XLSX</span>
+              <span className="text-xs text-glaze-n500">支持 CSV / XLSX</span>
             </div>
           </FileUpload>
           <FileUpload disabled>

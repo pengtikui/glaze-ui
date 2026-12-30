@@ -125,7 +125,7 @@ export function OrderTrackingCard({
                   {step.label}
                 </span>
                 {step.time && (
-                  <span className="font-glaze-mono text-2xs leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
+                  <span className="text-2xs leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
                     <bdi>{step.time}</bdi>
                   </span>
                 )}

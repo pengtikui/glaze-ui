@@ -137,7 +137,7 @@ function WaterfallTooltipBox({
         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: row.fill }} />
         <span className="font-semibold">{row.label}</span>
       </div>
-      <div className="mt-1 flex flex-col gap-0.5 font-glaze-mono tabular-nums">
+      <div className="mt-1 flex flex-col gap-0.5 tabular-nums">
         <div className="flex items-center justify-between gap-4">
           <span className="text-glaze-n600">{row.kind === 'total' ? '汇总' : '本期变动'}</span>
           <span className="font-bold" style={{ color: row.textColor }}>

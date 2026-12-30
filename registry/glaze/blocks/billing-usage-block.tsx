@@ -182,7 +182,7 @@ export function BillingUsageBlock({
               if (onUpgrade) onUpgrade()
               else toast({ title: '已打开套餐升级窗口', status: 'info' })
             }}
-            tone="mint"
+            tone="accent"
             size="f"
             className="h-full"
           />
@@ -221,7 +221,7 @@ export function BillingUsageBlock({
             <div className="flex items-center gap-2.5 text-sm">
               <CreditCardIcon size={18} weight="duotone" className="text-glaze-periwinkle-700" />
               <span className="font-semibold text-glaze-n900">{paymentMethod.label}</span>
-              <span className="text-xs text-glaze-n600">{paymentMethod.expiry}</span>
+              <span className="text-xs text-glaze-n500">{paymentMethod.expiry}</span>
             </div>
             <Button
               size="sm"

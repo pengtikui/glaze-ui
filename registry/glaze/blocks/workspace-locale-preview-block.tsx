@@ -171,7 +171,7 @@ export function WorkspaceLocalePreviewBlock({
           <div className="flex min-h-8 items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-base font-semibold">
               {locale.name}
-              <span className="font-glaze-mono text-xs font-normal text-glaze-n600 uppercase">{locale.direction}</span>
+              <span className="font-glaze-mono text-xs font-normal text-glaze-n500 uppercase">{locale.direction}</span>
             </span>
             {tooLong > 0 && (
               <span className="flex items-center gap-1.5 text-sm font-medium text-glaze-coral-700">
@@ -190,7 +190,7 @@ export function WorkspaceLocalePreviewBlock({
                     <span className="font-medium text-glaze-n700">{label}</span>
                     <span className="ms-2 text-glaze-n600">{source[key]}</span>
                   </span>
-                  <span className={cn('text-xs tabular-nums', over ? 'font-medium text-glaze-coral-700' : 'text-glaze-n600')}>
+                  <span className={cn('text-xs tabular-nums', over ? 'font-medium text-glaze-coral-700' : 'text-glaze-n500')}>
                     {length}/{limits[key]}
                   </span>
                 </span>

@@ -117,7 +117,7 @@ export function Example() {
               key={mode}
               className={`${mode} flex flex-col gap-3 rounded-tile bg-glaze-canvas p-4 text-glaze-n900`}
             >
-              <span className="text-xs font-medium text-glaze-n600">.{mode}</span>
+              <span className="text-xs font-medium text-glaze-n500">.{mode}</span>
               <div className="flex flex-col gap-2.5 rounded-inner bg-glaze-n0 p-3.5">
                 <span className="text-sm font-semibold">本月账单</span>
                 <div className="flex items-center gap-2">

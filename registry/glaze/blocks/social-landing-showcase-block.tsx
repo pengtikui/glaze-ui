@@ -101,7 +101,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     metric: '平均 42 秒',
     icon: <RocketIcon />,
     hue: 'sky',
-    tone: 'sky',
+    tone: 'accent',
   },
   {
     id: 'compose',
@@ -119,7 +119,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     metric: 'SOC2 就绪',
     icon: <ShieldCheckIcon />,
     hue: 'mint',
-    tone: 'mint',
+    tone: 'white',
   },
   {
     id: 'global',
@@ -128,7 +128,7 @@ const DEFAULT_FEATURES: ShowcaseFeatureItem[] = [
     metric: '< 35ms TTFB',
     icon: <GlobeIcon />,
     hue: 'peach',
-    tone: 'peach',
+    tone: 'white',
   },
 ]
 
@@ -353,7 +353,7 @@ export function SocialLandingShowcaseBlock({
           label={rating.label}
           score={rating.score}
           reviews={rating.reviews}
-          tone="lemon"
+          tone="white"
           size="s"
         />
 
@@ -369,13 +369,13 @@ export function SocialLandingShowcaseBlock({
               </Avatar>
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold text-glaze-n900">{item.author}</div>
-                <div className="truncate text-xs text-glaze-n600">{item.role}</div>
+                <div className="truncate text-xs text-glaze-n500">{item.role}</div>
               </div>
             </div>
           </Tile>
         ))}
 
-        <Tile tone="periwinkle" size="f" className="p-6 sm:p-7">
+        <Tile tone="white" size="f" className="p-6 sm:p-7">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">

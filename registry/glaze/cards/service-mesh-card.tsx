@@ -84,7 +84,7 @@ export function ServiceMeshCard({
           {metrics.slice(0, 3).map((m, idx) => (
             <div key={idx} className="rounded-control bg-glaze-n25 px-3 py-2">
               <span className="block text-xs text-(--tile-soft)">{m.label}</span>
-              <span className="mt-0.5 block font-glaze-mono text-base font-semibold text-(--tile-ink)">
+              <span className="mt-0.5 block text-base font-semibold text-(--tile-ink)">
                 {m.value}
               </span>
             </div>

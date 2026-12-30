@@ -194,7 +194,7 @@ export function CalendarBookingBlock({
           <span className="text-base leading-6 font-semibold text-glaze-n900">
             选择时段
           </span>
-          <span className="inline-flex items-center gap-1 text-xs leading-4 text-glaze-n600">
+          <span className="inline-flex items-center gap-1 text-xs leading-4 text-glaze-n500">
             <ClockIcon size={14} />
             {timezoneLabel}
           </span>
@@ -229,7 +229,7 @@ export function CalendarBookingBlock({
         </ScrollArea>
       </Tile>
 
-      <Tile tone="sky" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
+      <Tile tone="accent" className="min-w-0 justify-between gap-4 p-6 lg:col-span-4">
         <div>
           <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">
             参会信息

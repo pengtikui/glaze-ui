@@ -82,7 +82,7 @@ export function Example() {
     <label className="flex cursor-pointer items-center justify-between rounded-inner bg-glaze-n25 px-4 py-3">
       <div>
         <div className="text-sm font-semibold">Daily snapshots</div>
-        <div className="text-xs text-glaze-n600">Archived daily at 03:00</div>
+        <div className="text-sm text-glaze-n600">Archived daily at 03:00</div>
       </div>
       <Switch checked={backup} onCheckedChange={setBackup} hue="mint" />
     </label>

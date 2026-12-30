@@ -56,7 +56,7 @@ function MobileNav() {
           <div className="flex flex-col gap-6 pb-12">
             {groups.map((group) => (
               <div key={group.title} className="flex flex-col gap-0.5">
-                <span className="mb-1 px-3 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+                <span className="mb-1 px-3 text-xs font-medium text-glaze-n600">
                   {group.title}
                 </span>
                 {group.links.map((link) => {
@@ -68,14 +68,12 @@ function MobileNav() {
                       aria-current={active ? 'page' : undefined}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        'glaze-focus flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm font-medium no-underline transition-colors',
-                        active
-                          ? 'bg-glaze-n50 text-glaze-n900'
-                          : 'text-glaze-n700 hover:bg-glaze-n25 hover:text-glaze-n900',
+                        'glaze-focus flex items-center justify-between gap-2 rounded-item px-3 py-1.5 text-sm text-glaze-n900 no-underline transition-colors',
+                        active ? 'bg-glaze-n50 font-medium' : 'hover:bg-glaze-n25',
                       )}
                     >
                       <span className="truncate">{link.label}</span>
-                      {link.hint && <span className="shrink-0 text-2xs text-glaze-n600">{link.hint}</span>}
+                      {link.hint && <span className="shrink-0 text-xs font-normal text-glaze-n500">{link.hint}</span>}
                     </a>
                   )
                 })}

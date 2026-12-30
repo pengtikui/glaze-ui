@@ -123,7 +123,7 @@ export function SocialLinksStackCard({
             <div className="flex shrink-0 items-center gap-1.5">
               {item.badge && (
                 <span
-                  className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
+                  className="rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
                   style={{ backgroundColor: badgeBg, color: theme.ink }}
                 >
                   {item.badge}

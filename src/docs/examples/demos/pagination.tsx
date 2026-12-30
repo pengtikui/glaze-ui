@@ -48,7 +48,7 @@ function PaginationInteractiveDemo() {
           </PaginationItem>
         </PaginationContent>
       </Pagination>
-      <span className="text-xs text-glaze-n600 tabular-nums">
+      <span className="text-xs text-glaze-n500 tabular-nums">
         第 {page} / {totalPages} 页
       </span>
     </div>

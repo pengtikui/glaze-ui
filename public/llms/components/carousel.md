@@ -150,7 +150,7 @@ const REVIEWS = [
 function CarouselCount() {
   const { value, count } = useCarousel()
   return (
-    <span className="me-1 text-xs text-glaze-n600">{count > 0 && `${value + 1} / ${count}`}</span>
+    <span className="me-1 text-xs text-glaze-n500">{count > 0 && `${value + 1} / ${count}`}</span>
   )
 }
 
@@ -323,7 +323,7 @@ export function Example() {
             <Tile className="h-full min-h-0 justify-center gap-1 px-5 py-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-base font-semibold">{notice.title}</span>
-                <span className="text-xs text-glaze-n600">{notice.time}</span>
+                <span className="text-xs text-glaze-n500">{notice.time}</span>
               </div>
               <div className="text-sm text-glaze-n600">{notice.text}</div>
             </Tile>

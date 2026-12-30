@@ -151,7 +151,7 @@ export function SocialFollowerCard({
             </span>
             {delta && (
               <span
-                className="rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap"
+                className="rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap"
                 style={{
                   backgroundColor: theme.dark ? alpha(theme.ink, 16) : sem.pillBg,
                   color: theme.dark ? theme.ink : sem.ink,

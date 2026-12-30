@@ -45,6 +45,8 @@ export interface DateGridLayout {
   add: (date: Date, amount: number) => Date
   /** Content of a cell */
   label: (date: Date, locale: Locale) => React.ReactNode
+  /** Cells hold two lines: they take the inner radius, where one-line cells are pills */
+  tall?: boolean
 }
 
 export const isChineseLocale = (locale: Locale) => locale.code.toLowerCase().startsWith('zh')

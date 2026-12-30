@@ -54,9 +54,11 @@ const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()
 | --- | --- | --- | --- |
 | 主按钮、Tooltip、选中项 | `bg-glaze-inverse text-glaze-on-inverse` | 深底白字 | 浅底深字 |
 | 主按钮悬停 | `hover:bg-glaze-inverse-hover` | 略浅深底 | 纯白底 |
-| `500` 实色底上的字、开关滑块 | `text-glaze-on-accent` / `bg-glaze-on-accent` | 白色 | 白色 |
+| `500` 实色底上的图标、开关滑块 | `text-glaze-on-accent` / `bg-glaze-on-accent` | 白色 | 白色 |
 | 进度条与滑块轨道 | `bg-glaze-track` | `#E5E7ED` | `#292E37` |
+| Tabs、分段控件的轨道，次级按钮 | `bg-glaze-rail` | 6% 文字主色 | 10% 文字主色 |
 | 轨道上的浮起胶囊 | `bg-glaze-raised` | `#FFFFFF` | `#3E4450` |
+| 白卡的边框 | `border-glaze-hairline` | `#E5E8ED` | `#242830` |
 | 对话框与抽屉遮罩 | `bg-glaze-scrim` | 38% 深灰 | 62% 纯黑 |
 | 柔彩卡片上的半透明白层 | `glaze-glass-60` 或 `glass(0.6)` | 60% 白色 | 自动降至约 7% |
 

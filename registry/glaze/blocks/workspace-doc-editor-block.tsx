@@ -214,7 +214,7 @@ export function WorkspaceDocEditorBlock({
   return (
     <section
       data-slot="workspace-doc-editor-block"
-      className={cn('glaze-accent-lilac overflow-hidden rounded-tile bg-glaze-n0', className)}
+      className={cn('glaze-accent-lilac overflow-hidden rounded-tile border border-glaze-hairline bg-glaze-n0', className)}
       {...props}
     >
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-4 sm:px-6">
@@ -450,7 +450,7 @@ export function WorkspaceDocEditorBlock({
                     >
                       {comment.author}
                     </button>
-                    <span className="text-xs text-glaze-n600">{comment.time}</span>
+                    <span className="text-xs text-glaze-n500">{comment.time}</span>
                     <Button
                       size="icon"
                       variant="ghost"
@@ -474,7 +474,7 @@ export function WorkspaceDocEditorBlock({
         </FloatingPanel>
       </div>
 
-      <footer className="flex items-center justify-between px-4 py-2.5 text-xs text-glaze-n600 tabular-nums sm:px-6">
+      <footer className="flex items-center justify-between px-4 py-2.5 text-xs text-glaze-n500 tabular-nums sm:px-6">
         <span>{words} 字</span>
         <span>{zoom}%</span>
       </footer>

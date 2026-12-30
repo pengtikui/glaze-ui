@@ -250,7 +250,7 @@ export function AiVoiceBarDuration({ className, ...props }: React.ComponentProps
   return (
     <span
       data-slot="ai-voice-bar-duration"
-      className={cn('text-xs font-medium text-glaze-n600', className)}
+      className={cn('text-xs font-medium text-glaze-n500', className)}
       {...props}
     />
   )
@@ -281,7 +281,7 @@ export function AiVoiceCaption({ className, ...props }: React.ComponentProps<'p'
       data-slot="ai-voice-caption"
       aria-live="polite"
       className={cn(
-        'm-0 max-w-md text-center text-sm leading-relaxed font-medium text-glaze-n700',
+        'm-0 max-w-md text-center text-sm leading-relaxed font-medium text-glaze-n900',
         className,
       )}
       {...props}

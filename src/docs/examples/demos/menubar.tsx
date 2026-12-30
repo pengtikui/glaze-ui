@@ -71,7 +71,7 @@ function MenubarInteractiveDemo() {
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
-      <span className="text-xs text-glaze-n600">当前视图：{cols}</span>
+      <span className="text-xs text-glaze-n500">当前视图：{cols}</span>
     </div>
   )
 }
@@ -124,7 +124,7 @@ function MenubarRichDemo() {
           </MenubarContent>
         </MenubarMenu>
       </Menubar>
-      <span className="text-xs text-glaze-n600">
+      <span className="text-xs text-glaze-n500">
         标尺：{showRuler ? '开' : '关'} · 缩放：{zoom}
       </span>
     </div>

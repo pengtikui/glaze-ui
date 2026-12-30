@@ -254,7 +254,7 @@ export function MagazinePage() {
                 <Headline onClick={() => read(story)} className="text-xl">
                   {story.title}
                 </Headline>
-                <p className="m-0 text-sm text-glaze-n700">{story.summary}</p>
+                <p className="m-0 text-sm text-glaze-n600">{story.summary}</p>
                 <Byline story={story} />
               </article>
             ))}
@@ -304,7 +304,7 @@ export function MagazinePage() {
                     <Headline onClick={() => read(story)} className="text-2xl sm:text-3xl">
                       {story.title}
                     </Headline>
-                    <p className="m-0 text-base text-glaze-n700">{story.summary}</p>
+                    <p className="m-0 text-base text-glaze-n900">{story.summary}</p>
                     <Byline story={story} />
                   </div>
                   <img src={story.cover} alt="" className="col-start-1 row-start-2 aspect-3/2 w-full object-cover sm:col-start-3 sm:row-start-1" />

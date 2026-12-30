@@ -127,7 +127,7 @@ export function TopologyHealthPanelBlock({
             </h2>
           )}
           {subtitle && (
-            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n700">{subtitle}</p>
+            <p className="m-0 mt-1 text-sm leading-5 text-glaze-n600">{subtitle}</p>
           )}
         </div>
       )}

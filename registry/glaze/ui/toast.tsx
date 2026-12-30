@@ -339,7 +339,7 @@ function ToastViewport({
                     <BaseToast.Description
                       data-slot="toast-description"
                       className={cn(
-                        'text-xs leading-relaxed text-glaze-n600',
+                        'text-sm text-glaze-n600',
                         toast.title && 'mt-0.5',
                       )}
                     >
@@ -432,7 +432,7 @@ function AnchoredToastViewport({ className }: { className?: string }) {
                       </BaseToast.Title>
                     )}
                     {toast.description && (
-                      <BaseToast.Description data-slot="toast-description" className="mt-0.5 text-xs leading-snug text-glaze-n600">
+                      <BaseToast.Description data-slot="toast-description" className="mt-0.5 text-sm text-glaze-n600">
                         {toast.description}
                       </BaseToast.Description>
                     )}

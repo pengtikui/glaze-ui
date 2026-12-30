@@ -77,7 +77,7 @@ export function SectorHeatmapCard({
             style={{ backgroundColor: cellColor(s.changePct, maxPct, theme) }}
           >
             <span className="truncate text-xs leading-4 font-medium">{s.name}</span>
-            <span className="truncate font-glaze-mono text-xs leading-4 font-medium tabular-nums">
+            <span className="truncate text-xs leading-4 font-medium tabular-nums">
               <bdi dir="ltr">{formatSignedPct(s.changePct)}</bdi>
             </span>
           </div>

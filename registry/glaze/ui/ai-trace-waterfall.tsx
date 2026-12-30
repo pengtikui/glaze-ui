@@ -139,7 +139,7 @@ export function AiTraceSummary({ className, children, ...props }: React.Componen
   return (
     <div
       data-slot="ai-trace-summary"
-      className={cn('ms-auto flex items-center gap-2 text-xs text-glaze-n600', className)}
+      className={cn('ms-auto flex items-center gap-2 text-xs text-glaze-n500', className)}
       {...props}
     >
       {children ?? <AiTraceDuration />}
@@ -174,7 +174,7 @@ export function AiTraceAxis({ className, ...props }: React.ComponentProps<'div'>
       data-slot="ai-trace-axis"
       aria-hidden="true"
       className={cn(
-        'mb-1 grid items-center gap-3 px-2.5 pb-1 font-glaze-mono text-2xs text-glaze-n600 tabular-nums',
+        'mb-1 grid items-center gap-3 px-2.5 pb-1 font-glaze-mono text-2xs text-glaze-n500',
         TRACE_ROW_GRID,
         className,
       )}
@@ -329,7 +329,7 @@ export function AiTraceSpan({
             )}
           </div>
 
-          <div className="flex min-w-0 items-center justify-end gap-1.5 font-glaze-mono text-xs tabular-nums">
+          <div className="flex min-w-0 items-center justify-end gap-1.5 font-glaze-mono text-xs">
             {status === 'error' ? (
               <span className="truncate font-semibold text-glaze-coral-700">失败</span>
             ) : meta ? (
@@ -369,7 +369,7 @@ export function AiTraceLegend({ className, ...props }: React.ComponentProps<'div
   return (
     <div
       data-slot="ai-trace-legend"
-      className={cn('mt-2 flex flex-wrap items-center gap-3 text-xs text-glaze-n600', className)}
+      className={cn('mt-2 flex flex-wrap items-center gap-3 text-xs text-glaze-n500', className)}
       {...props}
     >
       {(Object.keys(KIND_HUE) as AiTraceSpanKind[]).map((kind) => (

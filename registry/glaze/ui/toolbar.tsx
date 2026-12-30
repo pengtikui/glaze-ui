@@ -11,7 +11,7 @@ export function Toolbar({
     <BaseToolbar.Root
       data-slot="toolbar"
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-full bg-glaze-n50 p-1.5',
+        'inline-flex flex-wrap items-center gap-1 rounded-full bg-glaze-rail p-1.5',
         className,
       )}
       {...props}

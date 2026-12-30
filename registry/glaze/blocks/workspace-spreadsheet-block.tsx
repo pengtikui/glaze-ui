@@ -302,7 +302,7 @@ export function WorkspaceSpreadsheetBlock({
   return (
     <section
       data-slot="workspace-spreadsheet-block"
-      className={cn('glaze-accent-mint flex flex-col overflow-hidden rounded-tile bg-glaze-n0', className)}
+      className={cn('glaze-accent-mint flex flex-col overflow-hidden rounded-tile border border-glaze-hairline bg-glaze-n0', className)}
       {...props}
     >
       <header className="flex flex-wrap items-center justify-between gap-3 bg-glaze-mint-100 px-5 py-4 text-glaze-mint-900">
@@ -359,7 +359,7 @@ export function WorkspaceSpreadsheetBlock({
                   role="columnheader"
                   className={cn(
                     'sticky top-0 z-10 flex h-7 items-center justify-center border-s border-glaze-n100 text-xs',
-                    col === active.col ? 'bg-glaze-accent-100 font-medium text-glaze-accent-700' : 'bg-glaze-n50 text-glaze-n600',
+                    col === active.col ? 'bg-glaze-accent-100 font-medium text-glaze-accent-700' : 'bg-glaze-n50 text-glaze-n500',
                   )}
                 >
                   {name}
@@ -375,7 +375,7 @@ export function WorkspaceSpreadsheetBlock({
                     role="rowheader"
                     className={cn(
                       'sticky start-0 z-10 flex items-center justify-center border-t border-glaze-n100 text-xs',
-                      row === active.row ? 'bg-glaze-accent-100 font-medium text-glaze-accent-700' : 'bg-glaze-n50 text-glaze-n600',
+                      row === active.row ? 'bg-glaze-accent-100 font-medium text-glaze-accent-700' : 'bg-glaze-n50 text-glaze-n500',
                     )}
                   >
                     {row}
@@ -489,7 +489,7 @@ export function WorkspaceSpreadsheetBlock({
         </ContextMenuContent>
       </ContextMenu>
 
-      <footer className="flex min-h-10 flex-wrap items-center justify-end gap-x-5 gap-y-1 border-t border-glaze-n100 px-5 py-2 text-xs text-glaze-n600 tabular-nums">
+      <footer className="flex min-h-10 flex-wrap items-center justify-end gap-x-5 gap-y-1 border-t border-glaze-n100 px-5 py-2 text-xs text-glaze-n500 tabular-nums">
         {numbers.length > 1 && (
           <>
             <span>平均 {show(Math.round(total / numbers.length))}</span>

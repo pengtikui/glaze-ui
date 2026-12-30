@@ -40,7 +40,7 @@ function RollingNumberMountLocaleDemo() {
             prefix="¥"
             className="font-glaze-display text-3xl font-bold text-glaze-n900"
           />
-          <span className="text-xs text-glaze-n600">zh-CN · 挂载滚动</span>
+          <span className="text-xs text-glaze-n500">zh-CN · 挂载滚动</span>
         </div>
         <div className="flex flex-col items-center gap-1">
           <RollingNumber
@@ -51,7 +51,7 @@ function RollingNumberMountLocaleDemo() {
             format={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }}
             className="font-glaze-display text-3xl font-bold text-glaze-n900"
           />
-          <span className="text-xs text-glaze-n600">en-US · USD</span>
+          <span className="text-xs text-glaze-n500">en-US · USD</span>
         </div>
         <div className="flex flex-col items-center gap-1">
           <RollingNumber
@@ -63,7 +63,7 @@ function RollingNumberMountLocaleDemo() {
             suffix=" €"
             className="font-glaze-display text-3xl font-bold text-glaze-n900"
           />
-          <span className="text-xs text-glaze-n600">de-DE</span>
+          <span className="text-xs text-glaze-n500">de-DE</span>
         </div>
       </div>
       <Button size="sm" variant="secondary" onClick={() => setRunKey((k) => k + 1)}>

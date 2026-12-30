@@ -458,9 +458,9 @@ export function DashboardCommandSearchBlock({
             <div className="flex flex-col gap-4">
               {groupedResults.map((group) => (
                 <div key={group.type} className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between px-2 text-xs font-medium text-glaze-n600">
+                  <div className="flex items-center justify-between px-2 text-xs font-medium text-glaze-n500">
                     <span>{group.label}</span>
-                    <span className="font-glaze-mono tabular-nums">{group.entries.length}</span>
+                    <span className="tabular-nums">{group.entries.length}</span>
                   </div>
 
                   <div className="flex flex-col gap-1">
@@ -579,7 +579,7 @@ export function DashboardCommandSearchBlock({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-glaze-n100 pt-4">
-                <div className="min-w-0 font-glaze-mono text-xs text-glaze-n600 truncate">
+                <div className="min-w-0 font-glaze-mono text-xs text-glaze-n500 truncate">
                   {activeItem.path}
                 </div>
                 <div className="flex items-center gap-2">

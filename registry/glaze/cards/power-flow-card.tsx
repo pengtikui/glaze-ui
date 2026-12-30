@@ -142,7 +142,7 @@ export function PowerFlowCard({
         <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
           {title}
         </span>
-        <span className="font-glaze-mono text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
+        <span className="text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
           自给率 {Math.min(100, Math.round((solarKw / Math.max(homeKw, 0.1)) * 100))}%
         </span>
       </div>
@@ -190,7 +190,7 @@ export function PowerFlowCard({
                   {node.label}
                 </div>
                 <div
-                  className="truncate font-glaze-mono text-sm font-semibold tabular-nums"
+                  className="truncate text-sm font-semibold tabular-nums"
                   style={{ color: theme.ink }}
                 >
                   {node.value}

@@ -12,7 +12,7 @@ function CheckboxHeroDemo() {
         <Checkbox checked={checked} onCheckedChange={setChecked} />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium text-glaze-n900">开启自动快照备份</span>
-          <span className="text-xs text-glaze-n600">每日凌晨 03:00 自动归档至 NAS</span>
+          <span className="text-sm text-glaze-n600">每日凌晨 03:00 自动归档至 NAS</span>
         </span>
       </label>
       <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-glaze-n900 select-none">
@@ -35,7 +35,7 @@ function CheckboxControlledDemo() {
         <Checkbox checked={agreed} onCheckedChange={setAgreed} />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium text-glaze-n900">我已阅读并同意服务协议</span>
-          <span className="text-xs text-glaze-n600">自动扩容按实际用量计费</span>
+          <span className="text-sm text-glaze-n600">自动扩容按实际用量计费</span>
         </span>
       </label>
       <Button size="sm" variant="primary" disabled={!agreed}>
@@ -57,7 +57,7 @@ export function Example() {
         <Checkbox defaultChecked />
         <span className="flex flex-col gap-0.5">
           <span className="text-sm font-medium">开启自动快照备份</span>
-          <span className="text-xs text-glaze-n600">每日 03:00 执行</span>
+          <span className="text-sm text-glaze-n600">每日 03:00 执行</span>
         </span>
       </label>
       <label className="flex items-center gap-2.5 text-sm font-medium">

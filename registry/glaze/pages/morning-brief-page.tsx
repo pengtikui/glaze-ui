@@ -353,7 +353,7 @@ export function MorningBriefPage() {
                   <bdi dir="ltr" className="text-sm font-medium" style={{ color: TREND_HUES[change < 0 ? 'down' : 'up'][700] }}>{signed(change)}</bdi>
                 </span>
               </div>
-              <div className="flex items-center gap-4 text-xs text-glaze-n600">
+              <div className="flex items-center gap-4 text-xs text-glaze-n500">
                 <span className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-glaze-accent-500" />这一周</span>
                 <span className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-glaze-n150" />上一周</span>
               </div>
@@ -418,7 +418,7 @@ export function MorningBriefPage() {
           <Tile render={<section aria-label="面包" />} className="min-h-0 min-w-0 justify-start gap-5 lg:col-span-2">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="m-0 text-lg font-semibold">面包</h2>
-              <span className="flex items-center gap-3 text-xs text-glaze-n600">
+              <span className="flex items-center gap-3 text-xs text-glaze-n500">
                 <span className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-glaze-accent-500" />卖出</span>
                 <span className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-glaze-n150" />剩下</span>
               </span>
@@ -453,7 +453,7 @@ export function MorningBriefPage() {
               </div>
               <p className="m-0 text-sm leading-6 text-pretty">{prose(brief.weather)}</p>
             </Tile>
-            <Tile tone="lemon" render={<section aria-label={nextTitle} />} className="min-h-0 flex-1 justify-start gap-3">
+            <Tile tone="mint" render={<section aria-label={nextTitle} />} className="min-h-0 flex-1 justify-start gap-3">
               <h2 className="m-0 text-lg font-semibold">{nextTitle}</h2>
               <p className="m-0 text-sm leading-6 text-pretty">{prose(brief.next)}</p>
             </Tile>

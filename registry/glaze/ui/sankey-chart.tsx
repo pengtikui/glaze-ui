@@ -192,7 +192,7 @@ function SankeyTooltipBox({
       <div className="font-semibold">
         {sourceName && targetName ? `${sourceName} → ${targetName}` : (inner.name ?? outer?.name)}
       </div>
-      <div className="mt-0.5 font-glaze-mono font-bold text-glaze-n900 tabular-nums">{formatted}</div>
+      <div className="mt-0.5 font-semibold text-glaze-n900 tabular-nums">{formatted}</div>
     </div>
   )
 }

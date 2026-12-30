@@ -3,7 +3,7 @@ import type { CardPreview } from '@/docs/examples/types'
 
 const preview: CardPreview = () => (
   <TypeSpecimenCard
-    name="IBM Plex Sans"
+    name="Inter"
     defaultWeight={600}
     weights={[
       { value: 400, label: '常规' },

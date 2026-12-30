@@ -71,26 +71,26 @@ const scale = (
  */
 export const HUE_HEX: Record<ThemeMode, Record<PastelHue, HueScale>> = {
   light: {
-    sky: scale('#F0F8FF', '#DDF0FF', '#A8D8FD', '#3D99D7', '#185C87', '#07324D'),
-    mint: scale('#F1F9F1', '#E0F4E0', '#B1E0B3', '#53A65C', '#2A6531', '#133817'),
-    peach: scale('#FDF5ED', '#FDEAD6', '#F4C99B', '#DC9038', '#7B4A00', '#452700'),
-    lilac: scale('#FBF4FD', '#F6E7FB', '#E6C3F1', '#B077C2', '#6D4479', '#3D2344'),
-    rose: scale('#FFF3F5', '#FFE6EA', '#FCBFC9', '#D06D82', '#823D4C', '#4A1F29'),
-    lemon: scale('#FCF9EB', '#F9F2D0', '#ECDA88', '#D2AB0E', '#665600', '#382F00'),
-    aqua: scale('#EFF9F8', '#D9F4F0', '#A1E0D9', '#04A69D', '#01645F', '#013734'),
-    periwinkle: scale('#F5F6FF', '#E9ECFF', '#C7CEFE', '#7E84EB', '#4949A1', '#272956'),
-    coral: scale('#FFF4F1', '#FFE7E0', '#FEC1AE', '#D47152', '#85402A', '#4C2113'),
+    sky: scale('#F0F8FF', '#DDF0FF', '#A8D8FD', '#1F99E2', '#0E5C8A', '#05324E'),
+    mint: scale('#F1F9F1', '#E0F4E0', '#B1E0B3', '#32AB48', '#0F6722', '#0B3912'),
+    peach: scale('#FDF5ED', '#FDEAD6', '#F4C99B', '#E18D21', '#89400C', '#4D2104'),
+    lilac: scale('#FBF4FD', '#F6E7FB', '#E6C3F1', '#BC69D5', '#743D84', '#3F2147'),
+    rose: scale('#FFF3F5', '#FFE6EA', '#FCBFC9', '#E4597C', '#8E324A', '#4D1C28'),
+    lemon: scale('#FCF9EB', '#F9F2D0', '#ECDA88', '#D2AB0E', '#764F0C', '#412A04'),
+    aqua: scale('#EFF9F8', '#D9F4F0', '#A1E0D9', '#04A69D', '#0F635E', '#053734'),
+    periwinkle: scale('#F5F6FF', '#E9ECFF', '#C7CEFE', '#7C80F8', '#4843B2', '#26275C'),
+    coral: scale('#FFF4F1', '#FFE7E0', '#FEC1AE', '#E66236', '#913616', '#501E0D'),
   },
   dark: {
-    sky: scale('#14222D', '#1B3242', '#2B5A7B', '#3D99D7', '#9ED1FA', '#DAEEFF'),
-    mint: scale('#182418', '#213522', '#38603B', '#53A65C', '#A7DAAA', '#DCF2DD'),
-    peach: scale('#281E13', '#3C2B1A', '#6E4E2A', '#DC9038', '#F0C18F', '#FCE7D2'),
-    lilac: scale('#261C29', '#38283D', '#674770', '#B077C2', '#E0BBEC', '#F5E5FA'),
-    rose: scale('#2C1B1E', '#41262B', '#78434D', '#D06D82', '#F8B6C1', '#FFE3E7'),
+    sky: scale('#14222D', '#1B3242', '#2B5A7B', '#1F99E2', '#9ED1FA', '#DAEEFF'),
+    mint: scale('#182418', '#213522', '#38603B', '#32AB48', '#A7DAAA', '#DCF2DD'),
+    peach: scale('#281E13', '#3C2B1A', '#6E4E2A', '#E18D21', '#F0C18F', '#FCE7D2'),
+    lilac: scale('#261C29', '#38283D', '#674770', '#BC69D5', '#E0BBEC', '#F5E5FA'),
+    rose: scale('#2C1B1E', '#41262B', '#78434D', '#E4597C', '#F8B6C1', '#FFE3E7'),
     lemon: scale('#242113', '#342F1A', '#5F552A', '#D2AB0E', '#DFCB71', '#F4ECC7'),
     aqua: scale('#112423', '#163533', '#1C615C', '#04A69D', '#95DAD3', '#D5F2EF'),
-    periwinkle: scale('#1D1F2E', '#2A2D45', '#4C5080', '#7E84EB', '#BFC6FF', '#E7EAFF'),
-    coral: scale('#2C1C17', '#41271F', '#794636', '#D47152', '#FAB9A4', '#FFE5DD'),
+    periwinkle: scale('#1D1F2E', '#2A2D45', '#4C5080', '#7C80F8', '#BFC6FF', '#E7EAFF'),
+    coral: scale('#2C1C17', '#41271F', '#794636', '#E66236', '#FAB9A4', '#FFE5DD'),
   },
 }
 
@@ -278,7 +278,7 @@ export interface BentoPalette {
  * Pick one palette per page based on product tone instead of combining arbitrary hues:
  * - `restrained`: ~70% white, `accent` + deep anchor (finance, enterprise admin, ops)
  * - `harmonious`: ~55% white, 2–3 analogous hues + matching deep anchor (workspace, AI, analytics)
- * - `expressive`: ~35–40% white, 4–5 balanced pastel hues + deep anchor (personal OS, smart home, creator)
+ * - `expressive`: ~40–45% white, 3 balanced pastel hues + one deep anchor (personal OS, smart home, creator)
  */
 export const BENTO_PALETTES: Record<BentoPaletteId, BentoPalette> = {
   'monochrome-pro': {
@@ -313,7 +313,7 @@ export const BENTO_PALETTES: Record<BentoPaletteId, BentoPalette> = {
     accent: 'lilac',
     accentClass: 'glaze-accent-lilac',
     hero: 'lilac-dark',
-    tones: ['lilac', 'periwinkle', 'sky', 'peach'],
+    tones: ['lilac', 'periwinkle', 'sky'],
     whiteShare: 55,
     useCase: 'AI studios, engineering workspaces, creative SaaS, product showcases',
   },
@@ -325,7 +325,7 @@ export const BENTO_PALETTES: Record<BentoPaletteId, BentoPalette> = {
     accent: 'aqua',
     accentClass: 'glaze-accent-aqua',
     hero: 'aqua-dark',
-    tones: ['mint', 'aqua', 'lemon', 'peach'],
+    tones: ['mint', 'aqua', 'lemon'],
     whiteShare: 40,
     useCase: 'Smart home consoles, solar and energy monitoring, health and wellness dashboards',
   },
@@ -337,7 +337,7 @@ export const BENTO_PALETTES: Record<BentoPaletteId, BentoPalette> = {
     accent: 'coral',
     accentClass: 'glaze-accent-coral',
     hero: 'ink',
-    tones: ['peach', 'lemon', 'rose', 'coral'],
+    tones: ['peach', 'lemon', 'rose'],
     whiteShare: 40,
     useCase: 'Creator hubs, social profiles, lifestyle apps, editorial landing pages',
   },
@@ -349,8 +349,8 @@ export const BENTO_PALETTES: Record<BentoPaletteId, BentoPalette> = {
     accent: 'periwinkle',
     accentClass: 'glaze-accent-periwinkle',
     hero: 'ink',
-    tones: ['sky', 'peach', 'mint', 'lilac', 'lemon'],
-    whiteShare: 35,
+    tones: ['sky', 'peach', 'mint'],
+    whiteShare: 40,
     useCase: 'Personal life OS, multi-topic daily dashboards, expressive Bento portfolios',
   },
 }
@@ -393,16 +393,16 @@ export type NeutralKey =
 /** `hex` / `darkHex` are the literal values per theme; `color` is the theme-aware reference. */
 export const NEUTRALS = [
   { key: 'n0', name: 'N0', hex: '#FFFFFF', darkHex: '#171A20', color: 'var(--glaze-n0)', use: '卡片、浮层' },
-  { key: 'canvas', name: 'Canvas', hex: '#F7F8FB', darkHex: '#0D0F13', color: 'var(--glaze-canvas)', use: '页面背景' },
+  { key: 'canvas', name: 'Canvas', hex: '#F6F7FA', darkHex: '#0D0F13', color: 'var(--glaze-canvas)', use: '页面背景' },
   { key: 'n25', name: 'N25', hex: '#F6F7F9', darkHex: '#1F2229', color: 'var(--glaze-n25)', use: '内嵌区块、表单控件' },
-  { key: 'n50', name: 'N50', hex: '#F1F2F5', darkHex: '#242830', color: 'var(--glaze-n50)', use: '胶囊轨道、次级按钮' },
+  { key: 'n50', name: 'N50', hex: '#F1F2F5', darkHex: '#242830', color: 'var(--glaze-n50)', use: '柔和底色、悬停底色' },
   { key: 'n100', name: 'N100', hex: '#E9EBEF', darkHex: '#2B3039', color: 'var(--glaze-n100)', use: '分隔线、浮层描边' },
   { key: 'n150', name: 'N150', hex: '#E1E4E9', darkHex: '#323842', color: 'var(--glaze-n150)', use: '列表分隔线' },
   { key: 'n300', name: 'N300', hex: '#CDD2DA', darkHex: '#464C58', color: 'var(--glaze-n300)', use: '连接线、禁用态' },
   { key: 'n400', name: 'N400', hex: '#A9B0BB', darkHex: '#5E6573', color: 'var(--glaze-n400)', use: '控件描边、装饰图标' },
-  { key: 'n500', name: 'N500', hex: '#7F8794', darkHex: '#7A8291', color: 'var(--glaze-n500)', use: '占位符' },
-  { key: 'n600', name: 'N600', hex: '#656C79', darkHex: '#969DAB', color: 'var(--glaze-n600)', use: '说明文字' },
-  { key: 'n700', name: 'N700', hex: '#4D5460', darkHex: '#ACB3C0', color: 'var(--glaze-n700)', use: '标签文字' },
+  { key: 'n500', name: 'N500', hex: '#666D7A', darkHex: '#9299A5', color: 'var(--glaze-n500)', use: '元信息、占位符' },
+  { key: 'n600', name: 'N600', hex: '#555C69', darkHex: '#B7BECB', color: 'var(--glaze-n600)', use: '说明文字' },
+  { key: 'n700', name: 'N700', hex: '#3E4550', darkHex: '#CED3DC', color: 'var(--glaze-n700)', use: '标签文字' },
   { key: 'n800', name: 'N800', hex: '#323843', darkHex: '#CED3DC', color: 'var(--glaze-n800)', use: '次级正文' },
   { key: 'n900', name: 'N900', hex: '#1B1F27', darkHex: '#EDEFF3', color: 'var(--glaze-n900)', use: '正文、数字、主按钮' },
 ] as const satisfies readonly {
@@ -558,19 +558,19 @@ export const FONT_STACK_ROLES = [
   {
     role: '标题与数字',
     token: '--font-display',
-    family: 'IBM Plex Sans + Noto Sans SC',
+    family: 'Inter + PingFang SC / Microsoft YaHei UI',
     weights: '600（标题）· 700（大号数字）',
   },
   {
     role: '正文与控件',
     token: '--font-sans',
-    family: 'IBM Plex Sans + Noto Sans SC',
+    family: 'Inter + PingFang SC / Microsoft YaHei UI',
     weights: '400（正文）· 500（标签与控件）· 600（标题）',
   },
   {
     role: '代码与等宽',
     token: '--font-mono',
-    family: 'IBM Plex Mono + Noto Sans SC',
+    family: 'IBM Plex Mono + PingFang SC / Microsoft YaHei UI',
     weights: '400 / 500 / 600 · 斜体注释',
   },
 ] as const

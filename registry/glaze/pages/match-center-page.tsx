@@ -243,7 +243,7 @@ function MatchNode({ match, minute, selected, traced, predicting, onTrace, onPre
   const final = match.round === 3
   return (
     <div className="flex flex-col gap-1">
-      <span className="flex h-4 items-center gap-1.5 px-1 text-xs text-glaze-n600">
+      <span className="flex h-4 items-center gap-1.5 px-1 text-xs text-glaze-n500">
         {match.live ? (
           <span className="flex items-center gap-1.5 font-medium text-glaze-coral-700">
             <span aria-hidden className="size-2 animate-pulse rounded-full bg-glaze-coral-500 motion-reduce:animate-none" />

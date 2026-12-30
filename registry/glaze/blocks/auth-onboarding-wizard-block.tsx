@@ -406,7 +406,7 @@ export function AuthOnboardingWizardBlock({
           <div className="flex flex-col gap-3 rounded-inner bg-glaze-n0/10 p-4">
             <div className="flex items-center justify-between text-xs text-glaze-n0/75">
               <span>首批协作成员</span>
-              <span className="font-glaze-mono font-semibold tabular-nums">
+              <span className="font-semibold tabular-nums">
                 {invites.length} 人
               </span>
             </div>

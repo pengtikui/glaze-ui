@@ -342,7 +342,7 @@ export function InventoryPage() {
               { label: '可售', value: `${daysLeft} 天` },
             ].map((stat) => (
               <div key={stat.label} className="flex flex-col gap-0.5">
-                <dt className="text-xs text-glaze-n600">{stat.label}</dt>
+                <dt className="text-xs text-glaze-n500">{stat.label}</dt>
                 <dd className="m-0 text-xl font-semibold tracking-tight tabular-nums">
                   {stat.value.toLocaleString('en-US')}
                 </dd>
@@ -376,7 +376,7 @@ export function InventoryPage() {
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm">{move.source}</span>
-                    <span className="text-xs text-glaze-n600">{move.time}</span>
+                    <span className="text-xs text-glaze-n500">{move.time}</span>
                   </span>
                   <span className="text-sm font-medium tabular-nums">
                     {inbound ? '+' : '−'}

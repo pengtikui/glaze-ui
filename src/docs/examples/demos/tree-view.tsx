@@ -44,7 +44,7 @@ function TreeViewCheckboxesDemo() {
           </TreeViewItemContent>
         </TreeViewItem>
       </TreeView>
-      <span className="text-xs text-glaze-n600">已勾选 {count} 项权限</span>
+      <span className="text-xs text-glaze-n500">已勾选 {count} 项权限</span>
     </div>
   )
 }
@@ -90,7 +90,7 @@ function TreeViewControlledDemo() {
           </TreeViewItemContent>
         </TreeViewItem>
       </TreeView>
-      <span className="font-glaze-mono text-xs text-glaze-n600">选中节点：{selectedId}</span>
+      <span className="font-glaze-mono text-xs text-glaze-n500">选中节点：{selectedId}</span>
     </div>
   )
 }

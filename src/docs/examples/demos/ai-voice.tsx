@@ -81,7 +81,7 @@ export function Example() {
             ).map(([st, hue, label]) => (
               <div key={st} className="flex flex-col items-center gap-2">
                 <AiVoiceOrb state={st} hue={hue} size={64} level={st === 'listening' || st === 'speaking' ? 0.7 : 0} />
-                <span className="text-xs font-medium text-glaze-n600">{label}</span>
+                <span className="text-xs font-medium text-glaze-n500">{label}</span>
               </div>
             ))}
           </div>

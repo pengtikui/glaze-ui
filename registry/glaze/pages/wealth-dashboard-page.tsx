@@ -264,7 +264,7 @@ export function WealthDashboardPage() {
               <Tile tone="white" size="w" className="justify-start gap-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-base font-semibold">定投计划</span>
-                  <span className="text-xs text-glaze-n600 tabular-nums">
+                  <span className="text-xs text-glaze-n500 tabular-nums">
                     {activePlans} 个进行中
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export function WealthDashboardPage() {
                     >
                       <div className="flex min-w-0 flex-col">
                         <span className="truncate text-sm font-medium">{plan.name}</span>
-                        <span className="truncate font-glaze-mono text-xs text-glaze-n600">
+                        <span className="truncate font-glaze-mono text-xs text-glaze-n500">
                           {plan.code} · {plan.cycle} · 下次 {plan.next}
                         </span>
                       </div>
@@ -339,7 +339,7 @@ export function WealthDashboardPage() {
         <FinanceTransferFxBlock title="转账与汇兑" />
       )}
 
-      <p className="m-0 text-center text-xs text-glaze-n600">
+      <p className="m-0 text-center text-sm text-glaze-n600">
         模拟数据，不构成投资建议
       </p>
     </div>

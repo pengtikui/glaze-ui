@@ -2,6 +2,7 @@ import * as React from 'react'
 import { useRender } from '@base-ui/react/use-render'
 import { cn } from 'cn'
 import {
+  alpha,
   TILE_THEMES,
   type TileSize,
   type TileTheme,
@@ -89,8 +90,18 @@ export function Tile({
         // a slightly deeper shade of the tone on tinted ones
         '--tile-border':
           tone === 'white'
-            ? 'var(--glaze-n50)'
-            : 'color-mix(in oklab, var(--tile-bg) 97.5%, var(--glaze-n900))',
+            ? 'var(--glaze-hairline)'
+            : 'color-mix(in oklab, var(--tile-bg) var(--glaze-hairline-mix), var(--glaze-n900))',
+        ...(tone !== 'white' &&
+          !theme.dark && {
+            // Tabs, SegmentedControl and similar rails take the card's own track color
+            '--glaze-rail': theme.track,
+            '--glaze-rail-hover': alpha(theme.ink, 18),
+            // Inverse fills (primary Button, checked Checkbox) use the card's deep color, so a
+            // near-black button is not the loudest thing on a tinted card
+            '--glaze-inverse': theme.ink,
+            '--glaze-inverse-hover': `color-mix(in oklab, ${theme.ink} 86%, var(--glaze-on-accent))`,
+          }),
         ...style,
       } as React.CSSProperties,
       ...props,

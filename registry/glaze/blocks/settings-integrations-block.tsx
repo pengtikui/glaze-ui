@@ -452,7 +452,7 @@ export function SettingsIntegrationsBlock({
                         <StatusPill status={item.enabled ? 'normal' : 'disabled'} size="sm">
                           {item.enabled ? '已连接' : '未连接'}
                         </StatusPill>
-                        <span className="truncate text-xs text-glaze-n600">
+                        <span className="truncate text-xs text-glaze-n500">
                           {item.lastSynced}
                         </span>
                       </div>

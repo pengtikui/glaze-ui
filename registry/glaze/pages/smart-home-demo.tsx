@@ -172,7 +172,7 @@ export function SmartHomeDemoPage() {
           feelsLike="体感 20° · 湿度 54%"
         />
         <TemperatureCard
-          tone="peach"
+          tone="white"
           room="客厅空调"
           value={acTemp}
           onValueChange={(next) => {
@@ -307,7 +307,7 @@ export function SmartHomeDemoPage() {
         />
 
         <SwitchCard
-          tone="peach"
+          tone="lemon"
           title="夜间暖光"
           description={nightWarmth ? '18:00 起 3000K' : '已暂停'}
           checked={nightWarmth}
@@ -361,7 +361,7 @@ export function SmartHomeDemoPage() {
         />
 
         <CommandPaletteBarCard
-          tone="ink"
+          tone="white"
           placeholder="例如：把书房空调调到 24 度"
           quickActions={[
             { label: '全屋关灯', shortcut: '⌘L' },

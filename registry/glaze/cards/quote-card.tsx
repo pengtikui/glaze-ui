@@ -82,7 +82,7 @@ export function QuoteCard({
           )}
         </div>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums"
           style={{ backgroundColor: colors.pillBg, color: colors.ink }}
         >
           <bdi dir="ltr">{changePct}</bdi>
@@ -95,7 +95,7 @@ export function QuoteCard({
         </span>
         {change && (
           <span
-            className="shrink-0 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
+            className="shrink-0 text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ color: colors.ink }}
           >
             <bdi dir="ltr">{change}</bdi>
@@ -117,7 +117,7 @@ export function QuoteCard({
 
       {(high || low) ? (
         <div
-          className="flex items-center justify-between gap-2 font-glaze-mono text-xs tabular-nums"
+          className="flex items-center justify-between gap-2 text-xs tabular-nums"
           style={{ color: theme.soft }}
         >
           {high && <span className="truncate">高 {high}</span>}

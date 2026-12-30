@@ -718,7 +718,7 @@ export function GanttBlock({
             <div className="sticky top-0 z-20 flex border-b border-glaze-n50 bg-glaze-n0">
               <div
                 ref={paneRef}
-                className="sticky left-0 z-10 flex w-(--gantt-pane) shrink-0 items-end justify-between border-r border-glaze-n50 bg-glaze-n0 px-4 pb-2 text-xs font-medium text-glaze-n600"
+                className="sticky left-0 z-10 flex w-(--gantt-pane) shrink-0 items-end justify-between border-r border-glaze-n50 bg-glaze-n0 px-4 pb-2 text-xs font-medium text-glaze-n500"
               >
                 <span>任务</span>
                 <span className="hidden sm:block">工期</span>
@@ -743,7 +743,7 @@ export function GanttBlock({
                         className={cn(
                           'flex shrink-0 text-xs whitespace-nowrap tabular-nums',
                           scale === 'day' ? 'justify-center' : 'pl-1.5',
-                          dayOff ? 'text-glaze-n600' : 'text-glaze-n700',
+                          dayOff ? 'text-glaze-n500' : 'text-glaze-n700',
                         )}
                         style={{ width: cell.days * pixels }}
                       >
@@ -857,7 +857,7 @@ export function GanttBlock({
                               <AvatarFallback>{task.assignee.name.slice(0, 1)}</AvatarFallback>
                             </Avatar>
                           )}
-                          <span className="min-w-9 text-end text-xs text-glaze-n600 tabular-nums">
+                          <span className="min-w-9 text-end text-xs text-glaze-n500 tabular-nums">
                             {isMilestone ? '里程碑' : `${getDuration(task)} 天`}
                           </span>
                         </span>

@@ -107,7 +107,7 @@ export function AiGuardrailDescription({
   return (
     <p
       data-slot="ai-guardrail-description"
-      className={cn('m-0 mt-0.5 text-xs leading-relaxed', className)}
+      className={cn('m-0 mt-0.5 text-sm leading-relaxed', className)}
       style={{ color: palette[700], ...style }}
       {...props}
     />

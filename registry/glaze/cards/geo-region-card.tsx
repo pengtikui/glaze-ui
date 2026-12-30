@@ -175,7 +175,7 @@ export function GeoRegionCard({
                     {region.value}
                   </span>
                   <span
-                    className="w-10 text-end font-glaze-mono text-xs"
+                    className="w-10 text-end text-xs"
                     style={{ color: theme.soft }}
                   >
                     {region.percent}%

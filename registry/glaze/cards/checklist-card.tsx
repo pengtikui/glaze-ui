@@ -46,7 +46,7 @@ export function ChecklistCard({
     <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="checklist-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-base font-semibold">{title}</span>
-        <span className="font-glaze-mono text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
+        <span className="text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
           {doneCount}/{items.length}
         </span>
       </div>

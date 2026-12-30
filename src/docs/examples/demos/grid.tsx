@@ -51,7 +51,7 @@ export function Example() {
             <span className="text-sm opacity-80">当前在线连接</span>
           </Tile>
           <Tile size="t" tone="white">
-            <span className="text-xs font-medium text-glaze-n600">size=&quot;t&quot; · 1×2</span>
+            <span className="text-xs font-medium text-glaze-n500">size=&quot;t&quot; · 1×2</span>
             <span className="mt-auto text-sm text-glaze-n700">待办 6 项</span>
           </Tile>
           <Tile size="s" tone="accent">
@@ -93,7 +93,7 @@ export function Example() {
       render: () => (
         <Grid className="glaze-grid-cols-2">
           <Tile tone="white" className="p-5 min-h-24">
-            <span className="text-xs text-glaze-n600">已用</span>
+            <span className="text-xs text-glaze-n500">已用</span>
             <span className="font-glaze-display text-xl font-semibold">68%</span>
           </Tile>
           <Tile tone="accent" className="p-5 min-h-24">

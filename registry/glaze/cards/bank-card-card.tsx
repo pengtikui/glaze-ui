@@ -97,7 +97,7 @@ export function BankCardCard({
             style={{ backgroundColor: chipLine }}
           />
         </span>
-        <span dir="ltr" className="min-w-0 flex-1 truncate font-glaze-mono text-xl font-semibold tracking-wide tabular-nums">
+        <span dir="ltr" className="min-w-0 flex-1 truncate font-glaze-mono text-xl font-semibold tracking-wide">
           {display}
         </span>
         <Button
@@ -129,7 +129,7 @@ export function BankCardCard({
             <div className="text-xs" style={{ color: theme.soft }}>
               有效期
             </div>
-            <div className="font-glaze-mono text-sm font-semibold tabular-nums">{expiry}</div>
+            <div className="font-glaze-mono text-sm font-semibold">{expiry}</div>
           </div>
         </div>
         <div className="min-w-0 text-end">

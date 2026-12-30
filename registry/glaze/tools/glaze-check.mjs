@@ -136,14 +136,15 @@ const CHECKS = {
     return hits
   },
   /**
-   * `text-glaze-n500` as the color of sized text, inside one class list. Lighter steps are left alone:
-   * inside `glaze-on-dark` they are the muted text color.
+   * `text-glaze-n500` as the color of text at `text-sm` or larger, inside one class list: it is the meta
+   * color for 12px and smaller. Lighter steps are left alone: inside `glaze-on-dark` they are the muted
+   * text color.
    */
   'muted-text'(code) {
     const hits = []
     for (const list of classLists(code)) {
       const words = variantGroups(list.value).get('') ?? []
-      if (!words.some((w) => SIZE_CLASS.test(w))) continue
+      if (!words.some((w) => SIZE_CLASS.test(w) && w !== 'text-xs' && w !== 'text-2xs')) continue
       const faint = words.find((w) => w === 'text-glaze-n500')
       if (faint) hits.push({ index: list.index + wordIndex(list.value, faint), match: faint })
     }
@@ -303,8 +304,19 @@ const RULES = [
     "scope": [
       "app"
     ],
-    "message": "`text-glaze-n500` is for placeholders and decorative icons. Text is `text-glaze-n600` (notes), `n700` (labels) or `n900`.",
+    "message": "`text-glaze-n500` is the meta color: times, counts and units at `text-xs` or smaller, plus placeholders and decorative icons. Text at `text-sm` and above is `text-glaze-n600` (notes), `n700` (labels) or `n900`.",
     "check": "muted-text"
+  },
+  {
+    "id": "mono-figures",
+    "scope": [
+      "app"
+    ],
+    "message": "Figures (amounts, percentages, counts, times) use the body font; tabular figures are on globally. `font-glaze-mono` is for code, commands, hashes and IDs, and needs no `tabular-nums`.",
+    "patterns": [
+      "font-glaze-mono[^'\"`\\n]*tabular-nums",
+      "tabular-nums[^'\"`\\n]*font-glaze-mono"
+    ]
   },
   {
     "id": "accent-ring",
@@ -331,7 +343,7 @@ const RULES = [
     "scope": [
       "app"
     ],
-    "message": "Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 16, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px.",
+    "message": "Radii come from the scale: `rounded-tile` 24, `rounded-overlay` 20, `rounded-inner` 14, `rounded-control` 10, `rounded-item` / `rounded-icon` 8, `rounded-thumb` 6, `rounded-full`. Arbitrary values are only for corners under 6px.",
     "patterns": [
       "(?<![\\w-])rounded(?:-[trblse]{1,2})?-(?:md|lg|xl|2xl|3xl)(?![\\w-])",
       "(?<![\\w-])rounded(?:-[trblse]{1,2})?-\\[(?:[6-9]|\\d{2,})(?:\\.\\d+)?px\\]"

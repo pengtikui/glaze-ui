@@ -391,7 +391,7 @@ export function SettingsApiWebhooksBlock({
             }}
           />
 
-          <Tile size="f" tone="sky" className="min-h-0 justify-start gap-3">
+          <Tile size="f" tone="accent" className="min-h-0 justify-start gap-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <WebhooksLogoIcon size={17} weight="bold" className="text-(--tile-accent)" />
@@ -420,7 +420,7 @@ export function SettingsApiWebhooksBlock({
                       <div className="truncate font-glaze-mono text-sm font-semibold">
                         {rec.event}
                       </div>
-                      <div className="mt-0.5 font-glaze-mono text-2xs opacity-75 tabular-nums">
+                      <div className="mt-0.5 text-2xs opacity-75 tabular-nums">
                         {rec.timestamp} · {rec.durationMs}ms
                       </div>
                     </div>

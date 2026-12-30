@@ -78,7 +78,7 @@ function posterSvg() {
   const facts = [[TOTAL_DAYS, '天'], [BOOKS, '本'], [TOTAL_HOURS, '小时']]
     .map(([value, unit], i) => `<text x="${40 + i * 180}" y="668" font-size="60" font-weight="700">${value}</text><text x="${40 + i * 180}" y="700" font-size="22">${unit}</text>`)
     .join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 600 750" font-family="'IBM Plex Sans','Noto Sans SC','PingFang SC',sans-serif" fill="${hex.lilac[900]}"><rect width="600" height="750" fill="${NEUTRAL_HEX.light.n0}"/><rect width="600" height="560" fill="${hex.lilac[100]}"/><text x="40" y="84" font-size="56" font-weight="700">${YEAR}</text><text x="560" y="82" font-size="26" text-anchor="end">我的阅读</text><g transform="translate(300 330) scale(1.2)">${petals}<circle r="22" fill="${hex.lilac[900]}"/></g>${facts}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 600 750" font-family="'Inter','PingFang SC','Microsoft YaHei UI',sans-serif" fill="${hex.lilac[900]}"><rect width="600" height="750" fill="${NEUTRAL_HEX.light.n0}"/><rect width="600" height="560" fill="${hex.lilac[100]}"/><text x="40" y="84" font-size="56" font-weight="700">${YEAR}</text><text x="560" y="82" font-size="26" text-anchor="end">我的阅读</text><g transform="translate(300 330) scale(1.2)">${petals}<circle r="22" fill="${hex.lilac[900]}"/></g>${facts}</svg>`
 }
 
 async function savePoster() {
@@ -236,7 +236,7 @@ export function YearReviewPage() {
               { label: '时长', value: `${TOTAL_HOURS} 小时` },
               { label: '最长连续', value: `${STREAK.days} 天` },
             ]}
-            tone="lemon"
+            tone="peach"
           />
           <YearPixelsCard title="每一天" levels={LEVELS} getDays={getDays} defaultYear={YEAR} />
 
@@ -258,12 +258,12 @@ export function YearReviewPage() {
             label={`${STREAK.from[0] + 1} 月 ${STREAK.from[1]} 日 – ${STREAK.to[0] + 1} 月 ${STREAK.to[1]} 日`}
             days={STREAK.days}
             week={Array.from({ length: 7 }, () => true)}
-            tone="coral"
+            tone="white"
           />
           <RingCard label="晚上十点以后" percent={(LATE_HOURS / TOTAL_HOURS) * 100} description={`${LATE_HOURS} 小时`} tone="mint" />
 
           <ReadingClock />
-          <BookQuoteCard quote="合上最后一页，才发现雨早就停了。" book="雨林来信" author="3 月 14 日" tone="lilac" />
+          <BookQuoteCard quote="合上最后一页，才发现雨早就停了。" book="雨林来信" author="3 月 14 日" tone="peach" />
           <BookShelves />
         </div>
       </div>

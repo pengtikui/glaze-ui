@@ -338,7 +338,7 @@ function SetTile({ set, count, copy }: { set: IconSetMeta; count: number; copy: 
       value={set.id}
       nativeButton
       render={<button type="button" />}
-      className="glaze-focus flex min-w-0 flex-1 cursor-pointer flex-row-reverse items-center justify-between gap-5 rounded-tile bg-glaze-n0 px-5 py-3.5 text-left transition-colors hover:bg-glaze-n25 data-checked:bg-glaze-n0 data-checked:ring-2 data-checked:ring-glaze-accent-500 sm:flex-col sm:items-stretch sm:py-5"
+      className="glaze-focus flex min-w-0 flex-1 cursor-pointer flex-row-reverse items-center justify-between gap-5 rounded-tile border border-glaze-hairline bg-glaze-n0 px-5 py-3.5 text-left transition-colors hover:bg-glaze-n25 data-checked:bg-glaze-n0 data-checked:ring-2 data-checked:ring-glaze-accent-500 sm:flex-col sm:items-stretch sm:py-5"
     >
       <span className="flex h-8 items-center justify-between gap-2.5 text-glaze-n900 sm:max-w-52 sm:gap-0">{SAMPLES[set.id]}</span>
       <span className="flex shrink-0 flex-col justify-between sm:flex-row sm:items-baseline sm:gap-2">
@@ -863,7 +863,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
 
       <div className="flex min-w-0 gap-4 lg:items-start">
         <aside className="sticky top-19 hidden w-52 shrink-0 lg:block">
-          <ScrollArea className="max-h-[calc(100vh-92px)] rounded-tile bg-glaze-n0 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-92px)]">
+          <ScrollArea className="max-h-[calc(100vh-92px)] rounded-tile border border-glaze-hairline bg-glaze-n0 [&_[data-slot=scroll-area-viewport]]:max-h-[calc(100vh-92px)]">
             <div className="flex w-52 flex-col gap-0.5 p-2.5">
               {categoryButton('all', copy.all, matched.length)}
               {categories.map((c) => categoryButton(c.id, c.label, c.count))}
@@ -874,7 +874,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           {/* The canvas color around the bar hides the icons scrolling under it */}
           <div className="sticky top-16 z-30 -my-3 bg-glaze-canvas py-3">
-            <div className="flex items-center gap-2.5 rounded-tile bg-glaze-n0 p-3">
+            <div className="flex items-center gap-2.5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-3">
               <InputGroup className="min-w-0 flex-1">
                 <InputGroupAddon>
                   <MagnifyingGlassIcon size={16} />
@@ -913,7 +913,7 @@ export function IconsIndexPage({ counts }: { counts: Record<IconSetId, number> }
             {categories.map((c) => categoryButton(c.id, c.label, c.count))}
           </div>
 
-          <section className="min-h-96 min-w-0 rounded-tile bg-glaze-n0 p-3 text-glaze-n900 sm:p-4">
+          <section className="min-h-96 min-w-0 rounded-tile border border-glaze-hairline bg-glaze-n0 p-3 text-glaze-n900 sm:p-4">
             {failed ? (
               <EmptyState className="py-20">
                 <EmptyStateIcon hue="coral" />

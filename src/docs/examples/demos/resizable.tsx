@@ -64,7 +64,7 @@ function ResizableHeroDemo() {
             订单服务
           </span>
         </div>
-        <div className="flex items-center gap-2 text-xs text-glaze-n600">
+        <div className="flex items-center gap-2 text-xs text-glaze-n500">
           <span>侧栏 {Math.round(sidebarPct)}%</span>
           <span>·</span>
           <span>终端 {Math.round(terminalPct)}%</span>
@@ -81,7 +81,7 @@ function ResizableHeroDemo() {
             onResize={(size) => setSidebarPct(size.asPercentage)}
             className="flex flex-col bg-glaze-n25 p-3.5"
           >
-            <div className="mb-2.5 flex items-center gap-1.5 px-1.5 text-2xs font-medium tracking-wide text-glaze-n600 uppercase">
+            <div className="mb-2.5 flex items-center gap-1.5 px-1.5 text-2xs font-medium tracking-wide text-glaze-n500 uppercase">
               <FolderOpenIcon size={14} weight="bold" />
               <span>src/orders</span>
             </div>
@@ -356,10 +356,10 @@ ORDER BY active_nodes DESC;`}
         >
           <div className="mb-2.5 flex items-center justify-between">
             <span className="text-sm font-semibold text-glaze-n900">查询结果 · 3 行</span>
-            <span className="text-xs text-glaze-n600">耗时 14.2 ms</span>
+            <span className="text-xs text-glaze-n500">耗时 14.2 ms</span>
           </div>
           <div tabIndex={0} className="flex-1 overflow-auto rounded-inner bg-glaze-n25 p-2">
-            <div className="grid grid-cols-3 border-b border-glaze-n100 px-3 py-1.5 text-xs font-medium text-glaze-n600">
+            <div className="grid grid-cols-3 border-b border-glaze-n100 px-3 py-1.5 text-xs font-medium text-glaze-n500">
               <span>区域</span>
               <span className="text-end">活跃节点</span>
               <span className="text-end">平均 P99</span>
@@ -465,7 +465,7 @@ function ResizableCollapsibleDemo() {
                     {!collapsed && <span className="truncate">{item.label}</span>}
                   </span>
                   {!collapsed && (
-                    <span className="text-xs text-glaze-n600">{item.count}</span>
+                    <span className="text-xs text-glaze-n500">{item.count}</span>
                   )}
                 </div>
               ))}
@@ -685,7 +685,7 @@ function ResizablePersistenceDemo() {
             minSize="15%"
             className="flex flex-col items-center justify-center bg-glaze-n25 p-4"
           >
-            <span className="text-2xs font-medium text-glaze-n600">左栏</span>
+            <span className="text-2xs font-medium text-glaze-n500">左栏</span>
             <span className="mt-1 font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
               {Math.round(snapshot.colA ?? 25)}%
             </span>
@@ -699,7 +699,7 @@ function ResizablePersistenceDemo() {
             minSize="25%"
             className="flex flex-col items-center justify-center bg-glaze-n0 p-4"
           >
-            <span className="text-2xs font-medium text-glaze-n600">主栏</span>
+            <span className="text-2xs font-medium text-glaze-n500">主栏</span>
             <span className="mt-1 font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
               {Math.round(snapshot.colB ?? 50)}%
             </span>
@@ -713,7 +713,7 @@ function ResizablePersistenceDemo() {
             minSize="15%"
             className="flex flex-col items-center justify-center bg-glaze-n25 p-4"
           >
-            <span className="text-2xs font-medium text-glaze-n600">右栏</span>
+            <span className="text-2xs font-medium text-glaze-n500">右栏</span>
             <span className="mt-1 font-glaze-display text-xl font-semibold text-glaze-n900 tabular-nums">
               {Math.round(snapshot.colC ?? 25)}%
             </span>
@@ -820,7 +820,7 @@ function ResizableMailWorkbenchDemo() {
               <HueTag hue={activeMail.hue} size="sm">
                 {activeMail.tag}
               </HueTag>
-              <span className="text-xs text-glaze-n600">{activeMail.time}</span>
+              <span className="text-xs text-glaze-n500">{activeMail.time}</span>
             </div>
             <h4 className="m-0 mt-3 font-glaze-display text-base font-semibold text-glaze-n900">
               {activeMail.subject}
@@ -1153,21 +1153,21 @@ export function MailWorkbench() {
             <ResizablePanel id="fixed-nav" defaultSize={180} minSize={140} maxSize={240}>
               <div className="flex h-full flex-col justify-between p-4">
                 <span className="text-sm font-semibold text-glaze-n900">锁定栏（180px）</span>
-                <span className="text-xs text-glaze-n600">右侧手柄已禁用</span>
+                <span className="text-xs text-glaze-n500">右侧手柄已禁用</span>
               </div>
             </ResizablePanel>
             <ResizableHandle withHandle disabled />
             <ResizablePanel id="flex-main" minSize="30%">
               <div className="flex h-full flex-col justify-between bg-glaze-n25 p-4">
                 <span className="text-sm font-semibold text-glaze-n900">可调工作区</span>
-                <span className="text-xs text-glaze-n600">右侧手柄可正常拖动</span>
+                <span className="text-xs text-glaze-n500">右侧手柄可正常拖动</span>
               </div>
             </ResizablePanel>
             <ResizableHandle withHandle />
             <ResizablePanel id="flex-side" defaultSize="30%" minSize="20%">
               <div className="flex h-full flex-col justify-between p-4">
                 <span className="text-sm font-semibold text-glaze-n900">属性面板</span>
-                <span className="text-xs text-glaze-n600">minSize=&quot;20%&quot;</span>
+                <span className="text-xs text-glaze-n500">minSize=&quot;20%&quot;</span>
               </div>
             </ResizablePanel>
           </ResizablePanelGroup>

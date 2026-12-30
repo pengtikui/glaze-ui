@@ -101,13 +101,13 @@ export function HoldingsCard({
 
         <div className="flex shrink-0 items-center gap-1.5">
           <span
-            className="rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
+            className="rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
           >
             <bdi dir="ltr">{totalPnl}</bdi>
           </span>
           <span
-            className="font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums"
+            className="text-xs font-medium whitespace-nowrap tabular-nums"
             style={{ color: totalColors.ink }}
           >
             <bdi dir="ltr">{formatSignedPct(totalPnlPct)}</bdi>
@@ -146,7 +146,7 @@ export function HoldingsCard({
                       {pos.symbol}
                     </span>
                     <span
-                      className="shrink-0 font-glaze-mono text-2xs tabular-nums"
+                      className="shrink-0 text-2xs tabular-nums"
                       style={{ color: theme.soft }}
                     >
                       {pos.qty.toLocaleString('zh-CN')} 股
@@ -159,7 +159,7 @@ export function HoldingsCard({
 
                 <div className="hidden shrink-0 text-end sm:block">
                   <div
-                    className="font-glaze-mono text-xs tabular-nums"
+                    className="text-xs tabular-nums"
                     style={{ color: theme.soft }}
                   >
                     {currency}
@@ -180,7 +180,7 @@ export function HoldingsCard({
                       />
                     </div>
                     <span
-                      className="w-9 text-end font-glaze-mono text-2xs tabular-nums"
+                      className="w-9 text-end text-2xs tabular-nums"
                       style={{ color: theme.soft }}
                     >
                       {pos.weight.toFixed(1)}%
@@ -193,7 +193,7 @@ export function HoldingsCard({
                     {pos.marketValue}
                   </div>
                   <div
-                    className="flex items-center justify-end gap-1 font-glaze-mono text-xs font-medium tabular-nums"
+                    className="flex items-center justify-end gap-1 text-xs font-medium tabular-nums"
                     style={{ color: colors.ink }}
                   >
                     <span><bdi dir="ltr">{pos.pnl}</bdi></span>

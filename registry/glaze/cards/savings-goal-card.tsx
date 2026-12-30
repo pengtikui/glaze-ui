@@ -62,7 +62,7 @@ export function SavingsGoalCard({
           {title}
         </span>
         <span
-          className="shrink-0 rounded-full px-2.5 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums"
           style={{ backgroundColor: pillBg, color: pillColor }}
         >
           {pct}%
@@ -78,7 +78,7 @@ export function SavingsGoalCard({
             {saved.toLocaleString('zh-CN')}
           </span>
         </div>
-        <span className="truncate font-glaze-mono text-xs tabular-nums" style={{ color: theme.soft }}>
+        <span className="truncate text-xs tabular-nums" style={{ color: theme.soft }}>
           目标 {currency}
           {target.toLocaleString('zh-CN')}
         </span>

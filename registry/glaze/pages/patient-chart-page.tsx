@@ -269,7 +269,7 @@ function MeasurementTile({ lane, from, at, stays, onPoint }: MeasurementTileProp
         <p className="m-0 flex flex-wrap items-baseline gap-x-2">
           <span className="text-3xl font-bold tracking-tight">{reading ? readingText(lane, reading) : '–'}</span>
           <span className="text-sm text-glaze-n600">{lane.unit}</span>
-          <span className="ms-auto text-xs text-glaze-n600">
+          <span className="ms-auto text-xs text-glaze-n500">
             {!reading ? '无记录' : reading.day === at ? `目标 ${lane.target}` : `${shortDate(reading.day)}测`}
           </span>
         </p>
@@ -448,7 +448,7 @@ export function PatientChartPage() {
               {MEDICINES.map((medicine) => (
                 <span key={medicine.name} className="flex h-9 items-center justify-between gap-2 pe-3 text-sm">
                   <span className="truncate font-medium text-glaze-n700">{medicine.name}</span>
-                  <span className="shrink-0 text-xs text-glaze-n600 max-sm:hidden">{doseAt(medicine, at)?.text ?? '未用'}</span>
+                  <span className="shrink-0 text-xs text-glaze-n500 max-sm:hidden">{doseAt(medicine, at)?.text ?? '未用'}</span>
                 </span>
               ))}
             </div>
@@ -462,7 +462,7 @@ export function PatientChartPage() {
                   style={{ insetInlineStart: x(Math.max(from, stay.day)), width: x(stay.until!) - x(Math.max(from, stay.day)) }}
                 />
               ))}
-              <div aria-hidden className="relative h-6 text-xs text-glaze-n600">
+              <div aria-hidden className="relative h-6 text-xs text-glaze-n500">
                 {months.map((month, index) =>
                   (months.length - 1 - index) % labelEvery === 0 ? (
                     <span key={month} className="absolute top-0 -translate-x-1/2 whitespace-nowrap rtl:translate-x-1/2" style={{ insetInlineStart: x(month) }}>
@@ -570,7 +570,7 @@ export function PatientChartPage() {
               <dl className="m-0 flex flex-col gap-2">
                 {selected.body.map((part) => (
                   <div key={part.heading ?? 'text'} className="flex flex-col gap-1 rounded-inner bg-glaze-n25 px-4 py-3">
-                    <dt className={cn('text-xs font-medium text-glaze-n600', !part.heading && 'sr-only')}>{part.heading ?? '记录内容'}</dt>
+                    <dt className={cn('text-xs font-medium text-glaze-n500', !part.heading && 'sr-only')}>{part.heading ?? '记录内容'}</dt>
                     <dd className="m-0 text-sm leading-6 whitespace-pre-line">{part.text}</dd>
                   </div>
                 ))}

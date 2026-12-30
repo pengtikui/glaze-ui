@@ -168,11 +168,11 @@ export function AiChainOfThoughtStep({
             {label}
           </span>
           {duration && (
-            <span className="shrink-0 font-glaze-mono text-xs text-glaze-n600">{duration}</span>
+            <span className="shrink-0 text-xs text-glaze-n500">{duration}</span>
           )}
         </div>
         {description && (
-          <p className="m-0 text-xs leading-relaxed text-glaze-n600">{description}</p>
+          <p className="m-0 text-xs leading-relaxed text-glaze-n500">{description}</p>
         )}
         {children && <div className="mt-1">{children}</div>}
       </div>

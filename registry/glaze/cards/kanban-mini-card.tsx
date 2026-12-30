@@ -34,7 +34,7 @@ export function KanbanMiniCard({
               <HueTag hue={col.hue} size="sm">
                 {col.name}
               </HueTag>
-              <span className="font-glaze-mono text-xs font-medium text-(--tile-soft)">
+              <span className="text-xs font-medium text-(--tile-soft)">
                 {col.cards.length}
               </span>
             </div>

@@ -244,7 +244,7 @@ function TreemapTooltipBox({
         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: style.dotColor }} />
         <span className="font-semibold">{raw.name}</span>
       </div>
-      <div className="mt-1 flex items-center justify-between gap-4 font-glaze-mono tabular-nums">
+      <div className="mt-1 flex items-center justify-between gap-4 tabular-nums">
         <span className="font-bold text-glaze-n900">
           {valueFormatter ? valueFormatter(val, raw.name) : val.toLocaleString()}
         </span>

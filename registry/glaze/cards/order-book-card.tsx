@@ -103,12 +103,12 @@ export function OrderBookCard({
             {level}
           </span>
           <span
-            className="relative min-w-0 flex-1 truncate font-glaze-mono font-semibold tabular-nums"
+            className="relative min-w-0 flex-1 truncate font-semibold tabular-nums"
             style={{ color: side === 'ask' ? downInk : upInk }}
           >
             {row.price.toFixed(precision)}
           </span>
-          <span className="relative shrink-0 font-glaze-mono tabular-nums">
+          <span className="relative shrink-0 tabular-nums">
             {formatSize(row.size)}
           </span>
         </div>
@@ -170,7 +170,7 @@ export function OrderBookCard({
         {spread !== undefined && (
           <div className="shrink-0 text-end text-xs leading-4" style={{ color: theme.soft }}>
             <div>价差</div>
-            <div className="font-glaze-mono font-semibold tabular-nums" style={{ color: theme.ink }}>
+            <div className="font-semibold tabular-nums" style={{ color: theme.ink }}>
               {spread.toFixed(precision)}
               {spreadPct !== undefined && (
                 <span className="ms-1 font-normal" style={{ color: theme.soft }}>

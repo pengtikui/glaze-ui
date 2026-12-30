@@ -109,7 +109,7 @@ export function NumberFieldUnit({ className, ...props }: React.ComponentProps<'s
     <span
       data-slot="number-field-unit"
       dir="auto"
-      className={cn('shrink-0 text-xs font-medium text-glaze-n600', className)}
+      className={cn('shrink-0 text-xs font-medium text-glaze-n500', className)}
       {...props}
     />
   )

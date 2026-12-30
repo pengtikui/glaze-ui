@@ -194,7 +194,7 @@ export function LandingPage() {
               <div className="flex flex-col gap-4 lg:w-2/5">
                 <FeatureIcon surface="tinted"><StoreIcon /></FeatureIcon>
                 <h3 className="m-0 text-xl font-semibold">跟着客流排人</h3>
-                <p className="m-0 text-base leading-relaxed text-glaze-n700">
+                <p className="m-0 text-base leading-relaxed text-glaze-n600">
                   读取收银流水，按小时预测客流，提示哪一段缺人、哪一段多人。
                 </p>
               </div>
@@ -241,7 +241,7 @@ export function LandingPage() {
               <FeatureIcon surface="tinted"><CoinsIcon /></FeatureIcon>
               <div className="flex flex-col gap-3">
                 <h3 className="m-0 text-xl font-semibold">工时直接变工资表</h3>
-                <p className="m-0 text-base leading-relaxed text-glaze-n700">
+                <p className="m-0 text-base leading-relaxed text-glaze-n600">
                   夜班补贴、加班倍数、节假日按门店规则计算，可导出 Excel。
                 </p>
               </div>

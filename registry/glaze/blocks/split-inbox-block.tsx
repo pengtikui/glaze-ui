@@ -280,7 +280,7 @@ export function SplitInboxBlock({
                         <h2 className="m-0 font-glaze-display text-base font-semibold text-glaze-sky-900">
                           {active.subject}
                         </h2>
-                        <div className="mt-1 flex items-center gap-2 text-xs text-glaze-n600">
+                        <div className="mt-1 flex items-center gap-2 text-xs text-glaze-n500">
                           <span>{active.sender}</span>
                           <span>·</span>
                           <span>{active.time}</span>

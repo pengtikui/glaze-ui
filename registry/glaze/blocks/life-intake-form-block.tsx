@@ -363,7 +363,7 @@ export function LifeIntakeFormBlock({
                   )
                 })}
               </div>
-              <div className="flex justify-between text-xs text-glaze-n600">
+              <div className="flex justify-between text-xs text-glaze-n500">
                 <span>不痛</span>
                 <span>最痛</span>
               </div>

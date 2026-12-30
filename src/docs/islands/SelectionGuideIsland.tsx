@@ -185,7 +185,7 @@ export function SelectionGuideIsland({
                   </HueTag>
                 </div>
 
-                <div className="overflow-hidden rounded-tile bg-glaze-n0">
+                <div className="overflow-hidden rounded-tile border border-glaze-hairline bg-glaze-n0">
                   <div className="hidden grid-cols-[190px_minmax(0,1fr)_minmax(0,1fr)] gap-4 border-b border-glaze-n100 px-5 py-2.5 text-2xs font-medium text-glaze-n600 md:grid">
                     <span>{ui.selectionGuide.colComponent}</span>
                     <span>{ui.selectionGuide.colBestFor}</span>
@@ -251,7 +251,7 @@ export function SelectionGuideIsland({
             {guide.contracts.map((contract) => (
               <div
                 key={contract.id}
-                className="flex flex-col gap-3.5 rounded-tile bg-glaze-n0 p-5"
+                className="flex flex-col gap-3.5 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5"
               >
                 <div className="flex flex-col gap-2">
                   <h3 className="m-0 font-glaze-display text-base font-semibold text-glaze-n900">

@@ -48,7 +48,7 @@ export function Example() {
           </div>
           <p className="m-0 mt-1 text-sm text-glaze-n700">cn-sh-01 · Kubernetes 1.31</p>
           <Separator className="my-4" />
-          <div className="flex h-5 items-center justify-between text-xs font-medium text-glaze-n600">
+          <div className="flex h-5 items-center justify-between text-xs font-medium text-glaze-n500">
             <span>14 节点</span>
             <Separator orientation="vertical" />
             <span>326 容器</span>

@@ -482,15 +482,15 @@ export function AiPromptPlaygroundBlock({
         <div className="flex flex-wrap items-center gap-1.5">
           <HueTag hue={isFaster ? 'mint' : 'sky'} tone={isFaster ? 'soft' : 'neutral'} size="sm">
             <ClockIcon size={12} weight="bold" />
-            <span className="font-glaze-mono tabular-nums">TTFT {state.ttftMs}ms</span>
+            <span className="tabular-nums">TTFT {state.ttftMs}ms</span>
           </HueTag>
           <HueTag hue="periwinkle" tone="neutral" size="sm">
             <GaugeIcon size={12} weight="bold" />
-            <span className="font-glaze-mono tabular-nums">{state.tokensPerSec} tok/s</span>
+            <span className="tabular-nums">{state.tokensPerSec} tok/s</span>
           </HueTag>
           <HueTag hue={isCheaper ? 'mint' : 'peach'} tone={isCheaper ? 'soft' : 'neutral'} size="sm">
             <CoinsIcon size={12} weight="bold" />
-            <span className="font-glaze-mono tabular-nums">${state.costUsd.toFixed(4)}</span>
+            <span className="tabular-nums">${state.costUsd.toFixed(4)}</span>
           </HueTag>
         </div>
 
@@ -506,7 +506,7 @@ export function AiPromptPlaygroundBlock({
           )}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-glaze-n600 tabular-nums">
+        <div className="flex items-center justify-between text-xs text-glaze-n500 tabular-nums">
           <span>{model.provider} · 上下文 {model.contextWindow ?? '128K'}</span>
           <span className="font-glaze-mono">{state.tokens} tokens</span>
         </div>
@@ -555,7 +555,7 @@ export function AiPromptPlaygroundBlock({
       <Tile tone="white" size="f" className="gap-4 p-5">
         {showSystemPrompt && (
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium text-glaze-n600">系统提示词</span>
+            <span className="text-xs font-medium text-glaze-n500">系统提示词</span>
             <Textarea
               value={systemPrompt}
               onChange={(e) => setSystemPrompt(e.target.value)}
@@ -567,7 +567,7 @@ export function AiPromptPlaygroundBlock({
 
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-medium text-glaze-n600">用户提示词</span>
+            <span className="text-xs font-medium text-glaze-n500">用户提示词</span>
             <div className="flex flex-wrap items-center gap-1.5">
               {presets.map((preset) => (
                 <button
@@ -614,7 +614,7 @@ export function AiPromptPlaygroundBlock({
           </ScrubSlider>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs text-glaze-n600">
+            <span className="text-xs text-glaze-n500">
               {temperature <= 0.3
                 ? '偏确定性，适合抽取与代码'
                 : temperature >= 0.9

@@ -466,7 +466,7 @@ export function AiKnowledgeRagBlock({
         </div>
       </div>
 
-      <Tile size="f" tone="periwinkle" className="min-h-0 gap-3 p-5">
+      <Tile size="f" tone="accent" className="min-h-0 gap-3 p-5">
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -522,7 +522,7 @@ export function AiKnowledgeRagBlock({
 
           <AiSourcesCard
             size="f"
-            tone="sky"
+            tone="white"
             title="命中切片"
             queryLabel={
               matchedSources.length > 0

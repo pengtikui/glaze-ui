@@ -73,7 +73,7 @@ export function ComponentDemoIsland(props: ComponentDemoIslandProps) {
   return (
     <GlazeProviders pathname={localizePath(`/docs/components/${props.slug}`, locale)} locale={locale}>
       <React.Suspense
-        fallback={<div aria-busy="true" className="min-h-[236px] rounded-tile bg-glaze-n0" />}
+        fallback={<div aria-busy="true" className="min-h-[236px] rounded-tile border border-glaze-hairline bg-glaze-n0" />}
       >
         <Demo {...props} />
       </React.Suspense>

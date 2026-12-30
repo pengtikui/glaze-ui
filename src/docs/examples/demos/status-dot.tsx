@@ -61,19 +61,19 @@ export function Example() {
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-2">
             <StatusDot status="info" size="sm" />
-            <span className="text-xs text-glaze-n600">sm</span>
+            <span className="text-xs text-glaze-n500">sm</span>
           </div>
           <div className="flex items-center gap-2">
             <StatusDot status="info" size="md" />
-            <span className="text-xs text-glaze-n600">md</span>
+            <span className="text-xs text-glaze-n500">md</span>
           </div>
           <div className="flex items-center gap-2">
             <StatusDot status="info" size="lg" />
-            <span className="text-xs text-glaze-n600">lg</span>
+            <span className="text-xs text-glaze-n500">lg</span>
           </div>
           <div className="flex items-center gap-2">
             <StatusDot mode="ripple" className="text-glaze-accent-500 size-3.5" />
-            <span className="text-xs text-glaze-n600">14px 自定义色</span>
+            <span className="text-xs text-glaze-n500">14px 自定义色</span>
           </div>
         </div>
       ),

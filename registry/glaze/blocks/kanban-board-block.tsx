@@ -196,7 +196,7 @@ function TaskCard({
           <HueTag hue={task.tagHue} size="xs">
             {task.tag}
           </HueTag>
-          <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">{task.id}</span>
+          <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n500">{task.id}</span>
         </div>
         {onOpen && (
           <button
@@ -215,7 +215,7 @@ function TaskCard({
 
       <div className="text-sm leading-5 font-semibold text-glaze-n900">{task.title}</div>
 
-      <div className="flex items-center justify-between gap-2 text-xs leading-4 text-glaze-n600">
+      <div className="flex items-center justify-between gap-2 text-xs leading-4 text-glaze-n500">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1">
             <FlagIcon size={14} weight="fill" className={priority.className} />
@@ -303,15 +303,15 @@ function BoardColumn({
           </HueTag>
           <span
             className={cn(
-              'rounded-full px-2 py-0.5 font-glaze-mono text-xs leading-4 font-medium',
-              overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n600',
+              'rounded-full px-2 py-0.5 text-xs leading-4 font-medium',
+              overLimit ? 'bg-glaze-peach-100 text-glaze-peach-700' : 'text-glaze-n500',
             )}
           >
             {column.limit !== undefined ? `${tasks.length}/${column.limit}` : tasks.length}
           </span>
         </div>
         <div className="flex shrink-0 items-center gap-1">
-          <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">{points} {pointsUnit}</span>
+          <span className="text-xs leading-4 font-medium text-glaze-n500">{points} {pointsUnit}</span>
           <button
             type="button"
             aria-label={`在「${column.title}」添加${itemName}`}
@@ -555,7 +555,7 @@ export function KanbanBoardBlock({
         <div className="flex flex-col gap-0.5">
           <div className="flex items-baseline gap-2">
             <span className="font-glaze-display text-xl leading-7 font-semibold text-glaze-sky-900">{title}</span>
-            <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n600">{total} 项</span>
+            <span className="text-xs leading-4 font-medium text-glaze-n500">{total} 项</span>
           </div>
           {subtitle && <span className="text-sm leading-5 text-glaze-n600">{subtitle}</span>}
         </div>

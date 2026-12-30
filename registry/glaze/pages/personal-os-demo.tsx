@@ -98,7 +98,7 @@ export function PersonalOsDemoPage() {
           />
 
           <PomodoroCard
-            tone="lilac"
+            tone="sky"
             task="写季度总结"
             minutes={25}
           />
@@ -165,7 +165,7 @@ export function PersonalOsDemoPage() {
           />
 
           <QuickNoteCard
-            tone="lemon"
+            tone="peach"
             title="便签"
             tag="工作台"
             defaultValue="周末去宜家看书架和台灯，顺路取干洗的大衣。"
@@ -178,7 +178,7 @@ export function PersonalOsDemoPage() {
             week={[true, true, true, true, true, true, false]}
           />
           <MediaPlayerCard
-            tone={PALETTE.hero}
+            tone="white"
             title={currentTrack.title}
             artist={currentTrack.artist}
             duration={currentTrack.duration}
@@ -222,7 +222,7 @@ export function PersonalOsDemoPage() {
           />
 
           <EventTicketCard
-            tone="lemon"
+            tone="peach"
             title="秋日音乐会"
             venue="上海东方艺术中心"
             details={[
@@ -233,7 +233,7 @@ export function PersonalOsDemoPage() {
             ticketNo="SH-2811-0612"
           />
 
-          <MemberCodeCard tone="aqua" brand="半山咖啡" level="金卡会员" balance="1,280" memberNo="8820260417356" />
+          <MemberCodeCard tone="sky" brand="半山咖啡" level="金卡会员" balance="1,280" memberNo="8820260417356" />
 
           <CountdownCard
             tone="sky"
@@ -245,7 +245,7 @@ export function PersonalOsDemoPage() {
             elapsedSteps={5}
           />
           <StreakCard
-            tone="lilac"
+            tone="mint"
             label="英语听力"
             days={42}
             week={[true, true, true, false, true, true, true]}

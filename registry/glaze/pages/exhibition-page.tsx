@@ -394,7 +394,7 @@ export function ExhibitionPage() {
         </Tabs>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
-          <Tile tone="mint" className="min-h-62 justify-start gap-1 lg:col-span-3">
+          <Tile tone="white" className="min-h-62 justify-start gap-1 lg:col-span-3">
             <span className="text-sm font-medium text-(--tile-soft)">展期</span>
             <span className="text-xl font-semibold tracking-tight">2026.10.24 – 2027.02.28</span>
             <svg aria-hidden viewBox="0 0 46 60" className="light absolute end-8 bottom-0 h-38">

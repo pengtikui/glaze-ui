@@ -89,7 +89,7 @@ export function EmptyStateTitle({ className, style, ...props }: React.ComponentP
 }
 
 const DESC_SIZE_CLASSES: Record<EmptyStateSize, string> = {
-  sm: 'text-xs leading-5',
+  sm: 'text-sm',
   md: 'text-sm leading-relaxed',
   lg: 'text-sm leading-relaxed',
 }

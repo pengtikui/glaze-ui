@@ -510,7 +510,7 @@ function BentoPaletteCard({ palette }: { palette: BentoPalette }) {
     <div
       className={cn(
         palette.accentClass,
-        'flex flex-col gap-4 rounded-tile border border-glaze-n50 bg-glaze-n0 p-5',
+        'flex flex-col gap-4 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5',
       )}
     >
       <div className="flex items-start justify-between gap-3">
@@ -899,7 +899,7 @@ function DarkModePreviewCard({
       <span className="font-glaze-mono text-xs font-medium text-glaze-n600">{label}</span>
 
       {/* White card surface */}
-      <div className="flex flex-col gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-4">
+      <div className="flex flex-col gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-4">
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-sm font-semibold text-glaze-n900">{copy.darkCardTitle}</span>
           <span className="text-xs text-glaze-n600">{copy.darkCardMeta}</span>
@@ -939,7 +939,7 @@ export function FoundationsDarkModeSection() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-5 py-4 border border-glaze-n50">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-tile bg-glaze-n0 px-5 py-4 border border-glaze-hairline">
         <span className="text-sm font-medium text-glaze-n700">{copy.darkCurrentMode}</span>
         <SiteThemeToggle variant="segmented" showLabels />
       </div>
@@ -1053,7 +1053,7 @@ export function FoundationsRadiiSection() {
 
       <section className="flex flex-col gap-4">
         <SectionHeader title={copy.controlShapes} subtitle={copy.controlPill} />
-        <div className="flex flex-wrap items-center gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-5">
+        <div className="flex flex-wrap items-center gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5">
           <Input placeholder={copy.controlSearchPlaceholder} className="w-52" />
           <SegmentedControl
             value={period}
@@ -1067,7 +1067,7 @@ export function FoundationsRadiiSection() {
       <section className="flex flex-col gap-4">
         <SectionHeader title={copy.elevation} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="flex flex-col justify-between gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-5">
+          <div className="flex flex-col justify-between gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5">
             <span className="text-sm font-medium text-glaze-n900">{copy.cardNoShadow}</span>
             <span className="font-glaze-mono text-xs text-glaze-n600">{copy.cardNoShadowCode}</span>
           </div>
@@ -1154,7 +1154,7 @@ export function FoundationsSpacingSection() {
             </div>
           </Tile>
 
-          <div className="flex flex-col justify-center gap-3 rounded-tile border border-glaze-n50 bg-glaze-n0 p-6 text-sm text-glaze-n700">
+          <div className="flex flex-col justify-center gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-6 text-sm text-glaze-n700">
             <div className="flex items-center gap-2.5">
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-glaze-accent-500" />
               <span>{copy.spacingCardPad}</span>
@@ -1321,7 +1321,7 @@ export function FoundationsMotionSection() {
         {MOTION_TOKENS.map((m) => (
           <div
             key={m.token}
-            className="flex flex-col gap-2 rounded-tile bg-glaze-n0 p-6"
+            className="flex flex-col gap-2 rounded-tile border border-glaze-hairline bg-glaze-n0 p-6"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-glaze-display text-base font-semibold text-glaze-n900">
@@ -1343,7 +1343,7 @@ export function FoundationsMotionSection() {
 
       {/* Interactive Motion Playground */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+        <div className="flex flex-col justify-between gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5">
           <span className="text-xs font-medium text-glaze-n600">{copy.press}</span>
           <div className="flex flex-wrap gap-2">
             <Button variant="primary">{copy.pressHold}</Button>
@@ -1351,7 +1351,7 @@ export function FoundationsMotionSection() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+        <div className="flex flex-col justify-between gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5">
           <span className="text-xs font-medium text-glaze-n600">{copy.switchLabel}</span>
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">{motionSwitch ? copy.switchOn : copy.switchOff}</span>
@@ -1364,7 +1364,7 @@ export function FoundationsMotionSection() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+        <div className="flex flex-col justify-between gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5">
           <span className="text-xs font-medium text-glaze-n600">{copy.overlayLabel}</span>
           <Popover>
             <PopoverTrigger render={<Button variant="secondary">{copy.openOverlay}</Button>} />
@@ -1377,7 +1377,7 @@ export function FoundationsMotionSection() {
           </Popover>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 rounded-tile bg-glaze-n0 p-5">
+        <div className="flex flex-col justify-between gap-3 rounded-tile border border-glaze-hairline bg-glaze-n0 p-5">
           <span className="text-xs font-medium text-glaze-n600">{copy.toastLabel}</span>
           <Button
             variant="soft"

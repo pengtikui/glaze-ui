@@ -151,12 +151,12 @@ export function CoursePlayerPage() {
               <ul className="m-0 flex list-none flex-col gap-5 p-0">
                 {notes.map((note) => (
                   <li key={note.id} className="flex items-start gap-4">
-                    <span className="rounded-item bg-glaze-accent-100 px-2 py-0.5 font-glaze-mono text-xs text-glaze-accent-700">
+                    <span className="rounded-item bg-glaze-accent-100 px-2 py-0.5 text-xs text-glaze-accent-700">
                       {note.time}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="text-sm leading-6">{note.text}</span>
-                      <span className="text-xs text-glaze-n600">{note.lesson}</span>
+                      <span className="text-xs text-glaze-n500">{note.lesson}</span>
                     </span>
                     <Button
                       size="icon"
@@ -216,7 +216,7 @@ export function CoursePlayerPage() {
                     <FeatureIcon hue={file.hue} surface="tinted">{file.icon}</FeatureIcon>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-sm font-medium">{file.name}</span>
-                      <span className="text-xs text-glaze-n600">{file.size}</span>
+                      <span className="text-xs text-glaze-n500">{file.size}</span>
                     </span>
                     <Button
                       size="icon"

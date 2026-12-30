@@ -155,7 +155,7 @@ export function LiveMetricsStrip() {
   return (
     <div className="grid grid-cols-2 gap-3">
       <MetricCard label="边缘节点" value="在线" note="24/24 健康" tone="mint" />
-      <MetricCard label="实时 QPS" value="54.2k" note="+18% 环比" tone="sky" />
+      <MetricCard label="实时 QPS" value="54.2k" note="+18% 环比" tone="accent" />
     </div>
   )
 }`

@@ -47,7 +47,7 @@ function ListboxMultipleDemo() {
       <Listbox multiple value={labels} onValueChange={setLabels}>
         <div className="flex items-center justify-between">
           <ListboxLabel>标签</ListboxLabel>
-          <span className="text-xs text-glaze-n600">已选 {labels.length} 项</span>
+          <span className="text-xs text-glaze-n500">已选 {labels.length} 项</span>
         </div>
         <ListboxList className="max-h-56">
           {ISSUE_LABELS.map((label) => (
@@ -200,7 +200,7 @@ export function Example() {
       <Listbox multiple value={labels} onValueChange={setLabels}>
         <div className="flex items-center justify-between">
           <ListboxLabel>标签</ListboxLabel>
-          <span className="text-xs text-glaze-n600">已选 {labels.length} 项</span>
+          <span className="text-xs text-glaze-n500">已选 {labels.length} 项</span>
         </div>
         <ListboxList className="max-h-56">
           {ISSUE_LABELS.map((label) => (

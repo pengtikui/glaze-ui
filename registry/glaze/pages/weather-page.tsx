@@ -438,7 +438,7 @@ export function WeatherPage() {
               <h2 className="m-0 text-lg font-semibold">
                 {dayName} {clock(hour)}
               </h2>
-              <div className="flex items-center gap-4 text-xs text-glaze-n600">
+              <div className="flex items-center gap-4 text-xs text-glaze-n500">
                 {!atNow && (
                   <Button
                     variant="soft"
@@ -475,7 +475,7 @@ export function WeatherPage() {
                       </span>
                     ))}
                   </div>
-                  <div aria-hidden dir="ltr" className="absolute inset-x-0 bottom-0 h-4 text-xs text-glaze-n600">
+                  <div aria-hidden dir="ltr" className="absolute inset-x-0 bottom-0 h-4 text-xs text-glaze-n500">
                     {[0, 3, 6, 9, 12, 15, 18, 21, 24].map((item) => (
                       <span
                         key={item}

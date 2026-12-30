@@ -193,7 +193,7 @@ export function FunnelChart({
               {step.label}
             </span>
             <span
-              className="shrink-0 font-glaze-mono font-bold whitespace-nowrap tabular-nums"
+              className="shrink-0 font-semibold whitespace-nowrap tabular-nums"
               style={{ color: theme.axisColor }}
             >
               {step.display} · {step.pct}%

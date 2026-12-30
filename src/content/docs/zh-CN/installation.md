@@ -46,12 +46,12 @@ npx shadcn@latest add @glaze/style
 import './styles/glaze.css'
 ```
 
-在 HTML `<head>` 里引入默认字体（未引入时自动回退至系统字体）：
+在 HTML `<head>` 里引入默认的西文字体（未引入时回退到系统字体；中文始终用系统字体，不用加载）：
 
 ```html
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400..700&display=swap"
 />
 ```
 

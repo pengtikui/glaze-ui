@@ -97,7 +97,7 @@ export function FileDropzoneCard({
           <div className="flex shrink-0 items-center gap-2">
             {files.length > 0 && maxFiles !== undefined && (
               <span
-                className="font-glaze-mono text-xs font-medium tabular-nums"
+                className="text-xs font-medium tabular-nums"
                 style={{ color: theme.soft }}
               >
                 {files.length}/{maxFiles}

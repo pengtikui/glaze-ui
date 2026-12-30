@@ -325,7 +325,7 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
             <span key={item.label} className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: item.color }} />
               {item.label}
-              <span className="font-glaze-mono font-bold text-glaze-n900 tabular-nums">
+              <span className="font-semibold text-glaze-n900 tabular-nums">
                 {item.value.toLocaleString('zh-CN')}
               </span>
             </span>
@@ -340,7 +340,7 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
       >
         {buckets.map((bucket) => (
           <div key={bucket.label} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
-            <span className="font-glaze-mono text-xs leading-4 font-medium text-glaze-n700 tabular-nums">
+            <span className="text-xs leading-4 font-medium text-glaze-n700 tabular-nums">
               {bucket.count}
             </span>
             <span
@@ -350,7 +350,7 @@ function BreadthTile({ buckets }: { buckets: MarketBreadthBucket[] }) {
                 backgroundColor: TREND_COLOR[bucket.trend],
               }}
             />
-            <span className="w-full truncate text-center text-xs leading-4 text-glaze-n600"><bdi dir="ltr">{bucket.label}</bdi></span>
+            <span className="w-full truncate text-center text-xs leading-4 text-glaze-n500"><bdi dir="ltr">{bucket.label}</bdi></span>
           </div>
         ))}
       </div>
@@ -367,7 +367,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
     <Tile tone="white" size="t" className="justify-start gap-3.5">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-base font-semibold">资金流向</span>
-        <span className="shrink-0 text-xs text-glaze-n600">{unit}</span>
+        <span className="shrink-0 text-xs text-glaze-n500">{unit}</span>
       </div>
 
       <ul className="m-0 flex flex-1 list-none flex-col gap-3 p-0">
@@ -379,7 +379,7 @@ function FlowTile({ flows, unit }: { flows: MarketCapitalFlow[]; unit: string })
               <div className="flex items-baseline justify-between gap-2 text-sm leading-5">
                 <span className="truncate font-semibold">{flow.name}</span>
                 <span
-                  className="shrink-0 font-glaze-mono font-bold tabular-nums"
+                  className="shrink-0 font-semibold tabular-nums"
                   style={{ color: inflow ? TREND_HUES.up[700] : TREND_HUES.down[700] }}
                 >
                   <bdi dir="ltr">{signed(flow.net)}</bdi>

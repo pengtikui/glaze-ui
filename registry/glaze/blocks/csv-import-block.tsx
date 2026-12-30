@@ -147,7 +147,7 @@ export function CsvImportBlock({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="m-0 font-glaze-display text-xl font-semibold">{title}</h2>
-            <p className="m-0 text-xs text-glaze-n600">
+            <p className="m-0 text-xs text-glaze-n500">
               {subtitle ?? `${fileName} · ${previewRows.length} 行样本`}
             </p>
           </div>
@@ -208,7 +208,7 @@ export function CsvImportBlock({
                 <span className="font-glaze-mono text-sm font-semibold text-glaze-n900">
                   {col.source}
                 </span>
-                <span className="truncate text-xs text-glaze-n600">示例：{col.sample}</span>
+                <span className="truncate text-xs text-glaze-n500">示例：{col.sample}</span>
                 <Select
                   items={targetFields}
                   value={mapping[col.source] ?? col.defaultTarget}

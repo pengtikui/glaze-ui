@@ -112,7 +112,7 @@ export function MarketMoversCard({
                   {item.price}
                 </span>
                 <span
-                  className="block font-glaze-mono text-xs leading-4 font-medium tabular-nums"
+                  className="block text-xs leading-4 font-medium tabular-nums"
                   style={{ color: pctColor(item.changePct, theme) }}
                 >
                   <bdi dir="ltr">{formatSignedPct(item.changePct)}</bdi>

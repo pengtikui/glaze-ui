@@ -54,9 +54,11 @@ Inverse buttons, text on saturated fills, tracks, and backdrops use dedicated cl
 | --- | --- | --- | --- |
 | Primary buttons, tooltips, checked items | `bg-glaze-inverse text-glaze-on-inverse` | Dark fill, white text | Light fill, dark text |
 | Primary button hover | `hover:bg-glaze-inverse-hover` | Slightly lighter dark | Pure white |
-| Text on `500` fills, switch thumbs | `text-glaze-on-accent` / `bg-glaze-on-accent` | White | White |
+| Icons on `500` fills, switch thumbs | `text-glaze-on-accent` / `bg-glaze-on-accent` | White | White |
 | Progress and slider tracks | `bg-glaze-track` | `#E5E7ED` | `#292E37` |
-| Active pills on a track | `bg-glaze-raised` | `#FFFFFF` | `#3E4450` |
+| Rail of Tabs and segmented controls, secondary buttons | `bg-glaze-rail` | 6% of the text color | 10% of the text color |
+| Active pills on a rail | `bg-glaze-raised` | `#FFFFFF` | `#3E4450` |
+| Edge of white cards | `border-glaze-hairline` | `#E5E8ED` | `#242830` |
 | Dialog and drawer backdrops | `bg-glaze-scrim` | 38% dark slate | 62% black |
 | Translucent white layer on pastel cards | `glaze-glass-60` or `glass(0.6)` | 60% white | Scales down to ~7% |
 

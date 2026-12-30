@@ -107,7 +107,7 @@ export function CohortRetentionCard({
                 <td className="pe-2 text-sm font-semibold whitespace-nowrap text-(--tile-ink)">
                   {row.cohort}
                 </td>
-                <td className="pe-2 text-end font-glaze-mono text-xs whitespace-nowrap tabular-nums text-(--tile-soft)">
+                <td className="pe-2 text-end text-xs whitespace-nowrap tabular-nums text-(--tile-soft)">
                   {row.size.toLocaleString()}
                 </td>
                 {headers.map((header, idx) => {
@@ -116,7 +116,7 @@ export function CohortRetentionCard({
                     return (
                       <td
                         key={`${row.cohort}-${header}`}
-                        className="h-9 rounded-control px-2 text-center font-glaze-mono text-xs tabular-nums"
+                        className="h-9 rounded-control px-2 text-center text-xs tabular-nums"
                         style={{
                           backgroundColor: emptyBg,
                           color: alpha(theme.soft, 45),
@@ -137,7 +137,7 @@ export function CohortRetentionCard({
                     <td
                       key={`${row.cohort}-${header}`}
                       className={cn(
-                        'h-9 rounded-control px-2 text-center font-glaze-mono text-xs font-medium whitespace-nowrap tabular-nums',
+                        'h-9 rounded-control px-2 text-center text-xs font-medium whitespace-nowrap tabular-nums',
                       )}
                       style={{
                         backgroundColor: alpha(accentColor, opacity),

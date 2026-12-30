@@ -16,7 +16,7 @@ import { TypeSpecimenCard } from '@/components/cards/type-specimen-card'
 export function Example() {
   return (
     <TypeSpecimenCard
-      name="IBM Plex Sans"
+      name="Inter"
       defaultWeight={600}
       weights={[
         { value: 400, label: 'Regular' },

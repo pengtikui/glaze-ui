@@ -147,7 +147,7 @@ export function TimelineTime({ className, style, ...props }: React.ComponentProp
   return (
     <time
       data-slot="timeline-time"
-      className={cn('text-xs tabular-nums', !isTinted && 'text-glaze-n600', className)}
+      className={cn('text-xs tabular-nums', !isTinted && 'text-glaze-n500', className)}
       style={isTinted ? { color: theme.soft, ...style } : style}
       {...props}
     />

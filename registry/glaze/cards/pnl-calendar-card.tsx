@@ -144,7 +144,7 @@ export function PnlCalendarCard({
           </div>
         </div>
         <span
-          className="shrink-0 rounded-full px-3 py-1 font-glaze-mono text-sm font-semibold whitespace-nowrap tabular-nums"
+          className="shrink-0 rounded-full px-3 py-1 text-sm font-semibold whitespace-nowrap tabular-nums"
           style={{ backgroundColor: totalColors.pillBg, color: totalColors.ink }}
         >
           <bdi dir="ltr">{totalPnl}</bdi>
@@ -197,11 +197,11 @@ export function PnlCalendarCard({
                   boxShadow: isSelected ? `inset 0 0 0 1.5px ${theme.ink}` : undefined,
                 }}
               >
-                <span className="font-glaze-mono text-2xs leading-none font-medium tabular-nums">
+                <span className="text-2xs leading-none font-medium tabular-nums">
                   {item.day}
                 </span>
                 <span
-                  className="max-w-full truncate font-glaze-mono text-2xs leading-none font-medium tabular-nums"
+                  className="max-w-full truncate text-2xs leading-none font-medium tabular-nums"
                   style={{ color: valueColor }}
                 >
                   <bdi dir="ltr">{item.pnl === 0 ? '—' : formatCompactPnl(item.pnl)}</bdi>
@@ -218,11 +218,11 @@ export function PnlCalendarCard({
           style={{ backgroundColor: footerBg }}
         >
           <div className="flex min-w-0 items-center gap-2">
-            <span className="shrink-0 font-glaze-mono text-xs font-medium tabular-nums">
+            <span className="shrink-0 text-xs font-medium tabular-nums">
               {selectedDay.day} 日
             </span>
             <span
-              className="shrink-0 rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium tabular-nums"
+              className="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium tabular-nums"
               style={{ backgroundColor: selectedColors.pillBg, color: selectedColors.ink }}
             >
               <bdi dir="ltr">{selectedDay.label ?? formatFullPnl(selectedDay.pnl)}</bdi>

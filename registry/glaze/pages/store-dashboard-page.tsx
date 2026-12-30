@@ -192,7 +192,7 @@ function ShareList({ rows, total }: { rows: { name: string; note?: string; value
           <li key={row.name} className="flex flex-col gap-2 text-sm">
             <span className="flex items-baseline gap-3">
               <span className="min-w-0 flex-1 truncate font-medium">{row.name}</span>
-              {row.note && <span className="text-xs text-glaze-n600 max-[360px]:hidden">{row.note}</span>}
+              {row.note && <span className="text-xs text-glaze-n500 max-[360px]:hidden">{row.note}</span>}
               <span className="w-16 text-end font-medium">{money(row.value)}</span>
               <span className="w-10 text-end text-glaze-n600">{share.toFixed(0)}%</span>
             </span>
@@ -415,7 +415,7 @@ export function StoreDashboardPage() {
                   <Difference now={now[metric]} before={before[metric]} />
                 </span>
               </div>
-              <div className="flex items-center gap-4 text-xs text-glaze-n600">
+              <div className="flex items-center gap-4 text-xs text-glaze-n500">
                 <span className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-glaze-accent-500" />{figure.label}</span>
                 <span className="flex items-center gap-1.5"><span aria-hidden className="size-2 rounded-full bg-glaze-n300" />{`前 ${range} 天`}</span>
               </div>
@@ -487,7 +487,7 @@ export function StoreDashboardPage() {
           <Tile render={<section aria-label="顾客从哪来" />} className="min-h-0 min-w-0 justify-start gap-5 lg:col-span-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <h2 className="m-0 text-lg font-semibold">顾客从哪来</h2>
-              <span className="text-xs text-glaze-n600">{`${customers.length} 位顾客下单，${returning} 位是回头客`}</span>
+              <span className="text-sm text-glaze-n600">{`${customers.length} 位顾客下单，${returning} 位是回头客`}</span>
             </div>
             <ShareList total={now.sales} rows={sources.map(([name, value]) => ({ name, value }))} />
           </Tile>
@@ -642,7 +642,7 @@ export function StoreDashboardPage() {
         <TabsContent value="customers">
           <Tile className="min-h-0 min-w-0 justify-start gap-4">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-              <span className="text-sm text-glaze-n700">{`${customers.length} 位顾客下单，${returning} 位是回头客`}</span>
+              <span className="text-sm text-glaze-n600">{`${customers.length} 位顾客下单，${returning} 位是回头客`}</span>
               <SegmentedControl<'spent' | 'recent'>
                 size="sm"
                 aria-label="排序"
@@ -670,7 +670,7 @@ export function StoreDashboardPage() {
                     <TableRow key={row.customer.id} className="h-13">
                       <TableCell className="whitespace-nowrap">
                         <span className="font-medium">{row.customer.name}</span>
-                        {!row.returning && <span className="ms-2 text-xs text-glaze-n600">新客</span>}
+                        {!row.returning && <span className="ms-2 text-xs text-glaze-n500">新客</span>}
                       </TableCell>
                       <TableCell className="text-glaze-n700 max-sm:hidden">{row.customer.city}</TableCell>
                       <TableCell className="text-glaze-n700 max-md:hidden">{row.customer.source}</TableCell>

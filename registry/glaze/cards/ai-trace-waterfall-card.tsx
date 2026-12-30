@@ -138,7 +138,7 @@ export function AiTraceWaterfallCard({
                 <span className="truncate opacity-80">{selectedSpan.detail}</span>
               )}
             </div>
-            <div className="flex shrink-0 items-center gap-2.5 font-glaze-mono opacity-80 tabular-nums">
+            <div className="flex shrink-0 items-center gap-2.5 font-glaze-mono opacity-80">
               <span>起点 {formatMs(selectedSpan.startMs)}</span>
               <span>耗时 {formatMs(selectedSpan.durationMs)}</span>
               {selectedSpan.meta && <span>{selectedSpan.meta}</span>}

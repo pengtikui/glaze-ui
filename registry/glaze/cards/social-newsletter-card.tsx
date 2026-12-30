@@ -87,7 +87,7 @@ export function SocialNewsletterCard({
               )}
             </div>
             {description && (
-              <div className="truncate text-xs" style={{ color: theme.soft }}>
+              <div className="truncate text-sm" style={{ color: theme.soft }}>
                 {description}
               </div>
             )}
@@ -111,7 +111,7 @@ export function SocialNewsletterCard({
                 )}
               </AvatarGroup>
             )}
-            <span className="font-glaze-mono text-xs font-medium tabular-nums">
+            <span className="text-xs font-medium tabular-nums">
               {subscribers}
             </span>
           </div>

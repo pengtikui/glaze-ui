@@ -331,7 +331,7 @@ export function FinanceChartAnalysisBlock({
       <dl className="m-0 mt-2 grid grid-cols-2 bg-glaze-n0 sm:grid-cols-5">
         {facts.map((fact) => (
           <div key={fact.label} className="flex flex-col gap-1 px-5 py-4 last:max-sm:col-span-2">
-            <dt className="text-xs text-glaze-n600">{fact.label}</dt>
+            <dt className="text-xs text-glaze-n500">{fact.label}</dt>
             <dd className="m-0 text-xl font-semibold tabular-nums"><bdi dir="ltr">{fact.value}</bdi></dd>
           </div>
         ))}

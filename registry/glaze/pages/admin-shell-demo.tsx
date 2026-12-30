@@ -1019,7 +1019,7 @@ function AdminShellWorkspace({
           cell: ({ row }) => (
             <div className="flex flex-col gap-0.5">
               <span className="font-medium text-glaze-n900">{row.original.name}</span>
-              <span className="font-glaze-mono text-xs text-glaze-n600">
+              <span className="font-glaze-mono text-xs text-glaze-n500">
                 {row.original.id} · {row.original.pr}
               </span>
             </div>
@@ -1076,7 +1076,7 @@ function AdminShellWorkspace({
           header: '更新时间',
           meta: { label: '更新时间', align: 'right' },
           cell: ({ row }) => (
-            <span className="whitespace-nowrap text-xs text-glaze-n600">
+            <span className="whitespace-nowrap text-xs text-glaze-n500">
               {row.original.updatedAt}
             </span>
           ),
@@ -1636,7 +1636,7 @@ function AdminShellWorkspace({
                   <XIcon size={14} weight="bold" />
                 </InputGroupButton>
               ) : (
-                <span className="rounded-thumb bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n600">
+                <span className="rounded-thumb bg-glaze-n0 px-1.5 py-0.5 font-glaze-mono text-xs font-medium text-glaze-n500">
                   /
                 </span>
               )}

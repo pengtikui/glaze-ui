@@ -265,13 +265,13 @@ export function CommerceProductReviewsBlock({
                   </Avatar>
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate text-sm font-semibold">{review.author}</span>
-                    <span className="truncate text-xs text-glaze-n600">
+                    <span className="truncate text-xs text-glaze-n500">
                       {[review.date, review.variant].filter(Boolean).join(' · ')}
                     </span>
                   </div>
                   <Rating value={review.rating} readOnly size="sm" />
                 </div>
-                <p className="m-0 text-sm leading-relaxed text-glaze-n700">{review.content}</p>
+                <p className="m-0 text-sm leading-relaxed text-glaze-n900">{review.content}</p>
                 <Button
                   size="sm"
                   variant={marked ? 'soft' : 'ghost'}

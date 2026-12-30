@@ -173,7 +173,7 @@ export function Example() {
         <NumberFieldScrubArea>
           <NumberFieldLabel>Memory quota</NumberFieldLabel>
         </NumberFieldScrubArea>
-        <span className="text-xs text-glaze-n600">Drag the label</span>
+        <span className="text-xs text-glaze-n500">Drag the label</span>
       </div>
       <NumberFieldGroup>
         <NumberFieldDecrement />

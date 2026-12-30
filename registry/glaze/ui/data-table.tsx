@@ -424,7 +424,6 @@ export function DataTable<TData extends RowData>({
                         key={cell.id}
                         className={cn(
                           getAlignClass(meta),
-                          meta?.numeric && 'font-glaze-mono',
                           meta?.cellClassName,
                         )}
                       >
@@ -860,7 +859,7 @@ export function DataTablePagination<TData extends RowData>({
     <div
       data-slot="data-table-pagination"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-xs text-glaze-n600',
+        'flex flex-wrap items-center justify-between gap-3 border-t border-glaze-n50 pt-3.5 text-xs text-glaze-n500',
         className,
       )}
       {...props}
@@ -878,7 +877,7 @@ export function DataTablePagination<TData extends RowData>({
 
       <div className="flex flex-wrap items-center gap-2.5">
         <div className="flex items-center gap-1.5">
-          <span className="hidden text-xs text-glaze-n600 sm:inline">每页</span>
+          <span className="hidden text-xs text-glaze-n500 sm:inline">每页</span>
           <Select
             items={sizeItems}
             value={String(pageSize)}

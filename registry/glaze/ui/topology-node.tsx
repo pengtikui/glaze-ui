@@ -355,7 +355,7 @@ export function TopologyNodeMetric({
       <span
         className={cn(
           'truncate text-xs font-medium',
-          dark ? 'text-(--topology-node-soft)' : 'text-glaze-n600',
+          dark ? 'text-(--topology-node-soft)' : 'text-glaze-n500',
         )}
       >
         {label}

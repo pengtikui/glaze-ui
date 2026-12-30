@@ -112,7 +112,7 @@ export function AiCodeBlockTitle({ className, children, ...props }: React.Compon
         <span
           className={cn(
             'rounded-full px-2 py-0.5 font-glaze-mono text-xs font-medium uppercase',
-            isDark ? 'bg-glaze-n0/10 text-glaze-accent-300' : 'bg-glaze-n0 text-glaze-n600',
+            isDark ? 'bg-glaze-n0/10 text-glaze-accent-300' : 'bg-glaze-n0 text-glaze-n500',
           )}
         >
           {language}
@@ -228,7 +228,7 @@ export function AiCodeBlockContent({
                 <span
                   className={cn(
                     'mr-3 inline-block w-6 shrink-0 text-right text-xs select-none',
-                    isDark ? 'text-glaze-n0/70' : 'text-glaze-n600',
+                    isDark ? 'text-glaze-n0/70' : 'text-glaze-n500',
                   )}
                 >
                   {i + 1}

@@ -152,14 +152,14 @@ export function DevOpsReleaseGateBlock({
           label="部署频率"
           value={deployFrequency}
           unit="/ 周"
-          tone="aqua"
+          tone="accent"
           className="min-h-36"
         />
         <MetricCard
           label="SLO 错误预算剩余"
           value={sloBudgetRemaining}
           unit="%"
-          tone="mint"
+          tone="white"
           className="min-h-36"
         />
         <MetricCard
@@ -167,7 +167,7 @@ export function DevOpsReleaseGateBlock({
           value={trafficPct}
           unit="%"
           icon={<RocketLaunchIcon size={18} weight="duotone" />}
-          tone="periwinkle"
+          tone="white"
           className="min-h-36"
         />
       </div>

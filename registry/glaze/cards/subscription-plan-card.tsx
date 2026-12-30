@@ -87,7 +87,7 @@ export function SubscriptionPlanCard({
       <div className="flex flex-col gap-2 rounded-inner px-4 py-3" style={{ backgroundColor: panelBg }}>
         <div className="flex items-center justify-between text-xs">
           <span className="font-medium text-(--tile-soft)">席位用量</span>
-          <span className="font-glaze-mono font-semibold tabular-nums text-(--tile-ink)">
+          <span className="font-semibold tabular-nums text-(--tile-ink)">
             {seatsUsed} / {seatsTotal}
           </span>
         </div>

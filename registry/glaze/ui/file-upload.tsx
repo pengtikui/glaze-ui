@@ -497,7 +497,7 @@ export function FileUploadItemMetadata({ className, ...props }: React.ComponentP
       <span
         className={cn(
           'truncate text-xs tabular-nums',
-          status === 'error' ? 'text-glaze-coral-700' : 'text-glaze-n600',
+          status === 'error' ? 'text-glaze-coral-700' : 'text-glaze-n500',
         )}
       >
         {status === 'error' && error ? error : formatFileSize(file.size)}

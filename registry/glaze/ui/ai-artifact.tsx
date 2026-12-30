@@ -158,7 +158,7 @@ export function AiArtifactDescription({ className, ...props }: React.ComponentPr
   return (
     <div
       data-slot="ai-artifact-description"
-      className={cn('truncate text-xs text-glaze-n600', className)}
+      className={cn('truncate text-xs text-glaze-n500', className)}
       {...props}
     />
   )

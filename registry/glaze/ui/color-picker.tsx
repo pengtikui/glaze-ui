@@ -127,7 +127,7 @@ const BLACK: Hsva = { h: 0, s: 0, v: 0, a: 1 }
  */
 export function ColorPicker({
   value: valueProp,
-  defaultValue = '#7E84EB',
+  defaultValue = '#7C80F8',
   onValueChange,
   onValueCommitted,
   valueFormat = 'hex',
@@ -652,7 +652,7 @@ function ChannelField({ letters, children }: { letters: string; children: React.
   return (
     <label data-slot="color-picker-channel" className="flex min-w-0 flex-1 flex-col items-center gap-1">
       {children}
-      <span data-slot="color-picker-channel-label" aria-hidden className="text-xs font-medium text-glaze-n600">
+      <span data-slot="color-picker-channel-label" aria-hidden className="text-xs font-medium text-glaze-n500">
         {letters}
       </span>
     </label>

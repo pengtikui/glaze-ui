@@ -352,7 +352,7 @@ export function SettingsAccountBlock({
                   />
                   <div className="flex min-w-0 flex-col gap-3">
                     <div className="flex flex-col gap-1">
-                      <p className="m-0 text-sm text-glaze-n700">用验证器 App 扫码，再填写 6 位验证码</p>
+                      <p className="m-0 text-sm text-glaze-n600">用验证器 App 扫码，再填写 6 位验证码</p>
                       <div className="flex items-center gap-1">
                         <code className="font-glaze-mono text-xs text-glaze-n600">
                           {mfaSecret.replace(/(.{4})(?=.)/g, '$1 ')}
@@ -407,7 +407,7 @@ export function SettingsAccountBlock({
 
           <TabsContent value="notifications" className="pt-4">
             <QuickSettingsCard
-              tone="sky"
+              tone="white"
               title="通知方式"
               className="min-h-0"
               settings={notifications}

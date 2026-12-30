@@ -41,7 +41,7 @@ export function Example() {
       render: () => (
         <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
           <Tile tone="white" className="p-5 min-h-32">
-            <span className="text-xs font-medium text-glaze-n600">活跃用户</span>
+            <span className="text-xs font-medium text-glaze-n500">活跃用户</span>
             <span className="font-glaze-display text-2xl font-semibold">12,480</span>
             <SparkChart data={[82, 91, 88, 102, 114, 124]} variant="area" className="h-9.5" unit="k" />
           </Tile>

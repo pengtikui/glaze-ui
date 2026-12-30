@@ -169,7 +169,7 @@ export function ProjectKanbanPage() {
                 {stat.label}
               </span>
               <span className="font-glaze-display text-3xl font-bold tracking-tight tabular-nums">{stat.value}</span>
-              <span className="text-xs text-glaze-n600">{stat.sub}</span>
+              <span className="text-xs text-glaze-n500">{stat.sub}</span>
             </Tile>
           ))}
         </div>

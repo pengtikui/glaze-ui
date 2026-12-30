@@ -138,17 +138,17 @@ export function AiModelEvalCard({
                       </HueTag>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-xs text-(--tile-soft)">
+                  <td className="px-3 py-3 text-xs text-(--tile-soft)">
                     {row.contextWindow}
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono font-semibold text-(--tile-ink)">
+                  <td className="px-3 py-3 font-semibold text-(--tile-ink)">
                     {row.ttft}
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-(--tile-soft)">{row.throughput}</td>
+                  <td className="px-3 py-3 text-(--tile-soft)">{row.throughput}</td>
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress aria-label={`${row.name} 推理得分`} value={row.reasoningScore} hue={row.hue} size="sm" />
-                      <span className="w-8 font-glaze-mono text-xs font-medium">
+                      <span className="w-8 text-xs font-medium">
                         {row.reasoningScore}
                       </span>
                     </div>
@@ -156,12 +156,12 @@ export function AiModelEvalCard({
                   <td className="w-36 px-3 py-3">
                     <div className="flex items-center gap-2">
                       <Progress aria-label={`${row.name} 编程得分`} value={row.codingScore} hue="aqua" size="sm" />
-                      <span className="w-8 font-glaze-mono text-xs font-medium">
+                      <span className="w-8 text-xs font-medium">
                         {row.codingScore}
                       </span>
                     </div>
                   </td>
-                  <td className="px-3 py-3 font-glaze-mono text-xs font-medium text-(--tile-ink)">
+                  <td className="px-3 py-3 text-xs font-medium text-(--tile-ink)">
                     {row.costPer1M}
                   </td>
                   <td className="py-3 ps-3 text-end">

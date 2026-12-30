@@ -20,7 +20,7 @@
       "path": "examples/color-picker/usage.tsx",
       "type": "registry:component",
       "target": "components/examples/color-picker/usage.tsx",
-      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('#7E84EB')\n\n  return (\n    <ColorPicker value={color} onValueChange={setColor}>\n      <ColorPickerPanel className=\"w-72\" />\n    </ColorPicker>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'\n\nexport function Example() {\n  const [color, setColor] = React.useState('#7C80F8')\n\n  return (\n    <ColorPicker value={color} onValueChange={setColor}>\n      <ColorPickerPanel className=\"w-72\" />\n    </ColorPicker>\n  )\n}\n"
     },
     {
       "path": "examples/color-picker/popover.tsx",
@@ -38,7 +38,7 @@
       "path": "examples/color-picker/mixed-inputs.tsx",
       "type": "registry:component",
       "target": "components/examples/color-picker/mixed-inputs.tsx",
-      "content": "import {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerChannels,\n  ColorPickerHue,\n  ColorPickerInput,\n  ColorPickerPanel,\n} from '@/components/ui/color-picker'\n\nexport function Example() {\n  return (\n    <ColorPicker defaultValue=\"#7E84EB\">\n      <ColorPickerPanel className=\"w-72\">\n        <ColorPickerArea />\n        <ColorPickerHue />\n        <ColorPickerInput />\n        <ColorPickerChannels format=\"rgb\" />\n      </ColorPickerPanel>\n    </ColorPicker>\n  )\n}\n"
+      "content": "import {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerChannels,\n  ColorPickerHue,\n  ColorPickerInput,\n  ColorPickerPanel,\n} from '@/components/ui/color-picker'\n\nexport function Example() {\n  return (\n    <ColorPicker defaultValue=\"#7C80F8\">\n      <ColorPickerPanel className=\"w-72\">\n        <ColorPickerArea />\n        <ColorPickerHue />\n        <ColorPickerInput />\n        <ColorPickerChannels format=\"rgb\" />\n      </ColorPickerPanel>\n    </ColorPicker>\n  )\n}\n"
     },
     {
       "path": "examples/color-picker/alpha.tsx",
@@ -50,7 +50,7 @@
       "path": "examples/color-picker/contrast.tsx",
       "type": "registry:component",
       "target": "components/examples/color-picker/contrast.tsx",
-      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@/components/ui/color-picker'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { getContrastRatio } from '@/lib/color'\n\nexport function Example() {\n  const [text, setText] = React.useState('#FFFFFF')\n  const [background, setBackground] = React.useState('#4949A1')\n  const ratio = getContrastRatio(text, background)\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-center gap-4\">\n      <div\n        className=\"flex w-full items-center justify-between rounded-inner px-5 py-4 text-base font-medium\"\n        style={{ color: text, backgroundColor: background }}\n      >\n        Book\n        <StatusPill status={ratio >= 4.5 ? 'normal' : 'warning'} size=\"sm\">\n          {ratio.toFixed(1)}\n        </StatusPill>\n      </div>\n      <div className=\"flex flex-wrap gap-2\">\n        <ColorPicker value={text} onValueChange={setText}>\n          <ColorPickerTrigger aria-label=\"Text color\" />\n          <ColorPickerContent />\n        </ColorPicker>\n        <ColorPicker value={background} onValueChange={setBackground}>\n          <ColorPickerTrigger aria-label=\"Background\" />\n          <ColorPickerContent align=\"end\" />\n        </ColorPicker>\n      </div>\n    </div>\n  )\n}\n"
+      "content": "import * as React from 'react'\nimport { ColorPicker, ColorPickerContent, ColorPickerTrigger } from '@/components/ui/color-picker'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { getContrastRatio } from '@/lib/color'\n\nexport function Example() {\n  const [text, setText] = React.useState('#FFFFFF')\n  const [background, setBackground] = React.useState('#4843B2')\n  const ratio = getContrastRatio(text, background)\n\n  return (\n    <div className=\"flex w-full max-w-sm flex-col items-center gap-4\">\n      <div\n        className=\"flex w-full items-center justify-between rounded-inner px-5 py-4 text-base font-medium\"\n        style={{ color: text, backgroundColor: background }}\n      >\n        Book\n        <StatusPill status={ratio >= 4.5 ? 'normal' : 'warning'} size=\"sm\">\n          {ratio.toFixed(1)}\n        </StatusPill>\n      </div>\n      <div className=\"flex flex-wrap gap-2\">\n        <ColorPicker value={text} onValueChange={setText}>\n          <ColorPickerTrigger aria-label=\"Text color\" />\n          <ColorPickerContent />\n        </ColorPicker>\n        <ColorPicker value={background} onValueChange={setBackground}>\n          <ColorPickerTrigger aria-label=\"Background\" />\n          <ColorPickerContent align=\"end\" />\n        </ColorPicker>\n      </div>\n    </div>\n  )\n}\n"
     }
   ]
 }

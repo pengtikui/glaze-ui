@@ -125,14 +125,15 @@ const CHECKS = {
     return hits
   },
   /**
-   * `text-glaze-n500` as the color of sized text, inside one class list. Lighter steps are left alone:
-   * inside `glaze-on-dark` they are the muted text color.
+   * `text-glaze-n500` as the color of text at `text-sm` or larger, inside one class list: it is the meta
+   * color for 12px and smaller. Lighter steps are left alone: inside `glaze-on-dark` they are the muted
+   * text color.
    */
   'muted-text'(code) {
     const hits = []
     for (const list of classLists(code)) {
       const words = variantGroups(list.value).get('') ?? []
-      if (!words.some((w) => SIZE_CLASS.test(w))) continue
+      if (!words.some((w) => SIZE_CLASS.test(w) && w !== 'text-xs' && w !== 'text-2xs')) continue
       const faint = words.find((w) => w === 'text-glaze-n500')
       if (faint) hits.push({ index: list.index + wordIndex(list.value, faint), match: faint })
     }

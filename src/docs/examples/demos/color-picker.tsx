@@ -19,7 +19,7 @@ import { getContrastRatio } from '@/lib/color'
 import type { ComponentDemoGroup } from '@/docs/examples/types'
 
 function ColorPickerHeroDemo() {
-  const [color, setColor] = React.useState('#7E84EB')
+  const [color, setColor] = React.useState('#7C80F8')
 
   return (
     <ColorPicker value={color} onValueChange={setColor}>
@@ -66,7 +66,7 @@ function ColorPickerChannelsDemo() {
 
 function ColorPickerMixedInputsDemo() {
   return (
-    <ColorPicker defaultValue="#7E84EB">
+    <ColorPicker defaultValue="#7C80F8">
       <ColorPickerPanel className="w-72">
         <ColorPickerArea />
         <ColorPickerHue />
@@ -92,7 +92,7 @@ function ColorPickerAlphaDemo() {
 
 function ColorPickerContrastDemo() {
   const [text, setText] = React.useState('#FFFFFF')
-  const [background, setBackground] = React.useState('#4949A1')
+  const [background, setBackground] = React.useState('#4843B2')
   const ratio = getContrastRatio(text, background)
 
   return (
@@ -128,7 +128,7 @@ const demo: ComponentDemoGroup = {
 import { ColorPicker, ColorPickerPanel } from '@/components/ui/color-picker'
 
 export function Example() {
-  const [color, setColor] = React.useState('#7E84EB')
+  const [color, setColor] = React.useState('#7C80F8')
 
   return (
     <ColorPicker value={color} onValueChange={setColor}>
@@ -225,7 +225,7 @@ export function Example() {
 
 export function Example() {
   return (
-    <ColorPicker defaultValue="#7E84EB">
+    <ColorPicker defaultValue="#7C80F8">
       <ColorPickerPanel className="w-72">
         <ColorPickerArea />
         <ColorPickerHue />
@@ -271,7 +271,7 @@ import { getContrastRatio } from '@/lib/color'
 
 export function Example() {
   const [text, setText] = React.useState('#FFFFFF')
-  const [background, setBackground] = React.useState('#4949A1')
+  const [background, setBackground] = React.useState('#4843B2')
   const ratio = getContrastRatio(text, background)
 
   return (

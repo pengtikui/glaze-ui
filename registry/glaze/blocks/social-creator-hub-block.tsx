@@ -464,7 +464,7 @@ export function SocialCreatorHubBlock({
 
         <SocialNewsletterCard
           size="w"
-          tone="sky"
+          tone="accent"
           platform={newsletter.platform}
           title={newsletter.title}
           description={newsletter.description}
@@ -484,7 +484,7 @@ export function SocialCreatorHubBlock({
 
         <SocialSupportCard
           size="s"
-          tone="peach"
+          tone="white"
           platform={support.platform}
           title={support.title}
           subtitle={support.subtitle}
