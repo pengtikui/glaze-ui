@@ -1225,6 +1225,21 @@ if (untranslated.length) {
   )
 }
 
+// Examples left behind when their item was deleted or renamed
+{
+  const orphans = [
+    ['demos', COMPONENTS_CATALOG],
+    ['card-previews', cardsApiList],
+  ].flatMap(([folder, items]) => {
+    const slugs = new Set(items.map((item) => item.slug))
+    return fs
+      .readdirSync(path.join(ROOT, 'src/docs/examples', folder))
+      .filter((name) => /\.tsx?$/.test(name) && !name.startsWith('shared-') && !slugs.has(name.replace(/\.tsx?$/, '')))
+      .map((name) => `src/docs/examples/${folder}/${name}`)
+  })
+  if (orphans.length) throw new Error(`Examples of items that no longer exist (delete or rename them):\n  ${orphans.join('\n  ')}`)
+}
+
 // Docs-site loader maps follow the catalog
 writeLoaders(path.join(ROOT, 'src/docs/examples'), {
   components: COMPONENTS_CATALOG,
@@ -1707,7 +1722,10 @@ const selectionGuideData = {
         if (!meta) throw new Error(`Unknown component slug "${slug}" in RUNTIME_CONTRACTS`)
         return { slug, title: meta.title }
       }),
-      blockSlugs: c.blockSlugs ?? [],
+      blockSlugs: (c.blockSlugs ?? []).map((slug) => {
+        if (!BLOCKS_CATALOG.some((b) => b.slug === slug)) throw new Error(`Unknown block slug "${slug}" in RUNTIME_CONTRACTS`)
+        return slug
+      }),
       keys: c.keys,
       keyboard: c.keyboard,
       ...(keyboardEn ? { keyboardEn } : {}),
@@ -1723,6 +1741,8 @@ fs.writeFileSync(
 )
 
 // Write selection-guide.md (Top-down routing + anti-reinvent + decision matrices + accessibility runtime contract)
+const ROUTING_HEADING = '## Intent-to-Asset Routing (Start Here)'
+const REINVENT_HEADING = '## Do Not Reinvent (Common Hand-Rolled UI vs. Existing Glaze Assets)'
 const selectionGuideLines = [
   '# Glaze Component Selection Guide & Keyboard Contract',
   '',
@@ -1737,26 +1757,26 @@ const selectionGuideLines = [
   '3. **Bento Card / Widget?** Check the ' + cardsApiList.length + ' Cards (S/W/T/L/F). Install the matching card with `npx shadcn@latest add @glaze/<slug>` instead of rebuilding `<Tile>` interiors from scratch.',
   '4. **Custom Composition?** Only when no Block or Card fits, compose `<Tile>` + atomic UI components from the ' + COMPONENTS_CATALOG.length + ' UI primitives.',
   '',
-  '## Intent-to-Asset Routing (Start Here)',
+  ROUTING_HEADING,
   '',
   '| User Requirement / Intent | Check Block First | Check Card Next | Atomic UI Fallback |',
   '| --- | --- | --- | --- |',
   '| Sign-in, OTP, Passkey, onboarding | `auth-login-block`, `auth-onboarding-wizard-block`, `auth-security-recovery-block` | `otp-verify-card` | `form`, `input`, `password-field`, `otp-field`, `questionnaire`, `stepper` |',
   '| Dashboard KPIs & metrics | `dashboard-kpi-overview-block`, `analytics-growth-block` | `metric-card`, `spark-metric-card`, `multi-metric-card`, `hero-metric-card`, `compare-card`, `globe-visitors-card` | `tile`, `rolling-number`, `spark-chart`, `date-picker`, `globe` |',
   '| CRUD admin table + drawer | `data-management-block`, `audit-log-block`, `csv-import-block` | `data-table-card` | `data-table`, `drawer`, `dialog`, `action-bar` |',
-  '| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-summary-card` | `credit-card-field`, `phone-field`, `qr-code`, `meter`, `progress`, `tabs`, `table` |',
+  '| Billing, pricing, subscription, checkout | `pricing-comparison-block`, `billing-usage-block`, `commerce-checkout-flow-block` | `subscription-plan-card`, `budget-meter-card`, `forecast-alert-card`, `invoice-history-card` | `credit-card-field`, `phone-field`, `qr-code`, `meter`, `progress`, `tabs`, `table` |',
   '| Order fulfillment & catalog | `commerce-order-fulfillment-block`, `commerce-product-catalog-block` | `order-tracking-card`, `member-code-card` | `stepper`, `data-table`, `barcode`, `matrix-code`, `inline-edit`, `drawer`, `carousel`, `lightbox` |',
   '| Approvals, polls, onboarding, reviews | `workspace-approval-center-block`, `workspace-onboarding-hub-block`, `workspace-review-comments-block` | `approval-request-card`, `poll-card`, `nps-score-card`, `checklist-card` | `drawer`, `checkbox`, `questionnaire`, `trigger-menu`, `action-bar`, `status-pill`, `confetti` |',
   '| Project Kanban, Gantt chart, backlog, roadmap, schedule | `gantt-block`, `kanban-board-block`, `sortable-list-block`, `workspace-roadmap-block`, `schedule-assign-block`, `calendar-booking-block` | `kanban-mini-card`, `gantt-schedule-card`, `phase-timeline-card`, `schedule-agenda-card`, `calendar-card` | `sortable-list`, `calendar`, `date-picker`, `week-picker`, `month-picker`, `time-field`, `timeline`, `stepper` |',
   '| Settings, team RBAC, API keys, integrations | `settings-account-block`, `team-members-block`, `roles-permissions-block`, `settings-api-webhooks-block`, `settings-integrations-block` | `api-key-card`, `webhook-retry-card`, `members-card`, `quick-settings-card`, `brand-color-card` | `switch`, `phone-field`, `color-picker`, `qr-code`, `key-value-list`, `copy-button`, `action-bar` |',
   '| AI chat, agent ops, RAG, eval, playground | `ai-chat-workbench-block`, `ai-agent-ops-block`, `ai-knowledge-rag-block`, `ai-eval-guardrail-block`, `ai-prompt-playground-block` | `ai-prompt-bar-card`, `ai-approval-card`, `ai-token-budget-card`, `ai-agent-status-card`, `ai-voice-card`, `ai-guardrail-card`, `ai-clarify-card`, `ai-plan-queue-card`, `ai-sources-card` | `ai-conversation`, `ai-prompt-input`, `ai-reasoning`, `ai-chain-of-thought`, `ai-tool-call`, `ai-trace-waterfall`, `ai-diff-review`, `ai-artifact`, `scrub-slider` |',
-  '| DevOps, CI/CD, on-call, logs, topology | `devops-release-gate-block`, `ops-incident-command-block`, `ops-cicd-console-block`, `topology-health-panel-block` | `status-card`, `uptime-strip-card`, `code-deploy-card`, `pipeline-run-card`, `live-log-stream-card`, `on-call-card`, `ssl-cert-expiry-card`, `server-resource-card` | `topology-canvas`, `topology-node`, `topology-edge`, `topology-inspector`, `json-viewer`, `hold-button` |',
+  '| DevOps, CI/CD, on-call, logs, topology | `devops-release-gate-block`, `ops-incident-command-block`, `ops-cicd-console-block`, `topology-health-panel-block` | `status-card`, `uptime-strip-card`, `code-deploy-card`, `pipeline-run-card`, `live-log-card`, `on-call-card`, `ssl-cert-expiry-card`, `server-resource-card` | `topology-canvas`, `topology-node`, `topology-edge`, `topology-inspector`, `json-viewer`, `hold-button` |',
   '| Finance, trading, portfolio, FX | `stock-trading-block`, `market-overview-block`, `portfolio-overview-block`, `finance-transfer-fx-block`, `finance-pnl-journal-block` | `quote-card`, `portfolio-summary-card`, `sector-heatmap-card`, `order-book-card`, `market-movers-card`, `currency-converter-card`, `bank-card-card`, `swipe-transfer-card`, `savings-goal-card` | `iban-field`, `swipe-to-confirm`, `waterfall-chart`, `sankey-chart`, `treemap-chart`, `composed-chart`, `heatmap-chart` |',
   '| Social, creator profile, landing showcase | `social-creator-hub-block`, `social-feed-composer-block`, `social-landing-showcase-block` | `profile-card`, `social-follower-card`, `social-platform-row-card`, `social-qr-card`, `social-github-contrib-card`, `rating-card` | `avatar`, `emoji-picker`, `qr-code`, `hue-tag`, `rating`, `feature-icon`, `carousel`, `lightbox`, `aspect-ratio` |',
   '| Smart home, personal OS, life tracking | `dashboard-arrange-block`, `dashboard-command-search-block` | `weather-card`, `weather-forecast-card`, `temperature-card`, `power-flow-card`, `floor-plan-sensor-card`, `media-player-card`, `pomodoro-card`, `habit-tracker-card`, `streak-card`, `countdown-card`, `flight-route-card`, `event-ticket-card`, `photo-adjust-card` | `slider`, `scrub-slider`, `switch`, `segmented-control`, `command` |',
   '| Inbox, notifications, file browser | `split-inbox-block`, `notifications-inbox-block`, `file-browser-block` | `notification-digest-card`, `file-list-card`, `file-dropzone-card`, `chat-preview-card` | `resizable`, `tree-view`, `breadcrumb`, `overflow-list`, `file-upload`, `scroll-area` |',
   '',
-  '## Do Not Reinvent (Common Hand-Rolled UI vs. Existing Glaze Assets)',
+  REINVENT_HEADING,
   '',
   '| Do NOT Hand-Roll This | Install & Use Instead |',
   '| --- | --- |',
@@ -2458,6 +2478,37 @@ for (const file of agentTextFiles) {
       .forEach((line, i) => {
         if (CJK.test(line)) offenders.push(`${path.relative(ROOT, file)}:${i + 1}: ${line.trim().slice(0, 120)}`)
       })
+  }
+  // Hand-written tables and prose name items by slug (`status-card`, `@glaze/style`) or by component
+  // (`StatusCard`). A renamed or deleted item must not live on there.
+  const itemSlugs = new Set(registryItems.map((item) => item.name))
+  const knownSlugs = new Set([...itemSlugs, ...Object.keys(SHADCN_ALIASES)])
+  const itemExports = new Set([
+    ...cardsApiList.map((c) => c.componentName),
+    ...BLOCKS_CATALOG.map((b) => b.exportName),
+    ...COMPONENTS_CATALOG.flatMap((c) => [c.title, ...c.parts]),
+  ])
+  for (const file of agentTextFiles) {
+    if (file.endsWith('icons.md')) continue // icon names such as `credit-card`
+    fs.readFileSync(file, 'utf8')
+      .replace(/```[\s\S]*?```/g, (code) => code.replace(/[^\n]/g, ''))
+      .split('\n')
+      .forEach((line, i) => {
+        const names = [
+          ...[...line.matchAll(/@glaze\/([a-z][a-z0-9-]*[a-z0-9])(?![\w<{-])/g)].map((m) => [m[1], itemSlugs]),
+          ...[...line.matchAll(/`([a-z][a-z0-9-]*-(?:card|block))`/g)].map((m) => [m[1], knownSlugs]),
+          ...[...line.matchAll(/`<?([A-Z][A-Za-z0-9]*(?:Card|Block))\b[^`]*`/g)].map((m) => [m[1], itemExports]),
+        ]
+        for (const [name, allowed] of names) {
+          if (!allowed.has(name)) offenders.push(`${path.relative(ROOT, file)}:${i + 1}: "${name}" is not a registry item`)
+        }
+      })
+  }
+  // The routing table also names UI components, by bare slug
+  for (const line of selectionGuideLines.slice(selectionGuideLines.indexOf(ROUTING_HEADING), selectionGuideLines.indexOf(REINVENT_HEADING))) {
+    for (const m of line.matchAll(/`([a-z][a-z0-9-]*)`/g)) {
+      if (!itemSlugs.has(m[1])) offenders.push(`scripts/build-registry.mjs, "${ROUTING_HEADING.slice(3)}": "${m[1]}" is not a registry item`)
+    }
   }
   // Links between the docs must resolve to a file this build wrote
   const known = new Set([

@@ -32,6 +32,11 @@ export const AST_RULES = [
     message:
       'Registry files import each other only through `@/components/{ui,cards,blocks}/<slug>` and `@/lib/<name>`: no relative paths, no docs-site code.',
   },
+  {
+    id: 'layer-imports',
+    message:
+      'Imports go down the layers: pages → blocks → cards → ui → lib. Cards do not import cards, blocks do not import blocks: move the shared part to `ui/`.',
+  },
   { id: 'english-comments', message: 'Comments and JSDoc in registry files are written in English.' },
   {
     id: 'props-jsdoc',
@@ -64,6 +69,17 @@ export const AST_RULES = [
       'A component, hook or prop named in the guidance text of a `.meta.json` (or in selection-groups.json) must exist. Fix the name, or the text.',
   },
 ]
+
+/** What a file of each registry folder may import. Only `ui` and `lib` import from their own folder. */
+const LAYER_IMPORTS = {
+  lib: ['lib'],
+  ui: ['ui', 'lib'],
+  cards: ['ui', 'lib'],
+  blocks: ['cards', 'ui', 'lib'],
+  pages: ['blocks', 'cards', 'ui', 'lib'],
+}
+/** The parts the date pickers share are built around `Calendar`. */
+const LAYER_IMPORTS_ALLOWED = new Set(['date-picker-root.tsx → ui/calendar', 'date-picker-grid.tsx → ui/calendar'])
 
 /** `Calendar` and `DataTable` keep the API of the library underneath (react-day-picker, TanStack Table). */
 const STYLE_PROPS_IGNORE = /registry\/glaze\/ui\/(data-table|calendar)\.tsx$/
@@ -104,13 +120,20 @@ function astProblems(rel, text) {
   }
   const kind = rel.match(/^registry\/glaze\/(ui|cards|blocks|pages|lib)\//)?.[1]
 
-  // registry-imports
+  // registry-imports, layer-imports
   for (const stmt of sf.statements) {
     if (!ts.isImportDeclaration(stmt) && !ts.isExportDeclaration(stmt)) continue
     const spec = stmt.moduleSpecifier && ts.isStringLiteral(stmt.moduleSpecifier) ? stmt.moduleSpecifier.text : null
     if (!spec || (!spec.startsWith('.') && !spec.startsWith('@/'))) continue
-    if (/^@\/components\/(ui|cards|blocks)\/[\w-]+$/.test(spec) || /^@\/lib\/[\w-]+$/.test(spec)) continue
-    at(stmt.moduleSpecifier, 'registry-imports', spec)
+    const target = spec.match(/^@\/(?:components\/(ui|cards|blocks)|(lib))\/([\w-]+)$/)
+    if (!target) {
+      at(stmt.moduleSpecifier, 'registry-imports', spec)
+      continue
+    }
+    const layer = target[1] ?? target[2]
+    if (!kind || LAYER_IMPORTS[kind].includes(layer)) continue
+    if (LAYER_IMPORTS_ALLOWED.has(`${path.basename(rel)} → ${layer}/${target[3]}`)) continue
+    at(stmt.moduleSpecifier, 'layer-imports', `${kind} imports ${spec}`)
   }
 
   // english-comments

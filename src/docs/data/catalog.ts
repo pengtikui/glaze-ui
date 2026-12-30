@@ -1,5 +1,5 @@
 /**
- * Full build-time catalog (API docs + source code, ~1.6 MB of JSON).
+ * Full build-time catalog (API docs + source code, several MB of JSON).
  *
  * Server-only: import it from `.astro` frontmatter and endpoints, never from a React island.
  * Islands get trimmed summaries as props and fetch `/search-index.json` / `/source/*` lazily;

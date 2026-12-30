@@ -121,7 +121,7 @@ export function Example() {
 export default demo`,
     )
     write(`scripts/i18n/examples-en/demos/${slug}.json`, json({ 内容: 'Content' }))
-    const where = addToOrder((order) => order.ui[category], slug, flags.after)
+    const where = addToOrder((order) => (order.ui[category] ??= []), slug, flags.after)
     return [
       `Position in scripts/catalog/order.json → ui.${category}: ${where}.`,
       `Fill in the TODO text of registry/glaze/ui/${slug}.meta.json. Built on a Base UI component? Set "kind": "base-ui", "baseUiSlug" and "baseUiPackage" as a neighbour does.`,

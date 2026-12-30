@@ -17,7 +17,8 @@
  *   node scripts/i18n/examples-en.mjs report [file|dir ...]   untranslated runs per file
  *   node scripts/i18n/examples-en.mjs todo <file>             JSON skeleton of missing runs
  *   node scripts/i18n/examples-en.mjs check                    exit 1 if anything is missing
- *                                                              (also checks scripts/i18n/api-zh.json)
+ *                                                              (also checks scripts/i18n/api-zh.json,
+ *                                                              and dictionaries whose source is gone)
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -341,6 +342,19 @@ function checkApiZh() {
   return missing.size
 }
 
+/** Dictionaries left behind when their source file was deleted or renamed. */
+function checkOrphanDicts() {
+  const orphans = fs
+    .readdirSync(DICT_ROOT, { recursive: true })
+    .filter((name) => name.endsWith('.json') && !sourceForDict(path.join(DICT_ROOT, name)))
+  if (orphans.length) {
+    console.log('\nDictionaries without a source file (delete them, or rename them with the source):')
+    for (const name of orphans) console.log(`  scripts/i18n/examples-en/${name.split(path.sep).join('/')}`)
+  }
+  console.log(`${orphans.length} dictionaries without a source file`)
+  return orphans.length
+}
+
 function main() {
   const [cmd = 'report', ...args] = process.argv.slice(2)
   if (cmd === 'todo') {
@@ -369,7 +383,8 @@ function main() {
     }
     console.log(`\n${missing} untranslated runs, ${broken} syntax errors`)
     const apiMissing = cmd === 'check' ? checkApiZh() : 0
-    if (cmd === 'check' && (missing || broken || apiMissing)) process.exit(1)
+    const orphans = cmd === 'check' ? checkOrphanDicts() : 0
+    if (cmd === 'check' && (missing || broken || apiMissing || orphans)) process.exit(1)
     return
   }
   console.error(`Unknown command: ${cmd}`)

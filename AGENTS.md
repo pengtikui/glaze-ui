@@ -14,6 +14,32 @@ Glaze（釉）是一个以 shadcn Registry 形式分发的 React 界面库，同
 
 技术栈：`@base-ui/react` 1.10、Tailwind CSS v4、Recharts 3、`@tanstack/react-form` / `react-table`、`@xyflow/react` + `elkjs`、`@dnd-kit/react`、`embla-carousel-react`、`lightbox3`、`react-day-picker`、`emoji-picker-react`、`react-phone-number-input`、`etiket`（二维码与条形码）、`cobe`（地球）、`canvas-confetti`、`@shadcn/react`、`motion`、`@phosphor-icons/react`（界面图标）、`kubai-icons-react`（展示图标）。包管理器是 pnpm。
 
+### 组件、卡片、区块、页面的关系
+
+引用只能从上往下：页面 → 区块 → 卡片 → 组件 → `lib`（`layer-imports` 检查）。
+
+| 层 | 是什么 | 可以引用 | 内容从哪来 | 用户拿到后 |
+| --- | --- | --- | --- | --- |
+| 页面 `pages/` | 一整屏，带导航和配色 | 区块、卡片、组件、`lib` | 写在文件里 | 直接改文件 |
+| 区块 `blocks/` | 页面里的一段完整业务，如登录、审批、看板 | 卡片、组件、`lib` | 属性，默认值是示例数据 | 传属性，不改文件 |
+| 卡片 `cards/` | 4 列栅格里的一张 `<Tile>`，只讲一件事 | 组件、`lib` | 全部由属性传入，没有示例默认值 | 传属性，不改文件 |
+| 组件 `ui/` | 通用控件，不含业务 | 其他组件、`lib` | 属性和 `children` | 组合使用 |
+| `lib/` | Token、换算、共用的状态逻辑 | 其他 `lib` | — | 随组件一起安装 |
+
+- 卡片不引用卡片，区块不引用区块，页面不引用页面。两处都要用的部分：能独立使用的做成组件，纯逻辑放 `lib/`，只有几行的各写一份。
+- `lib/date-picker-*.tsx` 引用了 `ui/calendar`，这是唯一的例外，不要再加。
+
+新建之前先查有没有现成的：`node skills/glaze-ui/scripts/search.mjs "<英文关键词>"`。能给已有条目加一个属性或变体解决的，不新建。确实要新建，按内容选层：
+
+| 要做的东西 | 放哪层 |
+| --- | --- |
+| 换个业务也能用，说得出通用名字（开关、时间线、图表） | 组件 |
+| 一眼看完的一件事，占栅格里的一张卡 | 卡片 |
+| 有自己的流程：多步、增删改、筛选加列表加详情 | 区块 |
+| 一整屏，展示各层怎么搭在一起 | 页面 |
+
+做区块和页面时，有合适的卡片、区块就直接用；没有合适的，用组件在文件里搭。同一段内容第二个页面也要用时，提成区块或卡片。
+
 ## 2. 命令
 
 ```bash
@@ -24,6 +50,7 @@ pnpm run build:registry   # 重新生成 registry 产物、API 元数据、llms 
 pnpm run check            # build:registry + 规则检查 + 翻译覆盖 + 示例类型检查
 pnpm run typecheck        # astro sync + astro check + tsc --noEmit
 pnpm run build            # check + astro build，产物在 dist/client
+pnpm run check:a11y       # 先 build 再跑：无障碍、键盘操作、深色对比度、320px 宽度（见 §6）
 pnpm preview              # 用 workerd 本地预览生产构建
 ```
 
@@ -37,7 +64,7 @@ node scripts/build/upstream.mjs verify                        # 联网检查 API
 ```
 
 - 改了 `registry/glaze/**`（含 `*.meta.json`）、`scripts/catalog/**`、`scripts/rules/**` 或 `src/docs/examples/**` 后，**必须**跑 `pnpm run check`，并把生成文件一起提交。
-- 交付前跑 `pnpm run check && pnpm run typecheck`；动了构建脚本、路由或 Astro 配置时再跑 `pnpm run build`。Cloudflare 的线上构建命令是 `pnpm run typecheck && pnpm run build`，任一失败都不会部署。
+- 交付前跑 `pnpm run check && pnpm run typecheck`；动了构建脚本、路由或 Astro 配置时再跑 `pnpm run build`。新增条目，或者改了结构、交互、颜色、布局，还要跑 `pnpm run build && pnpm run check:a11y`；它会逐页扫描，时间较长，中途可以先用 `pnpm run check:a11y --smoke` 只测主要交互。第一次运行前装浏览器：`pnpm exec playwright install chromium`。Cloudflare 的线上构建命令是 `pnpm run typecheck && pnpm run build`，任一失败都不会部署。
 - 不要手动 `pnpm run deploy`。推送 `main` 后由 Cloudflare Workers Builds 自动部署（配置在 Cloudflare 控制台，仓库里没有 CI）。
 - `scripts/sync-simple-icons.mjs` 会联网拉取 Simple Icons 并覆盖 `registry/glaze/assets/simple-icons/` 与 `lib/social-icons.ts`，只在需要增减社交平台图标时运行。
 
@@ -56,7 +83,7 @@ registry/glaze/
   ui/*.tsx                144 个基础组件（每个文件一个 registry:ui 条目）
   cards/*.tsx             274 张卡片
   blocks/*.tsx            90 个区块
-  pages/*.tsx             62 个页面
+  pages/*.tsx             62 个页面（文件名是 <slug>-page.tsx，较早的几个是 <slug>-demo.tsx；对外名称看 .meta.json 的 slug）
   {ui,cards,blocks,pages}/*.meta.json
                           每个条目的元数据，和源码同名、放在一起：名称、分类、中英文简介、选型说明……
   tools/                  生成：glaze-check.mjs（`@glaze/check`）、GLAZE.md（`@glaze/agent-rules`）
@@ -79,6 +106,7 @@ scripts/
   rules/rules.mjs         能用脚本检查的规则，写成数据；rules/engine.mjs 负责执行
   check.mjs               规则检查：rules.mjs 的文本规则，加上要解析 TypeScript 的几条
   check-examples.mjs      把发给 Agent 的示例逐个做类型检查
+  check-accessibility.mjs 在构建产物上逐页检查无障碍和窄屏；accessibility/interactions.mjs 是主要交互的键盘测试
   new.mjs                 `pnpm run new` 脚手架
   i18n/api-zh.json        组件 Props 说明的中文（英文 JSDoc 原文 → 中文），只给 /zh-CN 页面的 API 表用
   i18n/examples-en.mjs    英文版本：Vite 插件（`<模块>.en`）、Registry 发布用的英文源码、覆盖检查 CLI
@@ -88,6 +116,8 @@ scripts/
   kubai-modules.mjs       Vite 插件：把 Kubai 图标按样式和分类合成懒加载模块，给图标页用
   sync-lucide-categories.mjs  同步 Lucide 的分类表（联网），升级 lucide-react 后运行
   preload-islands.mjs     Astro 集成：构建后给每个页面加上 Island 依赖的 modulepreload
+
+docs/                     给维护者看的说明：Registry 怎么发布、给 Agent 的内容在哪里
 
 skills/glaze-ui/          生成：Agent Skill（SKILL.md、references/、scripts/search.mjs）
 
@@ -159,7 +189,7 @@ src/
 ### 构建器的隐含约定
 
 - **依赖是从 import 语句自动分析的**（`analyzeFileDependencies`）。npm 依赖取包名；`@/components/{ui,cards,blocks}/<slug>` 与 `@/lib/<name>` 转成 `registryDependencies`；用到 `glaze-*` 类名、`var(--glaze-*)` 或 `rounded-tile` 等圆角类会自动依赖 `@glaze/style`。所以 registry 代码里**只能**用这些别名导入彼此，不要用相对路径、不要导入 `src/` 下的任何东西。新增 npm 依赖要同时加到 `package.json`。
-- 新增 `lib/*.ts` 时，要在 `build-registry.mjs` 里手动加条目，并在 `analyzeFileDependencies` 里加别名映射。
+- 新增 `lib/*.ts` 时，要在 `build-registry.mjs` 里手动加条目，并在 `analyzeFileDependencies` 里加别名映射；还要写进 `docs/registry-publishing.md` 的产物列表和 §3。
 - 示例照片放在 `public/photos/`，用 `@/lib/scenes` 的 `SCENES` 引用。选与场景匹配、许可允许分发的照片，在 `scenes.ts` 里记录作者和原页。构建时会把 `/photos/*.webp` 转成 Registry 的完整地址。
 - **Props 表来自文件中第一个导出的 interface**，属性上的 JSDoc 会成为说明列。把 `XxxProps` 放在文件靠前位置。JSDoc 用英文写，每个属性都要有；`/zh-CN` 页面显示的中文在 `scripts/i18n/api-zh.json` 里按英文原文对照，新增或改动组件 Props 说明后在那里补中文，`pnpm run i18n:check` 会列出缺的。
 - `glaze.css` 中 `:root` 里的颜色变量必须在 `.dark` 里有对应值。
@@ -175,6 +205,8 @@ src/
 | 发布内容里还有中文 | 对应的词典，`node scripts/i18n/examples-en.mjs report <文件>` |
 | 组件没有示例，或 `code` 读不出来 | `src/docs/examples/demos/<slug>.tsx` |
 | `extends` 的包没有上游文档 | `scripts/build/upstream.mjs` 的 `UPSTREAM_PACKAGES` |
+| 组件示例或卡片预览对应的条目已经不在 | 删掉，或跟着条目改名 |
+| 给 Agent 的文档里写了不存在的条目 | 报错里的那段文字，多半在 `build-registry.mjs` 的模板里（§5「选型路由表」） |
 | 别名表指向不存在的条目 | `scripts/catalog/shadcn-aliases.json` |
 | 页面没有缩略图 | `src/docs/components/MiniThumb.tsx` 加 `case '<slug>':` |
 | 手写的条目数量过期 | 改文字，或登记进 `COUNT_SITES` |
@@ -182,18 +214,18 @@ src/
 
 ## 5. 常见任务
 
-新建条目一律从脚手架开始，它会把该有的文件都建好；`.meta.json` 里留的 `TODO` 不填完，构建不会通过。
+先按 §1 确定放哪一层。新建条目一律从脚手架开始，它会把该有的文件都建好；`.meta.json` 里留的 `TODO` 不填完，构建不会通过。改已有条目看「修改已有条目」，删除和改名看「删除或改名」。
 
-### 新增或修改基础组件（`ui/`）
+### 新增基础组件（`ui/`）
 
 1. `pnpm run new ui <slug> --category <分类> [--after <相邻组件>]`。生成 `registry/glaze/ui/<slug>.tsx`、`<slug>.meta.json`、`src/docs/examples/demos/<slug>.tsx`、示例词典，并登记到 `order.json`。文件名即 registry 名。
 2. 填 `<slug>.meta.json`：`title`、`cnTitle`、`category`、`kind`（`primitive` / `base-ui` / `chart` / `ai` / `topology`）、`description`（`{ zh, en }`）、`parts`、`dataAttributes`（`{ attr, zh, en }`）、`cssVars`；包了 Base UI 组件的加 `baseUiSlug` 和 `baseUiPackage`。有选型说明时加 `whenToUse`、`alternatives`、`keyboard`、`reducedMotion`，中英成对。说明里提到的组件名、hook 名和属性名必须真实存在，`pnpm run check` 会查（`guidance-refs`）。
 3. 位置在 `scripts/catalog/order.json` 的 `ui.<分类>` 里，顺序就是文档站的展示顺序：同一分类内从基础到复杂、从常用到少用，同类组件相邻，新组件插在最接近的兄弟旁边，不追加到末尾。
 4. 示例写进 `src/docs/examples/demos/<slug>.tsx`，默认导出一个 `ComponentDemoGroup`（每个组件一个文件；多个组件共用的示例数据放同目录的 `shared-*.tsx`）。`code` 的要求见下面的「示例」。
 5. 英文：示例里的中文在 `scripts/i18n/examples-en/demos/<slug>.json`，组件自带的中文默认文案在 `scripts/i18n/examples-en/ui/<slug>.json`，Props 说明的中文在 `scripts/i18n/api-zh.json`。
-6. `pnpm run check && pnpm run typecheck`。
-
-改已有组件的接口时，同一次改动里把这些一起改掉：别的 registry 文件里的调用、demos 里的 `render` 和 `code`、`.meta.json` 里提到旧名字的说明。
+6. 新分类加在 `scripts/catalog/site.json` 的 `componentCategories`，再运行脚手架。
+7. 和已有组件容易混淆的，加进 `scripts/catalog/selection-groups.json` 对应的一组；有键盘操作的，看 `runtime-contracts.json` 要不要补。
+8. 按「交付前」的清单收尾。
 
 ### 示例
 
@@ -212,6 +244,7 @@ src/
 2. `.meta.json`：`code`（编号，首字母即尺寸 `S/W/T/L/F`，脚手架取同尺寸的下一个）、`componentName`（转成 kebab-case 必须等于文件名）、`name` 和 `slots`（`{ zh, en }`）、`domain`。
 3. 预览默认导出一个 `CardPreview`，带好示例数据。卡片自带的中文默认文案在 `scripts/i18n/examples-en/cards/<slug>.json`，预览的在 `card-previews/<slug>.json`。
 4. 新领域加在 `scripts/catalog/site.json` 的 `cardDomains`。
+5. 按「交付前」的清单收尾。
 
 | 尺寸 | 栅格（桌面 4 列） | 最小高度 |
 | --- | --- | --- |
@@ -226,6 +259,7 @@ src/
 1. `pnpm run new block <名称> --category <分类> [--after <相邻区块>]`。生成 `registry/glaze/blocks/<slug>-block.tsx`、`.meta.json`、词典，并登记到 `order.json` 的 `blocks`。模板已经按 §6「区块、卡片和页面的数据」写好一组受控属性，照着扩展。
 2. `.meta.json`：`exportName`、`title`（`{ zh, en }`）、`category`、`tone`、`description`、`highlights`。
 3. 新分类加在 `scripts/catalog/site.json` 的 `blockCategories`。
+4. 按「交付前」的清单收尾。
 
 ### 新增页面（`pages/`）
 
@@ -233,6 +267,56 @@ src/
 2. `.meta.json`：`slug`、`exportName`、`index`、`title`、`badge`、`tone`、`colorMode`、`palette`、`category`、`fullBleed`、`description`、`highlights`。`colorMode` 和 `palette` 写页面实际用的那一档（§6「强调色与用色」）。
 3. `src/docs/components/MiniThumb.tsx` 加页面索引用的缩略图（`case '<slug>':`）。
 4. 在 `scripts/i18n/examples-en/pages/<源文件名>.json` 里补齐页面自己的英文（引用的区块和卡片各有词典）；再打开 `/view/pages/<slug>?lang=en` 逐个标签页看一遍，英文比中文长，重点看截断和换行。
+5. 新分类加在 `scripts/catalog/site.json` 的 `pageCategories`。
+6. 按「交付前」的清单收尾。
+
+### 修改已有条目
+
+先找出所有用到它的地方，再动手。换成实际的 slug 和组件名：
+
+```bash
+grep -rnE "metric-card|MetricCard" registry/glaze src scripts README.md docs --exclude-dir=generated
+```
+
+同一次改动里一起改掉：
+
+| 改了什么 | 要同步的地方 |
+| --- | --- |
+| 任何属性的名称、类型或含义 | 所有调用方（往上每一层都可能用到，还有文档站 `src/`）、JSDoc；组件的 Props 说明再补 `api-zh.json` |
+| 组件的部件、`data-*` 属性、CSS 变量 | `.meta.json` 的 `parts`、`dataAttributes`、`cssVars` |
+| 组件的用法或行为 | demos 里的 `render` 和 `code`；`.meta.json` 的 `whenToUse`、`alternatives`、`keyboard`、`reducedMotion`；`selection-groups.json`、`runtime-contracts.json` |
+| 卡片的内容或属性 | 预览 `card-previews/<slug>.tsx`、`.meta.json` 的 `slots` |
+| 卡片的默认尺寸 | `.meta.json` 的 `code` 换成新尺寸的下一个编号 |
+| 区块的功能 | `.meta.json` 的 `description`、`highlights` |
+| 页面的配色或布局 | `.meta.json` 的 `tone`、`colorMode`、`palette`、`highlights`，`MiniThumb.tsx` 里的缩略图 |
+| 任何中文文案 | 对应的英文词典；不再用到的键一起删，`node scripts/i18n/examples-en.mjs report <文件>` 会列出 `unused key` |
+
+改了下层，要打开用到它的上层看一眼：组件改了看卡片和区块，卡片改了看区块和页面。单独预览在 `/view/{cards,blocks,pages}/<slug>`，英文加 `?lang=en`。
+
+### 删除或改名
+
+不留旧名字和兼容导出（§6）。先用上面的 `grep` 找出引用，迁移完再删。改名就是把下面每一处都换成新名字：
+
+1. 源码和同名的 `.meta.json`。改名时文件名、导出名、`data-slot` 和元数据里的名字一起改。
+2. 示例 `demos/<slug>.tsx` 或预览 `card-previews/<slug>.tsx`。
+3. 词典：`scripts/i18n/examples-en/` 下 `ui`、`cards`、`blocks`、`pages`、`demos`、`card-previews` 里的同名文件，漏了 `pnpm run check` 会报。
+4. 登记：组件和区块在 `order.json`；页面在 `MiniThumb.tsx` 的 `case`，多余的 `case` 不会报错，要自己删。
+5. 说明：其他组件的 `alternatives`、`selection-groups.json`、`runtime-contracts.json`、`shadcn-aliases.json`，`build-registry.mjs` 里的选型路由表和配色示例，`README.md`、`docs/`、`src/content/docs/{zh-CN,en}/` 里的安装命令，首页 `HomePageContent.tsx`。
+6. 只有它在用的组件、`lib`、照片和 npm 依赖一起删。
+
+删掉的卡片编号和页面 `index` 空着，不用重排。生成文件不用手动删，构建会清掉。已经安装过的用户不受影响，但旧名字不能再安装，所以提交信息加 `!`，如 `refactor(cards)!: rename …`。
+
+### 选型路由表
+
+`llms/selection-guide.md` 开头的两张表——按需求找条目（`Intent-to-Asset Routing`）和不要手写的界面（`Do Not Reinvent`）——是手写的，在 `scripts/build-registry.mjs` 里。它们只列每类需求最常用的几个，不求全：新条目比表里的更合适，或者补上了表里没有的需求，才加进去。表里的名字由构建检查。
+
+### 交付前
+
+1. `pnpm run check && pnpm run typecheck` 通过，生成文件和源码一起提交。
+2. 在 `pnpm dev` 里看过实际效果：浅色和深色、中文和英文、桌面和 320px 宽。
+3. 新增条目，或者改了结构、交互、颜色、布局：`pnpm run build && pnpm run check:a11y` 通过。
+4. 区块和卡片不改文件就能换上真实数据；长文字、空列表、很大的数字不会撑破布局。
+5. 只看 `public/llms/<层>/<slug>.md`，能不能用对？不能就补 JSDoc 或示例。
 
 ### 新增规则
 
@@ -350,6 +434,28 @@ Agent 装好一个区块后，要能不改文件就换上真实数据、拿到�
 - `PRESS_SCALE`（`scale(0.97)`）只用于独立的紧凑操作：Button、Toggle、Checkbox、Radio、ToolbarButton。Select、Tabs、SegmentedControl、Switch、Tile 和任何浮层触发器都不用。
 - 需要 Tooltip / Toast 的示例假定根部已有 `<TooltipProvider>` 与 `<ToastProvider>`（文档站由 `GlazeProviders` 提供）。
 
+- 系统开启「减少动态效果」时不播放装饰动画：CSS 动画在 `glaze.css` 的 `prefers-reduced-motion` 里关掉，JS 动画用 `motion/react` 的 `useReducedMotion`，内容和最终状态不变。
+
+### 无障碍
+
+`pnpm run check:a11y` 用 axe 按 WCAG 2.2 AA 扫描每个页面，另测深色对比度和主要交互的键盘操作。写的时候注意：
+
+- **能点的用 `<button>` 或 `<a>`**，不给 `div` 加 `onClick`。整行、整卡可点时，在里面放一个真正的按钮，用 `after:absolute after:inset-0` 把点击区铺满，行里的其他按钮加 `relative`。
+- **每个控件都有名称**：只有图标的按钮、旁边没有文字标签的 `SelectTrigger`、`Checkbox`、`Switch` 写 `aria-label`；表单里用 `FormLabel` 的 `htmlFor` 对上输入框的 `id`（`React.useId()`）。控件上已经有可见文字时，`aria-label` 要原样包含这段文字。`aria-label` 的中文同样要进词典。
+- **标题按层级**：页面一个 `<h1>`，区块标题 `<h2>`，区块内的小节 `<h3>`。卡片标题一般不用标题标签。
+- **焦点看得见**：自己写的可点元素加 `glaze-focus`，或 `focus-visible:ring-2 focus-visible:ring-glaze-accent-500`。
+- **拖拽要有替代操作**：能用键盘完成，或者在菜单里提供「移到…」。
+- 自己实现的选项组照 WAI-ARIA 的约定支持方向键、Home、End；优先用现成的 `Tabs`、`RadioGroup`、`ToggleGroup`。
+- 新做的交互如果 axe 查不出来（拖拽、长按、方向键），在 `scripts/accessibility/interactions.mjs` 里补一条。
+
+### 窄屏与从右到左
+
+- 320px 宽时页面不能横向滚动（`check:a11y` 检查）。并排的内容加 `flex-wrap`，会变长的文字加 `min-w-0` 配 `truncate` 或 `wrap-anywhere`，栅格从 `grid-cols-1` 开始逐级加列；宽表格在自己的容器里滚动。
+- 同一张卡片会放进不同宽度的格子，排布要随卡片宽度变化时优先用容器查询（`@container`、`@min-[…]:`）；`sm:` / `md:` 看的是屏幕宽度，只用来调内边距、间距这类小处。
+- 左右间距和位置写逻辑方向：`ms-*` / `me-*` / `ps-*` / `pe-*`、`start-*` / `end-*`、`text-start` / `text-end`、`border-s` / `border-e`。只有居中（`left-1/2`）和方向本身有含义的地方（时间轴、数值刻度、方向键）才写 `left` / `right`。
+- 表示前进、后退的箭头加 `rtl:-scale-x-100`。带正负号的数字、代码和编号用 `<bdi dir="ltr">` 包住。
+- 直接使用 Base UI 的 `Portal` 时传 `dir={useDirection()}`（`portal-direction` 检查）。
+
 ### Typeset
 
 - `typeset.css` 的规则全部放在 `@layer components` 且零优先级，间距只用 `margin-block-start`（流式输出时不跳动）；不要写依赖 `:last-child` / `:has()` 的间距。
@@ -357,7 +463,7 @@ Agent 装好一个区块后，要能不改文件就换上真实数据、拿到�
 
 ## 7. 文档站约定
 
-- `src/docs/data/catalog.ts` 体积约 1.6 MB，只在 `.astro` frontmatter 或 endpoint 里导入；Island 拿裁剪后的 props，或懒加载 `/<locale>/search-index.json`、`/source/*`。Island 里要用的常量放 `site.ts`。
+- `src/docs/data/catalog.ts` 会导入全部生成的 JSON，有好几 MB，只在 `.astro` frontmatter 或 endpoint 里导入；Island 拿裁剪后的 props，或懒加载 `/<locale>/search-index.json`、`/source/*`。Island 里要用的常量放 `site.ts`。
 - 示例、卡片、区块、页面都按需懒加载，每项一个分块（`demo-sources.ts`、`card-preview-loaders.ts`、`block-loaders.ts`、`page-loaders.ts`，四张表由构建按目录生成），不要在 Island 里把整个目录一次性导入。文档站代码按文件导入组件（`@/components/ui/button`）。卡片页和区块页只预渲染前几项，其余滚动到附近才加载和渲染（`src/docs/lib/lazy-previews.tsx`）。
 - 顶栏是静态 HTML（`src/components/SiteHeader.astro`），链接不依赖脚本；只有搜索、语言、主题（`HeaderActionsIsland`）和窄屏的导航抽屉（`MobileNavIsland`，从页面里的侧边栏读取链接）是 Island。新增顶栏内容时，不需要交互的写进 `.astro`。
 - Island 默认用 `client:visible` 或 `client:idle`，只有首屏就要操作的才用 `client:load`。构建时 `scripts/preload-islands.mjs` 会把每页 Island 的整条依赖写成 `<link rel="modulepreload">`，分块规则在 `astro.config.mjs` 的 `clientCodeSplitting`：顶栏 Island 和它用到的一切合成 `shell`，文档站自己的公共部件（`src/docs/{components,lib,i18n,data}` 里被多种页面用到的）合成 `app`，每个页面都只多加载这两个文件，其余按页面拆开。改了这两处、新增大依赖，或者让 `src/docs/components` 里的公共部件引入了图表之类的大库之后，看一眼 `dist/client/<页面>/index.html` 里的预加载列表有没有变长、有没有混进不该有的大文件。
@@ -428,5 +534,6 @@ Agent 装好一个区块后，要能不改文件就换上真实数据、拿到�
 ## 9. 提交
 
 - 信息格式沿用历史：`type(scope): 英文祈使句`，如 `feat(cards): add …`、`fix(radial-chart): …`、`docs(agents): …`。
+- 改了接口或名字，用户升级后要改代码的，类型后面加 `!`。
 - 生成文件与源码改动放在同一个提交里。
 - commit 信息不要添加 `Co-Authored-By` 等署名行。
