@@ -1,5 +1,6 @@
 {
   "code": "W51",
+  "sizes": ["w", "f"],
   "componentName": "ExperimentCard",
   "name": {
     "zh": "A/B 实验对照",

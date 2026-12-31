@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-qr-card`
 - Import: `import { SocialQrCard } from '@/components/cards/social-qr-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `t` 1 × 2, min height 416px
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-qr-card.json
 

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-post-highlight-card`
 - Import: `import { SocialPostHighlightCard } from '@/components/cards/social-post-highlight-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `t` 1 × 2, min height 416px; `f` full width, min height auto
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-post-highlight-card.json
 
@@ -39,7 +39,7 @@ export function Example() {
 
 ### SocialPostHighlightCard
 
-Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'content'>`.
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps<'w' \| 't' \| 'f'>, 'content'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

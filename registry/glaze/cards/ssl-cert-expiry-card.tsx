@@ -5,7 +5,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { SEMANTIC_TOKENS, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
-export interface SslCertExpiryCardProps extends CardTileProps {
+export interface SslCertExpiryCardProps extends CardTileProps<'s' | 'w'> {
   /** Domain the certificate covers */
   domain: string
   /** Issuer (e.g. "Let’s Encrypt") */

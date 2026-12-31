@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { BarChart } from '@/components/ui/bar-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface LatencyHistogramCardProps extends CardTileProps {
+export interface LatencyHistogramCardProps extends CardTileProps<'w' | 't' | 'l' | 'f'> {
   /** What is measured */
   title: string
   /** Number of requests per bucket; all buckets are equally wide */
@@ -53,24 +53,26 @@ export function LatencyHistogramCard({
         </dl>
       </div>
 
-      <BarChart
-        aria-label={title}
-        data={counts.map((count, i) => ({
-          middle: (i + 0.5) * bucketSize,
-          count,
-          fill: i * bucketSize >= tail ? 'var(--glaze-coral-500)' : 'var(--tile-accent)',
-        }))}
-        xKey="middle"
-        series={[{ dataKey: 'count', label: '请求', color: 'var(--tile-accent)' }]}
-        barCategoryGap={1}
-        minPointSize={3}
-        valueDomain={[0, Math.max(...counts) * 1.25]}
-        showGrid={false}
-        xAxisProps={{ type: 'number', domain: [0, end], ticks: [0, 0.25, 0.5, 0.75, 1].map((step) => Math.round(end * step)) }}
-        labelFormatter={(middle) => `${Number(middle) - bucketSize / 2}–${Number(middle) + bucketSize / 2} ${unit}`}
-        annotations={percentiles.map((p) => ({ x: p.value, label: p.label }))}
-        className="h-34"
-      />
+      <div className="relative min-h-34 w-full flex-1">
+        <BarChart
+          aria-label={title}
+          data={counts.map((count, i) => ({
+            middle: (i + 0.5) * bucketSize,
+            count,
+            fill: i * bucketSize >= tail ? 'var(--glaze-coral-500)' : 'var(--tile-accent)',
+          }))}
+          xKey="middle"
+          series={[{ dataKey: 'count', label: '请求', color: 'var(--tile-accent)' }]}
+          barCategoryGap={1}
+          minPointSize={3}
+          valueDomain={[0, Math.max(...counts) * 1.25]}
+          showGrid={false}
+          xAxisProps={{ type: 'number', domain: [0, end], ticks: [0, 0.25, 0.5, 0.75, 1].map((step) => Math.round(end * step)) }}
+          labelFormatter={(middle) => `${Number(middle) - bucketSize / 2}–${Number(middle) + bucketSize / 2} ${unit}`}
+          annotations={percentiles.map((p) => ({ x: p.value, label: p.label }))}
+          className="absolute inset-0 h-full"
+        />
+      </div>
     </Tile>
   )
 }

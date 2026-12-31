@@ -1,5 +1,6 @@
 {
   "code": "W49",
+  "sizes": ["s", "w", "f"],
   "componentName": "SubscriptionPlanCard",
   "name": {
     "zh": "当前套餐",

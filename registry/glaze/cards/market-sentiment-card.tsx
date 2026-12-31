@@ -11,7 +11,7 @@ import {
   glass,
 } from '@/lib/tokens'
 
-export interface MarketSentimentCardProps extends CardTileProps {
+export interface MarketSentimentCardProps extends CardTileProps<'s'> {
   /** Card caption. */
   title?: string
   /** Sentiment score, 0 (extreme fear) – 100 (extreme greed); clamped. */

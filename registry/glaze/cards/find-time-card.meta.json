@@ -1,5 +1,6 @@
 {
   "code": "L50",
+  "sizes": ["l", "f"],
   "componentName": "FindTimeCard",
   "name": {
     "zh": "约时间",

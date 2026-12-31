@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface WaterIntakeCardProps extends CardTileProps {
+export interface WaterIntakeCardProps extends CardTileProps<'s'> {
   /** Cups (controlled) */
   value?: number
   /** Default cups */

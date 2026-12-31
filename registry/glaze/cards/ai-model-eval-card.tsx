@@ -31,7 +31,7 @@ export interface AiModelEvalRow {
   status: 'normal' | 'info' | 'warning'
 }
 
-export interface AiModelEvalCardProps extends CardTileProps {
+export interface AiModelEvalCardProps extends CardTileProps<'f'> {
   /** Heading of the card */
   title?: string
   /** Line under the heading, omit to hide */

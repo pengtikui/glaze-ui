@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { StatusDot } from '@/components/ui/status-dot'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface CameraFeedCardProps extends Omit<CardTileProps, 'tone'> {
+export interface CameraFeedCardProps extends Omit<CardTileProps<'w' | 't' | 'l'>, 'tone'> {
   /** Camera name */
   name: string
   /** Current picture */
@@ -47,8 +47,10 @@ export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 
   // How far the enlarged picture can slide before its edge shows, in percent
   const room = (view.zoom - 1) * 50
 
+  const wide = size === 'w'
+
   return (
-    <Tile size={size} tone="ink" data-slot="camera-feed-card" className={cn('border-0 p-5', className)} {...props}>
+    <Tile size={size} tone="ink" data-slot="camera-feed-card" className={cn('@container border-0 p-5', className)} {...props}>
       <img
         src={picture}
         alt={name}
@@ -58,15 +60,15 @@ export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 
       <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-4 size-[calc(100%-2rem)]" fill="none" stroke="var(--glaze-n0)" strokeWidth="2">
         <path d="M0 8V0H8M92 0H100V8M100 92V100H92M8 100H0V92" vectorEffect="non-scaling-stroke" />
       </svg>
-      <div className="relative flex items-center justify-between gap-3 p-2">
-        <span className="flex items-center gap-2 rounded-full bg-glaze-ink/70 px-3 py-1.5 text-sm font-medium">
+      <div className={cn('relative flex flex-wrap items-center justify-between gap-1 @sm:gap-3', wide ? 'p-1' : 'p-2')}>
+        <span className="flex min-w-0 items-center gap-2 rounded-full bg-glaze-ink/70 px-2.5 py-1.5 text-sm font-medium @sm:px-3">
           <StatusDot status="error" />
-          {name}
+          <span className="truncate">{name}</span>
         </span>
-        <span className="rounded-full bg-glaze-ink/70 px-3 py-1.5 font-glaze-mono text-xs"><bdi>{timestamp}</bdi></span>
+        <span className="shrink-0 rounded-full bg-glaze-ink/70 px-2 py-1.5 font-glaze-mono text-xs whitespace-nowrap @sm:px-3"><bdi>{timestamp}</bdi></span>
       </div>
-      <div className="relative flex items-end justify-between p-2">
-        <div className="flex flex-col rounded-full bg-glaze-ink/70 p-1">
+      <div className={cn('relative flex items-end justify-between', wide ? 'p-1' : 'p-2')}>
+        <div className={cn('flex rounded-full bg-glaze-ink/70 p-1', wide ? 'flex-row-reverse items-center' : 'flex-col')}>
           <Button size="icon" variant="ghost" aria-label="放大" disabled={view.zoom >= 4} className="text-glaze-n0 hover:bg-glaze-n0/20 hover:text-glaze-n0" onClick={() => move({ ...view, zoom: view.zoom + 0.4 })}>
             <PlusIcon size={18} weight="bold" />
           </Button>
@@ -75,14 +77,14 @@ export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 
             <MinusIcon size={18} weight="bold" />
           </Button>
         </div>
-        <div role="group" aria-label="云台" className="relative size-36 rounded-full bg-glaze-ink/70">
+        <div role="group" aria-label="云台" className={cn('relative rounded-full bg-glaze-ink/70', wide ? 'size-26' : 'size-36')}>
           {PAD.map(({ label, x, y, icon: Icon, className: position }) => (
             <button
               key={label}
               type="button"
               aria-label={label}
               onClick={() => move({ ...view, pan: view.pan + x * 20, tilt: view.tilt + y * 20 })}
-              className={cn('absolute flex size-12 cursor-pointer items-center justify-center rounded-full outline-none hover:bg-glaze-n0/20 focus-visible:ring-2 focus-visible:ring-glaze-n0 active:bg-glaze-n0/35', position)}
+              className={cn('absolute flex cursor-pointer items-center justify-center rounded-full outline-none hover:bg-glaze-n0/20 focus-visible:ring-2 focus-visible:ring-glaze-n0 active:bg-glaze-n0/35', wide ? 'size-9' : 'size-12', position)}
             >
               <Icon size={18} weight="bold" />
             </button>
@@ -91,7 +93,10 @@ export function CameraFeedCard({ name, picture, timestamp, onViewChange, size = 
             type="button"
             aria-label="回到初始位置"
             onClick={() => move(HOME)}
-            className="absolute inset-0 m-auto flex size-12 cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+            className={cn(
+              'absolute inset-0 m-auto flex cursor-pointer items-center justify-center rounded-full bg-glaze-n0 text-glaze-n900 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+              wide ? 'size-8' : 'size-12',
+            )}
           >
             <HouseIcon size={18} weight="fill" />
           </button>

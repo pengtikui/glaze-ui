@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
-export interface ReceivablesAgingCardProps extends CardTileProps {
+export interface ReceivablesAgingCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Age bands from not due yet to longest overdue */
@@ -52,9 +52,36 @@ export function ReceivablesAgingCard({
   const amounts = bands.map((band) => band.customers.reduce((sum, c) => sum + c.amount, 0))
   const total = amounts.reduce((sum, a) => sum + a, 0)
   const hueOf = (i: number) => HUES[Math.round((i / Math.max(1, bands.length - 1)) * (HUES.length - 1))]
+  const customerList = (band: ReceivablesBand) => (
+    <ul className={cn('m-0 flex list-none flex-col p-0', size !== 'l' && 'gap-2')}>
+      {band.customers.map((customer) => {
+        const done = reminded.includes(customer.name)
+        return (
+          <li key={customer.name} className="flex min-h-8 items-center gap-3 text-sm">
+            <span className="min-w-0 flex-1 truncate font-medium">{customer.name}</span>
+            {customer.overdueDays !== undefined && <span className="shrink-0 text-(--tile-soft) @max-sm:hidden">逾期 {customer.overdueDays} 天</span>}
+            <span className="shrink-0 text-end tabular-nums">{money(customer.amount)}</span>
+            {customer.overdueDays !== undefined && (
+              <Button
+                size="sm"
+                variant={theme.dark ? 'dark-surface' : 'secondary'}
+                disabled={done}
+                onClick={() => {
+                  setReminded([...reminded, customer.name])
+                  onRemind?.(customer)
+                }}
+              >
+                {done ? '已催款' : '催款'}
+              </Button>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
 
   return (
-    <Tile size={size} tone={tone} data-slot="receivables-aging-card" className={cn('justify-start gap-4', className)} {...props}>
+    <Tile size={size} tone={tone} data-slot="receivables-aging-card" className={cn('@container justify-start gap-4', className)} {...props}>
       <div className="flex items-baseline justify-between gap-3">
         <span className="truncate text-base font-semibold">{title}</span>
         <span className="text-2xl font-semibold tracking-tight tabular-nums">{money(total)}</span>
@@ -63,49 +90,41 @@ export function ReceivablesAgingCard({
       <SegmentedProgress
         size="lg"
         aria-label={title}
-        segments={bands.map((band, i) => ({ value: amounts[i], label: band.label, color: i === active ? hueOf(i)[500] : alpha(hueOf(i)[500], 45) }))}
+        segments={bands.map((band, i) => ({ value: amounts[i], label: band.label, color: size === 'l' || i === active ? hueOf(i)[500] : alpha(hueOf(i)[500], 45) }))}
       />
 
-      <Tabs value={active} onValueChange={(value) => setActive(value as number)}>
-        <TabsList className="w-full max-sm:rounded-inner">
+      {/* The large card has room for every band, so there is nothing to switch */}
+      {size === 'l' ? (
+        <div className="flex flex-1 flex-col justify-between gap-3">
           {bands.map((band, i) => (
-            <TabsTrigger key={band.label} value={i} className="px-2.5">
-              <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ backgroundColor: hueOf(i)[500] }} />
-              {band.label}
-              <span className="font-normal tabular-nums">{Math.round((amounts[i] / total) * 100)}%</span>
-            </TabsTrigger>
+            <section key={band.label} className="flex flex-col gap-1">
+              <div className="flex items-center gap-2 text-xs text-(--tile-soft)">
+                <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ backgroundColor: hueOf(i)[500] }} />
+                <span className="font-medium">{band.label}</span>
+                <span className="tabular-nums">{Math.round((amounts[i] / total) * 100)}%</span>
+              </div>
+              {customerList(band)}
+            </section>
           ))}
-        </TabsList>
-        {bands.map((band, i) => (
-          <TabsContent key={band.label} value={i}>
-            <ul className="m-0 flex list-none flex-col gap-2 p-0">
-              {band.customers.map((customer) => {
-                const done = reminded.includes(customer.name)
-                return (
-                  <li key={customer.name} className="flex min-h-8 items-center gap-3 text-sm">
-                    <span className="min-w-0 flex-1 truncate font-medium">{customer.name}</span>
-                    {customer.overdueDays !== undefined && <span className="shrink-0 text-(--tile-soft) max-sm:hidden">逾期 {customer.overdueDays} 天</span>}
-                    <span className="shrink-0 text-end tabular-nums">{money(customer.amount)}</span>
-                    {customer.overdueDays !== undefined && (
-                      <Button
-                        size="sm"
-                        variant={theme.dark ? 'dark-surface' : 'secondary'}
-                        disabled={done}
-                        onClick={() => {
-                          setReminded([...reminded, customer.name])
-                          onRemind?.(customer)
-                        }}
-                      >
-                        {done ? '已催款' : '催款'}
-                      </Button>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
-          </TabsContent>
-        ))}
-      </Tabs>
+        </div>
+      ) : (
+        <Tabs value={active} onValueChange={(value) => setActive(value as number)}>
+          <TabsList className="w-full @max-sm:rounded-inner">
+            {bands.map((band, i) => (
+              <TabsTrigger key={band.label} value={i} className="px-2.5">
+                <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ backgroundColor: hueOf(i)[500] }} />
+                {band.label}
+                <span className="font-normal tabular-nums">{Math.round((amounts[i] / total) * 100)}%</span>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+          {bands.map((band, i) => (
+            <TabsContent key={band.label} value={i}>
+              {customerList(band)}
+            </TabsContent>
+          ))}
+        </Tabs>
+      )}
     </Tile>
   )
 }

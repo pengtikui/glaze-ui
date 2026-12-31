@@ -1,5 +1,6 @@
 {
   "code": "S16",
+  "sizes": ["s"],
   "componentName": "TemperatureCard",
   "name": {
     "zh": "温度调节",

@@ -4,7 +4,7 @@ import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface VinylCardProps extends CardTileProps {
+export interface VinylCardProps extends CardTileProps<'s' | 'w' | 't'> {
   /** Track name */
   title: string
   /** Artist name */
@@ -39,14 +39,14 @@ export function VinylCard({
     <Tile size={size} tone={tone} data-slot="vinyl-card" className={cn('justify-end', className)} {...props}>
       <div
         aria-hidden
-        className="glaze-on-dark absolute -top-14 -end-14 size-60 animate-[spin_5s_linear_infinite] rounded-full bg-glaze-ink motion-reduce:animate-none"
+        className={cn('glaze-on-dark absolute animate-[spin_5s_linear_infinite] rounded-full bg-glaze-ink motion-reduce:animate-none', size === 't' ? '-top-16 -end-24 size-96' : '-top-14 -end-14 size-60')}
         style={{
           animationPlayState: playing ? 'running' : 'paused',
           backgroundImage:
             'repeating-radial-gradient(circle, transparent 0 4px, color-mix(in srgb, var(--glaze-n0) 9%, transparent) 4px 5px)',
         }}
       >
-        <img src={cover} alt="" className="absolute inset-0 m-auto size-24 rounded-full object-cover" />
+        <img src={cover} alt="" className={cn('absolute inset-0 m-auto rounded-full object-cover', size === 't' ? 'size-40' : 'size-24')} />
         <span className="absolute inset-0 m-auto size-3 rounded-full bg-(--tile-bg)" />
       </div>
 

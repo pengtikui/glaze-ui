@@ -1,5 +1,6 @@
 {
   "code": "L54",
+  "sizes": ["l", "f"],
   "componentName": "ReceiptScanCard",
   "name": {
     "zh": "票据识别",

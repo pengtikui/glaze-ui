@@ -1,5 +1,6 @@
 {
   "code": "L38",
+  "sizes": ["t", "l", "f"],
   "componentName": "StockLevelCard",
   "name": {
     "zh": "库存预警",

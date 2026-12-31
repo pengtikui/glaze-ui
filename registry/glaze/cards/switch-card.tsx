@@ -5,7 +5,7 @@ import { Switch } from '@/components/ui/switch'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface SwitchCardProps extends CardTileProps {
+export interface SwitchCardProps extends CardTileProps<'s'> {
   /** Name of the setting, also the accessible label of the switch */
   title: string
   /** Line under the name */

@@ -1,5 +1,6 @@
 {
   "code": "W48",
+  "sizes": ["w", "t", "l", "f"],
   "componentName": "AiClarifyCard",
   "name": {
     "zh": "AI 澄清追问",

@@ -1,5 +1,6 @@
 {
   "code": "L43",
+  "sizes": ["t", "l"],
   "componentName": "PrizeWheelCard",
   "name": {
     "zh": "抽奖转盘",

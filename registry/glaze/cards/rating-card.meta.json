@@ -1,5 +1,6 @@
 {
   "code": "S18",
+  "sizes": ["s"],
   "componentName": "RatingCard",
   "name": {
     "zh": "评分",

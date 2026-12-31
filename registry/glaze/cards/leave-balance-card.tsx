@@ -3,7 +3,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
-export interface LeaveBalanceCardProps extends CardTileProps {
+export interface LeaveBalanceCardProps extends CardTileProps<'s' | 'w'> {
   /** Heading of the card */
   title?: string
   /** Kinds of leave */

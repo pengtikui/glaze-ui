@@ -2,7 +2,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { cn } from 'cn'
 import type { TileTone } from '@/lib/tokens'
 
-export interface MetricComparisonTableCardProps extends CardTileProps {
+export interface MetricComparisonTableCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Headers of the compared columns, not counting the metric column */
@@ -23,10 +23,10 @@ export function MetricComparisonTableCard({
   ...props
 }: MetricComparisonTableCardProps) {
   return (
-    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="metric-comparison-table-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('gap-4', size === 'l' && 'justify-start', className)} data-slot="metric-comparison-table-card" {...props}>
       <span className="font-glaze-display text-xl font-semibold">{title}</span>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-140 border-collapse text-start text-sm">
+      <div className={cn('overflow-x-auto', size === 'l' && 'flex-1')}>
+        <table className={cn('w-full border-collapse text-start text-sm', size === 'l' ? 'h-full min-w-100' : 'min-w-140')}>
           <thead>
             <tr className="border-b border-glaze-n150 text-xs text-(--tile-soft)">
               <th className="py-2.5 pe-4 font-semibold whitespace-nowrap text-start">指标</th>

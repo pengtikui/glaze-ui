@@ -1,5 +1,6 @@
 {
   "code": "W58",
+  "sizes": ["s", "w", "l", "f"],
   "componentName": "SleepStagesCard",
   "name": {
     "zh": "睡眠分期",

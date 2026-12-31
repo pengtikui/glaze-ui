@@ -19,7 +19,7 @@ export interface PhotoAdjustments {
   saturation: number
 }
 
-export interface PhotoAdjustCardProps extends CardTileProps {
+export interface PhotoAdjustCardProps extends CardTileProps<'t' | 'l'> {
   /** Card title */
   title?: string
   /** Photo URL */

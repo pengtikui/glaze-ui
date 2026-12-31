@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/table-map-card`
 - Import: `import { TableMapCard } from '@/components/cards/table-map-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default)
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/table-map-card.json
 

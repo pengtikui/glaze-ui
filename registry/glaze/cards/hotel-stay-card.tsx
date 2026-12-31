@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES } from '@/lib/tokens'
 
-export interface HotelStayCardProps extends CardTileProps {
+export interface HotelStayCardProps extends CardTileProps<'w' | 'f'> {
   /** Hotel name */
   hotel: string
   /** Street address of the hotel */

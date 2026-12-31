@@ -1,5 +1,6 @@
 {
   "code": "W54",
+  "sizes": ["w", "f"],
   "componentName": "ApprovalRequestCard",
   "name": {
     "zh": "审批请求",

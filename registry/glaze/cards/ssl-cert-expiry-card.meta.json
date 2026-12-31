@@ -1,5 +1,6 @@
 {
   "code": "S37",
+  "sizes": ["s", "w"],
   "componentName": "SslCertExpiryCard",
   "name": {
     "zh": "证书到期",

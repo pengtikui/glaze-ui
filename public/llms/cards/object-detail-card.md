@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/object-detail-card`
 - Import: `import { ObjectDetailCard } from '@/components/cards/object-detail-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/object-detail-card.json
 
@@ -48,11 +48,11 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `statusLabel?` | `string` | — | Text of the status pill; the default label of the status without it |
 | `icon?` | `React.ReactNode` | — | Icon before the name; a cube without it |
 | `iconHue?` | `Hue` | `'aqua'` | Color of the icon background |
-| `fields` | `{ label: string; value: string }[]` | — | Label and value pairs laid out in a grid |
+| `fields` | `{ label: string; value: string }[]` | — | Label and value pairs laid out in a grid, the first two in `s` |
 | `tone?` | `TileTone` | `'white'` | Card background |
 
 ## Built from
 
 - UI components: [item-icon](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/item-icon.md), [key-value-list](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/key-value-list.md), [status-pill](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-pill.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md)
 - Styles and helpers: `@glaze/style`, `@glaze/tokens`
-- npm: `@phosphor-icons/react`
+- npm: `@phosphor-icons/react`, `cn`

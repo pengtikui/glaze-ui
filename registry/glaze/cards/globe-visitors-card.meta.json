@@ -1,5 +1,6 @@
 {
   "code": "L35",
+  "sizes": ["t", "l", "f"],
   "componentName": "GlobeVisitorsCard",
   "name": {
     "zh": "实时访客",

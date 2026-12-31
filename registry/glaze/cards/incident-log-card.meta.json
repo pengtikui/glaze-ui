@@ -1,5 +1,6 @@
 {
   "code": "L12",
+  "sizes": ["t", "l", "f"],
   "componentName": "IncidentLogCard",
   "name": {
     "zh": "告警日志",

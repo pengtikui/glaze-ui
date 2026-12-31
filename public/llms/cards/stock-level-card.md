@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/stock-level-card`
 - Import: `import { StockLevelCard } from '@/components/cards/stock-level-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/stock-level-card.json
 
@@ -51,7 +51,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | Yes | — |
-| `sku` | `string` | Yes | Stock keeping unit |
+| `sku` | `string` | Yes | Stock keeping unit, not shown in `t` |
 | `stock` | `number` | Yes | Units on hand |
 | `safety` | `number` | Yes | Units below which it should be reordered |
 | `capacity` | `number` | Yes | Units the shelf can hold |

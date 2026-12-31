@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/pricing-plans-card`
 - Import: `import { PricingPlansCard } from '@/components/cards/pricing-plans-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/pricing-plans-card.json
 
@@ -43,4 +43,4 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 
 - UI components: [button](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/button.md), [hue-tag](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/hue-tag.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md)
 - Styles and helpers: `@glaze/style`, `@glaze/tokens`
-- npm: `@phosphor-icons/react`
+- npm: `@phosphor-icons/react`, `cn`

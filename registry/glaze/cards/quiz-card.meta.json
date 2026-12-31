@@ -1,5 +1,6 @@
 {
   "code": "T26",
+  "sizes": ["t", "l"],
   "componentName": "QuizCard",
   "name": {
     "zh": "随堂测验",

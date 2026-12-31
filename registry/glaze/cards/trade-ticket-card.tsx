@@ -27,7 +27,7 @@ export interface TradeOrder {
   amount: number
 }
 
-export interface TradeTicketCardProps extends CardTileProps {
+export interface TradeTicketCardProps extends CardTileProps<'t' | 'l'> {
   /** Ticker or security code */
   symbol: string
   /** Name of the security, also shown on the submit button */
@@ -161,7 +161,7 @@ export function TradeTicketCard({
   }
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="trade-ticket-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-3', className)} data-slot="trade-ticket-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="truncate font-glaze-display text-xl leading-6 font-semibold">
@@ -182,7 +182,7 @@ export function TradeTicketCard({
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-3">
-        <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-3 @sm:grid-cols-2">
           <SegmentedControl
             dark={theme.dark}
             aria-label="买卖方向"
@@ -209,11 +209,11 @@ export function TradeTicketCard({
           </Select>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="flex min-w-0 flex-col gap-1.5">
+        <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2">
+          <div className="flex min-w-0 items-center gap-3 @sm:flex-col @sm:items-stretch @sm:gap-1.5">
             <label
               htmlFor={priceId}
-              className="text-xs font-medium"
+              className="shrink-0 text-xs font-medium"
               style={{ color: theme.soft }}
             >
               委托价格
@@ -226,7 +226,7 @@ export function TradeTicketCard({
               step={1 / 10 ** precision}
               format={{ minimumFractionDigits: precision, maximumFractionDigits: precision }}
               disabled={type === 'market'}
-              className={cn(type === 'market' && 'opacity-60')}
+              className={cn('min-w-0 flex-1', type === 'market' && 'opacity-60')}
             >
               <NumberFieldGroup>
                 <NumberFieldDecrement />
@@ -236,10 +236,10 @@ export function TradeTicketCard({
               </NumberFieldGroup>
             </NumberField>
           </div>
-          <div className="flex min-w-0 flex-col gap-1.5">
+          <div className="flex min-w-0 items-center gap-3 @sm:flex-col @sm:items-stretch @sm:gap-1.5">
             <label
               htmlFor={quantityId}
-              className="text-xs font-medium"
+              className="shrink-0 text-xs font-medium"
               style={{ color: theme.soft }}
             >
               委托数量
@@ -251,6 +251,7 @@ export function TradeTicketCard({
               min={0}
               step={lot}
               format={{ maximumFractionDigits: 0 }}
+              className="min-w-0 flex-1"
             >
               <NumberFieldGroup>
                 <NumberFieldDecrement />
@@ -292,13 +293,13 @@ export function TradeTicketCard({
         </div>
 
         <dl
-          className="m-0 flex flex-col gap-1.5 rounded-inner px-4 py-2.5 sm:grid sm:grid-cols-3 sm:gap-3"
+          className="m-0 flex flex-col gap-1.5 rounded-inner px-4 py-2.5 @sm:grid @sm:grid-cols-3 @sm:gap-3"
           style={{ backgroundColor: innerBg }}
         >
           {summary.map((s) => (
             <div
               key={s.label}
-              className="flex min-w-0 items-baseline justify-between gap-2 sm:flex-col sm:items-start sm:gap-0"
+              className="flex min-w-0 items-baseline justify-between gap-2 @sm:flex-col @sm:items-start @sm:gap-0"
             >
               <dt className="text-xs leading-4 whitespace-nowrap" style={{ color: theme.soft }}>
                 {s.label}

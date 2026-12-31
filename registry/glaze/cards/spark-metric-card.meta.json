@@ -1,5 +1,6 @@
 {
   "code": "S5",
+  "sizes": ["s", "w"],
   "componentName": "SparkMetricCard",
   "name": {
     "zh": "微图指标",

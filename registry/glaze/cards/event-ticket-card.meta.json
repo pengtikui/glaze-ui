@@ -1,5 +1,6 @@
 {
   "code": "T23",
+  "sizes": ["w", "t"],
   "componentName": "EventTicketCard",
   "name": {
     "zh": "活动票",

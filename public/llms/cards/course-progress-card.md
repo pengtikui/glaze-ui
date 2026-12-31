@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/course-progress-card`
 - Import: `import { CourseProgressCard } from '@/components/cards/course-progress-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: learning
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/course-progress-card.json
 

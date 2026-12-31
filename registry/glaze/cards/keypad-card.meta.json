@@ -1,5 +1,6 @@
 {
   "code": "T39",
+  "sizes": ["t"],
   "componentName": "KeypadCard",
   "name": {
     "zh": "门禁键盘",

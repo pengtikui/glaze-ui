@@ -1,5 +1,6 @@
 {
   "code": "W84",
+  "sizes": ["w", "l", "f"],
   "componentName": "UtilityTiersCard",
   "name": {
     "zh": "阶梯用量",

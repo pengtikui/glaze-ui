@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface ReadingStackCardProps extends CardTileProps {
+export interface ReadingStackCardProps extends CardTileProps<'t' | 'l'> {
   /** Articles in the pile, the first one is on top */
   articles: StackArticle[]
   /** Called when an article is kept (swiped right) or skipped (swiped left) */

@@ -1,5 +1,6 @@
 {
   "code": "L24",
+  "sizes": ["t", "l"],
   "componentName": "TradeTicketCard",
   "name": {
     "zh": "快捷下单",

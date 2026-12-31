@@ -1,5 +1,6 @@
 {
   "code": "S36",
+  "sizes": ["s", "w"],
   "componentName": "HoldActionCard",
   "name": {
     "zh": "长按确认",

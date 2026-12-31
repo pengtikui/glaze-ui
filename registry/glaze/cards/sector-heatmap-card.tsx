@@ -11,7 +11,7 @@ export interface SectorHeatmapItem {
   weight?: number
 }
 
-export interface SectorHeatmapCardProps extends CardTileProps {
+export interface SectorHeatmapCardProps extends CardTileProps<'w' | 't' | 'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Cells flow into a 6-column grid; 12 column units (two rows) fit the default height. */
@@ -46,7 +46,7 @@ export function SectorHeatmapCard({
   const legend = [-maxPct, -maxPct / 2, 0, maxPct / 2, maxPct]
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-3', className)} data-slot="sector-heatmap-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-3', className)} data-slot="sector-heatmap-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
         <span
@@ -66,7 +66,7 @@ export function SectorHeatmapCard({
         </span>
       </div>
 
-      <div className="grid flex-1 grid-flow-dense auto-rows-fr grid-cols-3 gap-1.5 sm:grid-cols-6">
+      <div className="grid flex-1 grid-flow-dense auto-rows-fr grid-cols-3 gap-1.5 @sm:grid-cols-6">
         {sectors.map((s) => (
           <div
             key={s.name}

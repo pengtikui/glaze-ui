@@ -18,7 +18,7 @@ export interface SocialAudienceTrendSeries {
   data: { date: string; followers: number }[]
 }
 
-export interface SocialAudienceTrendCardProps extends CardTileProps {
+export interface SocialAudienceTrendCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Card title */
   title?: string
   /** Multi-platform follower growth data (switch between platforms with the segmented control) */

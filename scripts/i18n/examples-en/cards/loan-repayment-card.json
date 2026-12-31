@@ -3,5 +3,6 @@
   "已还 {paidPeriods} / {totalPeriods} 期": "{paidPeriods} of {totalPeriods} payments made",
   "{next.date} 应还 <": "Due {next.date}: <",
   "提前还款": "Repay early",
-  "currency = '¥'": "currency = '$'"
+  "currency = '¥'": "currency = '$'",
+  "{next.date} 应还<": "Due {next.date}<"
 }

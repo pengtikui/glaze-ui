@@ -1,5 +1,6 @@
 {
   "code": "S29",
+  "sizes": ["s"],
   "componentName": "SocialFollowerCard",
   "name": {
     "zh": "粉丝数",

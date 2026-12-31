@@ -1,5 +1,6 @@
 {
   "code": "S40",
+  "sizes": ["s", "w", "t"],
   "componentName": "BrandColorCard",
   "name": {
     "zh": "品牌色",

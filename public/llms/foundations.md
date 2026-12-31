@@ -91,7 +91,8 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
   - `w` (2×1, min 200px)
   - `t` (1×2, min 416px)
   - `l` (2×2, min 416px)
-  - `f` (full-width 4×auto)
+  - `f` (full-width 4×auto); outside a `<Grid>`, it fills its parent with no minimum height
+- A card accepts only the sizes its layout works at: see `Sizes` on its page or in [the catalog](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/catalog-compact.md) (`S/W` = `s` or `w`; the letter in the code is the default). Any other `size` is a type error: pick a card that lists the size you need.
 
 ## Typeset (rendered Markdown, CMS & AI output)
 - Install `@glaze/typeset` and `@import "./typeset.css"` after `glaze.css`. Wrap HTML you do not control in `<div class="typeset">`; never hand-style `h2 / p / ul / table` of rendered Markdown with utilities.

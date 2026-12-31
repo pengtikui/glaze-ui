@@ -1,5 +1,6 @@
 {
   "code": "W76",
+  "sizes": ["s", "w"],
   "componentName": "AssetLabelCard",
   "name": {
     "zh": "物料标签",

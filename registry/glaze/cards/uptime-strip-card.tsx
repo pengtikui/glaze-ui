@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface UptimeStripCardProps extends CardTileProps {
+export interface UptimeStripCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Name of the service */
   service: string
   /** Preformatted uptime, e.g. `99.98%` */
@@ -28,7 +28,7 @@ export function UptimeStripCard({
   const theme = TILE_THEMES[tone]
   const focusItem = useRovingFocus(days.length)
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="uptime-strip-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('justify-between', size === 'f' && 'gap-4', className)} data-slot="uptime-strip-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <StatusDot status="normal" mode="ripple" />
@@ -41,13 +41,13 @@ export function UptimeStripCard({
           {uptimePct}
         </span>
       </div>
-      <div className="flex h-11 items-end gap-0.75">
+      <div className={cn('flex h-11 items-end gap-0.75', size === 'f' && 'justify-between')}>
         {days.map((d, i) => (
           <Tooltip key={i}>
             <TooltipTrigger
               render={
                 <div
-                  {...focusItem(i)} role="img" aria-label={`第 ${i + 1} 天 · ${d === 'ok' ? '正常运行' : d === 'warn' ? '短暂抖动' : '异常中断'}`} className="glaze-focus h-full flex-1 rounded-full transition-opacity hover:opacity-80"
+                  {...focusItem(i)} role="img" aria-label={`第 ${i + 1} 天 · ${d === 'ok' ? '正常运行' : d === 'warn' ? '短暂抖动' : '异常中断'}`} className={cn('glaze-focus h-full flex-1 rounded-full transition-opacity hover:opacity-80', size === 'f' && 'max-w-3')}
                   style={{
                     backgroundColor:
                       d === 'ok' ? 'var(--glaze-mint-500)' : d === 'warn' ? 'var(--glaze-peach-500)' : 'var(--glaze-coral-500)',

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/horizontal-bar-rank-card`
 - Import: `import { HorizontalBarRankCard } from '@/components/cards/horizontal-bar-rank-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/horizontal-bar-rank-card.json
 

@@ -1,5 +1,6 @@
 {
   "code": "W32",
+  "sizes": ["s", "w", "f"],
   "componentName": "SocialNewsletterCard",
   "name": {
     "zh": "邮件订阅",

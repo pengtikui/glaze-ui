@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/dot-matrix-card`
 - Import: `import { DotMatrixCard } from '@/components/cards/dot-matrix-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: metrics
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/dot-matrix-card.json
 
@@ -36,3 +36,4 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 
 - UI components: [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md)
 - Styles and helpers: `@glaze/style`, `@glaze/tokens`
+- npm: `cn`

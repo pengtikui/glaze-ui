@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-links-stack-card`
 - Import: `import { SocialLinksStackCard } from '@/components/cards/social-links-stack-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-links-stack-card.json
 

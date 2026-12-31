@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface TagCloudCardProps extends CardTileProps {
+export interface TagCloudCardProps extends CardTileProps<'s' | 'w'> {
   /** Heading of the card */
   label: string
   /** Tags to show; only the first eight are rendered */

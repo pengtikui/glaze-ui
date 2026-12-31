@@ -1,5 +1,6 @@
 {
   "code": "L6",
+  "sizes": ["l", "f"],
   "componentName": "KanbanMiniCard",
   "name": {
     "zh": "迷你看板",

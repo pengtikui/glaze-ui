@@ -5,7 +5,7 @@
 - Install: `npx shadcn@latest add @glaze/postcard-card`
 - For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { PostcardCard } from '@/components/cards/postcard-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `l` 2 × 2, min height 416px
 - Domain: travel
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/postcard-card.json
 

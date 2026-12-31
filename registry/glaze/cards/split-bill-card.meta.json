@@ -1,5 +1,6 @@
 {
   "code": "T31",
+  "sizes": ["t", "l"],
   "componentName": "SplitBillCard",
   "name": {
     "zh": "分摊账单",

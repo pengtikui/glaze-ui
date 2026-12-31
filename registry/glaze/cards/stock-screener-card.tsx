@@ -47,7 +47,7 @@ export interface ScreenerStock {
   points: number[]
 }
 
-export interface StockScreenerCardProps extends CardTileProps {
+export interface StockScreenerCardProps extends CardTileProps<'f'> {
   /** Heading of the table */
   title: string
   /** Line under the heading */

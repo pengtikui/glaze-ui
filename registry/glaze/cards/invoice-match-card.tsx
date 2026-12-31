@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface InvoiceMatchCardProps extends CardTileProps {
+export interface InvoiceMatchCardProps extends CardTileProps<'l' | 'f'> {
   /** Supplier who sent the invoice */
   supplier: string
   /** Invoice number */

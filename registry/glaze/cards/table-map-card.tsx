@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { glass, HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
-export interface TableMapCardProps extends CardTileProps {
+export interface TableMapCardProps extends CardTileProps<'t' | 'l'> {
   /** Dining room shown */
   room: string
   /** Tables and where they stand */

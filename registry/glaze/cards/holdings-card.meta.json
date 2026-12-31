@@ -1,5 +1,6 @@
 {
   "code": "L32",
+  "sizes": ["t", "l", "f"],
   "componentName": "HoldingsCard",
   "name": {
     "zh": "持仓明细",

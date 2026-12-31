@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface CourseProgressCardProps extends CardTileProps {
+export interface CourseProgressCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Course name */
   course: string
   /** Icon in front of the course name */

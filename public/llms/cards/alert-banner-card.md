@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/alert-banner-card`
 - Import: `import { AlertBannerCard } from '@/components/cards/alert-banner-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/alert-banner-card.json
 

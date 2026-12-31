@@ -10,7 +10,7 @@ export interface DonutSegment {
   display?: string
 }
 
-export interface DonutChartCardProps extends CardTileProps {
+export interface DonutChartCardProps extends CardTileProps<'w' | 't' | 'l'> {
   /** Heading of the card */
   title: string
   /** Text opposite the heading; the number of segments is shown without it */
@@ -47,25 +47,29 @@ export function DonutChartCard({
   })
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-5', className)} data-slot="donut-chart-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start', size === 'w' ? 'gap-3' : 'gap-5', className)} data-slot="donut-chart-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-base font-semibold">{title}</span>
         <span className="text-sm" style={{ color: theme.soft }}>
           {subtitle ?? `${segments.length} 类`}
         </span>
       </div>
-      <div className="flex-1 flex flex-col sm:flex-row items-center gap-7 sm:gap-9">
-        <div className="w-45 shrink-0">
+      <div className="flex flex-1 flex-col items-center gap-5 @sm:flex-row @sm:gap-9">
+        <div className={cn('shrink-0', size === 'w' ? 'w-32' : 'w-36 @sm:w-45')}>
           <PieChart
             variant="donut"
             data={segments}
             tone={tone}
-            className="h-45"
+            className={size === 'w' ? 'h-32' : 'h-36 @sm:h-45'}
             innerRadius="64%"
             outerRadius="92%"
             paddingAngle={3}
             cornerRadius={6}
-            centerValue={totalValue ?? total.toLocaleString('en-US')}
+            centerValue={
+              <span className={cn('block leading-tight', size === 'w' ? 'text-lg' : 'text-xl @sm:text-3xl')}>
+                {totalValue ?? total.toLocaleString('en-US')}
+              </span>
+            }
             centerLabel={totalLabel}
             valueFormatter={(val, name) => {
               const found = arcs.find((a) => a.name === name)
@@ -78,7 +82,7 @@ export function DonutChartCard({
           {arcs.map((g, i) => (
             <div
               key={i}
-              className="flex items-center gap-2.5 min-h-11 text-sm"
+              className={cn('flex items-center gap-2.5 text-sm', size === 'w' ? 'min-h-8' : 'min-h-9 @sm:min-h-11')}
               style={{ borderTop: i === 0 ? 'none' : `1px solid ${theme.divider}` }}
             >
               <span

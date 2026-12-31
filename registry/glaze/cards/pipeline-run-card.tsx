@@ -33,7 +33,7 @@ export interface PipelineStage {
   status: Status
 }
 
-export interface PipelineRunCardProps extends CardTileProps {
+export interface PipelineRunCardProps extends CardTileProps<'l' | 'f'> {
   /** Repository name */
   repo: string
   /** Branch name */
@@ -113,12 +113,14 @@ export function PipelineRunCard({
     onSelectStage?.(id)
   }
 
+  const large = size === 'l'
+
   return (
     <Tile
       size={size}
       tone={tone}
       data-slot="pipeline-run-card"
-      className={cn('min-w-0 justify-between gap-4', className)}
+      className={cn('min-w-0 justify-between gap-4', large && '@container', className)}
       {...props}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -156,7 +158,7 @@ export function PipelineRunCard({
         </div>
       </div>
 
-      <div className="flex items-center overflow-x-auto pb-0.5">
+      <div className={large ? 'flex flex-1 flex-col' : 'flex items-center overflow-x-auto pb-0.5'}>
         {stages.map((stage, idx) => {
           const isSelected = activeStageId === stage.id
           const stageToken = SEMANTIC_TOKENS[stage.status]
@@ -167,7 +169,7 @@ export function PipelineRunCard({
               {idx > 0 && (
                 <span
                   aria-hidden="true"
-                  className="mx-1.5 h-0.5 w-6 shrink-0 rounded-full"
+                  className={cn('shrink-0 rounded-full', large ? 'ms-5.25 h-3 w-0.5' : 'mx-1.5 h-0.5 w-6')}
                   style={{
                     backgroundColor: isActiveLine ? alpha(stageToken.dot, 50) : theme.track,
                   }}
@@ -177,7 +179,10 @@ export function PipelineRunCard({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => handleStageSelect(stage.id)}
-                className="flex min-w-[140px] flex-1 cursor-pointer flex-col gap-2 rounded-inner px-3.5 py-3 text-start transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500"
+                className={cn(
+                  'flex flex-1 cursor-pointer gap-2 rounded-inner px-3.5 text-start transition-[background-color,box-shadow] duration-150 outline-none focus-visible:ring-2 focus-visible:ring-glaze-accent-500',
+                  large ? 'items-center justify-between py-2' : 'min-w-[140px] flex-col py-3',
+                )}
                 style={{
                   backgroundColor: stageBg,
                   boxShadow: isSelected
@@ -191,8 +196,11 @@ export function PipelineRunCard({
                     {stage.name}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span style={{ color: theme.dark ? stageToken.dot : stageToken.ink }}>
+                <div className={cn('flex items-center justify-between text-xs', large ? 'gap-4' : 'gap-2')}>
+                  <span
+                    className={large ? 'hidden @sm:inline' : undefined}
+                    style={{ color: theme.dark ? stageToken.dot : stageToken.ink }}
+                  >
                     {stageToken.label}
                   </span>
                   <span className="whitespace-nowrap tabular-nums text-(--tile-soft)">

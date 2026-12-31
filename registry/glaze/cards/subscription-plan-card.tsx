@@ -6,7 +6,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
-export interface SubscriptionPlanCardProps extends CardTileProps {
+export interface SubscriptionPlanCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Current plan name */
   planName: string
   /** Subscription status */
@@ -17,7 +17,7 @@ export interface SubscriptionPlanCardProps extends CardTileProps {
   price: string
   /** Billing period (e.g. "/ month", "/ year") */
   cycle?: string
-  /** Next renewal or expiry date */
+  /** Next renewal or expiry date, not shown in `s` */
   renewalDate: string
   /** Seats used */
   seatsUsed: number
@@ -59,6 +59,16 @@ export function SubscriptionPlanCard({
       ? 'var(--glaze-n25)'
       : glass(0.65)
 
+  const small = size === 's'
+  const priceLine = (
+    <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap">
+      <span className="font-glaze-display text-2xl leading-none font-semibold tabular-nums text-(--tile-ink)">
+        {price}
+      </span>
+      <span className="text-xs font-medium text-(--tile-soft)">{cycle}</span>
+    </div>
+  )
+
   return (
     <Tile
       size={size}
@@ -68,7 +78,7 @@ export function SubscriptionPlanCard({
       {...props}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2">
+        <div className={cn('flex min-w-0 items-center gap-2', small && 'flex-1 justify-between')}>
           <span className="truncate font-glaze-display text-base font-semibold text-(--tile-ink)">
             {planName}
           </span>
@@ -76,15 +86,13 @@ export function SubscriptionPlanCard({
             {statusLabel}
           </StatusPill>
         </div>
-        <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap">
-          <span className="font-glaze-display text-2xl leading-none font-semibold tabular-nums text-(--tile-ink)">
-            {price}
-          </span>
-          <span className="text-xs font-medium text-(--tile-soft)">{cycle}</span>
-        </div>
+        {!small && priceLine}
       </div>
 
-      <div className="flex flex-col gap-2 rounded-inner px-4 py-3" style={{ backgroundColor: panelBg }}>
+      <div
+        className={cn('flex flex-col gap-2', !small && 'rounded-inner px-4 py-3')}
+        style={small ? undefined : { backgroundColor: panelBg }}
+      >
         <div className="flex items-center justify-between text-xs">
           <span className="font-medium text-(--tile-soft)">席位用量</span>
           <span className="font-semibold tabular-nums text-(--tile-ink)">
@@ -101,10 +109,14 @@ export function SubscriptionPlanCard({
       </div>
 
       <div className="flex items-center justify-between gap-3">
-        <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-(--tile-soft)">
-          <CalendarBlankIcon size={14} weight="bold" className="shrink-0" />
-          <span className="truncate tabular-nums">下次续费 {renewalDate}</span>
-        </span>
+        {small ? (
+          priceLine
+        ) : (
+          <span className="inline-flex min-w-0 items-center gap-1.5 text-xs text-(--tile-soft)">
+            <CalendarBlankIcon size={14} weight="bold" className="shrink-0" />
+            <span className="truncate tabular-nums">下次续费 {renewalDate}</span>
+          </span>
+        )}
         <Button
           size="sm"
           variant={theme.dark ? 'dark-surface' : 'primary'}

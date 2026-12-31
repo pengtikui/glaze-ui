@@ -1,5 +1,6 @@
 {
   "code": "F16",
+  "sizes": ["f"],
   "componentName": "SplitCompareCard",
   "name": {
     "zh": "分栏对比",

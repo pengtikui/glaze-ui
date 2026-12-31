@@ -12,7 +12,7 @@ import { AiQueue, type AiQueueTask } from '@/components/ui/ai-suggestions'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export interface AiPlanQueueCardProps extends CardTileProps {
+export interface AiPlanQueueCardProps extends CardTileProps<'t' | 'l'> {
   /** Title of the plan */
   planTitle: string
   /** Line under the plan title; omit to hide it */

@@ -39,7 +39,7 @@ export interface AiTraceToolItem {
   errorText?: string
 }
 
-export interface AiTraceInspectorCardProps extends CardTileProps {
+export interface AiTraceInspectorCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Text of the collapsible header above the steps */

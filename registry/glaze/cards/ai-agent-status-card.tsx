@@ -5,7 +5,7 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type Status, type TileTone } from '@/lib/tokens'
 
-export interface AiAgentStatusCardProps extends CardTileProps {
+export interface AiAgentStatusCardProps extends CardTileProps<'s'> {
   /** Name of the agent shown in the header */
   agentName: string
   /** Model identifier shown under the status text */

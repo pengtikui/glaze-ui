@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { YearPicker, YearPickerCalendar, YearPickerContent, YearPickerTrigger } from '@/components/ui/year-picker'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface YearPixelsCardProps extends CardTileProps {
+export interface YearPixelsCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** What the colors stand for */

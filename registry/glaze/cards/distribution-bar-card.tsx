@@ -20,11 +20,11 @@ export interface DistributionSegment {
   color?: string
   /** Optional display value (e.g. `¥482K` / `48 GB`) */
   amount?: string
-  /** Optional secondary text */
+  /** Optional secondary text, not shown in `s` and `t` */
   detail?: string
 }
 
-export interface DistributionBarCardProps extends CardTileProps {
+export interface DistributionBarCardProps extends CardTileProps<'s' | 'w' | 't' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Summary text on the right (compact grid layout) */
@@ -37,11 +37,11 @@ export interface DistributionBarCardProps extends CardTileProps {
   delta?: string
   /** Semantic status of the change pill */
   deltaStatus?: Status
-  /** Share segments */
+  /** Share segments, the legend lists the first four in `s`, two when `total` is set */
   segments: DistributionSegment[]
   /** Detail layout: grid (columns side by side) / list (stacked rows, recommended at L/F size) */
   layout?: 'grid' | 'list'
-  /** Footnote */
+  /** Footnote, not shown in `s` */
   footnote?: string
 }
 
@@ -63,7 +63,10 @@ export function DistributionBarCard({
   ...props
 }: DistributionBarCardProps) {
   const theme = TILE_THEMES[tone]
-  const resolvedLayout = layout ?? (size === 'l' ? 'list' : 'grid')
+  const small = size === 's'
+  // In `s` the legend keeps the first segments; the bar still shows all of them
+  const legend = small ? segments.slice(0, total === undefined ? 4 : 2) : segments
+  const resolvedLayout = small ? 'list' : (layout ?? (size === 'l' || size === 't' ? 'list' : 'grid'))
 
   const getColor = (seg: DistributionSegment, idx: number) =>
     seg.color ?? HUE_PALETTES[seg.hue ?? DEFAULT_HUES[idx % DEFAULT_HUES.length]][500]
@@ -107,7 +110,7 @@ export function DistributionBarCard({
               {delta}
             </StatusPill>
           )}
-          {summary && (
+          {summary && !(small && delta) && (
             <span className="text-sm whitespace-nowrap" style={{ color: theme.soft }}>
               {summary}
             </span>
@@ -126,23 +129,23 @@ export function DistributionBarCard({
       />
 
       {resolvedLayout === 'list' ? (
-        <div className="flex flex-col gap-2.5">
-          {segments.map((seg, idx) => (
-            <div key={seg.name} className="flex items-center justify-between gap-2 text-sm">
+        <div className={cn('flex flex-col', small ? 'gap-1' : size === 't' ? 'flex-1 justify-evenly gap-2.5' : 'gap-2.5')}>
+          {legend.map((seg, idx) => (
+            <div key={seg.name} className={cn('flex items-center justify-between gap-2', small ? 'text-xs' : 'text-sm')}>
               <div className="flex min-w-0 items-center gap-2">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: getColor(seg, idx) }}
                 />
-                <span className="truncate font-semibold">{seg.name}</span>
-                {seg.detail && (
+                <span className={cn('truncate', small ? 'font-medium' : 'font-semibold')}>{seg.name}</span>
+                {seg.detail && size !== 's' && size !== 't' && (
                   <span className="truncate text-xs" style={{ color: theme.soft }}>
                     {seg.detail}
                   </span>
                 )}
               </div>
               <div className="flex shrink-0 items-center gap-3 whitespace-nowrap tabular-nums">
-                {seg.amount && <span className="font-glaze-display font-semibold">{seg.amount}</span>}
+                {seg.amount && !small && <span className="font-glaze-display font-semibold">{seg.amount}</span>}
                 <span className="w-10 text-end font-glaze-mono text-xs" style={{ color: theme.soft }}>
                   {seg.percent}%
                 </span>
@@ -179,7 +182,7 @@ export function DistributionBarCard({
         </div>
       )}
 
-      {footnote && (
+      {footnote && !small && (
         <div className="text-xs" style={{ color: theme.soft }}>
           {footnote}
         </div>

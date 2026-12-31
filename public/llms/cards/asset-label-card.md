@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/asset-label-card`
 - Import: `import { AssetLabelCard } from '@/components/cards/asset-label-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default)
 - Domain: industry
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/asset-label-card.json
 
@@ -39,7 +39,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | --- | --- | --- | --- |
 | `code` | `string` | — | Asset or part number, also the content of the code |
 | `name` | `string` | — | Name of the asset or part, shown under the code |
-| `fields` | `{ label: string; value: string }[]` | — | Short rows printed on the label |
+| `fields` | `{ label: string; value: string }[]` | — | Short rows printed on the label, the first two in `s` |
 | `notice?` | `string` | — | Handling note on the striped edge |
 
 ## Built from

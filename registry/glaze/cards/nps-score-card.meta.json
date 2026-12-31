@@ -1,5 +1,6 @@
 {
   "code": "W55",
+  "sizes": ["s", "w", "f"],
   "componentName": "NpsScoreCard",
   "name": {
     "zh": "NPS 净推荐值",

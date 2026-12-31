@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/pronunciation-card`
 - Import: `import { PronunciationCard } from '@/components/cards/pronunciation-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `t` 1 × 2, min height 416px; `f` full width, min height auto
 - Domain: learning
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/pronunciation-card.json
 

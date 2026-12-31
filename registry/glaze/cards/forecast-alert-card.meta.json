@@ -1,5 +1,6 @@
 {
   "code": "W42",
+  "sizes": ["w", "l", "f"],
   "componentName": "ForecastAlertCard",
   "name": {
     "zh": "配额预测告警",

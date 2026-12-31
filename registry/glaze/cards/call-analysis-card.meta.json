@@ -1,5 +1,6 @@
 {
   "code": "L48",
+  "sizes": ["t", "l", "f"],
   "componentName": "CallAnalysisCard",
   "name": {
     "zh": "通话分析",

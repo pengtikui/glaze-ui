@@ -8,7 +8,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface OtpVerifyCardProps extends CardTileProps {
+export interface OtpVerifyCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Instruction under the heading */
@@ -44,21 +44,23 @@ export function OtpVerifyCard({
     onVerify?.(code, ok)
   }
 
+  const small = size === 's'
+
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="otp-verify-card" {...props}>
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <ItemIcon hue={iconHue} size="sm">
             <ShieldCheckIcon weight="fill" />
           </ItemIcon>
-          <div className="flex flex-col">
+          <div className="flex min-w-0 flex-col">
             <span className="font-glaze-display text-base font-semibold">{title}</span>
             <span className="text-xs" style={{ color: theme.soft }}>
               {subtitle}
             </span>
           </div>
         </div>
-        {state === 'verified' ? (
+        {small ? null : state === 'verified' ? (
           <StatusPill status="normal" size="sm">验证通过</StatusPill>
         ) : state === 'error' ? (
           <StatusPill status="error" size="sm">验证码错误</StatusPill>
@@ -67,8 +69,9 @@ export function OtpVerifyCard({
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className={cn('flex gap-3', small ? 'flex-col' : 'flex-wrap items-center justify-between')}>
         <OTPField
+          className={small ? 'gap-1.5' : undefined}
           length={6}
           value={code}
           onValueChange={(next) => {
@@ -76,13 +79,13 @@ export function OtpVerifyCard({
             if (state !== 'idle') setState('idle')
           }}
         >
-          <OTPFieldInput />
-          <OTPFieldInput />
-          <OTPFieldInput />
+          <OTPFieldInput className={small ? 'h-10' : undefined} />
+          <OTPFieldInput className={small ? 'h-10' : undefined} />
+          <OTPFieldInput className={small ? 'h-10' : undefined} />
           <OTPFieldSeparator />
-          <OTPFieldInput />
-          <OTPFieldInput />
-          <OTPFieldInput />
+          <OTPFieldInput className={small ? 'h-10' : undefined} />
+          <OTPFieldInput className={small ? 'h-10' : undefined} />
+          <OTPFieldInput className={small ? 'h-10' : undefined} />
         </OTPField>
         <Button
           variant="primary"
@@ -90,7 +93,7 @@ export function OtpVerifyCard({
           disabled={code.length < 6}
           onClick={handleSubmit}
         >
-          验证
+          {small && state !== 'idle' ? (state === 'verified' ? '验证通过' : '验证码错误') : '验证'}
         </Button>
       </div>
     </Tile>

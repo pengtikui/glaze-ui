@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/loan-repayment-card`
 - Import: `import { LoanRepaymentCard } from '@/components/cards/loan-repayment-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/loan-repayment-card.json
 
@@ -44,7 +44,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | --- | --- | --- | --- |
 | `title` | `string` | — | Loan name |
 | `icon?` | `React.ReactNode` | — | Icon in front of the name |
-| `terms?` | `string` | — | Interest rate and repayment method |
+| `terms?` | `string` | — | Interest rate and repayment method, not shown in `s` |
 | `remaining` | `number` | — | Amount still owed |
 | `paidPeriods` | `number` | — | Installments paid |
 | `totalPeriods` | `number` | — | Number of installments |

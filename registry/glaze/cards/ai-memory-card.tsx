@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface AiMemoryCardProps extends CardTileProps {
+export interface AiMemoryCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card, also the accessible name of the switch */
   title?: string
   /** Facts the assistant keeps between chats */

@@ -1,5 +1,6 @@
 {
   "code": "S10",
+  "sizes": ["s", "w"],
   "componentName": "CountdownCard",
   "name": {
     "zh": "倒计时",

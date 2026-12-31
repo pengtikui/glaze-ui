@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/brand-color-card`
 - Import: `import { BrandColorCard } from '@/components/cards/brand-color-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px
 - Domain: controls
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/brand-color-card.json
 

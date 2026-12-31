@@ -13,7 +13,7 @@ export interface LineTrendLegend {
   hue: Hue
 }
 
-export interface LineTrendCardProps extends CardTileProps {
+export interface LineTrendCardProps extends CardTileProps<'s' | 'w' | 'l'> {
   /** Card title */
   title: string
   /** Current main value (common in target line mode) */
@@ -102,7 +102,7 @@ export function LineTrendCard({
         ) : null}
       </div>
 
-      <div className={cn('flex-1 w-full', hasTarget ? 'min-h-28' : 'min-h-24')}>
+      <div className={cn('relative w-full flex-1', hasTarget ? 'min-h-30.5' : 'min-h-24')}>
         <LineChart
           data={data}
           xKey={xKey}
@@ -118,7 +118,7 @@ export function LineTrendCard({
           }
           tone={tone}
           margin={hasTarget ? undefined : { top: 8, right: 6, bottom: 2, left: 6 }}
-          className={hasTarget ? 'h-30.5' : 'h-24'}
+          className="absolute inset-0 h-full"
         />
       </div>
     </Tile>

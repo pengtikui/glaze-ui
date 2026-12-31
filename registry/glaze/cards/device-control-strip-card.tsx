@@ -19,7 +19,7 @@ export interface DeviceControlItem {
   defaultChecked: boolean
 }
 
-export interface DeviceControlStripCardProps extends CardTileProps {
+export interface DeviceControlStripCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Card title */
   title: string
   /** Smart device switches (shows up to 3) */
@@ -48,11 +48,11 @@ export function DeviceControlStripCard({
       : glass(0.65)
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="device-control-strip-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('justify-between', size === 't' && 'gap-4', className)} data-slot="device-control-strip-card" {...props}>
       <span className="text-sm font-semibold" style={{ color: theme.soft }}>
         {title}
       </span>
-      <div className="grid grid-cols-3 gap-2.5">
+      <div className={cn('grid gap-2.5', size === 't' ? 'flex-1 auto-rows-fr' : 'grid-cols-3')}>
         {devices.slice(0, 3).map((d) => {
           const on = Boolean(state[d.id])
           return (

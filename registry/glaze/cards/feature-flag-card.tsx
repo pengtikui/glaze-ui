@@ -5,7 +5,7 @@ import { Slider } from '@/components/ui/slider'
 import { Switch } from '@/components/ui/switch'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface FeatureFlagCardProps extends CardTileProps {
+export interface FeatureFlagCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Key used in code */
   flagKey: string
   /** What the flag controls */

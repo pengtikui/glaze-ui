@@ -6,7 +6,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialFollowerCardProps extends CardTileProps {
+export interface SocialFollowerCardProps extends CardTileProps<'s'> {
   /** Platform preset; sets the icon, color and default verb */
   platform?: SocialPlatformId
   /** Platform name override (defaults to the preset name) */

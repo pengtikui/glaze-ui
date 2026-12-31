@@ -1,5 +1,6 @@
 {
   "code": "L33",
+  "sizes": ["t", "l", "f"],
   "componentName": "OnboardingChecklistCard",
   "name": {
     "zh": "入门引导",

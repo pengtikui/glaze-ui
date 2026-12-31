@@ -6,7 +6,7 @@ import { Slider, SliderControl, SliderIndicator, SliderLabel, SliderThumb, Slide
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface GradingRubricCardProps extends CardTileProps {
+export interface GradingRubricCardProps extends CardTileProps<'t' | 'l'> {
   /** Student being graded */
   student: { name: string; initials: string; hue?: Hue }
   /** What was handed in */

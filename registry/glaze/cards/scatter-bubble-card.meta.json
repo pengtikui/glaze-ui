@@ -1,5 +1,6 @@
 {
   "code": "L14",
+  "sizes": ["t", "l", "f"],
   "componentName": "ScatterBubbleCard",
   "name": {
     "zh": "散点气泡图",

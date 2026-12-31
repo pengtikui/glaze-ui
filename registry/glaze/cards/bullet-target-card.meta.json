@@ -1,5 +1,6 @@
 {
   "code": "W45",
+  "sizes": ["w", "t", "f"],
   "componentName": "BulletTargetCard",
   "name": {
     "zh": "目标子弹图",

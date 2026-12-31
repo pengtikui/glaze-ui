@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface TimesheetCardProps extends CardTileProps {
+export interface TimesheetCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading, such as the week */
   title: string
   /** Column heads */

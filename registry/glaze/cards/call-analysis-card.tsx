@@ -5,7 +5,7 @@ import { Slider, SliderControl, SliderThumb, SliderTrack } from '@/components/ui
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface CallAnalysisCardProps extends CardTileProps {
+export interface CallAnalysisCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Who the call was with, or its subject */
   title: string
   /** Date and time of the call */
@@ -65,13 +65,11 @@ export function CallAnalysisCard({
   }
 
   return (
-    <Tile size={size} tone={tone} data-slot="call-analysis-card" className={cn('justify-start gap-5', className)} {...props}>
-      <div className="flex items-baseline justify-between gap-3">
-        <div className="flex min-w-0 flex-col">
-          <span className="truncate text-lg font-semibold">{title}</span>
-          {subtitle && <span className="truncate text-sm text-(--tile-soft)">{subtitle}</span>}
-        </div>
-        <span className="shrink-0 text-sm tabular-nums">
+    <Tile size={size} tone={tone} data-slot="call-analysis-card" className={cn('@container justify-start gap-5', className)} {...props}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3">
+        <span className="col-span-2 truncate text-lg font-semibold @sm:col-span-1">{title}</span>
+        {subtitle && <span className="truncate text-sm text-(--tile-soft)">{subtitle}</span>}
+        <span className="col-start-2 text-sm tabular-nums @sm:row-start-1">
           {clock(position)} <span className="text-(--tile-soft)">/ {clock(duration)}</span>
         </span>
       </div>
@@ -131,9 +129,10 @@ export function CallAnalysisCard({
               className="glaze-focus flex min-h-11 w-full cursor-pointer items-baseline gap-3 rounded-control px-3 py-2 text-start hover:bg-(--tile-track)/50 aria-[current]:bg-(--tile-track)/70"
             >
               <span className="w-10 shrink-0 text-sm text-(--tile-soft) tabular-nums">{clock(moment.at)}</span>
-              <span className="flex min-w-0 gap-x-3 text-sm max-sm:flex-col">
+              <span className="flex min-w-0 gap-x-3 text-sm @max-sm:flex-col">
                 <span className="shrink-0 font-medium">{moment.label}</span>
-                <span className="line-clamp-2 min-w-0 text-(--tile-soft) sm:line-clamp-1">{moment.quote}</span>
+                {/* The tall card has room for one quote, the one being played */}
+                {(size !== 't' || moment === current) && <span className="line-clamp-2 min-w-0 text-(--tile-soft) @sm:line-clamp-1">{moment.quote}</span>}
               </span>
             </button>
           </li>

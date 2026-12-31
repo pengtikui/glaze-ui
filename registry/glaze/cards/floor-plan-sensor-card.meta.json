@@ -1,5 +1,6 @@
 {
   "code": "L9",
+  "sizes": ["t", "l", "f"],
   "componentName": "FloorPlanSensorCard",
   "name": {
     "zh": "房间传感器",

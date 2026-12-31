@@ -1,5 +1,6 @@
 {
   "code": "F14",
+  "sizes": ["f"],
   "componentName": "AiModelEvalCard",
   "name": {
     "zh": "模型评测",

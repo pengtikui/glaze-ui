@@ -20,7 +20,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
-export interface CommandPaletteBarCardProps extends CardTileProps {
+export interface CommandPaletteBarCardProps extends CardTileProps<'f'> {
   /** Placeholder of the search trigger and the palette input */
   placeholder?: string
   /** Commands shown as buttons and listed in the palette, with their shortcut text */
@@ -46,12 +46,12 @@ export function CommandPaletteBarCard({
 
   return (
     <>
-      <Tile size={size} tone={tone} className={cn('p-5 justify-center gap-4', className)} data-slot="command-palette-bar-card" {...props}>
-        <div className="flex flex-col gap-3 md:flex-row md:items-center">
+      <Tile size={size} tone={tone} className={cn('@container justify-center gap-4 p-5', className)} data-slot="command-palette-bar-card" {...props}>
+        <div className="flex flex-col gap-3 @xl:flex-row @xl:items-center">
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex h-11 min-w-0 cursor-pointer items-center justify-between gap-3 rounded-full bg-glaze-n0 px-4 text-start text-sm transition-colors outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 md:flex-1"
+            className="flex h-11 min-w-0 cursor-pointer items-center justify-between gap-3 rounded-full bg-glaze-n0 px-4 text-start text-sm transition-colors outline-none hover:bg-glaze-n25 focus-visible:ring-2 focus-visible:ring-glaze-accent-500 @xl:flex-1"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <MagnifyingGlassIcon size={16} weight="bold" className="shrink-0 text-glaze-n500" />

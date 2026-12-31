@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface PomodoroCardProps extends CardTileProps {
+export interface PomodoroCardProps extends CardTileProps<'s' | 'w'> {
   /** Current focus task name */
   task: string
   /** Focus duration (minutes) */

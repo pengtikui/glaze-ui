@@ -11,7 +11,7 @@ export interface CohortRetentionRow {
   values: (number | null)[]
 }
 
-export interface CohortRetentionCardProps extends CardTileProps {
+export interface CohortRetentionCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title?: string
   /** Subtitle (sample range or metric definition) */
@@ -47,6 +47,8 @@ export function CohortRetentionCard({
       ? 'var(--glaze-n25)'
       : glass(0.35)
 
+  const large = size === 'l'
+
   return (
     <Tile
       size={size}
@@ -81,20 +83,23 @@ export function CohortRetentionCard({
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full border-separate border-spacing-1.5 text-start">
+      <div className={cn('overflow-x-auto', large && 'flex-1')}>
+        <table className={cn('w-full border-separate text-start', large ? 'h-full border-spacing-1' : 'border-spacing-1.5')}>
           <thead>
             <tr>
               <th className="min-w-24 pb-1 pe-2 text-xs font-medium text-(--tile-soft) text-start">
                 群组
               </th>
-              <th className="min-w-16 pb-1 pe-2 text-end text-xs font-medium text-(--tile-soft)">
+              <th className={cn('pb-1 pe-2 text-end text-xs font-medium text-(--tile-soft)', !large && 'min-w-16')}>
                 人数
               </th>
               {headers.map((header) => (
                 <th
                   key={header}
-                  className="min-w-16 pb-1 text-center text-xs font-medium whitespace-nowrap text-(--tile-soft)"
+                  className={cn(
+                    'pb-1 text-center text-xs font-medium whitespace-nowrap text-(--tile-soft)',
+                    !large && 'min-w-16',
+                  )}
                 >
                   {header}
                 </th>
@@ -116,7 +121,7 @@ export function CohortRetentionCard({
                     return (
                       <td
                         key={`${row.cohort}-${header}`}
-                        className="h-9 rounded-control px-2 text-center text-xs tabular-nums"
+                        className={cn('h-9 rounded-control text-center text-xs tabular-nums', large ? 'px-1' : 'px-2')}
                         style={{
                           backgroundColor: emptyBg,
                           color: alpha(theme.soft, 45),
@@ -137,7 +142,8 @@ export function CohortRetentionCard({
                     <td
                       key={`${row.cohort}-${header}`}
                       className={cn(
-                        'h-9 rounded-control px-2 text-center text-xs font-medium whitespace-nowrap tabular-nums',
+                        'h-9 rounded-control text-center text-xs font-medium whitespace-nowrap tabular-nums',
+                        large ? 'px-1' : 'px-2',
                       )}
                       style={{
                         backgroundColor: alpha(accentColor, opacity),

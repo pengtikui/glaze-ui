@@ -1,5 +1,6 @@
 {
   "code": "W25",
+  "sizes": ["w", "f"],
   "componentName": "AiPromptBarCard",
   "name": {
     "zh": "AI 提问栏",

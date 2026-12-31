@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface DiskTempCardProps extends CardTileProps {
+export interface DiskTempCardProps extends CardTileProps<'s'> {
   /** Caption in the card header */
   label: string
   /** Current temperature in degrees Celsius */

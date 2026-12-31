@@ -7,7 +7,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
-export interface OnboardingChecklistCardProps extends CardTileProps {
+export interface OnboardingChecklistCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Optional subtitle (e.g. current stage or progress summary) */
@@ -77,6 +77,8 @@ export function OnboardingChecklistCard({
     onToggle?.(id, next)
   }
 
+  const tall = size === 't'
+
   return (
     <Tile
       size={size}
@@ -101,9 +103,11 @@ export function OnboardingChecklistCard({
           <span className="text-sm font-semibold">
             {doneCount}/{totalCount}
           </span>
-          <span className="text-xs" style={{ color: theme.soft }}>
-            {pct}%
-          </span>
+          {!tall && (
+            <span className="text-xs" style={{ color: theme.soft }}>
+              {pct}%
+            </span>
+          )}
         </div>
       </div>
 
@@ -115,7 +119,10 @@ export function OnboardingChecklistCard({
           return (
             <div
               key={step.id}
-              className="flex shrink-0 items-center justify-between gap-3 rounded-inner px-3.5 py-2.5 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]"
+              className={cn(
+                'flex shrink-0 items-center justify-between gap-3 rounded-inner py-2.5 transition-colors duration-150 ease-[cubic-bezier(0.2,0,0,1)]',
+                tall ? 'flex-1 px-3' : 'px-3.5',
+              )}
               style={{ backgroundColor: isDone ? doneRowBg : rowBg }}
             >
               <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3 select-none">
@@ -141,12 +148,13 @@ export function OnboardingChecklistCard({
 
               {step.actionLabel && (
                 <Button
-                  size="sm"
+                  size={tall ? 'icon' : 'sm'}
+                  aria-label={tall ? step.actionLabel : undefined}
                   variant={isDone ? 'ghost' : theme.dark ? 'dark-surface' : 'secondary'}
                   onClick={() => onStepAction?.(step.id)}
-                  className="shrink-0"
+                  className={cn('shrink-0', tall && 'size-8')}
                 >
-                  {step.actionLabel}
+                  {!tall && step.actionLabel}
                   <ArrowRightIcon className="rtl:-scale-x-100" size={13} weight="bold" />
                 </Button>
               )}

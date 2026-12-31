@@ -1,5 +1,6 @@
 {
   "code": "L22",
+  "sizes": ["t", "l"],
   "componentName": "AssetAllocationCard",
   "name": {
     "zh": "资产配置",

@@ -1,5 +1,6 @@
 {
   "code": "T45",
+  "sizes": ["w", "t"],
   "componentName": "QueueNumberCard",
   "name": {
     "zh": "排队叫号",

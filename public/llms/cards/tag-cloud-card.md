@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/tag-cloud-card`
 - Import: `import { TagCloudCard } from '@/components/cards/tag-cloud-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tag-cloud-card.json
 

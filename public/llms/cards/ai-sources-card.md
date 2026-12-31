@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/ai-sources-card`
 - Import: `import { AiSourcesCard } from '@/components/cards/ai-sources-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: ai
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-sources-card.json
 

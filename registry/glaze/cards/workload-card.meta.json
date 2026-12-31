@@ -1,5 +1,6 @@
 {
   "code": "L51",
+  "sizes": ["l", "f"],
   "componentName": "WorkloadCard",
   "name": {
     "zh": "人员负荷",

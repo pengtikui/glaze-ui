@@ -2,26 +2,13 @@ import { SocialGithubContribCard } from '@/components/cards/social-github-contri
 import type { CardPreview } from '@/docs/examples/types'
 
 // One array per week, oldest first; seven contribution levels from 0 (none) to 4 (most)
-const CONTRIBUTION_WEEKS = [
-  [0, 2, 0, 0, 0, 0, 0],
-  [1, 0, 2, 1, 0, 1, 4],
-  [1, 0, 3, 0, 0, 0, 0],
-  [3, 2, 2, 4, 1, 0, 2],
-  [3, 4, 3, 1, 1, 4, 2],
-  [4, 3, 1, 1, 0, 1, 2],
-  [0, 2, 0, 2, 0, 1, 0],
-  [2, 1, 3, 1, 1, 0, 2],
-  [0, 4, 4, 2, 2, 2, 1],
-  [1, 1, 1, 2, 0, 3, 1],
-  [3, 1, 0, 4, 0, 1, 2],
-  [3, 0, 0, 2, 4, 3, 0],
-  [2, 1, 2, 1, 0, 2, 3],
-  [0, 0, 0, 2, 4, 3, 1],
-  [3, 2, 4, 1, 0, 3, 0],
-  [0, 0, 0, 1, 0, 3, 4],
-  [1, 1, 0, 0, 1, 3, 0],
-  [2, 0, 4, 1, 0, 1, 3],
-]
+const CONTRIBUTION_WEEKS = Array.from({ length: 52 }, (_, week) =>
+  Array.from({ length: 7 }, (_, day) => {
+    const noise = Math.abs(Math.sin(week * 12.9898 + day * 78.233) * 43758.5453) % 1
+    const level = Math.floor(noise * (day < 5 ? 5 : 3.5) * (0.7 + 0.3 * Math.cos((51 - week) / 5)))
+    return week > 45 ? Math.max(1, level) : level
+  }),
+)
 
 const preview: CardPreview = ({ toast }) => (
   <SocialGithubContribCard

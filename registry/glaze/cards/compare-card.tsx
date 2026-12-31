@@ -1,7 +1,7 @@
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface CompareCardProps extends CardTileProps {
+export interface CompareCardProps extends CardTileProps<'s' | 'w'> {
   /** Heading of the comparison */
   label: string
   /** Formatted change shown at the right of the heading, e.g. +12% */

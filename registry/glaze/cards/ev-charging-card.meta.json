@@ -1,5 +1,6 @@
 {
   "code": "W62",
+  "sizes": ["s", "w", "f"],
   "componentName": "EvChargingCard",
   "name": {
     "zh": "充电进度",

@@ -1,5 +1,6 @@
 {
   "code": "F12",
+  "sizes": ["l", "f"],
   "componentName": "InteractiveAnalyticsCard",
   "name": {
     "zh": "多视图趋势",

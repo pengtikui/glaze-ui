@@ -11,7 +11,7 @@ import {
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface CartSummaryCardProps extends CardTileProps {
+export interface CartSummaryCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title?: string
   /** Products in the cart; setting a quantity to 0 removes the line */

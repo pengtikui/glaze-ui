@@ -4,7 +4,7 @@ import { ScatterChart, type ScatterSeries } from '@/components/ui/scatter-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface ScatterBubbleCardProps extends CardTileProps {
+export interface ScatterBubbleCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Line under the heading, omit to hide */

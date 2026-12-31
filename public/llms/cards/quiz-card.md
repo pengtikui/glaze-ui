@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/quiz-card`
 - Import: `import { QuizCard } from '@/components/cards/quiz-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: learning
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/quiz-card.json
 

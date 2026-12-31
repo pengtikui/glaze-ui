@@ -1,5 +1,6 @@
 {
   "code": "T51",
+  "sizes": ["t", "l"],
   "componentName": "RouteOptionsCard",
   "name": {
     "zh": "路线对比",

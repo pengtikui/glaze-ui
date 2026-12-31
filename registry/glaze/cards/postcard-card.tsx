@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface PostcardCardProps extends CardTileProps {
+export interface PostcardCardProps extends CardTileProps<'w' | 'l'> {
   /** Picture on the left half */
   picture: string
   /** Describes the picture */

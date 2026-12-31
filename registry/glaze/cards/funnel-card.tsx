@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
 
-export interface FunnelCardProps extends CardTileProps {
+export interface FunnelCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** Stages from top to bottom, count is the shown text and pct the size from 0 to 100 */

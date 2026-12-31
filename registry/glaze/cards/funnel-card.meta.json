@@ -1,5 +1,6 @@
 {
   "code": "T12",
+  "sizes": ["t", "l"],
   "componentName": "FunnelCard",
   "name": {
     "zh": "转化漏斗",

@@ -1,5 +1,6 @@
 {
   "code": "S30",
+  "sizes": ["s"],
   "componentName": "SocialStatusCard",
   "name": {
     "zh": "社交状态",

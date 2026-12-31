@@ -1,5 +1,6 @@
 {
   "code": "L42",
+  "sizes": ["w", "t", "l"],
   "componentName": "CameraFeedCard",
   "name": {
     "zh": "摄像头画面",

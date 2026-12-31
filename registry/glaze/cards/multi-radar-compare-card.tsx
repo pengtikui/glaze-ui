@@ -5,7 +5,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface MultiRadarCompareCardProps extends CardTileProps {
+export interface MultiRadarCompareCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** Line under the heading; omit to hide it */

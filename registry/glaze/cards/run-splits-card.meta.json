@@ -1,5 +1,6 @@
 {
   "code": "L36",
+  "sizes": ["t", "l"],
   "componentName": "RunSplitsCard",
   "name": {
     "zh": "跑步分段",

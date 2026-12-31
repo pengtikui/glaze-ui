@@ -1,5 +1,6 @@
 {
   "code": "T49",
+  "sizes": ["t", "l"],
   "componentName": "PainMapCard",
   "name": {
     "zh": "疼痛部位",

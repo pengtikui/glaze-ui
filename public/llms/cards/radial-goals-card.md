@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/radial-goals-card`
 - Import: `import { RadialGoalsCard } from '@/components/cards/radial-goals-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/radial-goals-card.json
 

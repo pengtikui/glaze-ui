@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-hub-banner-card`
 - Import: `import { SocialHubBannerCard } from '@/components/cards/social-hub-banner-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-hub-banner-card.json
 

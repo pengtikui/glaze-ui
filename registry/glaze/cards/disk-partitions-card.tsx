@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { TileTone } from '@/lib/tokens'
 
-export interface DiskPartitionsCardProps extends CardTileProps {
+export interface DiskPartitionsCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** Volumes with used and total space in GB and their mount point */

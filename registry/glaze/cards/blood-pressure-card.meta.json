@@ -1,5 +1,6 @@
 {
   "code": "S43",
+  "sizes": ["s", "w"],
   "componentName": "BloodPressureCard",
   "name": {
     "zh": "血压",

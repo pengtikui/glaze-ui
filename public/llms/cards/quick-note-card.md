@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/quick-note-card`
 - Import: `import { QuickNoteCard } from '@/components/cards/quick-note-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/quick-note-card.json
 

@@ -3,7 +3,7 @@ import { BarChart } from '@/components/ui/bar-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface GroupedBarChartCardProps extends CardTileProps {
+export interface GroupedBarChartCardProps extends CardTileProps<'w' | 't' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Legend name of series A */
@@ -49,7 +49,7 @@ export function GroupedBarChartCard({
           </span>
         </div>
       </div>
-      <div className="relative mt-2 min-h-58 flex-1 w-full">
+      <div className={cn('relative w-full flex-1', size === 'w' ? 'min-h-25' : 'mt-2 min-h-58')}>
         <BarChart
           data={groups}
           xKey="label"

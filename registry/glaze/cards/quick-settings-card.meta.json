@@ -1,5 +1,6 @@
 {
   "code": "T11",
+  "sizes": ["w", "t"],
   "componentName": "QuickSettingsCard",
   "name": {
     "zh": "设置开关",

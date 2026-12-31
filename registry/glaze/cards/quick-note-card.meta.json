@@ -1,5 +1,6 @@
 {
   "code": "W19",
+  "sizes": ["s", "w", "t", "l"],
   "componentName": "QuickNoteCard",
   "name": {
     "zh": "便签",

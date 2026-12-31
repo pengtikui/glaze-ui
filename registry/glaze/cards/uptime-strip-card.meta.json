@@ -1,5 +1,6 @@
 {
   "code": "W11",
+  "sizes": ["s", "w", "f"],
   "componentName": "UptimeStripCard",
   "name": {
     "zh": "30 天可用性",

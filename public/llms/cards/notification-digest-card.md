@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/notification-digest-card`
 - Import: `import { NotificationDigestCard } from '@/components/cards/notification-digest-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default)
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/notification-digest-card.json
 

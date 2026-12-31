@@ -8,7 +8,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialSupportCardProps extends CardTileProps {
+export interface SocialSupportCardProps extends CardTileProps<'s' | 'w'> {
   /** Platform preset (default coffee; also patreon / github / wechat and more) */
   platform?: SocialPlatformId
   /** Title, e.g. Buy me a pour-over coffee */

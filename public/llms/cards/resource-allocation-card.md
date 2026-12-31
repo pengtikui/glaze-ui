@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/resource-allocation-card`
 - Import: `import { ResourceAllocationCard } from '@/components/cards/resource-allocation-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: metrics
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/resource-allocation-card.json
 

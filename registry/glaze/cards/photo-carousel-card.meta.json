@@ -1,5 +1,6 @@
 {
   "code": "L41",
+  "sizes": ["s", "w", "t", "l"],
   "componentName": "PhotoCarouselCard",
   "name": {
     "zh": "相册轮播",

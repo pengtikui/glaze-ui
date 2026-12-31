@@ -10,7 +10,7 @@ import { TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 
 export type ApprovalState = 'pending' | 'approved' | 'rejected'
 
-export interface ApprovalRequestCardProps extends CardTileProps {
+export interface ApprovalRequestCardProps extends CardTileProps<'w' | 'f'> {
   /** Approval item title */
   title: string
   /** Approval category tag (e.g. expense claim, release approval) */

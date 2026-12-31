@@ -4,7 +4,7 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface WeatherCardProps extends CardTileProps {
+export interface WeatherCardProps extends CardTileProps<'s'> {
   /** Name of the city */
   city: string
   /** Current temperature in degrees */

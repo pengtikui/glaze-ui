@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface FlightRouteCardProps extends CardTileProps {
+export interface FlightRouteCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Flight number */
   flightNo: string
   /** Departure airport code, e.g. PEK */

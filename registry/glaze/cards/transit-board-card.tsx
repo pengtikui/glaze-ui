@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface TransitBoardCardProps extends CardTileProps {
+export interface TransitBoardCardProps extends CardTileProps<'t' | 'l'> {
   /** Stop name */
   stop: string
   /** Walking distance or stop number */

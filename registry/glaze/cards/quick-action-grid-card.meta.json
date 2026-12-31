@@ -1,5 +1,6 @@
 {
   "code": "S26",
+  "sizes": ["s", "w", "t"],
   "componentName": "QuickActionGridCard",
   "name": {
     "zh": "快捷操作",

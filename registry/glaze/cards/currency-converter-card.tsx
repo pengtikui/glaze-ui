@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { cn } from 'cn'
-import { ArrowsLeftRightIcon } from '@phosphor-icons/react'
+import { ArrowsDownUpIcon, ArrowsLeftRightIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
 import {
   InputGroup,
@@ -28,7 +28,7 @@ export interface CurrencyConverterState {
   result: number
 }
 
-export interface CurrencyConverterCardProps extends CardTileProps {
+export interface CurrencyConverterCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Currencies offered in both selects, with their rates */
@@ -109,6 +109,8 @@ export function CurrencyConverterCard({
   const surface = theme.id === 'white' ? 'soft' : 'white'
   const pastel = !theme.dark && theme.id !== 'white'
 
+  const tall = size === 't'
+
   return (
     <Tile size={size} tone={tone} className={cn('gap-3', className)} data-slot="currency-converter-card" {...props}>
       <div className="flex items-center justify-between gap-2">
@@ -122,8 +124,8 @@ export function CurrencyConverterCard({
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="min-w-0 flex-1 basis-36">
+      <div className={cn('flex gap-2', tall ? 'flex-col' : 'flex-wrap items-center')}>
+        <div className={cn('min-w-0', !tall && 'flex-1 basis-36')}>
           <InputGroup surface={surface}>
             <InputGroupInput
               aria-label="兑换金额"
@@ -140,8 +142,8 @@ export function CurrencyConverterCard({
             </InputGroupAddon>
           </InputGroup>
         </div>
-        <div className="flex min-w-0 flex-[2] basis-64 items-center gap-2">
-          <div className="min-w-0 flex-1">
+        <div className={cn('flex min-w-0 items-center gap-2', tall ? 'flex-col' : 'flex-[2] basis-64')}>
+          <div className={cn('min-w-0', tall ? 'w-full' : 'flex-1')}>
             <Select
               items={options}
               value={from}
@@ -167,9 +169,9 @@ export function CurrencyConverterCard({
             className={pastel ? 'hover:brightness-95' : undefined}
             style={pastel ? { backgroundColor: glass(0.7), color: theme.ink } : undefined}
           >
-            <ArrowsLeftRightIcon size={16} weight="bold" />
+            {tall ? <ArrowsDownUpIcon size={16} weight="bold" /> : <ArrowsLeftRightIcon size={16} weight="bold" />}
           </Button>
-          <div className="min-w-0 flex-1">
+          <div className={cn('min-w-0', tall ? 'w-full' : 'flex-1')}>
             <Select
               items={options}
               value={to}

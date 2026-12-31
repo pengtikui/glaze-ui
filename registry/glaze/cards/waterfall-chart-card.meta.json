@@ -1,5 +1,6 @@
 {
   "code": "L25",
+  "sizes": ["l", "f"],
   "componentName": "WaterfallChartCard",
   "name": {
     "zh": "瀑布图",

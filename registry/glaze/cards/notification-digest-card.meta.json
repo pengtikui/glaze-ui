@@ -1,5 +1,6 @@
 {
   "code": "W23",
+  "sizes": ["s", "w"],
   "componentName": "NotificationDigestCard",
   "name": {
     "zh": "消息摘要",

@@ -1,5 +1,6 @@
 {
   "code": "W33",
+  "sizes": ["w", "t", "f"],
   "componentName": "SocialVideoDropCard",
   "name": {
     "zh": "最新视频",

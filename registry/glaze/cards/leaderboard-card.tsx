@@ -4,7 +4,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export interface LeaderboardCardProps extends CardTileProps {
+export interface LeaderboardCardProps extends CardTileProps<'w' | 't'> {
   /** Heading of the card */
   title: string
   /** Ranked entries, first place first, each with a score and optional second line */
@@ -22,12 +22,12 @@ export function LeaderboardCard({
   ...props
 }: LeaderboardCardProps) {
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="leaderboard-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-4', className)} data-slot="leaderboard-card" {...props}>
       <div className="flex items-center justify-between">
         <span className="font-glaze-display text-base font-semibold">{title}</span>
         <TrophyIcon size={18} weight="duotone" className="text-glaze-peach-500" />
       </div>
-      <div className="flex flex-col gap-3">
+      <div className={cn('grid grid-cols-1 gap-3', size === 'w' && 'flex-1 content-evenly @sm:grid-cols-2 @sm:gap-x-10')}>
         {entries.map((e, idx) => (
           <div key={e.name} className="flex items-center justify-between gap-2.5">
             <div className="flex min-w-0 items-center gap-2.5">

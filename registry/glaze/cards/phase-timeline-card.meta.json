@@ -1,5 +1,6 @@
 {
   "code": "F3",
+  "sizes": ["s", "w", "f"],
   "componentName": "PhaseTimelineCard",
   "name": {
     "zh": "阶段时间轴",

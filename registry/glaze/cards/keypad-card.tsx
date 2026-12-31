@@ -3,7 +3,7 @@ import { BackspaceIcon, LockKeyIcon, LockKeyOpenIcon } from '@phosphor-icons/rea
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface KeypadCardProps extends CardTileProps {
+export interface KeypadCardProps extends CardTileProps<'t'> {
   /** Place the code opens */
   name: string
   /** Digits to enter */

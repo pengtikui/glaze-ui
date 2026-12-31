@@ -1,5 +1,6 @@
 {
   "code": "F17",
+  "sizes": ["f"],
   "componentName": "SocialHubBannerCard",
   "name": {
     "zh": "社交主页",

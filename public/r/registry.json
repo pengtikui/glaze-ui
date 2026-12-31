@@ -9964,7 +9964,10 @@
       "name": "status-card",
       "type": "registry:component",
       "title": "S1 System Status (StatusCard)",
-      "description": "System Status (S1 · size S) — Label · large status text · status dot",
+      "description": "System Status (S1 · size S/W) — Label · large status text · status dot",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/status-dot",
         "@glaze/style",
@@ -9974,7 +9977,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10014,7 +10018,7 @@
       "name": "progress-card",
       "type": "registry:component",
       "title": "S3 Progress & Quota (ProgressCard)",
-      "description": "Progress & Quota (S3 · size S) — Label · percentage or used/total · linear progress bar · caption",
+      "description": "Progress & Quota (S3 · size S/W) — Label · percentage or used/total · linear progress bar · caption",
       "dependencies": [
         "cn"
       ],
@@ -10027,7 +10031,8 @@
       "categories": [
         "cards",
         "metrics",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10041,7 +10046,7 @@
       "name": "ring-card",
       "type": "registry:component",
       "title": "S4 Ring Progress & Score (RingCard)",
-      "description": "Ring Progress & Score (S4 · size S) — Single or multi-ring radial progress · center metric · legend",
+      "description": "Ring Progress & Score (S4 · size S/W/T) — Single or multi-ring radial progress · center metric · legend",
       "dependencies": [
         "cn"
       ],
@@ -10054,7 +10059,9 @@
       "categories": [
         "cards",
         "metrics",
-        "size-s"
+        "size-s",
+        "size-w",
+        "size-t"
       ],
       "files": [
         {
@@ -10068,7 +10075,7 @@
       "name": "spark-metric-card",
       "type": "registry:component",
       "title": "S5 Sparkline Metric (SparkMetricCard)",
-      "description": "Sparkline Metric (S5 · size S) — KPI · delta pill · area, bar, or line sparkline",
+      "description": "Sparkline Metric (S5 · size S/W) — KPI · delta pill · area, bar, or line sparkline",
       "dependencies": [
         "cn"
       ],
@@ -10081,7 +10088,8 @@
       "categories": [
         "cards",
         "metrics",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10095,7 +10103,10 @@
       "name": "dot-matrix-card",
       "type": "registry:component",
       "title": "S6 Dot Matrix (DotMatrixCard)",
-      "description": "Dot Matrix (S6 · size S) — Label · 24-dot matrix · summary stat",
+      "description": "Dot Matrix (S6 · size S/W) — Label · 24-dot matrix · summary stat",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -10104,7 +10115,8 @@
       "categories": [
         "cards",
         "metrics",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10141,7 +10153,7 @@
       "name": "quick-entry-card",
       "type": "registry:component",
       "title": "S8 Quick Entry (QuickEntryCard)",
-      "description": "Quick Entry (S8 · size S) — Icon or platform badge · title · count badge · arrow",
+      "description": "Quick Entry (S8 · size S/W) — Icon or platform badge · title · count badge · arrow",
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
@@ -10157,7 +10169,8 @@
       "categories": [
         "cards",
         "controls",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10171,7 +10184,7 @@
       "name": "compare-card",
       "type": "registry:component",
       "title": "S9 Two-Item Compare (CompareCard)",
-      "description": "Two-Item Compare (S9 · size S) — Paired comparison bars · delta",
+      "description": "Two-Item Compare (S9 · size S/W) — Paired comparison bars · delta",
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -10180,7 +10193,8 @@
       "categories": [
         "cards",
         "metrics",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10194,7 +10208,7 @@
       "name": "countdown-card",
       "type": "registry:component",
       "title": "S10 Countdown (CountdownCard)",
-      "description": "Countdown (S10 · size S) — Event name · days remaining · progress blocks",
+      "description": "Countdown (S10 · size S/W) — Event name · days remaining · progress blocks",
       "registryDependencies": [
         "@glaze/style",
         "@glaze/tile",
@@ -10203,7 +10217,8 @@
       "categories": [
         "cards",
         "life",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10244,7 +10259,10 @@
       "name": "members-card",
       "type": "registry:component",
       "title": "S12 Team Members (MembersCard)",
-      "description": "Team Members (S12 · size S) — Headcount · avatar group · activity note",
+      "description": "Team Members (S12 · size S/W) — Headcount · avatar group · activity note",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/avatar",
         "@glaze/style",
@@ -10254,7 +10272,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10319,7 +10338,7 @@
       "name": "battery-card",
       "type": "registry:component",
       "title": "S15 Battery Level (BatteryCard)",
-      "description": "Battery Level (S15 · size S) — Device · 5-cell charge bar · remaining runtime",
+      "description": "Battery Level (S15 · size S/W) — Device · 5-cell charge bar · remaining runtime",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10332,7 +10351,8 @@
       "categories": [
         "cards",
         "life",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10374,7 +10394,7 @@
       "name": "streak-card",
       "type": "registry:component",
       "title": "S17 Daily Streak (StreakCard)",
-      "description": "Daily Streak (S17 · size S) — Day count · 7-day completion dots",
+      "description": "Daily Streak (S17 · size S/W) — Day count · 7-day completion dots",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10387,7 +10407,8 @@
       "categories": [
         "cards",
         "life",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10428,7 +10449,7 @@
       "name": "slider-control-card",
       "type": "registry:component",
       "title": "S19 Slider Control (SliderControlCard)",
-      "description": "Slider Control (S19 · size S) — Live value · embedded Slider",
+      "description": "Slider Control (S19 · size S/W) — Live value · embedded Slider",
       "dependencies": [
         "cn"
       ],
@@ -10441,7 +10462,8 @@
       "categories": [
         "cards",
         "controls",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10481,7 +10503,7 @@
       "name": "health-pulse-card",
       "type": "registry:component",
       "title": "S21 Heart Rate (HealthPulseCard)",
-      "description": "Heart Rate (S21 · size S) — Large BPM value · ECG sparkline",
+      "description": "Heart Rate (S21 · size S/W) — Large BPM value · ECG sparkline",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10495,7 +10517,8 @@
       "categories": [
         "cards",
         "health",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10592,7 +10615,7 @@
       "name": "tag-cloud-card",
       "type": "registry:component",
       "title": "S25 Tag Cloud (TagCloudCard)",
-      "description": "Tag Cloud (S25 · size S) — Title · multi-hue HueTag cluster",
+      "description": "Tag Cloud (S25 · size S/W) — Title · multi-hue HueTag cluster",
       "dependencies": [
         "cn"
       ],
@@ -10604,7 +10627,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10618,7 +10642,7 @@
       "name": "quick-action-grid-card",
       "type": "registry:component",
       "title": "S26 Quick Actions (QuickActionGridCard)",
-      "description": "Quick Actions (S26 · size S) — 4 high-density shortcut buttons",
+      "description": "Quick Actions (S26 · size S/W/T) — 4 high-density shortcut buttons",
       "dependencies": [
         "cn"
       ],
@@ -10632,7 +10656,9 @@
       "categories": [
         "cards",
         "controls",
-        "size-s"
+        "size-s",
+        "size-w",
+        "size-t"
       ],
       "files": [
         {
@@ -10646,7 +10672,7 @@
       "name": "ai-token-budget-card",
       "type": "registry:component",
       "title": "S27 Token Budget (AiTokenBudgetCard)",
-      "description": "Token Budget (S27 · size S) — Radial token usage · cache hit rate · cost",
+      "description": "Token Budget (S27 · size S/W) — Radial token usage · cache hit rate · cost",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10661,7 +10687,8 @@
       "categories": [
         "cards",
         "ai",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10762,7 +10789,7 @@
       "name": "social-qr-card",
       "type": "registry:component",
       "title": "S31 QR Contact (SocialQrCard)",
-      "description": "QR Contact (S31 · size S) — Brand badge · adaptive dot QR code · one-click handle copy",
+      "description": "QR Contact (S31 · size S/T) — Brand badge · adaptive dot QR code · one-click handle copy",
       "dependencies": [
         "cn"
       ],
@@ -10777,7 +10804,8 @@
       "categories": [
         "cards",
         "social",
-        "size-s"
+        "size-s",
+        "size-t"
       ],
       "files": [
         {
@@ -10791,7 +10819,7 @@
       "name": "social-support-card",
       "type": "registry:component",
       "title": "S32 Creator Support (SocialSupportCard)",
-      "description": "Creator Support (S32 · size S) — Supporter avatars · goal progress bar · tiered tip options",
+      "description": "Creator Support (S32 · size S/W) — Supporter avatars · goal progress bar · tiered tip options",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10808,7 +10836,8 @@
       "categories": [
         "cards",
         "social",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10822,7 +10851,7 @@
       "name": "social-community-invite-card",
       "type": "registry:component",
       "title": "S33 Community Invite (SocialCommunityInviteCard)",
-      "description": "Community Invite (S33 · size S) — Online status dot · member avatars · one-click join button",
+      "description": "Community Invite (S33 · size S/W) — Online status dot · member avatars · one-click join button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10839,7 +10868,8 @@
       "categories": [
         "cards",
         "social",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10853,7 +10883,7 @@
       "name": "quote-card",
       "type": "registry:component",
       "title": "S34 Market Quote (QuoteCard)",
-      "description": "Market Quote (S34 · size S) — Ticker/pair · change pill · last price · intraday sparkline · high/low",
+      "description": "Market Quote (S34 · size S/W) — Ticker/pair · change pill · last price · intraday sparkline · high/low",
       "dependencies": [
         "cn"
       ],
@@ -10867,7 +10897,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10908,7 +10939,7 @@
       "name": "hold-action-card",
       "type": "registry:component",
       "title": "S36 Hold to Confirm (HoldActionCard)",
-      "description": "Hold to Confirm (S36 · size S) — Risky action note · press-and-hold confirmation button",
+      "description": "Hold to Confirm (S36 · size S/W) — Risky action note · press-and-hold confirmation button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10923,7 +10954,8 @@
       "categories": [
         "cards",
         "controls",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10937,7 +10969,7 @@
       "name": "ssl-cert-expiry-card",
       "type": "registry:component",
       "title": "S37 SSL Certificate (SslCertExpiryCard)",
-      "description": "SSL Certificate (S37 · size S) — Domain · days left · auto-renew status · expiry bar",
+      "description": "SSL Certificate (S37 · size S/W) — Domain · days left · auto-renew status · expiry bar",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -10952,7 +10984,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10966,7 +10999,7 @@
       "name": "savings-goal-card",
       "type": "registry:component",
       "title": "S38 Savings Goal (SavingsGoalCard)",
-      "description": "Savings Goal (S38 · size S) — Saved amount · target percentage · progress bar · monthly contribution",
+      "description": "Savings Goal (S38 · size S/W) — Saved amount · target percentage · progress bar · monthly contribution",
       "dependencies": [
         "cn"
       ],
@@ -10979,7 +11012,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -10993,7 +11027,7 @@
       "name": "poll-card",
       "type": "registry:component",
       "title": "S39 Quick Poll (PollCard)",
-      "description": "Quick Poll (S39 · size S) — Question · votable option bars · live percentages and vote counts",
+      "description": "Quick Poll (S39 · size S/W) — Question · votable option bars · live percentages and vote counts",
       "dependencies": [
         "@base-ui/react",
         "@phosphor-icons/react",
@@ -11007,7 +11041,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11021,7 +11056,7 @@
       "name": "brand-color-card",
       "type": "registry:component",
       "title": "S40 Brand Color (BrandColorCard)",
-      "description": "Brand Color (S40 · size S) — Color sample · contrast ratio · color picker",
+      "description": "Brand Color (S40 · size S/W/T) — Color sample · contrast ratio · color picker",
       "dependencies": [
         "cn"
       ],
@@ -11035,7 +11070,9 @@
       "categories": [
         "cards",
         "controls",
-        "size-s"
+        "size-s",
+        "size-w",
+        "size-t"
       ],
       "files": [
         {
@@ -11049,7 +11086,7 @@
       "name": "air-quality-card",
       "type": "registry:component",
       "title": "S41 Air Quality (AirQualityCard)",
-      "description": "Air Quality (S41 · size S) — Location · AQI and level · six-level scale · pollutant readings",
+      "description": "Air Quality (S41 · size S/W) — Location · AQI and level · six-level scale · pollutant readings",
       "dependencies": [
         "cn"
       ],
@@ -11060,7 +11097,8 @@
       "categories": [
         "cards",
         "life",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11074,7 +11112,7 @@
       "name": "medication-card",
       "type": "registry:component",
       "title": "S42 Medication Reminder (MedicationCard)",
-      "description": "Medication Reminder (S42 · size S) — Medicine and dosage · doses of the day · take button",
+      "description": "Medication Reminder (S42 · size S/W) — Medicine and dosage · doses of the day · take button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11088,7 +11126,8 @@
       "categories": [
         "cards",
         "health",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11102,7 +11141,7 @@
       "name": "blood-pressure-card",
       "type": "registry:component",
       "title": "S43 Blood Pressure (BloodPressureCard)",
-      "description": "Blood Pressure (S43 · size S) — Systolic and diastolic · normal range scale · pulse and time",
+      "description": "Blood Pressure (S43 · size S/W) — Systolic and diastolic · normal range scale · pulse and time",
       "dependencies": [
         "cn"
       ],
@@ -11114,7 +11153,8 @@
       "categories": [
         "cards",
         "health",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11128,7 +11168,7 @@
       "name": "reading-progress-card",
       "type": "registry:component",
       "title": "S44 Reading Progress (ReadingProgressCard)",
-      "description": "Reading Progress (S44 · size S) — Cover · title and author · page progress · time left",
+      "description": "Reading Progress (S44 · size S/W) — Cover · title and author · page progress · time left",
       "dependencies": [
         "cn"
       ],
@@ -11141,7 +11181,8 @@
       "categories": [
         "cards",
         "learning",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11155,7 +11196,7 @@
       "name": "flashcard-card",
       "type": "registry:component",
       "title": "S45 Flashcard (FlashcardCard)",
-      "description": "Flashcard (S45 · size S) — Word and pronunciation · reveal meaning · known or not",
+      "description": "Flashcard (S45 · size S/W) — Word and pronunciation · reveal meaning · known or not",
       "dependencies": [
         "cn"
       ],
@@ -11167,7 +11208,8 @@
       "categories": [
         "cards",
         "learning",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11181,7 +11223,7 @@
       "name": "parking-card",
       "type": "registry:component",
       "title": "S46 Parking (ParkingCard)",
-      "description": "Parking (S46 · size S) — Space and car park · time parked · fee · pay button",
+      "description": "Parking (S46 · size S/W) — Space and car park · time parked · fee · pay button",
       "dependencies": [
         "cn"
       ],
@@ -11193,7 +11235,8 @@
       "categories": [
         "cards",
         "travel",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11207,7 +11250,7 @@
       "name": "leave-balance-card",
       "type": "registry:component",
       "title": "S47 Leave Balance (LeaveBalanceCard)",
-      "description": "Leave Balance (S47 · size S) — Kinds of leave · days left and granted · progress bars",
+      "description": "Leave Balance (S47 · size S/W) — Kinds of leave · days left and granted · progress bars",
       "dependencies": [
         "cn"
       ],
@@ -11219,7 +11262,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11233,7 +11277,7 @@
       "name": "vinyl-card",
       "type": "registry:component",
       "title": "S48 Vinyl Record (VinylCard)",
-      "description": "Vinyl Record (S48 · size S) — Record label cover · track and artist · spins while playing",
+      "description": "Vinyl Record (S48 · size S/W/T) — Record label cover · track and artist · spins while playing",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11246,7 +11290,9 @@
       "categories": [
         "cards",
         "media",
-        "size-s"
+        "size-s",
+        "size-w",
+        "size-t"
       ],
       "files": [
         {
@@ -11260,7 +11306,7 @@
       "name": "moon-phase-card",
       "type": "registry:component",
       "title": "S49 Moon Phase (MoonPhaseCard)",
-      "description": "Moon Phase (S49 · size S) — Moon shape · phase name · moonrise and moonset",
+      "description": "Moon Phase (S49 · size S/W/T/L) — Moon shape · phase name · moonrise and moonset",
       "dependencies": [
         "cn"
       ],
@@ -11272,7 +11318,10 @@
       "categories": [
         "cards",
         "life",
-        "size-s"
+        "size-s",
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -11286,7 +11335,7 @@
       "name": "wind-compass-card",
       "type": "registry:component",
       "title": "S50 Wind Compass (WindCompassCard)",
-      "description": "Wind Compass (S50 · size S) — Compass · wind direction and speed · gusts",
+      "description": "Wind Compass (S50 · size S/T) — Compass · wind direction and speed · gusts",
       "dependencies": [
         "cn"
       ],
@@ -11297,7 +11346,8 @@
       "categories": [
         "cards",
         "life",
-        "size-s"
+        "size-s",
+        "size-t"
       ],
       "files": [
         {
@@ -11311,7 +11361,7 @@
       "name": "mood-card",
       "type": "registry:component",
       "title": "S51 Mood (MoodCard)",
-      "description": "Mood (S51 · size S) — Face · mood slider · color that follows the mood",
+      "description": "Mood (S51 · size S/W) — Face · mood slider · color that follows the mood",
       "dependencies": [
         "cn"
       ],
@@ -11323,7 +11373,8 @@
       "categories": [
         "cards",
         "health",
-        "size-s"
+        "size-s",
+        "size-w"
       ],
       "files": [
         {
@@ -11337,7 +11388,7 @@
       "name": "type-specimen-card",
       "type": "registry:component",
       "title": "S52 Type Specimen (TypeSpecimenCard)",
-      "description": "Type Specimen (S52 · size S) — Large letters · typeface name · weights",
+      "description": "Type Specimen (S52 · size S/W/T/L) — Large letters · typeface name · weights",
       "dependencies": [
         "cn"
       ],
@@ -11349,7 +11400,10 @@
       "categories": [
         "cards",
         "media",
-        "size-s"
+        "size-s",
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -11363,7 +11417,7 @@
       "name": "area-trend-card",
       "type": "registry:component",
       "title": "W1 Area Trend (AreaTrendCard)",
-      "description": "Area Trend (W1 · size W) — Single or stacked area chart · current value · legend",
+      "description": "Area Trend (W1 · size S/W/L) — Single or stacked area chart · current value · legend",
       "dependencies": [
         "cn"
       ],
@@ -11376,7 +11430,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-l"
       ],
       "files": [
         {
@@ -11390,7 +11446,7 @@
       "name": "line-trend-card",
       "type": "registry:component",
       "title": "W2 Line Trend & Target (LineTrendCard)",
-      "description": "Line Trend & Target (W2 · size W) — Dual-line comparison or target reference line · status pill",
+      "description": "Line Trend & Target (W2 · size S/W/L) — Dual-line comparison or target reference line · status pill",
       "dependencies": [
         "cn"
       ],
@@ -11404,7 +11460,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-l"
       ],
       "files": [
         {
@@ -11418,7 +11476,10 @@
       "name": "app-launcher-card",
       "type": "registry:component",
       "title": "W3 App Launcher (AppLauncherCard)",
-      "description": "App Launcher (W3 · size W) — 8-tile colorful app shortcut grid",
+      "description": "App Launcher (W3 · size S/W/F) — 8-tile colorful app shortcut grid",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/feature-icon",
         "@glaze/style",
@@ -11428,7 +11489,9 @@
       "categories": [
         "cards",
         "controls",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11442,7 +11505,10 @@
       "name": "steps-card",
       "type": "registry:component",
       "title": "W4 Step Flow (StepsCard)",
-      "description": "Step Flow (W4 · size W) — Numbered progress steps · active step indicator",
+      "description": "Step Flow (W4 · size W/T/F) — Numbered progress steps · active step indicator",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/stepper",
         "@glaze/tile",
@@ -11451,7 +11517,9 @@
       "categories": [
         "cards",
         "workspace",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -11465,9 +11533,10 @@
       "name": "object-detail-card",
       "type": "registry:component",
       "title": "W5 Object Details (ObjectDetailCard)",
-      "description": "Object Details (W5 · size W) — Icon · title · key-value attributes",
+      "description": "Object Details (W5 · size S/W/F) — Icon · title · key-value attributes",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/item-icon",
@@ -11480,7 +11549,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11494,7 +11565,7 @@
       "name": "multi-metric-card",
       "type": "registry:component",
       "title": "W6 Multi-Metric (MultiMetricCard)",
-      "description": "Multi-Metric (W6 · size W) — 3-column metrics · optional deltas and mini bars",
+      "description": "Multi-Metric (W6 · size W/T/F) — 3-column metrics · optional deltas and mini bars",
       "dependencies": [
         "cn"
       ],
@@ -11507,7 +11578,9 @@
       "categories": [
         "cards",
         "metrics",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -11521,7 +11594,7 @@
       "name": "heatmap-card",
       "type": "registry:component",
       "title": "W7 Activity Heatmap (HeatmapCard)",
-      "description": "Activity Heatmap (W7 · size W) — 7×24 intensity matrix grid",
+      "description": "Activity Heatmap (W7 · size W/L/F) — 7×24 intensity matrix grid",
       "dependencies": [
         "cn"
       ],
@@ -11533,7 +11606,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -11547,7 +11622,7 @@
       "name": "alert-banner-card",
       "type": "registry:component",
       "title": "W8 Alert Banner (AlertBannerCard)",
-      "description": "Alert Banner (W8 · size W) — Title · description · action button",
+      "description": "Alert Banner (W8 · size W/F) — Title · description · action button",
       "dependencies": [
         "cn",
         "kubai-icons-react"
@@ -11562,7 +11637,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11576,7 +11652,7 @@
       "name": "distribution-bar-card",
       "type": "registry:component",
       "title": "W9 Distribution Bar (DistributionBarCard)",
-      "description": "Distribution Bar (W9 · size W) — Stacked proportional color bar · horizontal legend or vertical breakdown",
+      "description": "Distribution Bar (W9 · size S/W/T/L/F) — Stacked proportional color bar · horizontal legend or vertical breakdown",
       "dependencies": [
         "cn"
       ],
@@ -11590,7 +11666,11 @@
       "categories": [
         "cards",
         "metrics",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -11604,7 +11684,7 @@
       "name": "media-player-card",
       "type": "registry:component",
       "title": "W10 Media Player (MediaPlayerCard)",
-      "description": "Media Player (W10 · size W) — Cover art · play/pause/skip · scrubber bar · compact S mode",
+      "description": "Media Player (W10 · size S/W/T) — Cover art · play/pause/skip · scrubber bar · compact S mode",
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
@@ -11622,7 +11702,9 @@
       "categories": [
         "cards",
         "life",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-t"
       ],
       "files": [
         {
@@ -11636,7 +11718,7 @@
       "name": "uptime-strip-card",
       "type": "registry:component",
       "title": "W11 30-Day Uptime (UptimeStripCard)",
-      "description": "30-Day Uptime (W11 · size W) — 30 daily availability bars · hover tooltip",
+      "description": "30-Day Uptime (W11 · size S/W/F) — 30 daily availability bars · hover tooltip",
       "dependencies": [
         "cn"
       ],
@@ -11651,7 +11733,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11665,7 +11749,7 @@
       "name": "profile-card",
       "type": "registry:component",
       "title": "W12 Profile Bio (ProfileCard)",
-      "description": "Profile Bio (W12 · size W) — Verified avatar · bio/role · follow/share actions or 3-column stats",
+      "description": "Profile Bio (W12 · size W/T/F) — Verified avatar · bio/role · follow/share actions or 3-column stats",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11683,7 +11767,9 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -11697,7 +11783,7 @@
       "name": "command-launcher-card",
       "type": "registry:component",
       "title": "W13 Command Search (CommandLauncherCard)",
-      "description": "Command Search (W13 · size W) — Inline fuzzy command filtering and execution",
+      "description": "Command Search (W13 · size W/T/L) — Inline fuzzy command filtering and execution",
       "dependencies": [
         "cn"
       ],
@@ -11710,7 +11796,9 @@
       "categories": [
         "cards",
         "controls",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -11724,7 +11812,7 @@
       "name": "flight-route-card",
       "type": "registry:component",
       "title": "W14 Flight Route (FlightRouteCard)",
-      "description": "Flight Route (W14 · size W) — Airport codes · dashed flight path · gate info",
+      "description": "Flight Route (W14 · size S/W/F) — Airport codes · dashed flight path · gate info",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11737,7 +11825,9 @@
       "categories": [
         "cards",
         "travel",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11751,7 +11841,7 @@
       "name": "weather-forecast-card",
       "type": "registry:component",
       "title": "W15 5-Day Forecast (WeatherForecastCard)",
-      "description": "5-Day Forecast (W15 · size W) — 5-day high/low temperatures and precipitation chance",
+      "description": "5-Day Forecast (W15 · size W/T/F) — 5-day high/low temperatures and precipitation chance",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11764,7 +11854,9 @@
       "categories": [
         "cards",
         "life",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -11778,7 +11870,7 @@
       "name": "server-resource-card",
       "type": "registry:component",
       "title": "W16 Server Resources (ServerResourceCard)",
-      "description": "Server Resources (W16 · size W) — Node name · status · resource usage rings",
+      "description": "Server Resources (W16 · size W/T/F) — Node name · status · resource usage rings",
       "dependencies": [
         "cn"
       ],
@@ -11790,7 +11882,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -11804,7 +11898,7 @@
       "name": "budget-meter-card",
       "type": "registry:component",
       "title": "W17 Budget Meter (BudgetMeterCard)",
-      "description": "Budget Meter (W17 · size W) — Threshold-aware semantic Meter · category tags",
+      "description": "Budget Meter (W17 · size S/W/F) — Threshold-aware semantic Meter · category tags",
       "dependencies": [
         "cn"
       ],
@@ -11818,7 +11912,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11832,7 +11928,7 @@
       "name": "pomodoro-card",
       "type": "registry:component",
       "title": "W18 Pomodoro Timer (PomodoroCard)",
-      "description": "Pomodoro Timer (W18 · size W) — Live countdown timer · start/reset controls",
+      "description": "Pomodoro Timer (W18 · size S/W) — Live countdown timer · start/reset controls",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11846,6 +11942,7 @@
       "categories": [
         "cards",
         "life",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -11860,7 +11957,7 @@
       "name": "quick-note-card",
       "type": "registry:component",
       "title": "W19 Quick Note (QuickNoteCard)",
-      "description": "Quick Note (W19 · size W) — Editable note area · character count",
+      "description": "Quick Note (W19 · size S/W/T/L) — Editable note area · character count",
       "dependencies": [
         "cn"
       ],
@@ -11872,7 +11969,10 @@
       "categories": [
         "cards",
         "life",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -11886,7 +11986,7 @@
       "name": "device-control-strip-card",
       "type": "registry:component",
       "title": "W20 Device Switches (DeviceControlStripCard)",
-      "description": "Device Switches (W20 · size W) — 3 toggleable smart device switches",
+      "description": "Device Switches (W20 · size W/T/F) — 3 toggleable smart device switches",
       "dependencies": [
         "cn"
       ],
@@ -11899,7 +11999,9 @@
       "categories": [
         "cards",
         "life",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -11913,7 +12015,7 @@
       "name": "milestone-banner-card",
       "type": "registry:component",
       "title": "W21 Milestone (MilestoneBannerCard)",
-      "description": "Milestone (W21 · size W) — Version tag · progress bar · owner avatars",
+      "description": "Milestone (W21 · size S/W/F) — Version tag · progress bar · owner avatars",
       "dependencies": [
         "cn"
       ],
@@ -11927,7 +12029,9 @@
       "categories": [
         "cards",
         "workspace",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11941,7 +12045,7 @@
       "name": "code-deploy-card",
       "type": "registry:component",
       "title": "W22 Deployment Status (CodeDeployCard)",
-      "description": "Deployment Status (W22 · size W) — Repository · branch · commit SHA · build duration",
+      "description": "Deployment Status (W22 · size S/W/F) — Repository · branch · commit SHA · build duration",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11956,7 +12060,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -11970,7 +12076,7 @@
       "name": "notification-digest-card",
       "type": "registry:component",
       "title": "W23 Notification Digest (NotificationDigestCard)",
-      "description": "Notification Digest (W23 · size W) — Unread count · category tags · latest preview",
+      "description": "Notification Digest (W23 · size S/W) — Unread count · category tags · latest preview",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -11985,6 +12091,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -11999,7 +12106,7 @@
       "name": "horizontal-bar-rank-card",
       "type": "registry:component",
       "title": "W24 Horizontal Bar Rank (HorizontalBarRankCard)",
-      "description": "Horizontal Bar Rank (W24 · size W) — Rounded horizontal bar chart · hover tooltips",
+      "description": "Horizontal Bar Rank (W24 · size S/W/L/F) — Rounded horizontal bar chart · hover tooltips",
       "dependencies": [
         "cn"
       ],
@@ -12011,7 +12118,10 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12025,7 +12135,7 @@
       "name": "ai-prompt-bar-card",
       "type": "registry:component",
       "title": "W25 AI Prompt Bar (AiPromptBarCard)",
-      "description": "AI Prompt Bar (W25 · size W) — Model selector · reasoning and web-search toggles · quick suggestions",
+      "description": "AI Prompt Bar (W25 · size W/F) — Model selector · reasoning and web-search toggles · quick suggestions",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12041,7 +12151,8 @@
       "categories": [
         "cards",
         "ai",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12055,7 +12166,7 @@
       "name": "ai-approval-card",
       "type": "registry:component",
       "title": "W26 Agent Approval (AiApprovalCard)",
-      "description": "Agent Approval (W26 · size W) — Risk level · command preview · approve/reject buttons",
+      "description": "Agent Approval (W26 · size W/F) — Risk level · command preview · approve/reject buttons",
       "dependencies": [
         "cn"
       ],
@@ -12067,7 +12178,8 @@
       "categories": [
         "cards",
         "ai",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12081,7 +12193,7 @@
       "name": "date-range-card",
       "type": "registry:component",
       "title": "W27 Date Range (DateRangeCard)",
-      "description": "Date Range (W27 · size W) — Cross-month range selection and quick preset switcher",
+      "description": "Date Range (W27 · size S/W/F) — Cross-month range selection and quick preset switcher",
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
@@ -12098,7 +12210,9 @@
       "categories": [
         "cards",
         "workspace",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12112,7 +12226,7 @@
       "name": "otp-verify-card",
       "type": "registry:component",
       "title": "W28 Two-Factor Verify (OtpVerifyCard)",
-      "description": "Two-Factor Verify (W28 · size W) — 6-digit verification code input with live validation",
+      "description": "Two-Factor Verify (W28 · size S/W/F) — 6-digit verification code input with live validation",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12129,7 +12243,9 @@
       "categories": [
         "cards",
         "controls",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12143,7 +12259,7 @@
       "name": "node-health-chain-card",
       "type": "registry:component",
       "title": "W29 Service Chain (NodeHealthChainCard)",
-      "description": "Service Chain (W29 · size W) — Upstream dependency chain with hop latency",
+      "description": "Service Chain (W29 · size W/T/F) — Upstream dependency chain with hop latency",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12161,7 +12277,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12175,7 +12293,7 @@
       "name": "social-platform-row-card",
       "type": "registry:component",
       "title": "W30 Platform Followers (SocialPlatformRowCard)",
-      "description": "Platform Followers (W30 · size W) — Total audience · 4-platform follower counts and growth rates",
+      "description": "Platform Followers (W30 · size W/T/F) — Total audience · 4-platform follower counts and growth rates",
       "dependencies": [
         "cn"
       ],
@@ -12188,7 +12306,9 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12202,7 +12322,7 @@
       "name": "social-post-highlight-card",
       "type": "registry:component",
       "title": "W31 Pinned Post (SocialPostHighlightCard)",
-      "description": "Pinned Post (W31 · size W) — Account handle · pinned post body · interactive like and engagement counts",
+      "description": "Pinned Post (W31 · size W/T/F) — Account handle · pinned post body · interactive like and engagement counts",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12217,7 +12337,9 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12231,7 +12353,7 @@
       "name": "social-newsletter-card",
       "type": "registry:component",
       "title": "W32 Newsletter Signup (SocialNewsletterCard)",
-      "description": "Newsletter Signup (W32 · size W) — Reader avatars · latest issue · pill email input and subscribe button",
+      "description": "Newsletter Signup (W32 · size S/W/F) — Reader avatars · latest issue · pill email input and subscribe button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12247,7 +12369,9 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12261,7 +12385,7 @@
       "name": "social-video-drop-card",
       "type": "registry:component",
       "title": "W33 Latest Video (SocialVideoDropCard)",
-      "description": "Latest Video (W33 · size W) — Pastel thumbnail · subscribe and watch-later controls · view metrics",
+      "description": "Latest Video (W33 · size W/T/F) — Pastel thumbnail · subscribe and watch-later controls · view metrics",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12276,7 +12400,9 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12290,7 +12416,7 @@
       "name": "social-github-contrib-card",
       "type": "registry:component",
       "title": "W34 GitHub Contributions (SocialGithubContribCard)",
-      "description": "GitHub Contributions (W34 · size W) — 7×18 contribution heatmap · streak · language bar and follow button",
+      "description": "GitHub Contributions (W34 · size W/L/F) — 7×18 contribution heatmap · streak · language bar and follow button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12305,7 +12431,9 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12319,7 +12447,7 @@
       "name": "social-app-download-card",
       "type": "registry:component",
       "title": "W35 App Download (SocialAppDownloadCard)",
-      "description": "App Download (W35 · size W) — App icon · star rating · interactive install/download button",
+      "description": "App Download (W35 · size S/W/F) — App icon · star rating · interactive install/download button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12334,7 +12462,9 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12348,7 +12478,7 @@
       "name": "portfolio-summary-card",
       "type": "registry:component",
       "title": "W36 Portfolio Summary (PortfolioSummaryCard)",
-      "description": "Portfolio Summary (W36 · size W) — Total equity · PnL pill and return rate · timeframe switcher · NAV area chart",
+      "description": "Portfolio Summary (W36 · size W/L/F) — Total equity · PnL pill and return rate · timeframe switcher · NAV area chart",
       "dependencies": [
         "cn"
       ],
@@ -12363,7 +12493,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12377,7 +12509,7 @@
       "name": "sector-heatmap-card",
       "type": "registry:component",
       "title": "W37 Sector Heatmap (SectorHeatmapCard)",
-      "description": "Sector Heatmap (W37 · size W) — Trend legend bar · sector grid tiles · name and percentage change",
+      "description": "Sector Heatmap (W37 · size W/T/L/F) — Trend legend bar · sector grid tiles · name and percentage change",
       "dependencies": [
         "cn"
       ],
@@ -12390,7 +12522,10 @@
       "categories": [
         "cards",
         "finance",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12404,7 +12539,7 @@
       "name": "currency-converter-card",
       "type": "registry:component",
       "title": "W38 Currency Converter (CurrencyConverterCard)",
-      "description": "Currency Converter (W38 · size W) — Amount input · source/target currency selects · swap button · converted output",
+      "description": "Currency Converter (W38 · size W/T/F) — Amount input · source/target currency selects · swap button · converted output",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12420,7 +12555,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12434,7 +12571,7 @@
       "name": "bank-card-card",
       "type": "registry:component",
       "title": "W39 Bank Card (BankCardCard)",
-      "description": "Bank Card (W39 · size W) — Bank and network · chip · masked number with reveal toggle · available balance",
+      "description": "Bank Card (W39 · size S/W) — Bank and network · chip · masked number with reveal toggle · available balance",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12448,6 +12585,7 @@
       "categories": [
         "cards",
         "finance",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -12462,7 +12600,7 @@
       "name": "power-flow-card",
       "type": "registry:component",
       "title": "W40 Energy Flow (PowerFlowCard)",
-      "description": "Energy Flow (W40 · size W) — Solar, battery, grid, and load nodes with animated power flow dots",
+      "description": "Energy Flow (W40 · size W/L/F) — Solar, battery, grid, and load nodes with animated power flow dots",
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
@@ -12476,7 +12614,9 @@
       "categories": [
         "cards",
         "life",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12490,7 +12630,7 @@
       "name": "since-last-visit-card",
       "type": "registry:component",
       "title": "W41 Since Last Visit (SinceLastVisitCard)",
-      "description": "Since Last Visit (W41 · size W) — Delta event pill · trend area chart with last-visit reference line",
+      "description": "Since Last Visit (W41 · size W/L/F) — Delta event pill · trend area chart with last-visit reference line",
       "dependencies": [
         "cn"
       ],
@@ -12504,7 +12644,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12518,7 +12660,7 @@
       "name": "forecast-alert-card",
       "type": "registry:component",
       "title": "W42 Quota Forecast Alert (ForecastAlertCard)",
-      "description": "Quota Forecast Alert (W42 · size W) — Usage summary · alert pill · dashed forecast curve and quota threshold line",
+      "description": "Quota Forecast Alert (W42 · size W/L/F) — Usage summary · alert pill · dashed forecast curve and quota threshold line",
       "dependencies": [
         "cn"
       ],
@@ -12532,7 +12674,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12546,7 +12690,7 @@
       "name": "webhook-retry-card",
       "type": "registry:component",
       "title": "W43 Webhook Retry (WebhookRetryCard)",
-      "description": "Webhook Retry (W43 · size W) — Endpoint URL · backoff retry timeline · error code and retry button",
+      "description": "Webhook Retry (W43 · size W/F) — Endpoint URL · backoff retry timeline · error code and retry button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12561,7 +12705,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12575,7 +12720,7 @@
       "name": "file-dropzone-card",
       "type": "registry:component",
       "title": "W44 File Dropzone (FileDropzoneCard)",
-      "description": "File Dropzone (W44 · size W) — Drag-and-drop area · format limit note · queued file list",
+      "description": "File Dropzone (W44 · size W/L/F) — Drag-and-drop area · format limit note · queued file list",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12590,7 +12735,9 @@
       "categories": [
         "cards",
         "controls",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12604,7 +12751,7 @@
       "name": "bullet-target-card",
       "type": "registry:component",
       "title": "W45 Target Bullet Chart (BulletTargetCard)",
-      "description": "Target Bullet Chart (W45 · size W) — Actual vs target markers across multiple metrics with range bands",
+      "description": "Target Bullet Chart (W45 · size W/T/F) — Actual vs target markers across multiple metrics with range bands",
       "dependencies": [
         "cn"
       ],
@@ -12617,7 +12764,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12631,7 +12780,7 @@
       "name": "ai-voice-card",
       "type": "registry:component",
       "title": "W46 AI Voice (AiVoiceCard)",
-      "description": "AI Voice (W46 · size W) — Animated voice orb and audio bars · state switcher · live captions",
+      "description": "AI Voice (W46 · size W/T/F) — Animated voice orb and audio bars · state switcher · live captions",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12646,7 +12795,9 @@
       "categories": [
         "cards",
         "ai",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12660,7 +12811,7 @@
       "name": "ai-guardrail-card",
       "type": "registry:component",
       "title": "W47 AI Guardrail (AiGuardrailCard)",
-      "description": "AI Guardrail (W47 · size W) — Matched policy type · redacted excerpt · allow/block controls",
+      "description": "AI Guardrail (W47 · size W/T/F) — Matched policy type · redacted excerpt · allow/block controls",
       "dependencies": [
         "cn"
       ],
@@ -12675,7 +12826,9 @@
       "categories": [
         "cards",
         "ai",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12689,7 +12842,7 @@
       "name": "ai-clarify-card",
       "type": "registry:component",
       "title": "W48 AI Clarify (AiClarifyCard)",
-      "description": "AI Clarify (W48 · size W) — Shortcut-enabled option picker · custom follow-up input",
+      "description": "AI Clarify (W48 · size W/T/L/F) — Shortcut-enabled option picker · custom follow-up input",
       "dependencies": [
         "cn"
       ],
@@ -12700,7 +12853,10 @@
       "categories": [
         "cards",
         "ai",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -12714,7 +12870,7 @@
       "name": "subscription-plan-card",
       "type": "registry:component",
       "title": "W49 Current Plan (SubscriptionPlanCard)",
-      "description": "Current Plan (W49 · size W) — Plan tier · renewal date · seat usage bar · upgrade action",
+      "description": "Current Plan (W49 · size S/W/F) — Plan tier · renewal date · seat usage bar · upgrade action",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12730,7 +12886,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12744,7 +12902,7 @@
       "name": "order-tracking-card",
       "type": "registry:component",
       "title": "W50 Order Tracking (OrderTrackingCard)",
-      "description": "Order Tracking (W50 · size W) — Order ID · carrier · horizontal milestone track · ETA",
+      "description": "Order Tracking (W50 · size W/T/F) — Order ID · carrier · horizontal milestone track · ETA",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12758,7 +12916,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -12772,7 +12932,7 @@
       "name": "experiment-card",
       "type": "registry:component",
       "title": "W51 A/B Experiment (ExperimentCard)",
-      "description": "A/B Experiment (W51 · size W) — Variant vs control conversion rates · confidence · rollout button",
+      "description": "A/B Experiment (W51 · size W/F) — Variant vs control conversion rates · confidence · rollout button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12788,7 +12948,8 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12802,7 +12963,7 @@
       "name": "api-key-card",
       "type": "registry:component",
       "title": "W52 API Key (ApiKeyCard)",
-      "description": "API Key (W52 · size W) — Masked key reveal · one-click copy · scopes · rotate button",
+      "description": "API Key (W52 · size W/F) — Masked key reveal · one-click copy · scopes · rotate button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12819,7 +12980,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12833,7 +12995,7 @@
       "name": "on-call-card",
       "type": "registry:component",
       "title": "W53 On-Call Rotation (OnCallCard)",
-      "description": "On-Call Rotation (W53 · size W) — Primary/backup responder avatars · handoff countdown · page button",
+      "description": "On-Call Rotation (W53 · size W/F) — Primary/backup responder avatars · handoff countdown · page button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12850,7 +13012,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12864,7 +13027,7 @@
       "name": "approval-request-card",
       "type": "registry:component",
       "title": "W54 Approval Request (ApprovalRequestCard)",
-      "description": "Approval Request (W54 · size W) — Requester avatar · summary · amount/scope · approve/reject actions",
+      "description": "Approval Request (W54 · size W/F) — Requester avatar · summary · amount/scope · approve/reject actions",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -12881,7 +13044,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12895,7 +13059,7 @@
       "name": "nps-score-card",
       "type": "registry:component",
       "title": "W55 NPS Score (NpsScoreCard)",
-      "description": "NPS Score (W55 · size W) — NPS figure · promoter/passive/detractor 3-segment distribution bar",
+      "description": "NPS Score (W55 · size S/W/F) — NPS figure · promoter/passive/detractor 3-segment distribution bar",
       "dependencies": [
         "cn"
       ],
@@ -12909,7 +13073,9 @@
       "categories": [
         "cards",
         "metrics",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -12923,7 +13089,7 @@
       "name": "member-code-card",
       "type": "registry:component",
       "title": "W56 Membership Barcode (MemberCodeCard)",
-      "description": "Membership Barcode (W56 · size W) — Brand and level · points · barcode",
+      "description": "Membership Barcode (W56 · size S/W) — Brand and level · points · barcode",
       "dependencies": [
         "cn"
       ],
@@ -12934,6 +13100,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -12948,7 +13115,7 @@
       "name": "swipe-transfer-card",
       "type": "registry:component",
       "title": "W57 Transfer Confirmation (SwipeTransferCard)",
-      "description": "Transfer Confirmation (W57 · size W) — Recipient and account · amount · slide to confirm",
+      "description": "Transfer Confirmation (W57 · size S/W) — Recipient and account · amount · slide to confirm",
       "dependencies": [
         "cn"
       ],
@@ -12961,6 +13128,7 @@
       "categories": [
         "cards",
         "finance",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -12975,7 +13143,7 @@
       "name": "sleep-stages-card",
       "type": "registry:component",
       "title": "W58 Sleep Stages (SleepStagesCard)",
-      "description": "Sleep Stages (W58 · size W) — Time asleep · awake, REM, light, and deep stages over the night",
+      "description": "Sleep Stages (W58 · size S/W/L/F) — Time asleep · awake, REM, light, and deep stages over the night",
       "dependencies": [
         "cn"
       ],
@@ -12989,7 +13157,10 @@
       "categories": [
         "cards",
         "health",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -13003,7 +13174,7 @@
       "name": "course-progress-card",
       "type": "registry:component",
       "title": "W59 Course Progress (CourseProgressCard)",
-      "description": "Course Progress (W59 · size W) — Course and current chapter · progress per chapter · continue button",
+      "description": "Course Progress (W59 · size S/W/F) — Course and current chapter · progress per chapter · continue button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13016,7 +13187,9 @@
       "categories": [
         "cards",
         "learning",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13030,7 +13203,7 @@
       "name": "hotel-stay-card",
       "type": "registry:component",
       "title": "W60 Hotel Stay (HotelStayCard)",
-      "description": "Hotel Stay (W60 · size W) — Hotel and address · check-in and check-out · room type · directions and call",
+      "description": "Hotel Stay (W60 · size W/F) — Hotel and address · check-in and check-out · room type · directions and call",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13044,7 +13217,8 @@
       "categories": [
         "cards",
         "travel",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13058,7 +13232,7 @@
       "name": "ride-trip-card",
       "type": "registry:component",
       "title": "W61 Ride Trip (RideTripCard)",
-      "description": "Ride Trip (W61 · size W) — Status and arrival · car position · driver and plate · contact buttons",
+      "description": "Ride Trip (W61 · size S/W/F) — Status and arrival · car position · driver and plate · contact buttons",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13073,7 +13247,9 @@
       "categories": [
         "cards",
         "travel",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13087,7 +13263,7 @@
       "name": "ev-charging-card",
       "type": "registry:component",
       "title": "W62 EV Charging (EvChargingCard)",
-      "description": "EV Charging (W62 · size W) — Battery level and time left · target level · power, energy, and cost · stop button",
+      "description": "EV Charging (W62 · size S/W/F) — Battery level and time left · target level · power, energy, and cost · stop button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13101,7 +13277,9 @@
       "categories": [
         "cards",
         "travel",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13115,7 +13293,7 @@
       "name": "coupon-card",
       "type": "registry:component",
       "title": "W63 Coupon (CouponCard)",
-      "description": "Coupon (W63 · size W) — Amount and condition · scope · expiry date · claim button",
+      "description": "Coupon (W63 · size S/W) — Amount and condition · scope · expiry date · claim button",
       "dependencies": [
         "cn"
       ],
@@ -13128,6 +13306,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -13142,7 +13321,7 @@
       "name": "support-ticket-card",
       "type": "registry:component",
       "title": "W64 Support Ticket (SupportTicketCard)",
-      "description": "Support Ticket (W64 · size W) — Number and subject · priority · response deadline · customer · accept button",
+      "description": "Support Ticket (W64 · size S/W/F) — Number and subject · priority · response deadline · customer · accept button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13158,7 +13337,9 @@
       "categories": [
         "cards",
         "sales",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13172,7 +13353,7 @@
       "name": "meeting-room-card",
       "type": "registry:component",
       "title": "W65 Meeting Room (MeetingRoomCard)",
-      "description": "Meeting Room (W65 · size W) — Room and capacity · current status · bookings of the day · book button",
+      "description": "Meeting Room (W65 · size S/W/F) — Room and capacity · current status · bookings of the day · book button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13189,7 +13370,9 @@
       "categories": [
         "cards",
         "workspace",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13203,7 +13386,7 @@
       "name": "feature-flag-card",
       "type": "registry:component",
       "title": "W66 Feature Flag (FeatureFlagCard)",
-      "description": "Feature Flag (W66 · size W) — Key and environment · on or off · rollout percentage · segments always on",
+      "description": "Feature Flag (W66 · size S/W/F) — Key and environment · on or off · rollout percentage · segments always on",
       "dependencies": [
         "cn"
       ],
@@ -13217,7 +13400,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13231,7 +13416,7 @@
       "name": "loan-repayment-card",
       "type": "registry:component",
       "title": "W67 Loan Repayment (LoanRepaymentCard)",
-      "description": "Loan Repayment (W67 · size W) — Principal left · installments paid · next payment · repay early",
+      "description": "Loan Repayment (W67 · size S/W/F) — Principal left · installments paid · next payment · repay early",
       "dependencies": [
         "cn"
       ],
@@ -13244,7 +13429,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13258,7 +13445,7 @@
       "name": "live-stream-card",
       "type": "registry:component",
       "title": "W68 Live Stream (LiveStreamCard)",
-      "description": "Live Stream (W68 · size W) — Time on air · current viewers · viewer trend · likes and sales",
+      "description": "Live Stream (W68 · size S/W/L/F) — Time on air · current viewers · viewer trend · likes and sales",
       "dependencies": [
         "cn"
       ],
@@ -13271,7 +13458,10 @@
       "categories": [
         "cards",
         "social",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -13285,7 +13475,7 @@
       "name": "book-quote-card",
       "type": "registry:component",
       "title": "W69 Book Quote (BookQuoteCard)",
-      "description": "Book Quote (W69 · size W) — Quote with a highlight · book and author · copy and like",
+      "description": "Book Quote (W69 · size W/T/F) — Quote with a highlight · book and author · copy and like",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13300,7 +13490,9 @@
       "categories": [
         "cards",
         "media",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -13314,7 +13506,7 @@
       "name": "voice-memo-card",
       "type": "registry:component",
       "title": "W70 Voice Memo (VoiceMemoCard)",
-      "description": "Voice Memo (W70 · size W) — Draggable waveform · playback position · length",
+      "description": "Voice Memo (W70 · size S/W/F) — Draggable waveform · playback position · length",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13328,7 +13520,9 @@
       "categories": [
         "cards",
         "media",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13342,7 +13536,7 @@
       "name": "stamp-reward-card",
       "type": "registry:component",
       "title": "W71 Stamp Card (StampRewardCard)",
-      "description": "Stamp Card (W71 · size W) — Shop · stamps · how many are left for the reward",
+      "description": "Stamp Card (W71 · size S/W) — Shop · stamps · how many are left for the reward",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13356,6 +13550,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -13370,7 +13565,7 @@
       "name": "scoreboard-card",
       "type": "registry:component",
       "title": "W72 Scoreboard (ScoreboardCard)",
-      "description": "Scoreboard (W72 · size W) — Score of both teams · match clock · goals",
+      "description": "Scoreboard (W72 · size S/W/F) — Score of both teams · match clock · goals",
       "dependencies": [
         "cn"
       ],
@@ -13382,7 +13577,9 @@
       "categories": [
         "cards",
         "health",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13396,7 +13593,7 @@
       "name": "postcard-card",
       "type": "registry:component",
       "title": "W73 Postcard (PostcardCard)",
-      "description": "Postcard (W73 · size W) — Picture · stamp and postmark · message · address",
+      "description": "Postcard (W73 · size W/L) — Picture · stamp and postmark · message · address",
       "dependencies": [
         "cn"
       ],
@@ -13408,7 +13605,8 @@
       "categories": [
         "cards",
         "travel",
-        "size-w"
+        "size-w",
+        "size-l"
       ],
       "files": [
         {
@@ -13422,7 +13620,7 @@
       "name": "sun-path-card",
       "type": "registry:component",
       "title": "W74 Sunrise and Sunset (SunPathCard)",
-      "description": "Sunrise and Sunset (W74 · size W) — Day length · path of the sun · sunrise and sunset times",
+      "description": "Sunrise and Sunset (W74 · size S/W) — Day length · path of the sun · sunrise and sunset times",
       "dependencies": [
         "cn"
       ],
@@ -13434,6 +13632,7 @@
       "categories": [
         "cards",
         "life",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -13448,7 +13647,7 @@
       "name": "truck-load-card",
       "type": "registry:component",
       "title": "W75 Truck Load (TruckLoadCard)",
-      "description": "Truck Load (W75 · size W) — Plate and dock · pallet spaces · pallets per stop",
+      "description": "Truck Load (W75 · size W/F) — Plate and dock · pallet spaces · pallets per stop",
       "dependencies": [
         "cn"
       ],
@@ -13460,7 +13659,8 @@
       "categories": [
         "cards",
         "industry",
-        "size-w"
+        "size-w",
+        "size-f"
       ],
       "files": [
         {
@@ -13474,7 +13674,7 @@
       "name": "asset-label-card",
       "type": "registry:component",
       "title": "W76 Asset Label (AssetLabelCard)",
-      "description": "Asset Label (W76 · size W) — Part number · Data Matrix code · fields · warning stripe",
+      "description": "Asset Label (W76 · size S/W) — Part number · Data Matrix code · fields · warning stripe",
       "dependencies": [
         "cn"
       ],
@@ -13487,6 +13687,7 @@
       "categories": [
         "cards",
         "industry",
+        "size-s",
         "size-w"
       ],
       "files": [
@@ -13501,7 +13702,7 @@
       "name": "palette-strip-card",
       "type": "registry:component",
       "title": "W77 Color Palette (PaletteStripCard)",
-      "description": "Color Palette (W77 · size W) — Five color strips · lock and shuffle · click to copy",
+      "description": "Color Palette (W77 · size S/W/T/L) — Five color strips · lock and shuffle · click to copy",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13515,7 +13716,10 @@
       "categories": [
         "cards",
         "controls",
-        "size-w"
+        "size-s",
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -13529,7 +13733,7 @@
       "name": "support-queue-card",
       "type": "registry:component",
       "title": "W78 Support Queue (SupportQueueCard)",
-      "description": "Support Queue (W78 · size W) — People waiting · longest wait · status and time per agent",
+      "description": "Support Queue (W78 · size W/T/F) — People waiting · longest wait · status and time per agent",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13542,7 +13746,9 @@
       "categories": [
         "cards",
         "sales",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -13556,7 +13762,7 @@
       "name": "deal-card",
       "type": "registry:component",
       "title": "W79 Deal (DealCard)",
-      "description": "Deal (W79 · size W) — Amount and weighted amount · clickable stages and win rate · days in stage",
+      "description": "Deal (W79 · size W/L/F) — Amount and weighted amount · clickable stages and win rate · days in stage",
       "dependencies": [
         "cn"
       ],
@@ -13569,7 +13775,9 @@
       "categories": [
         "cards",
         "sales",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -13583,7 +13791,7 @@
       "name": "receivables-aging-card",
       "type": "registry:component",
       "title": "W80 Receivables Aging (ReceivablesAgingCard)",
-      "description": "Receivables Aging (W80 · size W) — Amount per age band · customers who owe · reminder button",
+      "description": "Receivables Aging (W80 · size W/L/F) — Amount per age band · customers who owe · reminder button",
       "dependencies": [
         "cn"
       ],
@@ -13598,7 +13806,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -13612,7 +13822,7 @@
       "name": "equipment-effectiveness-card",
       "type": "registry:component",
       "title": "W81 Equipment Effectiveness (EquipmentEffectivenessCard)",
-      "description": "Equipment Effectiveness (W81 · size W) — OEE · losses in availability, performance and quality · target",
+      "description": "Equipment Effectiveness (W81 · size W/T/F) — OEE · losses in availability, performance and quality · target",
       "dependencies": [
         "cn"
       ],
@@ -13625,7 +13835,9 @@
       "categories": [
         "cards",
         "industry",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -13639,7 +13851,7 @@
       "name": "control-chart-card",
       "type": "registry:component",
       "title": "W82 Control Chart (ControlChartCard)",
-      "description": "Control Chart (W82 · size W) — Measurements · control limits · points out of limits",
+      "description": "Control Chart (W82 · size W/L/F) — Measurements · control limits · points out of limits",
       "dependencies": [
         "cn"
       ],
@@ -13651,7 +13863,9 @@
       "categories": [
         "cards",
         "industry",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -13665,7 +13879,7 @@
       "name": "pronunciation-card",
       "type": "registry:component",
       "title": "W83 Pronunciation (PronunciationCard)",
-      "description": "Pronunciation (W83 · size W) — Score per word · phonetics and tip · listen and retry",
+      "description": "Pronunciation (W83 · size W/T/F) — Score per word · phonetics and tip · listen and retry",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13679,7 +13893,9 @@
       "categories": [
         "cards",
         "learning",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-f"
       ],
       "files": [
         {
@@ -13693,7 +13909,7 @@
       "name": "utility-tiers-card",
       "type": "registry:component",
       "title": "W84 Utility Tiers (UtilityTiersCard)",
-      "description": "Utility Tiers (W84 · size W) — Usage this year · stepped price chart · left until next tier · cost",
+      "description": "Utility Tiers (W84 · size W/L/F) — Usage this year · stepped price chart · left until next tier · cost",
       "dependencies": [
         "cn"
       ],
@@ -13704,7 +13920,9 @@
       "categories": [
         "cards",
         "life",
-        "size-w"
+        "size-w",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -13718,7 +13936,7 @@
       "name": "latency-histogram-card",
       "type": "registry:component",
       "title": "W85 Latency Histogram (LatencyHistogramCard)",
-      "description": "Latency Histogram (W85 · size W) — Latency histogram · P50, P95 and P99 markers",
+      "description": "Latency Histogram (W85 · size W/T/L/F) — Latency histogram · P50, P95 and P99 markers",
       "dependencies": [
         "cn"
       ],
@@ -13730,7 +13948,10 @@
       "categories": [
         "cards",
         "charts",
-        "size-w"
+        "size-w",
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -13744,7 +13965,7 @@
       "name": "bar-list-card",
       "type": "registry:component",
       "title": "T1 Ranked Bar List (BarListCard)",
-      "description": "Ranked Bar List (T1 · size T) — Total metric · ranked horizontal progress rows",
+      "description": "Ranked Bar List (T1 · size W/T/L) — Total metric · ranked horizontal progress rows",
       "dependencies": [
         "cn"
       ],
@@ -13757,7 +13978,9 @@
       "categories": [
         "cards",
         "metrics",
-        "size-t"
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -13797,7 +14020,7 @@
       "name": "bar-trend-card",
       "type": "registry:component",
       "title": "T3 Bar Trend (BarTrendCard)",
-      "description": "Bar Trend (T3 · size T) — Headline number · single or stacked vertical bar chart",
+      "description": "Bar Trend (T3 · size W/T/L) — Headline number · single or stacked vertical bar chart",
       "dependencies": [
         "cn"
       ],
@@ -13810,7 +14033,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-t"
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -13824,7 +14049,7 @@
       "name": "checklist-card",
       "type": "registry:component",
       "title": "T4 Checklist (ChecklistCard)",
-      "description": "Checklist (T4 · size T) — Checkboxes · completion count · category tags",
+      "description": "Checklist (T4 · size W/T) — Checkboxes · completion count · category tags",
       "dependencies": [
         "cn"
       ],
@@ -13838,6 +14063,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-w",
         "size-t"
       ],
       "files": [
@@ -13852,7 +14078,7 @@
       "name": "leaderboard-card",
       "type": "registry:component",
       "title": "T5 Leaderboard (LeaderboardCard)",
-      "description": "Leaderboard (T5 · size T) — Rank badges · avatars · scores",
+      "description": "Leaderboard (T5 · size W/T) — Rank badges · avatars · scores",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13866,6 +14092,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-w",
         "size-t"
       ],
       "files": [
@@ -13880,7 +14107,7 @@
       "name": "file-list-card",
       "type": "registry:component",
       "title": "T6 Recent Files (FileListCard)",
-      "description": "Recent Files (T6 · size T) — File type icons · file sizes and timestamps",
+      "description": "Recent Files (T6 · size W/T/L) — File type icons · file sizes and timestamps",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13894,7 +14121,9 @@
       "categories": [
         "cards",
         "workspace",
-        "size-t"
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -13908,7 +14137,7 @@
       "name": "schedule-agenda-card",
       "type": "registry:component",
       "title": "T7 Daily Agenda (ScheduleAgendaCard)",
-      "description": "Daily Agenda (T7 · size T) — Color markers · time slots · meeting locations",
+      "description": "Daily Agenda (T7 · size W/T) — Color markers · time slots · meeting locations",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -13921,6 +14150,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-w",
         "size-t"
       ],
       "files": [
@@ -13935,7 +14165,7 @@
       "name": "disk-partitions-card",
       "type": "registry:component",
       "title": "T8 Disk Partitions (DiskPartitionsCard)",
-      "description": "Disk Partitions (T8 · size T) — Per-volume Meters · mount paths",
+      "description": "Disk Partitions (T8 · size T/L) — Per-volume Meters · mount paths",
       "dependencies": [
         "cn"
       ],
@@ -13948,7 +14178,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -13962,7 +14193,7 @@
       "name": "contact-list-card",
       "type": "registry:component",
       "title": "T9 Contacts (ContactListCard)",
-      "description": "Contacts (T9 · size T) — Avatars · roles · online status dots",
+      "description": "Contacts (T9 · size W/T) — Avatars · roles · online status dots",
       "dependencies": [
         "cn"
       ],
@@ -13976,6 +14207,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-w",
         "size-t"
       ],
       "files": [
@@ -13990,7 +14222,7 @@
       "name": "habit-tracker-card",
       "type": "registry:component",
       "title": "T10 Habit Tracker (HabitTrackerCard)",
-      "description": "Habit Tracker (T10 · size T) — Multiple habits × 7-day pill completion grid",
+      "description": "Habit Tracker (T10 · size T/L) — Multiple habits × 7-day pill completion grid",
       "dependencies": [
         "cn"
       ],
@@ -14002,7 +14234,8 @@
       "categories": [
         "cards",
         "life",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14016,7 +14249,7 @@
       "name": "quick-settings-card",
       "type": "registry:component",
       "title": "T11 Quick Settings (QuickSettingsCard)",
-      "description": "Quick Settings (T11 · size T) — Multiple live Switch preference rows",
+      "description": "Quick Settings (T11 · size W/T) — Multiple live Switch preference rows",
       "dependencies": [
         "cn"
       ],
@@ -14029,6 +14262,7 @@
       "categories": [
         "cards",
         "controls",
+        "size-w",
         "size-t"
       ],
       "files": [
@@ -14043,7 +14277,7 @@
       "name": "funnel-card",
       "type": "registry:component",
       "title": "T12 Conversion Funnel (FunnelCard)",
-      "description": "Conversion Funnel (T12 · size T) — 4 tapered stage bars · conversion percentages",
+      "description": "Conversion Funnel (T12 · size T/L) — 4 tapered stage bars · conversion percentages",
       "dependencies": [
         "cn"
       ],
@@ -14056,7 +14290,8 @@
       "categories": [
         "cards",
         "charts",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14070,7 +14305,7 @@
       "name": "radial-goals-card",
       "type": "registry:component",
       "title": "T13 Radial Goals (RadialGoalsCard)",
-      "description": "Radial Goals (T13 · size T) — 3-ring radial progress · goal breakdown rows",
+      "description": "Radial Goals (T13 · size T/L) — 3-ring radial progress · goal breakdown rows",
       "dependencies": [
         "cn"
       ],
@@ -14083,7 +14318,8 @@
       "categories": [
         "cards",
         "charts",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14097,7 +14333,7 @@
       "name": "ai-plan-queue-card",
       "type": "registry:component",
       "title": "T14 AI Plan & Queue (AiPlanQueueCard)",
-      "description": "AI Plan & Queue (T14 · size T) — Stage progress bar · execution steps · pending task queue",
+      "description": "AI Plan & Queue (T14 · size T/L) — Stage progress bar · execution steps · pending task queue",
       "dependencies": [
         "cn"
       ],
@@ -14110,7 +14346,8 @@
       "categories": [
         "cards",
         "ai",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14124,7 +14361,7 @@
       "name": "ai-sources-card",
       "type": "registry:component",
       "title": "T15 Reference Sources (AiSourcesCard)",
-      "description": "Reference Sources (T15 · size T) — Matched documents · relevance scores · snippet links",
+      "description": "Reference Sources (T15 · size T/L/F) — Matched documents · relevance scores · snippet links",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14139,7 +14376,9 @@
       "categories": [
         "cards",
         "ai",
-        "size-t"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -14153,7 +14392,7 @@
       "name": "social-links-stack-card",
       "type": "registry:component",
       "title": "T16 Link Stack (SocialLinksStackCard)",
-      "description": "Link Stack (T16 · size T) — Avatar header · stacked pill links · social icon footer",
+      "description": "Link Stack (T16 · size T/L) — Avatar header · stacked pill links · social icon footer",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14168,7 +14407,8 @@
       "categories": [
         "cards",
         "social",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14182,7 +14422,7 @@
       "name": "social-presence-list-card",
       "type": "registry:component",
       "title": "T17 Multi-Platform Presence (SocialPresenceListCard)",
-      "description": "Multi-Platform Presence (T17 · size T) — Overall availability status · live platform activity and follower rows",
+      "description": "Multi-Platform Presence (T17 · size T/L) — Overall availability status · live platform activity and follower rows",
       "dependencies": [
         "cn"
       ],
@@ -14197,7 +14437,8 @@
       "categories": [
         "cards",
         "social",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14211,7 +14452,7 @@
       "name": "social-milestone-feed-card",
       "type": "registry:component",
       "title": "T18 Follower Milestones (SocialMilestoneFeedCard)",
-      "description": "Follower Milestones (T18 · size T) — Cross-platform achievement timeline · platform icons and stat pills",
+      "description": "Follower Milestones (T18 · size T/L) — Cross-platform achievement timeline · platform icons and stat pills",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14226,7 +14467,8 @@
       "categories": [
         "cards",
         "social",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14240,7 +14482,7 @@
       "name": "market-movers-card",
       "type": "registry:component",
       "title": "T19 Market Movers (MarketMoversCard)",
-      "description": "Market Movers (T19 · size T) — List switcher · ranked rows with ticker, price, and percent change",
+      "description": "Market Movers (T19 · size T/L) — List switcher · ranked rows with ticker, price, and percent change",
       "dependencies": [
         "cn"
       ],
@@ -14254,7 +14496,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14268,7 +14511,7 @@
       "name": "order-book-card",
       "type": "registry:component",
       "title": "T20 Order Book (OrderBookCard)",
-      "description": "Order Book (T20 · size T) — 5 ask depth levels · last price and spread · 5 bid depth levels",
+      "description": "Order Book (T20 · size T/L) — 5 ask depth levels · last price and spread · 5 bid depth levels",
       "dependencies": [
         "cn"
       ],
@@ -14280,7 +14523,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14294,7 +14538,7 @@
       "name": "transaction-list-card",
       "type": "registry:component",
       "title": "T21 Transactions (TransactionListCard)",
-      "description": "Transactions (T21 · size T) — Type icon · title/memo · signed amount · timestamp",
+      "description": "Transactions (T21 · size T/L) — Type icon · title/memo · signed amount · timestamp",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14307,7 +14551,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14321,7 +14566,7 @@
       "name": "invoice-history-card",
       "type": "registry:component",
       "title": "T22 Invoice History (InvoiceHistoryCard)",
-      "description": "Invoice History (T22 · size T) — Billing period · amount · payment status pill · invoice download",
+      "description": "Invoice History (T22 · size T/L/F) — Billing period · amount · payment status pill · invoice download",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14336,7 +14581,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-t"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -14350,7 +14597,7 @@
       "name": "event-ticket-card",
       "type": "registry:component",
       "title": "T23 Event Ticket (EventTicketCard)",
-      "description": "Event Ticket (T23 · size T) — Event and venue · date and seat · entry QR code",
+      "description": "Event Ticket (T23 · size W/T) — Event and venue · date and seat · entry QR code",
       "dependencies": [
         "cn"
       ],
@@ -14362,6 +14609,7 @@
       "categories": [
         "cards",
         "life",
+        "size-w",
         "size-t"
       ],
       "files": [
@@ -14376,7 +14624,7 @@
       "name": "photo-adjust-card",
       "type": "registry:component",
       "title": "T24 Photo Adjustments (PhotoAdjustCard)",
-      "description": "Photo Adjustments (T24 · size T) — Photo preview · exposure, contrast, and saturation · reset",
+      "description": "Photo Adjustments (T24 · size T/L) — Photo preview · exposure, contrast, and saturation · reset",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14390,7 +14638,8 @@
       "categories": [
         "cards",
         "controls",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14404,7 +14653,7 @@
       "name": "nutrition-card",
       "type": "registry:component",
       "title": "T25 Nutrition (NutritionCard)",
-      "description": "Nutrition (T25 · size T) — Calories left · protein, carbs, and fat · meals of the day",
+      "description": "Nutrition (T25 · size T/L) — Calories left · protein, carbs, and fat · meals of the day",
       "dependencies": [
         "cn"
       ],
@@ -14417,7 +14666,8 @@
       "categories": [
         "cards",
         "health",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14431,7 +14681,7 @@
       "name": "quiz-card",
       "type": "registry:component",
       "title": "T26 Quiz (QuizCard)",
-      "description": "Quiz (T26 · size T) — Question progress · options with right or wrong · score",
+      "description": "Quiz (T26 · size T/L) — Question progress · options with right or wrong · score",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14445,7 +14695,8 @@
       "categories": [
         "cards",
         "learning",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14459,7 +14710,7 @@
       "name": "transit-board-card",
       "type": "registry:component",
       "title": "T27 Transit Board (TransitBoardCard)",
-      "description": "Transit Board (T27 · size T) — Stop · lines and directions · minutes to arrival · next departure",
+      "description": "Transit Board (T27 · size T/L) — Stop · lines and directions · minutes to arrival · next departure",
       "dependencies": [
         "cn"
       ],
@@ -14471,7 +14722,8 @@
       "categories": [
         "cards",
         "travel",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14485,7 +14737,7 @@
       "name": "product-card",
       "type": "registry:component",
       "title": "T28 Product (ProductCard)",
-      "description": "Product (T28 · size T) — Picture · color options · price and rating · favorite · add to cart",
+      "description": "Product (T28 · size W/T/L) — Picture · color options · price and rating · favorite · add to cart",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14499,7 +14751,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-t"
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14513,7 +14767,7 @@
       "name": "cart-summary-card",
       "type": "registry:component",
       "title": "T29 Cart Summary (CartSummaryCard)",
-      "description": "Cart Summary (T29 · size T) — Products and quantities · shipping · total · checkout button",
+      "description": "Cart Summary (T29 · size T/L) — Products and quantities · shipping · total · checkout button",
       "dependencies": [
         "cn"
       ],
@@ -14526,7 +14780,8 @@
       "categories": [
         "cards",
         "commerce",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14540,7 +14795,7 @@
       "name": "review-summary-card",
       "type": "registry:component",
       "title": "T30 Review Summary (ReviewSummaryCard)",
-      "description": "Review Summary (T30 · size T) — Average score · distribution of five ratings · frequent keywords",
+      "description": "Review Summary (T30 · size W/T/L) — Average score · distribution of five ratings · frequent keywords",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14553,7 +14808,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-t"
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14567,7 +14824,7 @@
       "name": "split-bill-card",
       "type": "registry:component",
       "title": "T31 Split Bill (SplitBillCard)",
-      "description": "Split Bill (T31 · size T) — Total and received · amount per person · payment status · remind button",
+      "description": "Split Bill (T31 · size T/L) — Total and received · amount per person · payment status · remind button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14581,7 +14838,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14595,7 +14853,7 @@
       "name": "candidate-card",
       "type": "registry:component",
       "title": "T32 Candidate (CandidateCard)",
-      "description": "Candidate (T32 · size T) — Name and position · hiring stage · key facts · skills · advance or reject",
+      "description": "Candidate (T32 · size T/L) — Name and position · hiring stage · key facts · skills · advance or reject",
       "dependencies": [
         "cn"
       ],
@@ -14609,7 +14867,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14623,7 +14882,7 @@
       "name": "ai-memory-card",
       "type": "registry:component",
       "title": "T33 AI Memory (AiMemoryCard)",
-      "description": "AI Memory (T33 · size T) — Remembered facts with dates · main switch · delete each one",
+      "description": "AI Memory (T33 · size T/L) — Remembered facts with dates · main switch · delete each one",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14636,7 +14895,8 @@
       "categories": [
         "cards",
         "ai",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14650,7 +14910,7 @@
       "name": "destination-card",
       "type": "registry:component",
       "title": "T34 Destination (DestinationCard)",
-      "description": "Destination (T34 · size T) — Full-bleed picture · place and region · price · save",
+      "description": "Destination (T34 · size S/W/T/L) — Full-bleed picture · place and region · price · save",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14663,7 +14923,10 @@
       "categories": [
         "cards",
         "travel",
-        "size-t"
+        "size-s",
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14677,7 +14940,7 @@
       "name": "story-card",
       "type": "registry:component",
       "title": "T35 Story (StoryCard)",
-      "description": "Story (T35 · size T) — Full-bleed picture · segmented progress · moves on by itself",
+      "description": "Story (T35 · size T/L) — Full-bleed picture · segmented progress · moves on by itself",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14691,7 +14954,8 @@
       "categories": [
         "cards",
         "social",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14705,7 +14969,7 @@
       "name": "lyrics-card",
       "type": "registry:component",
       "title": "T36 Lyrics (LyricsCard)",
-      "description": "Lyrics (T36 · size T) — Lyrics lit line by line · track · play button",
+      "description": "Lyrics (T36 · size W/T/L) — Lyrics lit line by line · track · play button",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14719,7 +14983,9 @@
       "categories": [
         "cards",
         "media",
-        "size-t"
+        "size-w",
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14759,7 +15025,7 @@
       "name": "recipe-card",
       "type": "registry:component",
       "title": "T38 Recipe (RecipeCard)",
-      "description": "Recipe (T38 · size T) — Picture · servings that scale amounts · ingredients",
+      "description": "Recipe (T38 · size T/L) — Picture · servings that scale amounts · ingredients",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14773,7 +15039,8 @@
       "categories": [
         "cards",
         "life",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14813,7 +15080,7 @@
       "name": "reading-stack-card",
       "type": "registry:component",
       "title": "T40 Reading Stack (ReadingStackCard)",
-      "description": "Reading Stack (T40 · size T) — Pile of articles · swipe to keep or skip · progress",
+      "description": "Reading Stack (T40 · size T/L) — Pile of articles · swipe to keep or skip · progress",
       "dependencies": [
         "@phosphor-icons/react",
         "cn",
@@ -14828,7 +15095,8 @@
       "categories": [
         "cards",
         "media",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14842,7 +15110,7 @@
       "name": "floor-directory-card",
       "type": "registry:component",
       "title": "T41 Floor Directory (FloorDirectoryCard)",
-      "description": "Floor Directory (T41 · size T) — Building section · shops · lift position",
+      "description": "Floor Directory (T41 · size T/L) — Building section · shops · lift position",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14855,7 +15123,8 @@
       "categories": [
         "cards",
         "commerce",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14869,7 +15138,7 @@
       "name": "account-health-card",
       "type": "registry:component",
       "title": "T42 Account Health (AccountHealthCard)",
-      "description": "Account Health (T42 · size T) — Health score · radar chart of the factors · renewal date and amount",
+      "description": "Account Health (T42 · size T/L) — Health score · radar chart of the factors · renewal date and amount",
       "dependencies": [
         "cn"
       ],
@@ -14881,7 +15150,8 @@
       "categories": [
         "cards",
         "sales",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14895,7 +15165,7 @@
       "name": "unit-availability-card",
       "type": "registry:component",
       "title": "T43 Unit Availability (UnitAvailabilityCard)",
-      "description": "Unit Availability (T43 · size T) — Floors and units · for sale, reserved, sold · area and price",
+      "description": "Unit Availability (T43 · size T/L) — Floors and units · for sale, reserved, sold · area and price",
       "dependencies": [
         "cn"
       ],
@@ -14907,7 +15177,8 @@
       "categories": [
         "cards",
         "sales",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14921,7 +15192,7 @@
       "name": "payslip-card",
       "type": "registry:component",
       "title": "T44 Payslip (PayslipCard)",
-      "description": "Payslip (T44 · size T) — Net pay with a hide button · earnings and deductions · pay date",
+      "description": "Payslip (T44 · size T/L) — Net pay with a hide button · earnings and deductions · pay date",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14935,7 +15206,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -14949,7 +15221,7 @@
       "name": "queue-number-card",
       "type": "registry:component",
       "title": "T45 Queue Number (QueueNumberCard)",
-      "description": "Queue Number (T45 · size T) — Your number · now serving · people ahead · expected wait",
+      "description": "Queue Number (T45 · size W/T) — Your number · now serving · people ahead · expected wait",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -14963,6 +15235,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-w",
         "size-t"
       ],
       "files": [
@@ -14977,7 +15250,7 @@
       "name": "delivery-slots-card",
       "type": "registry:component",
       "title": "T46 Delivery Slots (DeliverySlotsCard)",
-      "description": "Delivery Slots (T46 · size T) — Days · time slots and fees · full slots · confirm",
+      "description": "Delivery Slots (T46 · size T/L) — Days · time slots and fees · full slots · confirm",
       "dependencies": [
         "cn"
       ],
@@ -14993,7 +15266,8 @@
       "categories": [
         "cards",
         "commerce",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -15007,7 +15281,7 @@
       "name": "receiving-scan-card",
       "type": "registry:component",
       "title": "T47 Receiving Scan (ReceivingScanCard)",
-      "description": "Receiving Scan (T47 · size T) — Scan field · expected and received · over and short",
+      "description": "Receiving Scan (T47 · size T/L) — Scan field · expected and received · over and short",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15022,7 +15296,8 @@
       "categories": [
         "cards",
         "industry",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -15036,7 +15311,7 @@
       "name": "lab-results-card",
       "type": "registry:component",
       "title": "T48 Lab Results (LabResultsCard)",
-      "description": "Lab Results (T48 · size T) — Tests and values · position in the reference range · high and low",
+      "description": "Lab Results (T48 · size T/L) — Tests and values · position in the reference range · high and low",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15049,7 +15324,8 @@
       "categories": [
         "cards",
         "health",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -15063,7 +15339,7 @@
       "name": "pain-map-card",
       "type": "registry:component",
       "title": "T49 Pain Map (PainMapCard)",
-      "description": "Pain Map (T49 · size T) — Front and back body figure · tap an area · pain level",
+      "description": "Pain Map (T49 · size T/L) — Front and back body figure · tap an area · pain level",
       "dependencies": [
         "cn"
       ],
@@ -15076,7 +15352,8 @@
       "categories": [
         "cards",
         "health",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -15090,7 +15367,7 @@
       "name": "grading-rubric-card",
       "type": "registry:component",
       "title": "T50 Grading Rubric (GradingRubricCard)",
-      "description": "Grading Rubric (T50 · size T) — Student and assignment · points per criterion · total",
+      "description": "Grading Rubric (T50 · size T/L) — Student and assignment · points per criterion · total",
       "dependencies": [
         "cn"
       ],
@@ -15104,7 +15381,8 @@
       "categories": [
         "cards",
         "learning",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -15118,7 +15396,7 @@
       "name": "route-options-card",
       "type": "registry:component",
       "title": "T51 Route Options (RouteOptionsCard)",
-      "description": "Route Options (T51 · size T) — Start and end · legs of each option · fare · go",
+      "description": "Route Options (T51 · size T/L) — Start and end · legs of each option · fare · go",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15132,7 +15410,8 @@
       "categories": [
         "cards",
         "travel",
-        "size-t"
+        "size-t",
+        "size-l"
       ],
       "files": [
         {
@@ -15146,7 +15425,7 @@
       "name": "hero-metric-card",
       "type": "registry:component",
       "title": "L1 Hero Metric (HeroMetricCard)",
-      "description": "Hero Metric (L1 · size L) — Dark surface · trend line · 3 secondary metrics",
+      "description": "Hero Metric (L1 · size W/T/L/F) — Dark surface · trend line · 3 secondary metrics",
       "dependencies": [
         "cn"
       ],
@@ -15159,7 +15438,10 @@
       "categories": [
         "cards",
         "metrics",
-        "size-l"
+        "size-w",
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15173,7 +15455,7 @@
       "name": "donut-chart-card",
       "type": "registry:component",
       "title": "L2 Donut Chart (DonutChartCard)",
-      "description": "Donut Chart (L2 · size L) — Multi-segment donut · center total · legend",
+      "description": "Donut Chart (L2 · size W/T/L) — Multi-segment donut · center total · legend",
       "dependencies": [
         "cn"
       ],
@@ -15185,6 +15467,8 @@
       "categories": [
         "cards",
         "charts",
+        "size-w",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -15199,7 +15483,7 @@
       "name": "item-list-card",
       "type": "registry:component",
       "title": "L3 Item List (ItemListCard)",
-      "description": "Item List (L3 · size L) — Icons · titles · status pill rows",
+      "description": "Item List (L3 · size T/L/F) — Icons · titles · status pill rows",
       "dependencies": [
         "cn"
       ],
@@ -15213,7 +15497,9 @@
       "categories": [
         "cards",
         "workspace",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15227,7 +15513,7 @@
       "name": "calendar-card",
       "type": "registry:component",
       "title": "L4 Calendar (CalendarCard)",
-      "description": "Calendar (L4 · size L) — Month switcher · event dots · date selection",
+      "description": "Calendar (L4 · size T/L) — Month switcher · event dots · date selection",
       "dependencies": [
         "cn"
       ],
@@ -15240,6 +15526,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -15254,7 +15541,7 @@
       "name": "grouped-bar-chart-card",
       "type": "registry:component",
       "title": "L5 Grouped Bar Chart (GroupedBarChartCard)",
-      "description": "Grouped Bar Chart (L5 · size L) — Two-tone side-by-side grouped bars",
+      "description": "Grouped Bar Chart (L5 · size W/T/L/F) — Two-tone side-by-side grouped bars",
       "dependencies": [
         "cn"
       ],
@@ -15267,7 +15554,10 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-w",
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15281,7 +15571,7 @@
       "name": "kanban-mini-card",
       "type": "registry:component",
       "title": "L6 Mini Kanban (KanbanMiniCard)",
-      "description": "Mini Kanban (L6 · size L) — Column counters · stacked task cards",
+      "description": "Mini Kanban (L6 · size L/F) — Column counters · stacked task cards",
       "dependencies": [
         "cn"
       ],
@@ -15294,7 +15584,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15308,7 +15599,7 @@
       "name": "activity-feed-card",
       "type": "registry:component",
       "title": "L7 Activity Feed (ActivityFeedCard)",
-      "description": "Activity Feed (L7 · size L) — Avatars · action targets · timestamps",
+      "description": "Activity Feed (L7 · size T/L) — Avatars · action targets · timestamps",
       "dependencies": [
         "cn"
       ],
@@ -15321,6 +15612,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -15335,7 +15627,7 @@
       "name": "server-rack-card",
       "type": "registry:component",
       "title": "L8 Server Rack (ServerRackCard)",
-      "description": "Server Rack (L8 · size L) — Dark rack bay · status LEDs · load bars",
+      "description": "Server Rack (L8 · size T/L/F) — Dark rack bay · status LEDs · load bars",
       "dependencies": [
         "cn"
       ],
@@ -15350,7 +15642,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15364,7 +15658,7 @@
       "name": "floor-plan-sensor-card",
       "type": "registry:component",
       "title": "L9 Room Sensors (FloorPlanSensorCard)",
-      "description": "Room Sensors (L9 · size L) — 4-room temperature, humidity, and lighting status",
+      "description": "Room Sensors (L9 · size T/L/F) — 4-room temperature, humidity, and lighting status",
       "dependencies": [
         "cn"
       ],
@@ -15378,7 +15672,9 @@
       "categories": [
         "cards",
         "life",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15392,7 +15688,7 @@
       "name": "chat-preview-card",
       "type": "registry:component",
       "title": "L10 Chat Preview (ChatPreviewCard)",
-      "description": "Chat Preview (L10 · size L) — Team message thread · quick reply input",
+      "description": "Chat Preview (L10 · size T/L) — Team message thread · quick reply input",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15408,6 +15704,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -15422,7 +15719,7 @@
       "name": "gallery-showcase-card",
       "type": "registry:component",
       "title": "L11 Gallery Showcase (GalleryShowcaseCard)",
-      "description": "Gallery Showcase (L11 · size L) — 2×2 media tiles or interactive portfolio gallery",
+      "description": "Gallery Showcase (L11 · size T/L/F) — 2×2 media tiles or interactive portfolio gallery",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15437,7 +15734,9 @@
       "categories": [
         "cards",
         "social",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15451,7 +15750,7 @@
       "name": "incident-log-card",
       "type": "registry:component",
       "title": "L12 Incident Log (IncidentLogCard)",
-      "description": "Incident Log (L12 · size L) — Incident IDs · affected services · status badges",
+      "description": "Incident Log (L12 · size T/L/F) — Incident IDs · affected services · status badges",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15466,7 +15765,9 @@
       "categories": [
         "cards",
         "ops",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15480,7 +15781,7 @@
       "name": "composed-chart-card",
       "type": "registry:component",
       "title": "L13 Dual-Axis Composed Chart (ComposedChartCard)",
-      "description": "Dual-Axis Composed Chart (L13 · size L) — Bar, area, and line series with dual Y-axes · supports L/F sizes",
+      "description": "Dual-Axis Composed Chart (L13 · size T/L/F) — Bar, area, and line series with dual Y-axes · supports L/F sizes",
       "dependencies": [
         "cn"
       ],
@@ -15494,7 +15795,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15508,7 +15811,7 @@
       "name": "scatter-bubble-card",
       "type": "registry:component",
       "title": "L14 Scatter & Bubble Chart (ScatterBubbleCard)",
-      "description": "Scatter & Bubble Chart (L14 · size L) — Multi-series X/Y points · Z-axis bubble sizing",
+      "description": "Scatter & Bubble Chart (L14 · size T/L/F) — Multi-series X/Y points · Z-axis bubble sizing",
       "dependencies": [
         "cn"
       ],
@@ -15522,7 +15825,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15536,7 +15841,7 @@
       "name": "multi-radar-compare-card",
       "type": "registry:component",
       "title": "L15 Radar Compare (MultiRadarCompareCard)",
-      "description": "Radar Compare (L15 · size L) — Single/dual series radar · polygon or circular grid toggle",
+      "description": "Radar Compare (L15 · size T/L) — Single/dual series radar · polygon or circular grid toggle",
       "dependencies": [
         "cn"
       ],
@@ -15550,6 +15855,7 @@
       "categories": [
         "cards",
         "charts",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -15564,7 +15870,7 @@
       "name": "ai-assistant-card",
       "type": "registry:component",
       "title": "L16 AI Assistant (AiAssistantCard)",
-      "description": "AI Assistant (L16 · size L) — Collapsible streaming reasoning · message stream · live composer",
+      "description": "AI Assistant (L16 · size T/L/F) — Collapsible streaming reasoning · message stream · live composer",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15580,7 +15886,9 @@
       "categories": [
         "cards",
         "ai",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15594,7 +15902,7 @@
       "name": "ai-trace-inspector-card",
       "type": "registry:component",
       "title": "L17 AI Trace Inspector (AiTraceInspectorCard)",
-      "description": "AI Trace Inspector (L17 · size L) — Chain-of-thought steps · retrieval chips · tool inputs and outputs",
+      "description": "AI Trace Inspector (L17 · size T/L/F) — Chain-of-thought steps · retrieval chips · tool inputs and outputs",
       "dependencies": [
         "cn"
       ],
@@ -15609,7 +15917,9 @@
       "categories": [
         "cards",
         "ai",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15623,7 +15933,7 @@
       "name": "service-mesh-card",
       "type": "registry:component",
       "title": "L18 Service Mesh (ServiceMeshCard)",
-      "description": "Service Mesh (L18 · size L) — Core KPI strip · compact interactive topology preview",
+      "description": "Service Mesh (L18 · size L/F) — Core KPI strip · compact interactive topology preview",
       "dependencies": [
         "cn"
       ],
@@ -15639,7 +15949,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15653,7 +15964,7 @@
       "name": "quick-form-card",
       "type": "registry:component",
       "title": "L19 Quick Form (QuickFormCard)",
-      "description": "Quick Form (L19 · size L) — Lightweight ticket submission with live validation",
+      "description": "Quick Form (L19 · size T/L/F) — Lightweight ticket submission with live validation",
       "dependencies": [
         "cn"
       ],
@@ -15670,7 +15981,9 @@
       "categories": [
         "cards",
         "controls",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15684,7 +15997,7 @@
       "name": "social-audience-trend-card",
       "type": "registry:component",
       "title": "L20 Audience Trend (SocialAudienceTrendCard)",
-      "description": "Audience Trend (L20 · size L) — Platform segmented switcher · area trend · engagement rate and daily net gain",
+      "description": "Audience Trend (L20 · size T/L/F) — Platform segmented switcher · area trend · engagement rate and daily net gain",
       "dependencies": [
         "cn"
       ],
@@ -15699,7 +16012,9 @@
       "categories": [
         "cards",
         "social",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15713,7 +16028,7 @@
       "name": "candlestick-chart-card",
       "type": "registry:component",
       "title": "L21 Candlestick Chart (CandlestickChartCard)",
-      "description": "Candlestick Chart (L21 · size L) — Timeframe switcher · OHLC candles + MA5 + volume bars · hover crosshair",
+      "description": "Candlestick Chart (L21 · size T/L/F) — Timeframe switcher · OHLC candles + MA5 + volume bars · hover crosshair",
       "dependencies": [
         "cn"
       ],
@@ -15727,7 +16042,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15741,7 +16058,7 @@
       "name": "asset-allocation-card",
       "type": "registry:component",
       "title": "L22 Asset Allocation (AssetAllocationCard)",
-      "description": "Asset Allocation (L22 · size L) — Donut chart with center total · legend rows with weight, value, and delta",
+      "description": "Asset Allocation (L22 · size T/L) — Donut chart with center total · legend rows with weight, value, and delta",
       "dependencies": [
         "cn"
       ],
@@ -15754,6 +16071,7 @@
       "categories": [
         "cards",
         "finance",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -15768,7 +16086,7 @@
       "name": "watchlist-card",
       "type": "registry:component",
       "title": "L23 Watchlist (WatchlistCard)",
-      "description": "Watchlist (L23 · size L) — Group switcher · sparklines · last price · percent change · star toggle",
+      "description": "Watchlist (L23 · size T/L/F) — Group switcher · sparklines · last price · percent change · star toggle",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15786,7 +16104,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15800,7 +16120,7 @@
       "name": "trade-ticket-card",
       "type": "registry:component",
       "title": "L24 Trade Ticket (TradeTicketCard)",
-      "description": "Trade Ticket (L24 · size L) — Buy/sell toggle · order type · stepped quantity · position presets · fee summary",
+      "description": "Trade Ticket (L24 · size T/L) — Buy/sell toggle · order type · stepped quantity · position presets · fee summary",
       "dependencies": [
         "cn"
       ],
@@ -15816,6 +16136,7 @@
       "categories": [
         "cards",
         "finance",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -15830,7 +16151,7 @@
       "name": "waterfall-chart-card",
       "type": "registry:component",
       "title": "L25 Waterfall Chart (WaterfallChartCard)",
-      "description": "Waterfall Chart (L25 · size L) — Positive/negative step bars and total columns for financial attribution",
+      "description": "Waterfall Chart (L25 · size L/F) — Positive/negative step bars and total columns for financial attribution",
       "dependencies": [
         "cn"
       ],
@@ -15844,7 +16165,8 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15858,7 +16180,7 @@
       "name": "sankey-flow-card",
       "type": "registry:component",
       "title": "L26 Sankey Flow (SankeyFlowCard)",
-      "description": "Sankey Flow (L26 · size L) — Multi-level nodes and proportional flow bands for funnels and cost allocation",
+      "description": "Sankey Flow (L26 · size L/F) — Multi-level nodes and proportional flow bands for funnels and cost allocation",
       "dependencies": [
         "cn"
       ],
@@ -15871,7 +16193,8 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15885,7 +16208,7 @@
       "name": "treemap-card",
       "type": "registry:component",
       "title": "L27 Treemap (TreemapCard)",
-      "description": "Treemap (L27 · size L) — Proportional area blocks for storage, market cap, or cost share",
+      "description": "Treemap (L27 · size T/L/F) — Proportional area blocks for storage, market cap, or cost share",
       "dependencies": [
         "cn"
       ],
@@ -15898,7 +16221,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15912,7 +16237,7 @@
       "name": "ai-trace-waterfall-card",
       "type": "registry:component",
       "title": "L28 AI Trace Waterfall (AiTraceWaterfallCard)",
-      "description": "AI Trace Waterfall (L28 · size L) — Multi-stage span latency waterfall · click to inspect details",
+      "description": "AI Trace Waterfall (L28 · size L/F) — Multi-stage span latency waterfall · click to inspect details",
       "dependencies": [
         "cn"
       ],
@@ -15925,7 +16250,8 @@
       "categories": [
         "cards",
         "ai",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15939,7 +16265,7 @@
       "name": "json-inspector-card",
       "type": "registry:component",
       "title": "L29 JSON Inspector (JsonInspectorCard)",
-      "description": "JSON Inspector (L29 · size L) — Collapsible structured JSON tree · one-click payload copy",
+      "description": "JSON Inspector (L29 · size L/F) — Collapsible structured JSON tree · one-click payload copy",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15955,7 +16281,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15969,7 +16296,7 @@
       "name": "live-log-card",
       "type": "registry:component",
       "title": "L30 Live Log Stream (LiveLogCard)",
-      "description": "Live Log Stream (L30 · size L) — Dark monospace log stream · level filter · pause and clear controls",
+      "description": "Live Log Stream (L30 · size L/F) — Dark monospace log stream · level filter · pause and clear controls",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -15984,7 +16311,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -15998,7 +16326,7 @@
       "name": "pnl-calendar-card",
       "type": "registry:component",
       "title": "L31 PnL Calendar (PnlCalendarCard)",
-      "description": "PnL Calendar (L31 · size L) — Monthly daily profit/loss heatmap · win rate and net monthly return",
+      "description": "PnL Calendar (L31 · size T/L) — Monthly daily profit/loss heatmap · win rate and net monthly return",
       "dependencies": [
         "cn"
       ],
@@ -16011,6 +16339,7 @@
       "categories": [
         "cards",
         "finance",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16025,7 +16354,7 @@
       "name": "holdings-card",
       "type": "registry:component",
       "title": "L32 Holdings (HoldingsCard)",
-      "description": "Holdings (L32 · size L) — Share quantity · cost vs market price · unrealized PnL · weight bars",
+      "description": "Holdings (L32 · size T/L/F) — Share quantity · cost vs market price · unrealized PnL · weight bars",
       "dependencies": [
         "cn"
       ],
@@ -16038,7 +16367,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16052,7 +16383,7 @@
       "name": "onboarding-checklist-card",
       "type": "registry:component",
       "title": "L33 Onboarding Checklist (OnboardingChecklistCard)",
-      "description": "Onboarding Checklist (L33 · size L) — Activation progress bar · interactive step checklist and quick actions",
+      "description": "Onboarding Checklist (L33 · size T/L/F) — Activation progress bar · interactive step checklist and quick actions",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -16068,7 +16399,9 @@
       "categories": [
         "cards",
         "workspace",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16082,7 +16415,7 @@
       "name": "geo-region-card",
       "type": "registry:component",
       "title": "L34 Regional Distribution (GeoRegionCard)",
-      "description": "Regional Distribution (L34 · size L) — Region code badges · proportional bars · values and YoY change",
+      "description": "Regional Distribution (L34 · size L/F) — Region code badges · proportional bars · values and YoY change",
       "dependencies": [
         "cn"
       ],
@@ -16095,7 +16428,8 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16109,7 +16443,7 @@
       "name": "globe-visitors-card",
       "type": "registry:component",
       "title": "L35 Live Visitors (GlobeVisitorsCard)",
-      "description": "Live Visitors (L35 · size L) — People online · list of cities · draggable globe",
+      "description": "Live Visitors (L35 · size T/L/F) — People online · list of cities · draggable globe",
       "dependencies": [
         "cn"
       ],
@@ -16121,7 +16455,9 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16135,7 +16471,7 @@
       "name": "run-splits-card",
       "type": "registry:component",
       "title": "L36 Run Splits (RunSplitsCard)",
-      "description": "Run Splits (L36 · size L) — Distance, time, pace, and heart rate · pace bar per kilometer",
+      "description": "Run Splits (L36 · size T/L) — Distance, time, pace, and heart rate · pace bar per kilometer",
       "dependencies": [
         "cn"
       ],
@@ -16145,6 +16481,7 @@
       "categories": [
         "cards",
         "health",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16159,7 +16496,7 @@
       "name": "trip-itinerary-card",
       "type": "registry:component",
       "title": "L37 Trip Itinerary (TripItineraryCard)",
-      "description": "Trip Itinerary (L37 · size L) — Trip and dates · one tab per day · times, places, and transport",
+      "description": "Trip Itinerary (L37 · size T/L) — Trip and dates · one tab per day · times, places, and transport",
       "dependencies": [
         "cn"
       ],
@@ -16172,6 +16509,7 @@
       "categories": [
         "cards",
         "travel",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16186,7 +16524,7 @@
       "name": "stock-level-card",
       "type": "registry:component",
       "title": "L38 Stock Levels (StockLevelCard)",
-      "description": "Stock Levels (L38 · size L) — Products and stock · safety stock marker · days of cover · reorder button",
+      "description": "Stock Levels (L38 · size T/L/F) — Products and stock · safety stock marker · days of cover · reorder button",
       "dependencies": [
         "cn"
       ],
@@ -16199,7 +16537,9 @@
       "categories": [
         "cards",
         "commerce",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16240,7 +16580,7 @@
       "name": "error-group-card",
       "type": "registry:component",
       "title": "L40 Error Groups (ErrorGroupCard)",
-      "description": "Error Groups (L40 · size L) — Error and source · trend of events · affected users · mark as resolved",
+      "description": "Error Groups (L40 · size L/F) — Error and source · trend of events · affected users · mark as resolved",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -16255,7 +16595,8 @@
       "categories": [
         "cards",
         "ops",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16269,7 +16610,7 @@
       "name": "photo-carousel-card",
       "type": "registry:component",
       "title": "L41 Photo Carousel (PhotoCarouselCard)",
-      "description": "Photo Carousel (L41 · size L) — Edge-to-edge pictures · album name · click to enlarge",
+      "description": "Photo Carousel (L41 · size S/W/T/L) — Edge-to-edge pictures · album name · click to enlarge",
       "dependencies": [
         "cn"
       ],
@@ -16282,6 +16623,9 @@
       "categories": [
         "cards",
         "media",
+        "size-s",
+        "size-w",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16296,7 +16640,7 @@
       "name": "camera-feed-card",
       "type": "registry:component",
       "title": "L42 Camera Feed (CameraFeedCard)",
-      "description": "Camera Feed (L42 · size L) — Live picture · pan and tilt pad · zoom",
+      "description": "Camera Feed (L42 · size W/T/L) — Live picture · pan and tilt pad · zoom",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -16310,6 +16654,8 @@
       "categories": [
         "cards",
         "life",
+        "size-w",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16324,7 +16670,7 @@
       "name": "prize-wheel-card",
       "type": "registry:component",
       "title": "L43 Prize Wheel (PrizeWheelCard)",
-      "description": "Prize Wheel (L43 · size L) — Wheel of prizes · spins left · result",
+      "description": "Prize Wheel (L43 · size T/L) — Wheel of prizes · spins left · result",
       "dependencies": [
         "cn"
       ],
@@ -16338,6 +16684,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16352,7 +16699,7 @@
       "name": "sunburst-card",
       "type": "registry:component",
       "title": "L44 Sunburst (SunburstCard)",
-      "description": "Sunburst (L44 · size L) — Two rings of shares · items per group",
+      "description": "Sunburst (L44 · size T/L) — Two rings of shares · items per group",
       "dependencies": [
         "cn"
       ],
@@ -16365,6 +16712,7 @@
       "categories": [
         "cards",
         "charts",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16379,7 +16727,7 @@
       "name": "year-pixels-card",
       "type": "registry:component",
       "title": "L45 Year in Pixels (YearPixelsCard)",
-      "description": "Year in Pixels (L45 · size L) — One pixel per day · year picker · filter by level",
+      "description": "Year in Pixels (L45 · size L/F) — One pixel per day · year picker · filter by level",
       "dependencies": [
         "cn"
       ],
@@ -16393,7 +16741,8 @@
       "categories": [
         "cards",
         "health",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16407,7 +16756,7 @@
       "name": "warehouse-map-card",
       "type": "registry:component",
       "title": "L46 Warehouse Map (WarehouseMapCard)",
-      "description": "Warehouse Map (L46 · size L) — Shelves from above · how full each bin is · docks",
+      "description": "Warehouse Map (L46 · size L/F) — Shelves from above · how full each bin is · docks",
       "dependencies": [
         "cn"
       ],
@@ -16419,7 +16768,8 @@
       "categories": [
         "cards",
         "industry",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16433,7 +16783,7 @@
       "name": "sales-forecast-card",
       "type": "registry:component",
       "title": "L47 Sales Forecast (SalesForecastCard)",
-      "description": "Sales Forecast (L47 · size L) — Quota line · closed, committed and possible deals stacked · gap",
+      "description": "Sales Forecast (L47 · size T/L/F) — Quota line · closed, committed and possible deals stacked · gap",
       "dependencies": [
         "cn"
       ],
@@ -16446,7 +16796,9 @@
       "categories": [
         "cards",
         "sales",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16460,7 +16812,7 @@
       "name": "call-analysis-card",
       "type": "registry:component",
       "title": "L48 Call Analysis (CallAnalysisCard)",
-      "description": "Call Analysis (L48 · size L) — Talk track and share per speaker · playhead · key moments",
+      "description": "Call Analysis (L48 · size T/L/F) — Talk track and share per speaker · playhead · key moments",
       "dependencies": [
         "cn"
       ],
@@ -16474,7 +16826,9 @@
       "categories": [
         "cards",
         "sales",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16488,7 +16842,7 @@
       "name": "timesheet-card",
       "type": "registry:component",
       "title": "L49 Timesheet (TimesheetCard)",
-      "description": "Timesheet (L49 · size L) — Hours per project and day · daily totals and overtime · submit",
+      "description": "Timesheet (L49 · size L/F) — Hours per project and day · daily totals and overtime · submit",
       "dependencies": [
         "cn"
       ],
@@ -16504,7 +16858,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16518,7 +16873,7 @@
       "name": "find-time-card",
       "type": "registry:component",
       "title": "L50 Find a Time (FindTimeCard)",
-      "description": "Find a Time (L50 · size L) — Everyone’s free time overlaid · pick a slot · who is busy",
+      "description": "Find a Time (L50 · size L/F) — Everyone’s free time overlaid · pick a slot · who is busy",
       "dependencies": [
         "cn"
       ],
@@ -16533,7 +16888,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16547,7 +16903,7 @@
       "name": "workload-card",
       "type": "registry:component",
       "title": "L51 Workload (WorkloadCard)",
-      "description": "Workload (L51 · size L) — Load per person and week · full-capacity line · overload marker",
+      "description": "Workload (L51 · size L/F) — Load per person and week · full-capacity line · overload marker",
       "dependencies": [
         "cn"
       ],
@@ -16562,7 +16918,8 @@
       "categories": [
         "cards",
         "workspace",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16576,7 +16933,7 @@
       "name": "nine-box-card",
       "type": "registry:component",
       "title": "L52 Nine-Box Grid (NineBoxCard)",
-      "description": "Nine-Box Grid (L52 · size L) — Performance and potential grid · move people by drag or arrow keys",
+      "description": "Nine-Box Grid (L52 · size T/L) — Performance and potential grid · move people by drag or arrow keys",
       "dependencies": [
         "@dnd-kit/react",
         "cn"
@@ -16590,6 +16947,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16604,7 +16962,7 @@
       "name": "invoice-match-card",
       "type": "registry:component",
       "title": "L53 Invoice Match (InvoiceMatchCard)",
-      "description": "Invoice Match (L53 · size L) — Order, receipt and invoice line by line · mismatches · amount to pay",
+      "description": "Invoice Match (L53 · size L/F) — Order, receipt and invoice line by line · mismatches · amount to pay",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -16619,7 +16977,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16633,7 +16992,7 @@
       "name": "receipt-scan-card",
       "type": "registry:component",
       "title": "L54 Receipt Scan (ReceiptScanCard)",
-      "description": "Receipt Scan (L54 · size L) — Document and fields linked both ways · fields to check · editable",
+      "description": "Receipt Scan (L54 · size L/F) — Document and fields linked both ways · fields to check · editable",
       "dependencies": [
         "cn"
       ],
@@ -16648,7 +17007,8 @@
       "categories": [
         "cards",
         "finance",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16662,7 +17022,7 @@
       "name": "mortgage-calculator-card",
       "type": "registry:component",
       "title": "L55 Mortgage Calculator (MortgageCalculatorCard)",
-      "description": "Mortgage Calculator (L55 · size L) — Amount, term and rate sliders · monthly payment · principal and interest per year",
+      "description": "Mortgage Calculator (L55 · size T/L/F) — Amount, term and rate sliders · monthly payment · principal and interest per year",
       "dependencies": [
         "cn"
       ],
@@ -16675,7 +17035,9 @@
       "categories": [
         "cards",
         "finance",
-        "size-l"
+        "size-t",
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16689,7 +17051,7 @@
       "name": "return-request-card",
       "type": "registry:component",
       "title": "L56 Return Request (ReturnRequestCard)",
-      "description": "Return Request (L56 · size L) — Pick items and quantity · reason · refund amount",
+      "description": "Return Request (L56 · size T/L) — Pick items and quantity · reason · refund amount",
       "dependencies": [
         "cn"
       ],
@@ -16705,6 +17067,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16719,7 +17082,7 @@
       "name": "table-map-card",
       "type": "registry:component",
       "title": "L57 Table Map (TableMapCard)",
-      "description": "Table Map (L57 · size L) — Tables and seats · time seated · tables to clear",
+      "description": "Table Map (L57 · size T/L) — Tables and seats · time seated · tables to clear",
       "dependencies": [
         "cn"
       ],
@@ -16732,6 +17095,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16746,7 +17110,7 @@
       "name": "vehicle-status-card",
       "type": "registry:component",
       "title": "L58 Vehicle Status (VehicleStatusCard)",
-      "description": "Vehicle Status (L58 · size L) — Top view with tire pressure · doors · range · lock",
+      "description": "Vehicle Status (L58 · size T/L) — Top view with tire pressure · doors · range · lock",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -16761,6 +17125,7 @@
       "categories": [
         "cards",
         "travel",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16775,7 +17140,7 @@
       "name": "rank-changes-card",
       "type": "registry:component",
       "title": "L59 Rank Changes (RankChangesCard)",
-      "description": "Rank Changes (L59 · size L) — Rank per period as lines · highlight one series",
+      "description": "Rank Changes (L59 · size L/F) — Rank per period as lines · highlight one series",
       "dependencies": [
         "cn"
       ],
@@ -16787,7 +17152,8 @@
       "categories": [
         "cards",
         "charts",
-        "size-l"
+        "size-l",
+        "size-f"
       ],
       "files": [
         {
@@ -16801,7 +17167,7 @@
       "name": "ai-image-variations-card",
       "type": "registry:component",
       "title": "L60 Image Variations (AiImageVariationsCard)",
-      "description": "Image Variations (L60 · size L) — Prompt · candidates · refine the one you pick",
+      "description": "Image Variations (L60 · size T/L) — Prompt · candidates · refine the one you pick",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -16818,6 +17184,7 @@
       "categories": [
         "cards",
         "ai",
+        "size-t",
         "size-l"
       ],
       "files": [
@@ -16832,7 +17199,7 @@
       "name": "data-table-card",
       "type": "registry:component",
       "title": "F1 Data Table (DataTableCard)",
-      "description": "Data Table (F1 · size F) — Full-width table with sorting, search, filters, and column visibility",
+      "description": "Data Table (F1 · size L/F) — Full-width table with sorting, search, filters, and column visibility",
       "dependencies": [
         "cn"
       ],
@@ -16849,6 +17216,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -16863,9 +17231,10 @@
       "name": "hierarchy-card",
       "type": "registry:component",
       "title": "F2 Hierarchy Tree (HierarchyCard)",
-      "description": "Hierarchy Tree (F2 · size F) — Root node · branching child node tree",
+      "description": "Hierarchy Tree (F2 · size L/F) — Root node · branching child node tree",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/hue-tag",
@@ -16879,6 +17248,7 @@
       "categories": [
         "cards",
         "ops",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -16893,7 +17263,7 @@
       "name": "phase-timeline-card",
       "type": "registry:component",
       "title": "F3 Phase Timeline (PhaseTimelineCard)",
-      "description": "Phase Timeline (F3 · size F) — Horizontal milestone nodes with connecting track",
+      "description": "Phase Timeline (F3 · size S/W/F) — Horizontal milestone nodes with connecting track",
       "dependencies": [
         "cn"
       ],
@@ -16905,6 +17275,8 @@
       "categories": [
         "cards",
         "workspace",
+        "size-s",
+        "size-w",
         "size-f"
       ],
       "files": [
@@ -16919,7 +17291,10 @@
       "name": "kpi-strip-card",
       "type": "registry:component",
       "title": "F4 KPI Strip (KpiStripCard)",
-      "description": "KPI Strip (F4 · size F) — 4-column full-width headline numbers and period deltas",
+      "description": "KPI Strip (F4 · size T/L/F) — 4-column full-width headline numbers and period deltas",
+      "dependencies": [
+        "cn"
+      ],
       "registryDependencies": [
         "@glaze/status-pill",
         "@glaze/style",
@@ -16929,6 +17304,8 @@
       "categories": [
         "cards",
         "metrics",
+        "size-t",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -16943,9 +17320,10 @@
       "name": "pricing-plans-card",
       "type": "registry:component",
       "title": "F5 Pricing Plans (PricingPlansCard)",
-      "description": "Pricing Plans (F5 · size F) — 3-column plan comparison · highlighted recommended tier",
+      "description": "Pricing Plans (F5 · size L/F) — 3-column plan comparison · highlighted recommended tier",
       "dependencies": [
-        "@phosphor-icons/react"
+        "@phosphor-icons/react",
+        "cn"
       ],
       "registryDependencies": [
         "@glaze/button",
@@ -16957,6 +17335,7 @@
       "categories": [
         "cards",
         "commerce",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -16971,7 +17350,7 @@
       "name": "service-status-matrix-card",
       "type": "registry:component",
       "title": "F6 Service Status Matrix (ServiceStatusMatrixCard)",
-      "description": "Service Status Matrix (F6 · size F) — Per-service uptime strips and status pills",
+      "description": "Service Status Matrix (F6 · size W/L/F) — Per-service uptime strips and status pills",
       "dependencies": [
         "cn"
       ],
@@ -16984,6 +17363,8 @@
       "categories": [
         "cards",
         "ops",
+        "size-w",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -16998,7 +17379,7 @@
       "name": "gantt-schedule-card",
       "type": "registry:component",
       "title": "F7 Gantt Schedule (GanttScheduleCard)",
-      "description": "Gantt Schedule (F7 · size F) — Multi-lane timeline bars · assignees",
+      "description": "Gantt Schedule (F7 · size L/F) — Multi-lane timeline bars · assignees",
       "dependencies": [
         "cn"
       ],
@@ -17010,6 +17391,7 @@
       "categories": [
         "cards",
         "workspace",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -17024,7 +17406,7 @@
       "name": "release-changelog-card",
       "type": "registry:component",
       "title": "F8 Release Changelog (ReleaseChangelogCard)",
-      "description": "Release Changelog (F8 · size F) — 3-column release cards · highlight lists",
+      "description": "Release Changelog (F8 · size W/T/F) — 3-column release cards · highlight lists",
       "dependencies": [
         "cn"
       ],
@@ -17037,6 +17419,8 @@
       "categories": [
         "cards",
         "ops",
+        "size-w",
+        "size-t",
         "size-f"
       ],
       "files": [
@@ -17051,7 +17435,7 @@
       "name": "resource-allocation-card",
       "type": "registry:component",
       "title": "F9 Resource Allocation (ResourceAllocationCard)",
-      "description": "Resource Allocation (F9 · size F) — Stacked share bar · 4 department quotas and avatars",
+      "description": "Resource Allocation (F9 · size L/F) — Stacked share bar · 4 department quotas and avatars",
       "dependencies": [
         "cn"
       ],
@@ -17065,6 +17449,7 @@
       "categories": [
         "cards",
         "metrics",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -17109,7 +17494,7 @@
       "name": "metric-comparison-table-card",
       "type": "registry:component",
       "title": "F11 Metric Comparison Table (MetricComparisonTableCard)",
-      "description": "Metric Comparison Table (F11 · size F) — Horizontal metric matrix · best-value highlights",
+      "description": "Metric Comparison Table (F11 · size L/F) — Horizontal metric matrix · best-value highlights",
       "dependencies": [
         "cn"
       ],
@@ -17121,6 +17506,7 @@
       "categories": [
         "cards",
         "metrics",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -17135,7 +17521,7 @@
       "name": "interactive-analytics-card",
       "type": "registry:component",
       "title": "F12 Multi-View Analytics (InteractiveAnalyticsCard)",
-      "description": "Multi-View Analytics (F12 · size F) — Instant area/line/bar switcher · 3-KPI summary strip",
+      "description": "Multi-View Analytics (F12 · size L/F) — Instant area/line/bar switcher · 3-KPI summary strip",
       "dependencies": [
         "cn"
       ],
@@ -17152,6 +17538,7 @@
       "categories": [
         "cards",
         "charts",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -17385,7 +17772,7 @@
       "name": "cohort-retention-card",
       "type": "registry:component",
       "title": "F20 Cohort Retention (CohortRetentionCard)",
-      "description": "Cohort Retention (F20 · size F) — Weekly/monthly cohort retention heatmap table",
+      "description": "Cohort Retention (F20 · size L/F) — Weekly/monthly cohort retention heatmap table",
       "dependencies": [
         "cn"
       ],
@@ -17397,6 +17784,7 @@
       "categories": [
         "cards",
         "charts",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -17411,7 +17799,7 @@
       "name": "pipeline-run-card",
       "type": "registry:component",
       "title": "F21 CI/CD Pipeline (PipelineRunCard)",
-      "description": "CI/CD Pipeline (F21 · size F) — Multi-stage build and deploy chain · durations, statuses, and retry action",
+      "description": "CI/CD Pipeline (F21 · size L/F) — Multi-stage build and deploy chain · durations, statuses, and retry action",
       "dependencies": [
         "@phosphor-icons/react",
         "cn"
@@ -17427,6 +17815,7 @@
       "categories": [
         "cards",
         "ops",
+        "size-l",
         "size-f"
       ],
       "files": [
@@ -20882,6 +21271,7 @@
         "@glaze/notifications-inbox-block",
         "@glaze/popover",
         "@glaze/progress",
+        "@glaze/progress-card",
         "@glaze/resource-allocation-card",
         "@glaze/roles-permissions-block",
         "@glaze/segmented-control",

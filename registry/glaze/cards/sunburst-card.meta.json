@@ -1,5 +1,6 @@
 {
   "code": "L44",
+  "sizes": ["t", "l"],
   "componentName": "SunburstCard",
   "name": {
     "zh": "旭日图",

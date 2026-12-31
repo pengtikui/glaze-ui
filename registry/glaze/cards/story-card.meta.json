@@ -1,5 +1,6 @@
 {
   "code": "T35",
+  "sizes": ["t", "l"],
   "componentName": "StoryCard",
   "name": {
     "zh": "快拍",

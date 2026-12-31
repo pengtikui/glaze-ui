@@ -1,5 +1,6 @@
 {
   "code": "L16",
+  "sizes": ["t", "l", "f"],
   "componentName": "AiAssistantCard",
   "name": {
     "zh": "AI 对话",

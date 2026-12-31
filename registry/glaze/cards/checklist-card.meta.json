@@ -1,5 +1,6 @@
 {
   "code": "T4",
+  "sizes": ["w", "t"],
   "componentName": "ChecklistCard",
   "name": {
     "zh": "待办清单",

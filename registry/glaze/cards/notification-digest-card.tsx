@@ -5,7 +5,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export interface NotificationDigestCardProps extends CardTileProps {
+export interface NotificationDigestCardProps extends CardTileProps<'s' | 'w'> {
   /** Heading of the digest */
   title?: string
   /** Number of unread notifications, shown as a badge */

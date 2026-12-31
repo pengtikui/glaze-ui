@@ -6,7 +6,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface PayslipCardProps extends CardTileProps {
+export interface PayslipCardProps extends CardTileProps<'t' | 'l'> {
   /** Pay period, such as a month */
   period: string
   /** Amounts paid, before deductions */

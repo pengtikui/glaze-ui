@@ -1,5 +1,6 @@
 {
   "code": "W6",
+  "sizes": ["w", "t", "f"],
   "componentName": "MultiMetricCard",
   "name": {
     "zh": "多指标",

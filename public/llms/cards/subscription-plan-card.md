@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/subscription-plan-card`
 - Import: `import { SubscriptionPlanCard } from '@/components/cards/subscription-plan-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/subscription-plan-card.json
 
@@ -47,7 +47,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `statusLabel?` | `string` | `'Active'` | Status text |
 | `price` | `string` | — | Plan price display (e.g. "¥299") |
 | `cycle?` | `string` | `'/ mo'` | Billing period (e.g. "/ month", "/ year") |
-| `renewalDate` | `string` | — | Next renewal or expiry date |
+| `renewalDate` | `string` | — | Next renewal or expiry date, not shown in `s` |
 | `seatsUsed` | `number` | — | Seats used |
 | `seatsTotal` | `number` | — | Seat limit |
 | `upgradeLabel?` | `string` | `'Upgrade'` | Upgrade or manage button text |

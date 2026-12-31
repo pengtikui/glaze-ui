@@ -1,5 +1,6 @@
 {
   "code": "T19",
+  "sizes": ["t", "l"],
   "componentName": "MarketMoversCard",
   "name": {
     "zh": "涨跌幅榜",

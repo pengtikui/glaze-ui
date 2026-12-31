@@ -1,5 +1,6 @@
 {
   "code": "L30",
+  "sizes": ["l", "f"],
   "componentName": "LiveLogCard",
   "name": {
     "zh": "实时日志流",

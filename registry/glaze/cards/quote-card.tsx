@@ -4,7 +4,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { rebaseSeries, trendColors } from '@/lib/finance'
 import { TILE_THEMES, type MarketTrend } from '@/lib/tokens'
 
-export interface QuoteCardProps extends CardTileProps {
+export interface QuoteCardProps extends CardTileProps<'s' | 'w'> {
   /** Ticker or currency pair (monospace, e.g. `NVDA`, `000001.SH`, `USD / CNY`) */
   symbol: string
   /** Instrument name (e.g. SSE Composite, NVIDIA; can be omitted for FX pairs) */

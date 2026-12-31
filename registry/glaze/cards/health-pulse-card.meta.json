@@ -1,5 +1,6 @@
 {
   "code": "S21",
+  "sizes": ["s", "w"],
   "componentName": "HealthPulseCard",
   "name": {
     "zh": "心率",

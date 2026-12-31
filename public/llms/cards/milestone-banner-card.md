@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/milestone-banner-card`
 - Import: `import { MilestoneBannerCard } from '@/components/cards/milestone-banner-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/milestone-banner-card.json
 

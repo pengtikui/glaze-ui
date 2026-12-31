@@ -7,7 +7,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface DeliverySlotsCardProps extends CardTileProps {
+export interface DeliverySlotsCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title?: string
   /** Days that can be picked, with their time slots */

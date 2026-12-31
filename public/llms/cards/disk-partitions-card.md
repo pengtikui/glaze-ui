@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/disk-partitions-card`
 - Import: `import { DiskPartitionsCard } from '@/components/cards/disk-partitions-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/disk-partitions-card.json
 

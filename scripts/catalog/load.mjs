@@ -5,7 +5,7 @@
  *
  *   registry/glaze/ui/<slug>.meta.json       title, category, description, parts, data attributes,
  *                                            when to use, alternatives, keyboard, reduced motion
- *   registry/glaze/cards/<slug>.meta.json    code (S12, W3 …), component name, name, slots, domain
+ *   registry/glaze/cards/<slug>.meta.json    code (S12, W3 …), sizes, component name, name, slots, domain
  *   registry/glaze/blocks/<slug>.meta.json   export name, title, category, description, highlights
  *   registry/glaze/pages/<file>.meta.json    slug, export name, index, title, palette, description
  *
@@ -210,14 +210,34 @@ export const COMPONENT_GUIDANCE_EN = Object.fromEntries(
 
 // ── Cards (ordered by code: S, W, T, L, F, then the number) ───────────────────
 const SIZE_RANK = { S: 0, W: 1, T: 2, L: 3, F: 4 }
+const CARD_SIZES = ['s', 'w', 't', 'l', 'f']
 const cardEntries = readFolder('cards')
+
+/**
+ * `sizes` lists every grid size the card's layout works at. The source says the same thing twice more,
+ * as the type of `size` and as its default, so all three are compared here.
+ */
+function checkCardSizes({ base, file, meta }) {
+  const { code, sizes } = meta
+  const canonical = CARD_SIZES.filter((s) => sizes.includes(s))
+  if (sizes.length !== canonical.length || sizes.some((s, i) => s !== canonical[i])) {
+    throw new Error(`${file}: "sizes" must list each of ${CARD_SIZES.join(', ')} at most once, in that order`)
+  }
+  const defaultSize = code[0].toLowerCase()
+  if (!sizes.includes(defaultSize)) throw new Error(`${file}: "sizes" must include "${defaultSize}", the default size of ${code}`)
+  const source = fs.readFileSync(path.join(REG, 'cards', `${base}.tsx`), 'utf8')
+  const type = `CardTileProps<${sizes.map((s) => `'${s}'`).join(' | ')}>`
+  if (!source.includes(type)) throw new Error(`registry/glaze/cards/${base}.tsx: the props must extend ${type}, to match "sizes" in ${base}.meta.json`)
+  if (!source.includes(`size = '${defaultSize}'`)) throw new Error(`registry/glaze/cards/${base}.tsx: "size" must default to '${defaultSize}', to match code ${code}`)
+}
 const cardCodes = new Map()
 for (const entry of cardEntries) {
-  need(entry, 'code', 'componentName', 'name', 'slots', 'domain')
+  need(entry, 'code', 'sizes', 'componentName', 'name', 'slots', 'domain')
   const { code, componentName, domain } = entry.meta
   if (!/^[SWTLF][1-9]\d*$/.test(code)) throw new Error(`${entry.file}: code "${code}" must be S, W, T, L or F followed by a number`)
   if (cardCodes.has(code)) throw new Error(`${entry.file}: code "${code}" is already used by ${cardCodes.get(code)}`)
   cardCodes.set(code, entry.file)
+  checkCardSizes(entry)
   if (toKebab(componentName) !== entry.base) {
     throw new Error(`${entry.file}: componentName "${componentName}" must match the file name (${toKebab(componentName)}.tsx)`)
   }
@@ -227,7 +247,7 @@ cardEntries.sort(
   (a, b) => SIZE_RANK[a.meta.code[0]] - SIZE_RANK[b.meta.code[0]] || Number(a.meta.code.slice(1)) - Number(b.meta.code.slice(1)),
 )
 
-export const CARDS_CATALOG_RAW = cardEntries.map(({ meta }) => [meta.code, meta.componentName, zh(meta.name), zh(meta.slots), meta.domain])
+export const CARDS_CATALOG_RAW = cardEntries.map(({ meta }) => [meta.code, meta.componentName, zh(meta.name), zh(meta.slots), meta.domain, meta.sizes])
 export const CARDS_EN = Object.fromEntries(
   cardEntries.map(({ meta }) => [meta.componentName, { enName: en(meta.name), slots: en(meta.slots) }]),
 )

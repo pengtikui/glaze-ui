@@ -1,5 +1,6 @@
 {
   "code": "S49",
+  "sizes": ["s", "w", "t", "l"],
   "componentName": "MoonPhaseCard",
   "name": {
     "zh": "月相",

@@ -6,22 +6,22 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialAppDownloadCardProps extends CardTileProps {
+export interface SocialAppDownloadCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** App store channel: appstore or googleplay */
   store?: 'appstore' | 'googleplay'
   /** App name */
   appName: string
   /** Developer or app subtitle */
   tagline?: string
-  /** App category tag, e.g. Productivity · Free; omit to hide it */
+  /** App category tag, e.g. Productivity · Free; omit to hide it; not shown in `s` */
   category?: string
   /** Star rating, e.g. 4.9; omit to hide it */
   rating?: string
   /** Rating count text, e.g. 3.2K ratings; omit to hide it */
   reviewCount?: string
-  /** Version and size info, e.g. v2.4 · 42 MB; omit to hide it */
+  /** Version and size info, e.g. v2.4 · 42 MB; omit to hide it; not shown in `s` */
   versionInfo?: string
-  /** Supported platform tags, e.g. ['iOS', 'macOS', 'iPadOS']; omit to hide them */
+  /** Supported platform tags, e.g. ['iOS', 'macOS', 'iPadOS']; omit to hide them; not shown in `s` */
   devices?: string[]
   /** App icon URL (renders a pastel rounded app icon when not passed) */
   appIconSrc?: string
@@ -74,10 +74,12 @@ export function SocialAppDownloadCard({
     window.setTimeout(() => setPhase('done'), 900)
   }
 
+  const small = size === 's'
+
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-app-download-card" {...props}>
-      <div className="flex items-start justify-between gap-3.5">
-        <div className="flex min-w-0 items-center gap-3.5">
+      <div className={cn('flex justify-between', small ? 'flex-wrap items-center gap-3' : 'items-start gap-3.5')}>
+        <div className={cn('flex min-w-0 items-center gap-3.5', small && 'contents')}>
           <div
             className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-inner"
             style={{
@@ -94,7 +96,7 @@ export function SocialAppDownloadCard({
             )}
           </div>
 
-          <div className="min-w-0">
+          <div className={cn('min-w-0', small && 'order-last basis-full')}>
             <div className="flex items-center gap-2">
               <span className="truncate font-glaze-display text-xl leading-tight font-semibold">
                 {appName}
@@ -116,7 +118,7 @@ export function SocialAppDownloadCard({
                 )}
                 {rating && reviewCount && <span>·</span>}
                 {reviewCount && <span>{reviewCount}</span>}
-                {versionInfo && (
+                {versionInfo && !small && (
                   <span className="hidden sm:inline">
                     {rating || reviewCount ? '· ' : null}
                     {versionInfo}
@@ -164,7 +166,7 @@ export function SocialAppDownloadCard({
         </button>
       </div>
 
-      {(category || devices.length > 0) && (
+      {!small && (category || devices.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           {category && (
             <span

@@ -234,8 +234,7 @@ export function CoursePlayerPage() {
         </Tile>
 
         <QuizCard
-          size="s"
-          className="min-h-96 lg:col-span-2"
+          className="row-auto min-h-96 lg:col-span-2"
           questions={QUIZ}
           onFinish={(score) => toast({ title: `答对 ${score} / ${QUIZ.length}`, status: 'normal' })}
         />

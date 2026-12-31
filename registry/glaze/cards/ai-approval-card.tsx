@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/ai-confirmation'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface AiApprovalCardProps extends CardTileProps {
+export interface AiApprovalCardProps extends CardTileProps<'w' | 'f'> {
   /** Approval title */
   title: string
   /** Description of what is being approved */

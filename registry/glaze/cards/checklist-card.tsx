@@ -18,7 +18,7 @@ export interface ChecklistItem {
   hue?: Hue
 }
 
-export interface ChecklistCardProps extends CardTileProps {
+export interface ChecklistCardProps extends CardTileProps<'w' | 't'> {
   /** Card title */
   title: string
   /** To-do tasks */

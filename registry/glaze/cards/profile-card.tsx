@@ -23,7 +23,7 @@ export interface ProfileStatItem {
   value: string
 }
 
-export interface ProfileCardProps extends CardTileProps {
+export interface ProfileCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Name or creator display name */
   name: string
   /** Title or subtitle (business card mode) */
@@ -104,6 +104,39 @@ export function ProfileCard({
     onFollowChange?.(next)
   }
 
+  const tall = size === 't'
+  const actions = showActions ? (
+    <div className={cn('flex shrink-0 items-center gap-1.5', tall && '*:flex-1 *:justify-center')}>
+      {onFollowChange && (
+        <button
+          type="button"
+          onClick={handleFollow}
+          aria-pressed={isFollowing}
+          className={`glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+          style={{
+            backgroundColor: isFollowing ? chipBg : theme.ink,
+            color: isFollowing ? theme.ink : theme.onInk,
+          }}
+        >
+          {isFollowing ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
+          <span>{isFollowing ? '已关注' : '关注'}</span>
+        </button>
+      )}
+      {profileUrl && (
+        <CopyButton
+          value={profileUrl}
+          onCopied={onShare}
+          title="复制主页链接"
+          className="gap-1 px-3"
+          style={{ backgroundColor: chipBg, color: theme.ink }}
+        >
+          <LinkSimpleIcon size={14} weight="bold" />
+          分享
+        </CopyButton>
+      )}
+    </div>
+  ) : null
+
   return (
     <Tile
       size={size}
@@ -113,7 +146,7 @@ export function ProfileCard({
       {...props}
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+        <div className={cn('flex min-w-0 gap-3', tall ? 'flex-col items-start' : 'items-center')}>
           <div className="relative shrink-0">
             <Avatar hue={avatarHue} size="lg">
               {avatarSrc && <AvatarImage src={avatarSrc} alt={name} />}
@@ -129,7 +162,7 @@ export function ProfileCard({
             )}
           </div>
 
-          <div className="min-w-0">
+          <div className="min-w-0 max-w-full">
             <div className="flex items-center gap-1.5">
               <span className="truncate font-glaze-display text-xl leading-tight font-semibold">
                 {name}
@@ -154,36 +187,8 @@ export function ProfileCard({
           </div>
         </div>
 
-        {showActions ? (
-          <div className="flex shrink-0 items-center gap-1.5">
-            {onFollowChange && (
-              <button
-                type="button"
-                onClick={handleFollow}
-                aria-pressed={isFollowing}
-                className={`glaze-hit-area inline-flex h-8 cursor-pointer items-center gap-1 rounded-full px-3.5 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
-                style={{
-                  backgroundColor: isFollowing ? chipBg : theme.ink,
-                  color: isFollowing ? theme.ink : theme.onInk,
-                }}
-              >
-                {isFollowing ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
-                <span>{isFollowing ? '已关注' : '关注'}</span>
-              </button>
-            )}
-            {profileUrl && (
-              <CopyButton
-                value={profileUrl}
-                onCopied={onShare}
-                title="复制主页链接"
-                className="gap-1 px-3"
-                style={{ backgroundColor: chipBg, color: theme.ink }}
-              >
-                <LinkSimpleIcon size={14} weight="bold" />
-                分享
-              </CopyButton>
-            )}
-          </div>
+        {actions && !tall ? (
+          actions
         ) : statusLabel ? (
           <StatusPill status={status} size="sm">
             {statusLabel}
@@ -192,7 +197,7 @@ export function ProfileCard({
       </div>
 
       {bio && (
-        <p className="m-0 line-clamp-2 text-sm leading-relaxed" style={{ color: theme.ink }}>
+        <p className={cn('m-0 text-sm leading-relaxed', tall ? 'line-clamp-4' : 'line-clamp-2')} style={{ color: theme.ink }}>
           {bio}
         </p>
       )}
@@ -238,6 +243,7 @@ export function ProfileCard({
           ))}
         </div>
       ) : null}
+      {tall && actions}
     </Tile>
   )
 }

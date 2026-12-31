@@ -1,5 +1,6 @@
 {
   "code": "S28",
+  "sizes": ["s"],
   "componentName": "AiAgentStatusCard",
   "name": {
     "zh": "AI 运行状态",

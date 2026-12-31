@@ -1,5 +1,6 @@
 {
   "code": "S17",
+  "sizes": ["s", "w"],
   "componentName": "StreakCard",
   "name": {
     "zh": "连续打卡",

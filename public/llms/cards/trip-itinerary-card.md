@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/trip-itinerary-card`
 - Import: `import { TripItineraryCard } from '@/components/cards/trip-itinerary-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default)
 - Domain: travel
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/trip-itinerary-card.json
 

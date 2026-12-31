@@ -5,14 +5,14 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type TileTone, alpha, glass } from '@/lib/tokens'
 
-export interface BankCardCardProps extends CardTileProps {
+export interface BankCardCardProps extends CardTileProps<'s' | 'w'> {
   /** Issuing bank name. */
   bank: string
-  /** Cardholder name. */
+  /** Cardholder name, not shown in `s` */
   holder: string
-  /** Full card number (spaces optional); only the last group shows until revealed. */
+  /** Full card number (spaces optional); only the last group shows until revealed, and in `s` it is the only one shown */
   number: string
-  /** Expiry in `MM/YY`. */
+  /** Expiry in `MM/YY`, not shown in `s` */
   expiry: string
   /** Pre-formatted available balance, without currency sign. */
   balance: string
@@ -47,8 +47,9 @@ export function BankCardCard({
   const [revealed, setRevealed] = React.useState(defaultRevealed)
 
   const groups = number.replace(/\s+/g, '').match(/.{1,4}/g) ?? []
-  const display = groups
-    .map((g, i) => (revealed || i === groups.length - 1 ? g : '•'.repeat(g.length)))
+  const small = size === 's'
+  const display = (small ? ['••••', ...groups.slice(-1)] : groups)
+    .map((g, i) => (small || revealed || i === groups.length - 1 ? g : '•'.repeat(g.length)))
     .join(' ')
 
   const pastel = !theme.dark && theme.id !== 'white'
@@ -100,39 +101,43 @@ export function BankCardCard({
         <span dir="ltr" className="min-w-0 flex-1 truncate font-glaze-mono text-xl font-semibold tracking-wide">
           {display}
         </span>
-        <Button
-          size="icon"
-          variant={theme.dark ? 'dark-surface' : 'secondary'}
-          className={pastel ? 'h-8 w-8 hover:brightness-95' : 'h-8 w-8'}
-          style={pastel ? { backgroundColor: glass(0.7), color: theme.ink } : undefined}
-          aria-label={revealed ? '隐藏卡号' : '显示完整卡号'}
-          aria-pressed={revealed}
-          onClick={() => {
-            const next = !revealed
-            setRevealed(next)
-            onRevealChange?.(next)
-          }}
-        >
-          {revealed ? <EyeSlashIcon size={16} weight="bold" /> : <EyeIcon size={16} weight="bold" />}
-        </Button>
+        {!small && (
+          <Button
+            size="icon"
+            variant={theme.dark ? 'dark-surface' : 'secondary'}
+            className={pastel ? 'h-8 w-8 hover:brightness-95' : 'h-8 w-8'}
+            style={pastel ? { backgroundColor: glass(0.7), color: theme.ink } : undefined}
+            aria-label={revealed ? '隐藏卡号' : '显示完整卡号'}
+            aria-pressed={revealed}
+            onClick={() => {
+              const next = !revealed
+              setRevealed(next)
+              onRevealChange?.(next)
+            }}
+          >
+            {revealed ? <EyeSlashIcon size={16} weight="bold" /> : <EyeIcon size={16} weight="bold" />}
+          </Button>
+        )}
       </div>
 
       <div className="relative flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-        <div className="flex min-w-0 items-end gap-5">
-          <div className="min-w-0">
-            <div className="text-xs" style={{ color: theme.soft }}>
-              持卡人
+        {!small && (
+          <div className="flex min-w-0 items-end gap-5">
+            <div className="min-w-0">
+              <div className="text-xs" style={{ color: theme.soft }}>
+                持卡人
+              </div>
+              <div className="truncate text-sm font-semibold">{holder}</div>
             </div>
-            <div className="truncate text-sm font-semibold">{holder}</div>
-          </div>
-          <div className="shrink-0">
-            <div className="text-xs" style={{ color: theme.soft }}>
-              有效期
+            <div className="shrink-0">
+              <div className="text-xs" style={{ color: theme.soft }}>
+                有效期
+              </div>
+              <div className="font-glaze-mono text-sm font-semibold">{expiry}</div>
             </div>
-            <div className="font-glaze-mono text-sm font-semibold">{expiry}</div>
           </div>
-        </div>
-        <div className="min-w-0 text-end">
+        )}
+        <div className={cn('min-w-0', !small && 'text-end')}>
           <div className="text-xs" style={{ color: theme.soft }}>
             可用余额
           </div>

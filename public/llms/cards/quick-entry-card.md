@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/quick-entry-card`
 - Import: `import { QuickEntryCard } from '@/components/cards/quick-entry-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: controls
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/quick-entry-card.json
 

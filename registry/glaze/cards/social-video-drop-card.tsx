@@ -6,7 +6,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialVideoDropCardProps extends CardTileProps {
+export interface SocialVideoDropCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Platform preset (e.g. bilibili / youtube / douyin / tiktok / xiaoyuzhou / apple-podcasts / spotify) */
   platform?: SocialPlatformId
   /** Video or podcast title */
@@ -74,8 +74,8 @@ export function SocialVideoDropCard({
   }
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-video-drop-card" {...props}>
-      <div className="flex flex-1 items-stretch gap-4">
+    <Tile size={size} tone={tone} className={cn('@container', className)} data-slot="social-video-drop-card" {...props}>
+      <div className="flex flex-1 flex-col items-stretch gap-4 @sm:flex-row">
         <button
           type="button"
           onClick={() => {
@@ -83,7 +83,7 @@ export function SocialVideoDropCard({
             if (href) window.open(href, '_blank', 'noopener,noreferrer')
           }}
           aria-label={`播放 ${title} ${duration}`}
-          className="group relative flex w-36 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-overlay border-0 p-0 sm:w-44 glaze-focus"
+          className="group relative flex min-h-36 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-overlay border-0 p-0 @max-sm:flex-1 @sm:w-44 glaze-focus"
           style={{
             background: coverSrc
               ? undefined
@@ -105,12 +105,19 @@ export function SocialVideoDropCard({
           </span>
         </button>
 
-        <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 py-0.5">
+        <div className="flex min-w-0 flex-col justify-between gap-2 py-0.5 @sm:flex-1">
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <SocialPlatformBadge platform={platform} size="xs" />
               <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
-                {publishedAt ? `${preset.label} · ${publishedAt}` : preset.label}
+                {publishedAt ? (
+                  <>
+                    <span className="@max-[17rem]:sr-only">{preset.label} · </span>
+                    {publishedAt}
+                  </>
+                ) : (
+                  preset.label
+                )}
               </span>
             </div>
 

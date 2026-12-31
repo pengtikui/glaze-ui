@@ -19,7 +19,7 @@ export interface TimelineEvent {
   color?: string
 }
 
-export interface EventTimelineCardProps extends CardTileProps {
+export interface EventTimelineCardProps extends CardTileProps<'t'> {
   /** Heading of the card */
   title: string
   /** Short note to the right of the heading, e.g. the day shown; omit to hide it */

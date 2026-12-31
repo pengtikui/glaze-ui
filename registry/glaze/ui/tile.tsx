@@ -18,9 +18,13 @@ export interface TileProps extends useRender.ComponentProps<'div'> {
   interactive?: boolean
 }
 
-/** Base Tile props for all cards; omits native events and attributes that often clash with card props. */
-export type CardTileProps = Omit<
+/**
+ * Base Tile props for all cards; omits native events and attributes that often clash with card props.
+ * `Size` lists the grid sizes the card's layout works at: `CardTileProps<'s' | 'w'>`.
+ */
+export type CardTileProps<Size extends TileSize = TileSize> = Omit<
   TileProps,
+  | 'size'
   | 'children'
   | 'title'
   | 'color'
@@ -31,7 +35,10 @@ export type CardTileProps = Omit<
   | 'onCopy'
   | 'onPlay'
   | 'onToggle'
->
+> & {
+  /** Grid size, one of those the card supports */
+  size?: Size
+}
 
 const TileContext = React.createContext<TileTheme>(TILE_THEMES.white)
 

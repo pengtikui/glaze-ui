@@ -1,5 +1,6 @@
 {
   "code": "W29",
+  "sizes": ["w", "t", "f"],
   "componentName": "NodeHealthChainCard",
   "name": {
     "zh": "服务链路",

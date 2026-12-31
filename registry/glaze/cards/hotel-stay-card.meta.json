@@ -1,5 +1,6 @@
 {
   "code": "W60",
+  "sizes": ["w", "f"],
   "componentName": "HotelStayCard",
   "name": {
     "zh": "酒店入住",

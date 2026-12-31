@@ -10,7 +10,7 @@ import {
   type MarketTrend,
 } from '@/lib/tokens'
 
-export interface PnlCalendarCardProps extends CardTileProps {
+export interface PnlCalendarCardProps extends CardTileProps<'t' | 'l'> {
   /** Card title */
   title: string
   /** Month label (e.g. `November 2026`) */

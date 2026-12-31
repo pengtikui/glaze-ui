@@ -3,7 +3,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 
-export interface SavingsGoalCardProps extends CardTileProps {
+export interface SavingsGoalCardProps extends CardTileProps<'s' | 'w'> {
   /** Savings goal name */
   title: string
   /** Amount saved */

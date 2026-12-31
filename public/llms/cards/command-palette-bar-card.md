@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/command-palette-bar-card`
 - Import: `import { CommandPaletteBarCard } from '@/components/cards/command-palette-bar-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: controls
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/command-palette-bar-card.json
 

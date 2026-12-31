@@ -4,7 +4,7 @@ import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface HealthPulseCardProps extends CardTileProps {
+export interface HealthPulseCardProps extends CardTileProps<'s' | 'w'> {
   /** Caption in the card header, also the chart label */
   label?: string
   /** Heart rate in beats per minute */

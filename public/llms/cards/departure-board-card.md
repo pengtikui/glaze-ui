@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/departure-board-card`
 - Import: `import { DepartureBoardCard } from '@/components/cards/departure-board-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: travel
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/departure-board-card.json
 
@@ -35,7 +35,7 @@ export function Example() {
 
 ### DepartureBoardCard
 
-Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'tone'>`.
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps<'f'>, 'tone'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

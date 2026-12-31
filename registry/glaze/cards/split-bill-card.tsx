@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface SplitBillCardProps extends CardTileProps {
+export interface SplitBillCardProps extends CardTileProps<'t' | 'l'> {
   /** What was paid for */
   title: string
   /** Date or place */

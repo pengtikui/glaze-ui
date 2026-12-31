@@ -3,7 +3,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Status } from '@/lib/tokens'
 
-export interface BloodPressureCardProps extends CardTileProps {
+export interface BloodPressureCardProps extends CardTileProps<'s' | 'w'> {
   /** Upper value in mmHg */
   systolic: number
   /** Lower value in mmHg */

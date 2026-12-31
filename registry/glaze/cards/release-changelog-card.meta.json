@@ -1,5 +1,6 @@
 {
   "code": "F8",
+  "sizes": ["w", "t", "f"],
   "componentName": "ReleaseChangelogCard",
   "name": {
     "zh": "版本记录",

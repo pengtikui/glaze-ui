@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface BatteryCardProps extends CardTileProps {
+export interface BatteryCardProps extends CardTileProps<'s' | 'w'> {
   /** Name of the device */
   device: string
   /** Charge level from 0 to 100 */

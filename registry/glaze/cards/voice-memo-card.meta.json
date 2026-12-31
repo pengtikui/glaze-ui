@@ -1,5 +1,6 @@
 {
   "code": "W70",
+  "sizes": ["s", "w", "f"],
   "componentName": "VoiceMemoCard",
   "name": {
     "zh": "语音备忘",

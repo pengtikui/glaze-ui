@@ -17,7 +17,7 @@ export interface ServiceMeshCardMetric {
   status?: Status
 }
 
-export interface ServiceMeshCardProps extends CardTileProps {
+export interface ServiceMeshCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title: string
   /** Optional badge text */
@@ -92,15 +92,17 @@ export function ServiceMeshCard({
         </div>
       )}
 
-      <div className="min-h-[250px] flex-1 overflow-hidden rounded-inner">
-        <TopologyCanvas
-          nodes={nodes}
-          edges={edges}
-          density="compact"
-          selection={selection}
-          onSelectionChange={setSelection}
-          zoomOnScroll={false}
-        />
+      <div className="relative min-h-[250px] flex-1 overflow-hidden rounded-inner">
+        <div className="absolute inset-0">
+          <TopologyCanvas
+            nodes={nodes}
+            edges={edges}
+            density="compact"
+            selection={selection}
+            onSelectionChange={setSelection}
+            zoomOnScroll={false}
+          />
+        </div>
       </div>
     </Tile>
   )

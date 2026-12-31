@@ -38,6 +38,8 @@ Force a fixed column count in previews or narrow containers by adding `glaze-gri
 
 The `416px` minimum height of `t` and `l` equals two `200px` rows plus the `16px` gap, aligning cleanly with two stacked `s` or `w` cards beside them.
 
+Each card accepts only the sizes its layout works at; any other value is a type error. Outside a `<Grid>`, `f` fills its parent and has no minimum height.
+
 ## Layout Rules
 
 - **Place anchor cards first**: Start each screen with 1–2 `l` or `w` cards, then fill remaining columns with `s` or `t`.

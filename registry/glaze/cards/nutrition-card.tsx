@@ -3,7 +3,7 @@ import { Progress, ProgressRing } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
-export interface NutritionCardProps extends CardTileProps {
+export interface NutritionCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title?: string
   /** Calories eaten today */

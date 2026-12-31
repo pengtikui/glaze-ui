@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/swipe-transfer-card`
 - Import: `import { SwipeTransferCard } from '@/components/cards/swipe-transfer-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default)
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/swipe-transfer-card.json
 

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/stock-screener-card`
 - Import: `import { StockScreenerCard } from '@/components/cards/stock-screener-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/stock-screener-card.json
 

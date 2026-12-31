@@ -1,5 +1,6 @@
 {
   "code": "T30",
+  "sizes": ["w", "t", "l"],
   "componentName": "ReviewSummaryCard",
   "name": {
     "zh": "评价汇总",

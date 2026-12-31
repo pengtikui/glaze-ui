@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface RouteOptionsCardProps extends CardTileProps {
+export interface RouteOptionsCardProps extends CardTileProps<'t' | 'l'> {
   /** Where the trip starts */
   from: string
   /** Where it ends */

@@ -4,7 +4,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface SinceLastVisitCardProps extends CardTileProps {
+export interface SinceLastVisitCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Last visit time text, e.g. "Yesterday 18:40" */
@@ -57,15 +57,17 @@ export function SinceLastVisitCard({
         )}
       </div>
 
-      <AreaChart
-        data={data}
-        xKey="label"
-        tone={tone}
-        series={[{ dataKey: 'value', label: '活跃请求', hue }]}
-        annotations={[{ x: lastVisitPoint, label: '上次访问', hue }]}
-        showGrid={false}
-        className="h-30"
-      />
+      <div className="relative min-h-30 w-full flex-1">
+        <AreaChart
+          data={data}
+          xKey="label"
+          tone={tone}
+          series={[{ dataKey: 'value', label: '活跃请求', hue }]}
+          annotations={[{ x: lastVisitPoint, label: '上次访问', hue }]}
+          showGrid={false}
+          className="absolute inset-0 h-full"
+        />
+      </div>
     </Tile>
   )
 }

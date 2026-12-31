@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface StampRewardCardProps extends CardTileProps {
+export interface StampRewardCardProps extends CardTileProps<'s' | 'w'> {
   /** Shop name */
   shop: string
   /** What a full card is worth */

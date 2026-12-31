@@ -5,7 +5,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface CandidateCardProps extends CardTileProps {
+export interface CandidateCardProps extends CardTileProps<'t' | 'l'> {
   /** Name of the candidate */
   name: string
   /** Letters shown in the avatar */

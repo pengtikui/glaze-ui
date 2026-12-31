@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/leave-balance-card`
 - Import: `import { LeaveBalanceCard } from '@/components/cards/leave-balance-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/leave-balance-card.json
 

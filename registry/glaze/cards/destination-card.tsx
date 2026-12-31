@@ -4,7 +4,7 @@ import { cn } from 'cn'
 import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface DestinationCardProps extends Omit<CardTileProps, 'tone'> {
+export interface DestinationCardProps extends Omit<CardTileProps<'s' | 'w' | 't' | 'l'>, 'tone'> {
   /** Picture that fills the card */
   picture: string
   /** Name of the destination */

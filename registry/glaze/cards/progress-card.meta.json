@@ -1,5 +1,6 @@
 {
   "code": "S3",
+  "sizes": ["s", "w"],
   "componentName": "ProgressCard",
   "name": {
     "zh": "进度与配额",

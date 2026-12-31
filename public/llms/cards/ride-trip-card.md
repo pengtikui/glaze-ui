@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/ride-trip-card`
 - Import: `import { RideTripCard } from '@/components/cards/ride-trip-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: travel
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ride-trip-card.json
 
@@ -39,7 +39,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `etaMinutes` | `number` | — | Minutes until the next stop |
 | `progress` | `number` | — | Share of the way covered, 0–100 |
 | `driver` | `{ name: string; initials: string; rating: number; hue?: Hue }` | — | Driver shown with avatar, name and rating |
-| `car` | `string` | — | Model and color |
+| `car` | `string` | — | Model and color, not shown in `s` |
 | `plate` | `string` | — | License plate |
 | `onCall?` | `() => void` | — | Called when the phone button is clicked |
 | `onMessage?` | `() => void` | — | Called when the message button is clicked |

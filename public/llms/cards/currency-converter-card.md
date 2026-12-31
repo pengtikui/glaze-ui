@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/currency-converter-card`
 - Import: `import { CurrencyConverterCard } from '@/components/cards/currency-converter-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `t` 1 × 2, min height 416px; `f` full width, min height auto
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/currency-converter-card.json
 

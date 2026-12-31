@@ -1,5 +1,6 @@
 {
   "code": "T21",
+  "sizes": ["t", "l"],
   "componentName": "TransactionListCard",
   "name": {
     "zh": "交易流水",

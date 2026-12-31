@@ -1,5 +1,6 @@
 {
   "code": "W10",
+  "sizes": ["s", "w", "t"],
   "componentName": "MediaPlayerCard",
   "name": {
     "zh": "媒体播放器",

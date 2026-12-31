@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/gantt-schedule-card`
 - Import: `import { GanttScheduleCard } from '@/components/cards/gantt-schedule-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/gantt-schedule-card.json
 

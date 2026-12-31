@@ -19,7 +19,7 @@ export interface ChatPreviewMessage {
   time: string
 }
 
-export interface ChatPreviewCardProps extends CardTileProps {
+export interface ChatPreviewCardProps extends CardTileProps<'t' | 'l'> {
   /** Channel or conversation name */
   channel: string
   /** Messages */

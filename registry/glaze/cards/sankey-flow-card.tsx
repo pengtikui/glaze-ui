@@ -8,7 +8,7 @@ import {
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
-export interface SankeyFlowCardProps extends CardTileProps {
+export interface SankeyFlowCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title: string
   /** Subtitle (period or metric definition) */
@@ -72,13 +72,15 @@ export function SankeyFlowCard({
         )}
       </div>
 
-      <SankeyChart
-        nodes={nodes}
-        links={links}
-        tone={tone}
-        valueFormatter={valueFormatter}
-        className="min-h-68 flex-1"
-      />
+      <div className="relative min-h-68 flex-1">
+        <SankeyChart
+          nodes={nodes}
+          links={links}
+          tone={tone}
+          valueFormatter={valueFormatter}
+          className="absolute inset-0 h-full"
+        />
+      </div>
     </Tile>
   )
 }

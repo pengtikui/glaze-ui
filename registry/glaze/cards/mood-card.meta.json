@@ -1,5 +1,6 @@
 {
   "code": "S51",
+  "sizes": ["s", "w"],
   "componentName": "MoodCard",
   "name": {
     "zh": "心情",

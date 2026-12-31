@@ -1,5 +1,6 @@
 {
   "code": "T42",
+  "sizes": ["t", "l"],
   "componentName": "AccountHealthCard",
   "name": {
     "zh": "客户健康度",

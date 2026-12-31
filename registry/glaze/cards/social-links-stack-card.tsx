@@ -15,7 +15,7 @@ export interface SocialLinksStackItem {
   href?: string
 }
 
-export interface SocialLinksStackCardProps extends CardTileProps {
+export interface SocialLinksStackCardProps extends CardTileProps<'t' | 'l'> {
   /** Creator name */
   name: string
   /** Handle or one-line subtitle */

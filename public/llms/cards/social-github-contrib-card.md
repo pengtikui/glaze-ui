@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-github-contrib-card`
 - Import: `import { SocialGithubContribCard } from '@/components/cards/social-github-contrib-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-github-contrib-card.json
 
@@ -14,26 +14,13 @@
 import { SocialGithubContribCard } from '@/components/cards/social-github-contrib-card'
 import { useToast } from '@/components/ui/toast'
 
-const CONTRIBUTION_WEEKS = [
-  [0, 2, 0, 0, 0, 0, 0],
-  [1, 0, 2, 1, 0, 1, 4],
-  [1, 0, 3, 0, 0, 0, 0],
-  [3, 2, 2, 4, 1, 0, 2],
-  [3, 4, 3, 1, 1, 4, 2],
-  [4, 3, 1, 1, 0, 1, 2],
-  [0, 2, 0, 2, 0, 1, 0],
-  [2, 1, 3, 1, 1, 0, 2],
-  [0, 4, 4, 2, 2, 2, 1],
-  [1, 1, 1, 2, 0, 3, 1],
-  [3, 1, 0, 4, 0, 1, 2],
-  [3, 0, 0, 2, 4, 3, 0],
-  [2, 1, 2, 1, 0, 2, 3],
-  [0, 0, 0, 2, 4, 3, 1],
-  [3, 2, 4, 1, 0, 3, 0],
-  [0, 0, 0, 1, 0, 3, 4],
-  [1, 1, 0, 0, 1, 3, 0],
-  [2, 0, 4, 1, 0, 1, 3],
-]
+const CONTRIBUTION_WEEKS = Array.from({ length: 52 }, (_, week) =>
+  Array.from({ length: 7 }, (_, day) => {
+    const noise = Math.abs(Math.sin(week * 12.9898 + day * 78.233) * 43758.5453) % 1
+    const level = Math.floor(noise * (day < 5 ? 5 : 3.5) * (0.7 + 0.3 * Math.cos((51 - week) / 5)))
+    return week > 45 ? Math.max(1, level) : level
+  }),
+)
 
 export function Example() {
   const toast = useToast()
@@ -70,7 +57,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `totalCommits` | `string` | — | Total commits this year, e.g. 1,428 |
 | `streak?` | `string` | — | Commit streak text, e.g. 42 days; omit to hide it |
 | `stars?` | `string` | — | Total stars; omit to hide the pill |
-| `weeks` | `number[][]` | — | Contribution levels 0–4, one array of 7 days per week, oldest week first |
+| `weeks` | `number[][]` | — | Contribution levels 0–4, one array of 7 days per week, oldest week first: the last 18 weeks are drawn, up to 52 in `f` |
 | `languages?` | `GithubLanguageStat[]` | `[]` | Top language share bar; omit to hide it |
 | `href?` | `string` | — | GitHub profile link |
 | `onFollowChange?` | `(following: boolean) => void` | — | Called when Follow is toggled |

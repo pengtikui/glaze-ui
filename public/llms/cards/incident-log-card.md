@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/incident-log-card`
 - Import: `import { IncidentLogCard } from '@/components/cards/incident-log-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/incident-log-card.json
 

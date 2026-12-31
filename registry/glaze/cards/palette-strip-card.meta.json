@@ -1,5 +1,6 @@
 {
   "code": "W77",
+  "sizes": ["s", "w", "t", "l"],
   "componentName": "PaletteStripCard",
   "name": {
     "zh": "配色方案",

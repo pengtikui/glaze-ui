@@ -4,7 +4,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { formatSignedPct, trendColors, trendFromNumber } from '@/lib/finance'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
-export interface HoldingsCardProps extends CardTileProps {
+export interface HoldingsCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Total holdings value text */
@@ -86,7 +86,7 @@ export function HoldingsCard({
       size={size}
       tone={tone}
       data-slot="holdings-card"
-      className={cn('justify-start gap-3.5', className)}
+      className={cn('@container justify-start gap-3.5', className)}
       {...props}
     >
       <div className="flex flex-wrap items-end justify-between gap-2">
@@ -116,7 +116,7 @@ export function HoldingsCard({
       </div>
 
       <div
-        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto pe-0.5"
+        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto @max-sm:-mx-2.5 @sm:pe-0.5"
         style={{ '--holding-hover': hoverBg } as React.CSSProperties}
       >
         {positions.map((pos) => {
@@ -139,14 +139,14 @@ export function HoldingsCard({
               )}
               style={{ backgroundColor: isSelected ? selectedBg : undefined }}
             >
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-2 @sm:gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="truncate font-glaze-mono text-sm font-semibold">
+                    <span className="shrink-0 font-glaze-mono text-sm font-semibold">
                       {pos.symbol}
                     </span>
                     <span
-                      className="shrink-0 text-2xs tabular-nums"
+                      className="truncate text-2xs tabular-nums"
                       style={{ color: theme.soft }}
                     >
                       {pos.qty.toLocaleString('zh-CN')} 股
@@ -157,7 +157,7 @@ export function HoldingsCard({
                   </div>
                 </div>
 
-                <div className="hidden shrink-0 text-end sm:block">
+                <div className="hidden shrink-0 text-end @sm:block">
                   <div
                     className="text-xs tabular-nums"
                     style={{ color: theme.soft }}

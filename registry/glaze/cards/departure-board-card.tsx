@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES } from '@/lib/tokens'
 
-export interface DepartureBoardCardProps extends Omit<CardTileProps, 'tone'> {
+export interface DepartureBoardCardProps extends Omit<CardTileProps<'f'>, 'tone'> {
   /** Station or terminal */
   title: string
   /** Current time on the board */

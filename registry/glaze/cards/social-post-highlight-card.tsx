@@ -6,7 +6,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialPostHighlightCardProps extends Omit<CardTileProps, 'content'> {
+export interface SocialPostHighlightCardProps extends Omit<CardTileProps<'w' | 't' | 'f'>, 'content'> {
   /** Social platform preset (65 platforms, including X, Xiaohongshu, Weibo, Jike, Threads, Bluesky and Zhihu) */
   platform?: SocialPlatformId
   /** Author display name */
@@ -71,15 +71,17 @@ export function SocialPostHighlightCard({
     onLikeChange?.(next)
   }
 
+  const tall = size === 't'
+
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="social-post-highlight-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform={platform} size="sm" />
-          <div className="flex min-w-0 items-baseline gap-1.5">
+          <div className={cn('flex min-w-0', tall ? 'flex-col' : 'items-baseline gap-1.5')}>
             <span className="truncate text-sm font-semibold">{author}</span>
             <span className="truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
-              {handle} · {timestamp}
+              {tall ? handle : `${handle} · ${timestamp}`}
             </span>
           </div>
         </div>
@@ -109,17 +111,21 @@ export function SocialPostHighlightCard({
         </div>
       </div>
 
-      <p className="m-0 line-clamp-2 text-sm leading-relaxed font-medium" style={{ color: theme.ink }}>
+      <p className={cn('m-0 font-medium', tall ? 'line-clamp-7 text-base leading-relaxed' : 'line-clamp-2 text-sm leading-relaxed')} style={{ color: theme.ink }}>
         {content}
       </p>
 
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+      <div className={cn('flex justify-between gap-3', tall ? 'flex-col' : 'items-center')}>
+        <div className={cn('flex items-center', tall ? 'gap-1' : 'gap-2')}>
           <button
             type="button"
             onClick={toggleLike}
             aria-pressed={liked}
-            className={`glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-medium glaze-focus ${PRESS_CLASS}`}
+            className={cn(
+              'glaze-hit-area inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full text-xs font-medium glaze-focus',
+              tall ? 'px-2' : 'px-2.5',
+              PRESS_CLASS,
+            )}
             style={{
               backgroundColor: liked
                 ? theme.dark
@@ -139,7 +145,7 @@ export function SocialPostHighlightCard({
 
           {replies && (
             <span
-              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium"
+              className={cn('inline-flex h-7 items-center gap-1.5 rounded-full text-xs font-medium', tall ? 'px-2' : 'px-2.5')}
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
               <ChatCircleIcon size={14} weight="bold" />
@@ -149,7 +155,7 @@ export function SocialPostHighlightCard({
 
           {reposts && (
             <span
-              className="inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium"
+              className={cn('inline-flex h-7 items-center gap-1.5 rounded-full text-xs font-medium', tall ? 'px-2' : 'px-2.5')}
               style={{ backgroundColor: chipBg, color: theme.soft }}
             >
               <RepeatIcon size={14} weight="bold" />
@@ -172,13 +178,18 @@ export function SocialPostHighlightCard({
           </button>
         </div>
 
-        {views && (
+        {(views || tall) && (
           <span
-            className="inline-flex items-center gap-1 text-xs font-medium"
+            className={cn('inline-flex items-center gap-1 text-xs font-medium', tall && 'order-first')}
             style={{ color: theme.soft }}
           >
-            <EyeIcon size={14} weight="bold" />
-            <span>{views}</span>
+            {tall && <span className="me-auto">{timestamp}</span>}
+            {views && (
+              <>
+                <EyeIcon size={14} weight="bold" />
+                <span>{views}</span>
+              </>
+            )}
           </span>
         )}
       </div>

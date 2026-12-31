@@ -6,7 +6,7 @@ import { SparkChart } from '@/components/ui/spark-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface ErrorGroupCardProps extends CardTileProps {
+export interface ErrorGroupCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Time range of the counts, e.g. 24 hours; omit to hide it */

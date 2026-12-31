@@ -1,5 +1,6 @@
 {
   "code": "F25",
+  "sizes": ["f"],
   "componentName": "StepSequencerCard",
   "name": {
     "zh": "节拍机",

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/bar-list-card`
 - Import: `import { BarListCard } from '@/components/cards/bar-list-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: metrics
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/bar-list-card.json
 

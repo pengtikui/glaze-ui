@@ -1,5 +1,6 @@
 {
   "code": "F4",
+  "sizes": ["t", "l", "f"],
   "componentName": "KpiStripCard",
   "name": {
     "zh": "指标带",

@@ -15,7 +15,7 @@ export interface SocialMilestoneItem {
   href?: string
 }
 
-export interface SocialMilestoneFeedCardProps extends CardTileProps {
+export interface SocialMilestoneFeedCardProps extends CardTileProps<'t' | 'l'> {
   /** Card title */
   title?: string
   /** Subtitle or yearly stats, e.g. 2026 creator milestones */

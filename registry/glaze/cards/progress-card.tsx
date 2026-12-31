@@ -3,7 +3,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface ProgressCardProps extends CardTileProps {
+export interface ProgressCardProps extends CardTileProps<'s' | 'w'> {
   /** Metric or quota name */
   label: string
   /** Progress percentage (0–100); computed automatically when used/total are passed */

@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES } from '@/lib/tokens'
 
-export interface LabResultsCardProps extends CardTileProps {
+export interface LabResultsCardProps extends CardTileProps<'t' | 'l'> {
   /** Name of the panel */
   title: string
   /** When the sample was taken */

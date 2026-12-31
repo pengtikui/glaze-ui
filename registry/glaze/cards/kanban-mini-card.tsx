@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export interface KanbanMiniCardProps extends CardTileProps {
+export interface KanbanMiniCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading of the board */
   title: string
   /** Columns with their task cards, only the first two are shown */

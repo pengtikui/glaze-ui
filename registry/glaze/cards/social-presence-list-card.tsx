@@ -16,7 +16,7 @@ export interface SocialPresenceItem {
   href?: string
 }
 
-export interface SocialPresenceListCardProps extends CardTileProps {
+export interface SocialPresenceListCardProps extends CardTileProps<'t' | 'l'> {
   /** Card title */
   title?: string
   /** Overall availability status */

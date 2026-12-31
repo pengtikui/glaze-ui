@@ -1,5 +1,6 @@
 {
   "code": "S50",
+  "sizes": ["s", "t"],
   "componentName": "WindCompassCard",
   "name": {
     "zh": "风向",

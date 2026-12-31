@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, TILE_THEMES, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialQrCardProps extends CardTileProps {
+export interface SocialQrCardProps extends CardTileProps<'s' | 't'> {
   /** Social platform preset (e.g. wechat, wechat-mp, xiaohongshu, bilibili, telegram) */
   platform?: SocialPlatformId
   /** Title (defaults to the platform name + card) */
@@ -46,6 +46,8 @@ export function SocialQrCard({
       ? 'var(--glaze-n50)'
       : glass(0.72)
 
+  const tall = size === 't'
+
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="social-qr-card" {...props}>
       <div className="flex items-center justify-between gap-2">
@@ -65,18 +67,18 @@ export function SocialQrCard({
         />
       </div>
 
-      <div className="flex items-center gap-3.5">
+      <div className={cn('flex items-center gap-3.5', tall && 'flex-1 flex-col justify-evenly text-center')}>
         {qrImageSrc ? (
           <img
             src={qrImageSrc}
             alt={`${preset.label} QR`}
-            className="light size-22 shrink-0 rounded-inner bg-glaze-n0 object-contain p-2"
+            className={cn('light shrink-0 rounded-inner bg-glaze-n0 object-contain', tall ? 'size-52 p-4' : 'size-22 p-2')}
           />
         ) : (
-          <QrCode value={value} aria-label={`${preset.label} QR`} className="size-22 p-2" />
+          <QrCode value={value} aria-label={`${preset.label} QR`} className={tall ? 'size-52 p-4' : 'size-22 p-2'} />
         )}
 
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className={cn('flex min-w-0 flex-col gap-1', tall ? 'w-full' : 'flex-1')}>
           <span className="truncate font-glaze-mono text-sm font-semibold" style={{ color: theme.ink }}>
             {handle}
           </span>

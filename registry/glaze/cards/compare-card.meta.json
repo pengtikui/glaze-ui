@@ -1,5 +1,6 @@
 {
   "code": "S9",
+  "sizes": ["s", "w"],
   "componentName": "CompareCard",
   "name": {
     "zh": "两项对比",

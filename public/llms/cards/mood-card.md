@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/mood-card`
 - Import: `import { MoodCard } from '@/components/cards/mood-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: health
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/mood-card.json
 
@@ -22,7 +22,7 @@ export function Example() {
 
 ### MoodCard
 
-Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'tone'>`.
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps<'s' \| 'w'>, 'tone'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

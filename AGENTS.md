@@ -202,6 +202,7 @@ src/
 | `.meta.json` 缺字段、缺英文、还留着 `TODO`，或中文简介超过 30 个字 | 那个 `.meta.json` |
 | 条目没在 `order.json` 里，或列了两次 | `scripts/catalog/order.json` |
 | 卡片的 `componentName` 和文件名对不上，编号重复 | 卡片的 `.meta.json` |
+| 卡片的 `sizes` 和源码里的 `CardTileProps<…>`、`size` 默认值对不上 | 卡片的 `.meta.json` 或源码，改成一致 |
 | 发布内容里还有中文 | 对应的词典，`node scripts/i18n/examples-en.mjs report <文件>` |
 | 组件没有示例，或 `code` 读不出来 | `src/docs/examples/demos/<slug>.tsx` |
 | `extends` 的包没有上游文档 | `scripts/build/upstream.mjs` 的 `UPSTREAM_PACKAGES` |
@@ -240,8 +241,8 @@ src/
 
 ### 新增卡片（`cards/`）
 
-1. `pnpm run new card <名称> --size <s|w|t|l|f> --domain <领域>`。生成 `registry/glaze/cards/<kebab-name>-card.tsx`、`.meta.json`、`src/docs/examples/card-previews/<slug>.tsx` 和预览词典。组件导出 `XxxCard` 与 `XxxCardProps`，根元素是 `<Tile size=… tone=…>`。
-2. `.meta.json`：`code`（编号，首字母即尺寸 `S/W/T/L/F`，脚手架取同尺寸的下一个）、`componentName`（转成 kebab-case 必须等于文件名）、`name` 和 `slots`（`{ zh, en }`）、`domain`。
+1. `pnpm run new card <名称> --size <默认尺寸>[,<其他尺寸>] --domain <领域>`。生成 `registry/glaze/cards/<kebab-name>-card.tsx`、`.meta.json`、`src/docs/examples/card-previews/<slug>.tsx` 和预览词典。组件导出 `XxxCard` 与 `XxxCardProps`，根元素是 `<Tile size=… tone=…>`。
+2. `.meta.json`：`code`（编号，首字母即默认尺寸 `S/W/T/L/F`，脚手架取同尺寸的下一个）、`sizes`（这张卡支持的全部尺寸，含默认尺寸）、`componentName`（转成 kebab-case 必须等于文件名）、`name` 和 `slots`（`{ zh, en }`）、`domain`。
 3. 预览默认导出一个 `CardPreview`，带好示例数据。卡片自带的中文默认文案在 `scripts/i18n/examples-en/cards/<slug>.json`，预览的在 `card-previews/<slug>.json`。
 4. 新领域加在 `scripts/catalog/site.json` 的 `cardDomains`。
 5. 按「交付前」的清单收尾。
@@ -253,6 +254,10 @@ src/
 | `t` | 1 × 2 | 416px |
 | `l` | 2 × 2 | 416px |
 | `f` | 通栏 × 自适应 | auto |
+
+- **只登记真正能用的尺寸**：内容不溢出、不截断关键信息、没有大片空白。`sizes`、`CardTileProps<'s' | 'w'>` 和 `size` 的默认值由构建核对，不一致会报错；调用方传了没登记的尺寸，类型检查会报错。
+- `f` 放在 `<Grid>` 以外时占满父容器，没有最小高度，区块里常这样用。
+- 图表要随卡片长高：外层写 `relative min-h-… flex-1`，图表写 `absolute inset-0 h-full`。直接给图表写 `h-full` 或 `flex-1`，卡片在网格以外没有确定高度，图表会塌成 0。
 
 ### 新增区块（`blocks/`）
 
@@ -287,6 +292,7 @@ grep -rnE "metric-card|MetricCard" registry/glaze src scripts README.md docs --e
 | 组件的用法或行为 | demos 里的 `render` 和 `code`；`.meta.json` 的 `whenToUse`、`alternatives`、`keyboard`、`reducedMotion`；`selection-groups.json`、`runtime-contracts.json` |
 | 卡片的内容或属性 | 预览 `card-previews/<slug>.tsx`、`.meta.json` 的 `slots` |
 | 卡片的默认尺寸 | `.meta.json` 的 `code` 换成新尺寸的下一个编号 |
+| 卡片支持的尺寸 | `.meta.json` 的 `sizes` 和源码里的 `CardTileProps<…>` 一起改 |
 | 区块的功能 | `.meta.json` 的 `description`、`highlights` |
 | 页面的配色或布局 | `.meta.json` 的 `tone`、`colorMode`、`palette`、`highlights`，`MiniThumb.tsx` 里的缩略图 |
 | 任何中文文案 | 对应的英文词典；不再用到的键一起删，`node scripts/i18n/examples-en.mjs report <文件>` 会列出 `unused key` |
@@ -452,7 +458,7 @@ Agent 装好一个区块后，要能不改文件就换上真实数据、拿到�
 ### 窄屏与从右到左
 
 - 320px 宽时页面不能横向滚动（`check:a11y` 检查）。并排的内容加 `flex-wrap`，会变长的文字加 `min-w-0` 配 `truncate` 或 `wrap-anywhere`，栅格从 `grid-cols-1` 开始逐级加列；宽表格在自己的容器里滚动。
-- 同一张卡片会放进不同宽度的格子，排布要随卡片宽度变化时优先用容器查询（`@container`、`@min-[…]:`）；`sm:` / `md:` 看的是屏幕宽度，只用来调内边距、间距这类小处。
+- 同一张卡片会放进不同宽度的格子，排布要随卡片宽度变化时优先用容器查询（`@container`、`@min-[…]:`）；`sm:` / `md:` 看的是屏幕宽度，只用来调内边距、间距这类小处。在 `<Tile>` 上写 `@container`，里面用 `@sm:`（384px）区分一列宽和两列宽：两列宽的卡片在平板上内容只有 430px 左右，写 `@md:` 会提前变成竖排。`<Tile>` 自己的排布类查不到自己的宽度，要写在里面多包的一层上。
 - 左右间距和位置写逻辑方向：`ms-*` / `me-*` / `ps-*` / `pe-*`、`start-*` / `end-*`、`text-start` / `text-end`、`border-s` / `border-e`。只有居中（`left-1/2`）和方向本身有含义的地方（时间轴、数值刻度、方向键）才写 `left` / `right`。
 - 表示前进、后退的箭头加 `rtl:-scale-x-100`。带正负号的数字、代码和编号用 `<bdi dir="ltr">` 包住。
 - 直接使用 Base UI 的 `Portal` 时传 `dir={useDirection()}`（`portal-direction` 检查）。

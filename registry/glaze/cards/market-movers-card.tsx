@@ -23,7 +23,7 @@ export interface MarketMoversList {
   items: MarketMoversItem[]
 }
 
-export interface MarketMoversCardProps extends CardTileProps {
+export interface MarketMoversCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** Ranked lists to switch between; the switch is hidden when there is only one */

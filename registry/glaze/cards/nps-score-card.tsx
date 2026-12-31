@@ -4,7 +4,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Status } from '@/lib/tokens'
 
-export interface NpsScoreCardProps extends CardTileProps {
+export interface NpsScoreCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Card title */
   title: string
   /** Net Promoter Score (-100 to 100) */
@@ -13,7 +13,7 @@ export interface NpsScoreCardProps extends CardTileProps {
   delta?: string
   /** Semantic status of the change pill */
   deltaStatus?: Status
-  /** Valid responses */
+  /** Valid responses, not shown in `s` */
   responses: number
   /** Promoter percentage (0–100) */
   promoters: number
@@ -68,7 +68,7 @@ export function NpsScoreCard({
       className={cn('justify-between gap-3', className)}
       {...props}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className={cn('flex items-start justify-between gap-3', size !== 's' && 'flex-wrap')}>
         <div className="min-w-0">
           <div className="truncate text-sm font-medium" style={{ color: theme.soft }}>
             {title}
@@ -89,12 +89,14 @@ export function NpsScoreCard({
               {delta}
             </StatusPill>
           )}
-          <span
-            className="text-xs whitespace-nowrap tabular-nums"
-            style={{ color: theme.soft }}
-          >
-            {responses.toLocaleString('zh-CN')} 份反馈
-          </span>
+          {size !== 's' && (
+            <span
+              className="text-xs whitespace-nowrap tabular-nums"
+              style={{ color: theme.soft }}
+            >
+              {responses.toLocaleString('zh-CN')} 份反馈
+            </span>
+          )}
         </div>
       </div>
 
@@ -108,10 +110,10 @@ export function NpsScoreCard({
         }))}
       />
 
-      <div className="grid grid-cols-3 gap-3">
+      <div className={cn('grid grid-cols-3', size === 's' ? 'gap-2' : 'gap-3')}>
         {breakdown.map((item) => (
           <div key={item.label} className="flex min-w-0 flex-col gap-0.5">
-            <span className="flex items-center gap-1.5 text-xs" style={{ color: theme.soft }}>
+            <span className={cn('flex items-center text-xs', size === 's' ? 'gap-1' : 'gap-1.5')} style={{ color: theme.soft }}>
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
                 style={{ backgroundColor: item.color }}
@@ -122,9 +124,11 @@ export function NpsScoreCard({
               <span className="font-glaze-display text-lg font-semibold tabular-nums">
                 {item.value}%
               </span>
-              <span className="truncate font-glaze-mono text-2xs" style={{ color: theme.soft }}>
-                {item.range}
-              </span>
+              {size !== 's' && (
+                <span className="truncate font-glaze-mono text-2xs" style={{ color: theme.soft }}>
+                  {item.range}
+                </span>
+              )}
             </div>
           </div>
         ))}

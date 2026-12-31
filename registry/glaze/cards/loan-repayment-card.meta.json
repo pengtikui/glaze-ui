@@ -1,5 +1,6 @@
 {
   "code": "W67",
+  "sizes": ["s", "w", "f"],
   "componentName": "LoanRepaymentCard",
   "name": {
     "zh": "贷款还款",

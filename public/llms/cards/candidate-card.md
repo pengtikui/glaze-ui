@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/candidate-card`
 - Import: `import { CandidateCard } from '@/components/cards/candidate-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/candidate-card.json
 

@@ -13,7 +13,7 @@ export interface SocialPlatformRowItem {
   href?: string
 }
 
-export interface SocialPlatformRowCardProps extends CardTileProps {
+export interface SocialPlatformRowCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Card title, e.g. Followers by platform */
   title?: string
   /** Total followers across platforms, e.g. 286.4K */
@@ -52,10 +52,12 @@ export function SocialPlatformRowCard({
       ? 'var(--glaze-n25)'
       : glass(0.68)
 
+  const tall = size === 't'
+
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-platform-row-card" {...props}>
-      <div className="flex items-baseline justify-between gap-3">
-        <div className="flex min-w-0 items-baseline gap-2.5">
+      <div className={cn('flex justify-between gap-3', tall ? 'items-end' : 'items-baseline')}>
+        <div className={cn('flex min-w-0', tall ? 'flex-col gap-1.5' : 'items-baseline gap-2.5')}>
           <span className="truncate text-sm font-semibold" style={{ color: theme.soft }}>
             {title}
           </span>
@@ -78,8 +80,8 @@ export function SocialPlatformRowCard({
       </div>
 
       <div
-        className="grid gap-2.5"
-        style={{ gridTemplateColumns: `repeat(${Math.max(items.length, 1)}, minmax(0, 1fr))` }}
+        className={cn('grid gap-2.5', tall && 'flex-1 auto-rows-fr')}
+        style={{ gridTemplateColumns: tall ? undefined : `repeat(${Math.max(items.length, 1)}, minmax(0, 1fr))` }}
       >
         {items.map((item) => {
           const preset = getSocialPlatform(item.platform)
@@ -94,21 +96,24 @@ export function SocialPlatformRowCard({
                   window.open(item.href, '_blank', 'noopener,noreferrer')
                 }
               }}
-              className="group flex min-w-0 cursor-pointer flex-col gap-2.5 rounded-inner p-3 text-start transition-colors hover:brightness-[0.97] glaze-focus"
+              className={cn(
+                'group flex min-w-0 cursor-pointer gap-2.5 rounded-inner p-3 text-start transition-colors hover:brightness-[0.97] glaze-focus',
+                tall ? 'items-center' : 'flex-col',
+              )}
               style={{ backgroundColor: cellBg }}
             >
-              <div className="flex items-center justify-between gap-1.5">
+              <div className={cn('flex items-center justify-between gap-1.5', tall && 'contents')}>
                 <SocialPlatformBadge platform={item.platform} size="sm" />
                 {item.delta && (
                   <span
-                    className="truncate text-xs font-medium"
+                    className={cn('truncate text-xs font-medium', tall && 'order-last shrink-0')}
                     style={{ color: theme.dark ? alpha(theme.ink, 78) : SEMANTIC_TOKENS.normal.ink }}
                   >
                     <bdi dir="ltr">{item.delta}</bdi>
                   </span>
                 )}
               </div>
-              <div className="min-w-0">
+              <div className={cn('min-w-0', tall && 'flex-1')}>
                 <div
                   className="truncate font-glaze-display text-base leading-tight font-semibold tabular-nums"
                   style={{ color: theme.ink }}

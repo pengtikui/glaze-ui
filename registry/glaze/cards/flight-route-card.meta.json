@@ -1,5 +1,6 @@
 {
   "code": "W14",
+  "sizes": ["s", "w", "f"],
   "componentName": "FlightRouteCard",
   "name": {
     "zh": "航班行程",

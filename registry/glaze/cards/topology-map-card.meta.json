@@ -1,5 +1,6 @@
 {
   "code": "F15",
+  "sizes": ["f"],
   "componentName": "TopologyMapCard",
   "name": {
     "zh": "网络拓扑",

@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface ClockCardProps extends CardTileProps {
+export interface ClockCardProps extends CardTileProps<'s'> {
   /** Weekday text; omit to show today from the viewer's clock */
   weekday?: string
   /** Time text; omit to show the viewer's local time as HH:mm */

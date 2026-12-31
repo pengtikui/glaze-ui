@@ -1,5 +1,6 @@
 {
   "code": "W37",
+  "sizes": ["w", "t", "l", "f"],
   "componentName": "SectorHeatmapCard",
   "name": {
     "zh": "板块热力",

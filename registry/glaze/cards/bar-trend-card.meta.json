@@ -1,5 +1,6 @@
 {
   "code": "T3",
+  "sizes": ["w", "t", "l"],
   "componentName": "BarTrendCard",
   "name": {
     "zh": "柱状趋势",

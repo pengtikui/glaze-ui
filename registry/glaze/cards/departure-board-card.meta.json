@@ -1,5 +1,6 @@
 {
   "code": "F23",
+  "sizes": ["f"],
   "componentName": "DepartureBoardCard",
   "name": {
     "zh": "航班翻牌屏",

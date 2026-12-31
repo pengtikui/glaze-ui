@@ -30,7 +30,7 @@ export interface CandlestickPeriod {
   candles: Candle[]
 }
 
-export interface CandlestickChartCardProps extends CardTileProps {
+export interface CandlestickChartCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Ticker code shown next to the name */
   symbol: string
   /** Name of the instrument */

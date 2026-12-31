@@ -1,5 +1,6 @@
 {
   "code": "W65",
+  "sizes": ["s", "w", "f"],
   "componentName": "MeetingRoomCard",
   "name": {
     "zh": "会议室",

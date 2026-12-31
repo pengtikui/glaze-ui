@@ -4,7 +4,7 @@ import { StatusDot } from '@/components/ui/status-dot'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface SignalStrengthCardProps extends CardTileProps {
+export interface SignalStrengthCardProps extends CardTileProps<'s'> {
   /** Name of the wireless network */
   ssid: string
   /** Number of lit signal bars, from 0 to 4 */

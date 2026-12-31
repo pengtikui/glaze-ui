@@ -1,5 +1,6 @@
 {
   "code": "T25",
+  "sizes": ["t", "l"],
   "componentName": "NutritionCard",
   "name": {
     "zh": "营养摄入",

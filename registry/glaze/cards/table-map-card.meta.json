@@ -1,5 +1,6 @@
 {
   "code": "L57",
+  "sizes": ["t", "l"],
   "componentName": "TableMapCard",
   "name": {
     "zh": "桌台图",

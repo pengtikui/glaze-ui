@@ -1,5 +1,6 @@
 {
   "code": "W57",
+  "sizes": ["s", "w"],
   "componentName": "SwipeTransferCard",
   "name": {
     "zh": "转账确认",

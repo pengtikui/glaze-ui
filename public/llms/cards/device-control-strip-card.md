@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/device-control-strip-card`
 - Import: `import { DeviceControlStripCard } from '@/components/cards/device-control-strip-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `t` 1 × 2, min height 416px; `f` full width, min height auto
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/device-control-strip-card.json
 

@@ -8,7 +8,7 @@ import { TILE_THEMES } from '@/lib/tokens'
 
 export type VehicleCorner = 'front-left' | 'front-right' | 'rear-left' | 'rear-right'
 
-export interface VehicleStatusCardProps extends CardTileProps {
+export interface VehicleStatusCardProps extends CardTileProps<'t' | 'l'> {
   /** Name of the car */
   name: string
   /** License plate */

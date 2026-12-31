@@ -1,5 +1,6 @@
 {
   "code": "L8",
+  "sizes": ["t", "l", "f"],
   "componentName": "ServerRackCard",
   "name": {
     "zh": "机架监控",

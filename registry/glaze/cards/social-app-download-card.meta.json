@@ -1,5 +1,6 @@
 {
   "code": "W35",
+  "sizes": ["s", "w", "f"],
   "componentName": "SocialAppDownloadCard",
   "name": {
     "zh": "App 下载",

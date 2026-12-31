@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/topology-map-card`
 - Import: `import { TopologyMapCard } from '@/components/cards/topology-map-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/topology-map-card.json
 

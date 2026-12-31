@@ -1,5 +1,6 @@
 {
   "code": "T6",
+  "sizes": ["w", "t", "l"],
   "componentName": "FileListCard",
   "name": {
     "zh": "最近文件",

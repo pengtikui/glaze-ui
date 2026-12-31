@@ -8,7 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface AiImageVariationsCardProps extends CardTileProps {
+export interface AiImageVariationsCardProps extends CardTileProps<'t' | 'l'> {
   /** Prompt the images were made from */
   prompt: string
   /** Generated candidates */
@@ -59,11 +59,11 @@ export function AiImageVariationsCard({
   }
 
   return (
-    <Tile size={size} tone={tone} data-slot="ai-image-variations-card" className={cn('gap-4', className)} {...props}>
+    <Tile size={size} tone={tone} data-slot="ai-image-variations-card" className={cn('@container gap-4', className)} {...props}>
       <p className="m-0 line-clamp-2 text-sm">{prompt}</p>
 
-      <div className="flex min-h-0 flex-1 gap-2">
-        <div className="relative min-h-60 min-w-0 flex-1 overflow-hidden rounded-inner">
+      <div className="flex min-h-0 flex-1 flex-col gap-2 @sm:flex-row">
+        <div className="relative min-h-44 min-w-0 flex-1 @sm:min-h-60 overflow-hidden rounded-inner">
           <img src={image.src} alt={image.alt} className="absolute inset-0 size-full object-cover" />
           {generating && <Skeleton className="absolute inset-0 rounded-none" />}
           {!generating && (
@@ -77,7 +77,7 @@ export function AiImageVariationsCard({
             </span>
           )}
         </div>
-        <div className="flex w-16 shrink-0 flex-col gap-2 sm:w-20">
+        <div className="flex h-12 shrink-0 gap-2 @sm:h-auto @sm:w-20 @sm:flex-col">
           {images.map((i) => (
             <button
               key={i.id}

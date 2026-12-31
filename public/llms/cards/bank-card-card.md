@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/bank-card-card`
 - Import: `import { BankCardCard } from '@/components/cards/bank-card-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default)
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/bank-card-card.json
 
@@ -37,9 +37,9 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `bank` | `string` | — | Issuing bank name. |
-| `holder` | `string` | — | Cardholder name. |
-| `number` | `string` | — | Full card number (spaces optional); only the last group shows until revealed. |
-| `expiry` | `string` | — | Expiry in `MM/YY`. |
+| `holder` | `string` | — | Cardholder name, not shown in `s` |
+| `number` | `string` | — | Full card number (spaces optional); only the last group shows until revealed, and in `s` it is the only one shown |
+| `expiry` | `string` | — | Expiry in `MM/YY`, not shown in `s` |
 | `balance` | `string` | — | Pre-formatted available balance, without currency sign. |
 | `currency?` | `string` | `'$'` | Currency sign or code shown before the balance. |
 | `network?` | `string` | — | Card network wordmark text (e.g. `UnionPay`, `VISA`). |

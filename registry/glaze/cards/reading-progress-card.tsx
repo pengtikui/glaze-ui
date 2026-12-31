@@ -3,7 +3,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface ReadingProgressCardProps extends CardTileProps {
+export interface ReadingProgressCardProps extends CardTileProps<'s' | 'w'> {
   /** Book title */
   title: string
   /** Author of the book */

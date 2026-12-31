@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/leaderboard-card`
 - Import: `import { LeaderboardCard } from '@/components/cards/leaderboard-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px (default)
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/leaderboard-card.json
 

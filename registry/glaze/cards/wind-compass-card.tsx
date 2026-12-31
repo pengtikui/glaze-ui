@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface WindCompassCardProps extends CardTileProps {
+export interface WindCompassCardProps extends CardTileProps<'s' | 't'> {
   /** Where the wind comes from, in degrees clockwise from north */
   degrees: number
   /** Wind speed, shown in the middle of the dial */
@@ -35,8 +35,8 @@ export function WindCompassCard({
   const direction = DIRECTIONS[Math.round((((degrees % 360) + 360) % 360) / 45) % 8]
 
   return (
-    <Tile size={size} tone={tone} data-slot="wind-compass-card" className={cn('items-center justify-center p-3', className)} {...props}>
-      <svg viewBox="0 0 200 200" role="img" aria-label={`${direction}风 ${speed} ${unit}`} className="size-44">
+    <Tile size={size} tone={tone} data-slot="wind-compass-card" className={cn('items-center p-3', size === 't' ? 'justify-start pt-8' : 'justify-center', className)} {...props}>
+      <svg viewBox="0 0 200 200" role="img" aria-label={`${direction}风 ${speed} ${unit}`} className={size === 't' ? 'size-60' : 'size-44'}>
         {Array.from({ length: 72 }, (_, i) => (
           <line
             key={i}
@@ -76,8 +76,8 @@ export function WindCompassCard({
           {unit}
         </text>
       </svg>
-      <span className="absolute bottom-4 left-5 text-sm font-medium">{direction}风</span>
-      {gust != null && <span className="absolute right-5 bottom-4 text-xs text-(--tile-soft) tabular-nums">阵风 {gust}</span>}
+      <span className={cn('absolute bottom-4 left-5', size === 't' ? 'text-3xl font-semibold tracking-tight' : 'text-sm font-medium')}>{direction}风</span>
+      {gust != null && <span className={cn('absolute right-5 bottom-4 text-(--tile-soft) tabular-nums', size === 't' ? 'text-sm leading-7' : 'text-xs')}>阵风 {gust}</span>}
     </Tile>
   )
 }

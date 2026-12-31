@@ -1,5 +1,6 @@
 {
   "code": "W24",
+  "sizes": ["s", "w", "l", "f"],
   "componentName": "HorizontalBarRankCard",
   "name": {
     "zh": "条形排行",

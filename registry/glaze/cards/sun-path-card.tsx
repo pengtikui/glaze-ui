@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface SunPathCardProps extends CardTileProps {
+export interface SunPathCardProps extends CardTileProps<'s' | 'w'> {
   /** Sunrise as HH:mm */
   sunrise: string
   /** Sunset as HH:mm */

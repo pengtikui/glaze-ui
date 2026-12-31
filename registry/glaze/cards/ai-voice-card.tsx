@@ -15,7 +15,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 
-export interface AiVoiceCardProps extends CardTileProps {
+export interface AiVoiceCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Card title */
   title?: string
   /** Model or session label (e.g. Realtime · 4o) */
@@ -93,6 +93,8 @@ export function AiVoiceCard({
       ? theme.track
       : glass(0.65)
 
+  const tall = size === 't'
+
   return (
     <Tile
       size={size}
@@ -101,8 +103,8 @@ export function AiVoiceCard({
       className={cn('justify-between gap-4', className)}
       {...props}
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2">
+      <div className={cn('flex justify-between gap-3', tall ? 'items-start' : 'items-center')}>
+        <div className={cn('flex min-w-0', tall ? 'flex-col items-start gap-1' : 'items-center gap-2')}>
           <span className="truncate font-glaze-display text-base font-semibold">{title}</span>
           {modelLabel && (
             <span
@@ -136,19 +138,19 @@ export function AiVoiceCard({
         </button>
       </div>
 
-      <div className="flex items-center gap-5">
+      <div className={cn('flex items-center', tall ? 'flex-1 flex-col justify-center gap-6' : 'gap-5')}>
         <AiVoiceOrb
           state={currentState}
           level={level}
           hue={hue}
-          size={84}
+          size={tall ? 132 : 84}
           onClick={handleOrbClick}
           className="shrink-0"
         />
 
-        <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+        <div className={cn('flex min-w-0 flex-col gap-2.5', tall ? 'w-full items-center' : 'flex-1')}>
           <AiVoiceCaption
-            className="max-w-none text-start"
+            className={cn('max-w-none', !tall && 'text-start')}
             style={{ color: caption ? theme.ink : theme.soft }}
           >
             {caption ?? DEFAULT_CAPTIONS[currentState]}
@@ -163,7 +165,7 @@ export function AiVoiceCard({
             }
           >
             <AiVoiceBarLabel />
-            <AiVoiceBarWaveform />
+            {!tall && <AiVoiceBarWaveform />}
             {duration && <AiVoiceBarDuration>{duration}</AiVoiceBarDuration>}
             {!isMuted && <AiVoiceBarStop onClick={() => setVoiceState('idle')} />}
           </AiVoiceBar>

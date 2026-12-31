@@ -13,7 +13,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface AiTokenBudgetCardProps extends CardTileProps {
+export interface AiTokenBudgetCardProps extends CardTileProps<'s' | 'w'> {
   /** Caption in the card header */
   label?: string
   /** Token counts of the context window, with an optional estimated cost */

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/ai-model-eval-card`
 - Import: `import { AiModelEvalCard } from '@/components/cards/ai-model-eval-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: ai
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-model-eval-card.json
 

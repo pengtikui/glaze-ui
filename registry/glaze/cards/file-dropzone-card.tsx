@@ -15,7 +15,7 @@ import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, alpha, glass } from '@/lib/tokens'
 
-export interface FileDropzoneCardProps extends CardTileProps {
+export interface FileDropzoneCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Subtitle (e.g. selected count or limits) */
@@ -107,7 +107,7 @@ export function FileDropzoneCard({
           </div>
         </div>
 
-        <FileUploadDropzone className="py-5" style={innerSurfaceStyle}>
+        <FileUploadDropzone className="grow py-5" style={innerSurfaceStyle}>
           <ItemIcon hue="sky" size="md" onTone={theme.dark ? 'white' : tone}>
             <CloudArrowUpIcon weight="duotone" />
           </ItemIcon>

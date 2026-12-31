@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/sankey-flow-card`
 - Import: `import { SankeyFlowCard } from '@/components/cards/sankey-flow-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/sankey-flow-card.json
 

@@ -23,7 +23,7 @@ export interface QuickFormValues {
   notes: string
 }
 
-export interface QuickFormCardProps extends CardTileProps {
+export interface QuickFormCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Heading of the form */
   title?: string
   /** Line under the heading, omit to hide */
@@ -73,7 +73,7 @@ export function QuickFormCard({
   })
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="quick-form-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container gap-3', className)} data-slot="quick-form-card" {...props}>
       <div className="flex items-start justify-between gap-2">
         <div>
           <div className="font-glaze-display text-xl font-semibold">{title}</div>
@@ -88,7 +88,7 @@ export function QuickFormCard({
 
       <Form form={form} className="flex flex-1 flex-col justify-between gap-3">
         <div className="flex flex-col gap-3">
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2">
             <form.Field
               name="title"
               validators={{

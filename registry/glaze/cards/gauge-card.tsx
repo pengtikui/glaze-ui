@@ -2,7 +2,7 @@ import { GaugeChart } from '@/components/ui/radial-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface GaugeCardProps extends CardTileProps {
+export interface GaugeCardProps extends CardTileProps<'s'> {
   /** Metric label */
   label: string
   /** Secondary label in the top-right corner */

@@ -1,5 +1,6 @@
 {
   "code": "W34",
+  "sizes": ["w", "l", "f"],
   "componentName": "SocialGithubContribCard",
   "name": {
     "zh": "GitHub 提交记录",

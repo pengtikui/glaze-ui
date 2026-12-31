@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/tournament-bracket-card`
 - Import: `import { TournamentBracketCard } from '@/components/cards/tournament-bracket-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: health
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/tournament-bracket-card.json
 

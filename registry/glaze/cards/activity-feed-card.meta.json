@@ -1,5 +1,6 @@
 {
   "code": "L7",
+  "sizes": ["t", "l"],
   "componentName": "ActivityFeedCard",
   "name": {
     "zh": "动态",

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/cohort-retention-card`
 - Import: `import { CohortRetentionCard } from '@/components/cards/cohort-retention-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/cohort-retention-card.json
 

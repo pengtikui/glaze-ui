@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface ShiftRosterCardProps extends CardTileProps {
+export interface ShiftRosterCardProps extends CardTileProps<'f'> {
   /** Heading of the card */
   title: string
   /** Column heads of the week */

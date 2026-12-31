@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface StreakCardProps extends CardTileProps {
+export interface StreakCardProps extends CardTileProps<'s' | 'w'> {
   /** Name of the habit or activity */
   label: string
   /** Length of the current streak in days */

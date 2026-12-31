@@ -1,5 +1,6 @@
 {
   "code": "L15",
+  "sizes": ["t", "l"],
   "componentName": "MultiRadarCompareCard",
   "name": {
     "zh": "雷达对比",

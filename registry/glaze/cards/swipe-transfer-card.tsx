@@ -4,7 +4,7 @@ import { SwipeToConfirm, SwipeToConfirmLabel, SwipeToConfirmThumb } from '@/comp
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
-export interface SwipeTransferCardProps extends CardTileProps {
+export interface SwipeTransferCardProps extends CardTileProps<'s' | 'w'> {
   /** Person or company that gets the money */
   recipient: string
   /** Letters shown on the avatar */

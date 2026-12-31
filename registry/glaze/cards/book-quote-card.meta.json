@@ -1,5 +1,6 @@
 {
   "code": "W69",
+  "sizes": ["w", "t", "f"],
   "componentName": "BookQuoteCard",
   "name": {
     "zh": "书摘",

@@ -67,6 +67,7 @@ import { LeaderboardCard } from '@/components/cards/leaderboard-card'
 import { LineTrendCard } from '@/components/cards/line-trend-card'
 import { MembersCard } from '@/components/cards/members-card'
 import { MetricCard } from '@/components/cards/metric-card'
+import { ProgressCard } from '@/components/cards/progress-card'
 import { ResourceAllocationCard } from '@/components/cards/resource-allocation-card'
 import { StatusCard } from '@/components/cards/status-card'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -2746,14 +2747,12 @@ function AdminShellWorkspace({
             <RolesPermissionsBlock />
             <Grid>
               <StatusCard
-                size="w"
                 tone="white"
                 label="安全策略"
                 statusText="合规"
                 description="已启用 MFA 和审计归档"
               />
               <MembersCard
-                size="w"
                 tone="white"
                 label="成员"
                 countLabel={`${activeWorkspace.members} 人`}
@@ -2764,6 +2763,14 @@ function AdminShellWorkspace({
                   { label: '沈', hue: 'accent' },
                 ]}
                 description="4 位管理员"
+              />
+              <ProgressCard
+                size="w"
+                tone="white"
+                label="席位用量"
+                used={activeWorkspace.members}
+                total={60}
+                description={`还剩 ${60 - activeWorkspace.members} 个席位`}
               />
               <ResourceAllocationCard
                 tone="white"

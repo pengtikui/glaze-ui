@@ -1,5 +1,6 @@
 {
   "code": "L47",
+  "sizes": ["t", "l", "f"],
   "componentName": "SalesForecastCard",
   "name": {
     "zh": "业绩预测",

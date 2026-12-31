@@ -1,5 +1,6 @@
 {
   "code": "W79",
+  "sizes": ["w", "l", "f"],
   "componentName": "DealCard",
   "name": {
     "zh": "商机",

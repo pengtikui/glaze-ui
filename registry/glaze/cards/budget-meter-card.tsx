@@ -4,7 +4,7 @@ import { Meter, MeterValue } from '@/components/ui/meter'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface BudgetMeterCardProps extends CardTileProps {
+export interface BudgetMeterCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Name of the budget */
   label: string
   /** Amount spent so far, shown in yuan */
@@ -30,7 +30,7 @@ export function BudgetMeterCard({
   const theme = TILE_THEMES[tone]
   return (
     <Tile size={size} tone={tone} className={cn('justify-between', className)} data-slot="budget-meter-card" {...props}>
-      <div className="flex items-baseline justify-between">
+      <div className={cn('flex', size === 's' ? 'flex-col' : 'items-baseline justify-between')}>
         <span className="text-sm font-semibold" style={{ color: theme.soft }}>
           {label}
         </span>
@@ -44,7 +44,7 @@ export function BudgetMeterCard({
       <Meter aria-label={label} value={spent} max={budget}>
         <MeterValue>{`${Math.round((spent / budget) * 100)}% 已用`}</MeterValue>
       </Meter>
-      <div className="flex flex-wrap gap-2">
+      <div className={cn('flex flex-wrap', size === 's' ? 'gap-1.5' : 'gap-2')}>
         {categories.map((c) => (
           <HueTag key={c.name} hue={c.hue} size="sm">
             {c.name} {c.amount}

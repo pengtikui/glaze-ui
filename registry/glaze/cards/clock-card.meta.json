@@ -1,5 +1,6 @@
 {
   "code": "S13",
+  "sizes": ["s"],
   "componentName": "ClockCard",
   "name": {
     "zh": "时钟",

@@ -20,7 +20,7 @@ export interface SplitComparePane {
   snippet?: string
 }
 
-export interface SplitCompareCardProps extends CardTileProps {
+export interface SplitCompareCardProps extends CardTileProps<'f'> {
   /** Heading of the card */
   title?: string
   /** Note opposite the heading; omit to hide it */

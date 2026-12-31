@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/step-sequencer-card`
 - Import: `import { StepSequencerCard } from '@/components/cards/step-sequencer-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: media
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/step-sequencer-card.json
 
@@ -32,7 +32,7 @@ export function Example() {
 
 ### StepSequencerCard
 
-Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'tone'>`.
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps<'f'>, 'tone'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

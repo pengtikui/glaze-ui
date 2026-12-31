@@ -1,5 +1,6 @@
 {
   "code": "L60",
+  "sizes": ["t", "l"],
   "componentName": "AiImageVariationsCard",
   "name": {
     "zh": "图片生成",

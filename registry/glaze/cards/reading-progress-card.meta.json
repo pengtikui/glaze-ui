@@ -1,5 +1,6 @@
 {
   "code": "S44",
+  "sizes": ["s", "w"],
   "componentName": "ReadingProgressCard",
   "name": {
     "zh": "在读书籍",

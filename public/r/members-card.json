@@ -3,7 +3,10 @@
   "name": "members-card",
   "type": "registry:component",
   "title": "S12 Team Members (MembersCard)",
-  "description": "Team Members (S12 · size S) — Headcount · avatar group · activity note",
+  "description": "Team Members (S12 · size S/W) — Headcount · avatar group · activity note",
+  "dependencies": [
+    "cn"
+  ],
   "registryDependencies": [
     "@glaze/avatar",
     "@glaze/style",
@@ -13,14 +16,15 @@
   "categories": [
     "cards",
     "workspace",
-    "size-s"
+    "size-s",
+    "size-w"
   ],
   "files": [
     {
       "path": "registry/glaze/cards/members-card.tsx",
       "type": "registry:component",
       "target": "components/cards/members-card.tsx",
-      "content": "import { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface MembersCardProps extends CardTileProps {\n  /** Small caption at the top of the card */\n  label: string\n  /** People as avatars: three are drawn, the rest counted; label is the fallback text */\n  members: { label: string; hue: Hue; src?: string }[]\n  /** Large text under the avatars, e.g. the number of members */\n  countLabel: string\n  /** Note beside the count, omit to hide */\n  description?: string\n  /** Card background */\n  tone?: TileTone\n}\n\nexport function MembersCard({\n  label,\n  members,\n  countLabel,\n  description,\n  tone = 'lemon',\n  size = 's',\n  className,\n  ...props\n}: MembersCardProps) {\n  const theme = TILE_THEMES[tone]\n  return (\n    <Tile size={size} tone={tone} data-slot=\"members-card\" className={className} {...props}>\n      <span className=\"text-sm font-medium\" style={{ color: theme.soft }}>\n        {label}\n      </span>\n      <AvatarGroup>\n        {members.slice(0, 3).map((m, i) => (\n          <Avatar key={i} hue={m.hue} size=\"lg\">\n            {m.src && <AvatarImage src={m.src} alt={m.label} />}\n            <AvatarFallback>{m.label}</AvatarFallback>\n          </Avatar>\n        ))}\n        {members.length > 3 && (\n          <AvatarGroupCount size=\"lg\" className=\"bg-(--tile-ink) text-(--tile-bg)\">\n            +{members.length - 3}\n          </AvatarGroupCount>\n        )}\n      </AvatarGroup>\n      <span className=\"flex min-w-0 items-baseline gap-1.5\">\n        <span className=\"shrink-0 font-glaze-display text-3xl leading-7.5 font-bold whitespace-nowrap\">\n          {countLabel}\n        </span>\n        {description && (\n          <span className=\"truncate text-sm\" style={{ color: theme.soft }}>\n            {description}\n          </span>\n        )}\n      </span>\n    </Tile>\n  )\n}\n"
+      "content": "import { cn } from 'cn'\nimport { Avatar, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from '@/components/ui/avatar'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'\n\nexport interface MembersCardProps extends CardTileProps<'s' | 'w'> {\n  /** Small caption at the top of the card */\n  label: string\n  /** People as avatars: three are drawn (eight in `w`), the rest counted; label is the fallback text */\n  members: { label: string; hue: Hue; src?: string }[]\n  /** Large text under the avatars, e.g. the number of members */\n  countLabel: string\n  /** Note beside the count, omit to hide */\n  description?: string\n  /** Card background */\n  tone?: TileTone\n}\n\nexport function MembersCard({\n  label,\n  members,\n  countLabel,\n  description,\n  tone = 'lemon',\n  size = 's',\n  className,\n  ...props\n}: MembersCardProps) {\n  const theme = TILE_THEMES[tone]\n  const shown = size === 'w' ? 8 : 3\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"members-card\" className={cn('@container', className)} {...props}>\n      <div className={cn('flex flex-1 flex-col justify-between', size === 'w' && '@sm:grid @sm:grid-cols-[minmax(0,1fr)_auto] @sm:grid-rows-[1fr_auto] @sm:gap-x-6')}>\n        <span className=\"text-sm font-medium\" style={{ color: theme.soft }}>\n          {label}\n        </span>\n        <AvatarGroup className={cn(size === 'w' && '@sm:col-start-2 @sm:row-span-2 @sm:row-start-1 @sm:self-center')}>\n          {members.slice(0, shown).map((m, i) => (\n            <Avatar key={i} hue={m.hue} size=\"lg\">\n              {m.src && <AvatarImage src={m.src} alt={m.label} />}\n              <AvatarFallback>{m.label}</AvatarFallback>\n            </Avatar>\n          ))}\n          {members.length > shown && (\n            <AvatarGroupCount size=\"lg\" className=\"bg-(--tile-ink) text-(--tile-bg)\">\n              +{members.length - shown}\n            </AvatarGroupCount>\n          )}\n        </AvatarGroup>\n        <span className=\"flex min-w-0 items-baseline gap-1.5\">\n          <span className=\"shrink-0 font-glaze-display text-3xl leading-7.5 font-bold whitespace-nowrap\">\n            {countLabel}\n          </span>\n          {description && (\n            <span className=\"truncate text-sm\" style={{ color: theme.soft }}>\n              {description}\n            </span>\n          )}\n        </span>\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

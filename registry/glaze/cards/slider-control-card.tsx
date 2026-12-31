@@ -4,7 +4,7 @@ import { Slider } from '@/components/ui/slider'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface SliderControlCardProps extends CardTileProps {
+export interface SliderControlCardProps extends CardTileProps<'s' | 'w'> {
   /** Control name */
   label: string
   /** Value (controlled) */

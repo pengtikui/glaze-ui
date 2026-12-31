@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface FlashcardCardProps extends CardTileProps {
+export interface FlashcardCardProps extends CardTileProps<'s' | 'w'> {
   /** Words in study order */
   words: FlashcardWord[]
   /** Called with the word and whether it was known */

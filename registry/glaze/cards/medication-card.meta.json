@@ -1,5 +1,6 @@
 {
   "code": "S42",
+  "sizes": ["s", "w"],
   "componentName": "MedicationCard",
   "name": {
     "zh": "服药提醒",

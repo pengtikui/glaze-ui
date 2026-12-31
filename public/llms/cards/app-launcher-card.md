@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/app-launcher-card`
 - Import: `import { AppLauncherCard } from '@/components/cards/app-launcher-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: controls
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/app-launcher-card.json
 
@@ -73,3 +73,4 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 
 - UI components: [feature-icon](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/feature-icon.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md)
 - Styles and helpers: `@glaze/style`, `@glaze/tokens`
+- npm: `cn`

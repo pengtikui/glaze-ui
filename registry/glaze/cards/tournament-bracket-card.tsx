@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface TournamentBracketCardProps extends CardTileProps {
+export interface TournamentBracketCardProps extends CardTileProps<'f'> {
   /** Name of the tournament */
   title: string
   /** Rounds from first to final; each has half as many matches as the one before */

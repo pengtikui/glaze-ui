@@ -1,5 +1,6 @@
 {
   "code": "T16",
+  "sizes": ["t", "l"],
   "componentName": "SocialLinksStackCard",
   "name": {
     "zh": "链接列表",

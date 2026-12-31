@@ -1,5 +1,6 @@
 {
   "code": "S35",
+  "sizes": ["s"],
   "componentName": "MarketSentimentCard",
   "name": {
     "zh": "市场情绪",

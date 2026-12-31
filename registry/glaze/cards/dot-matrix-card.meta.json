@@ -1,5 +1,6 @@
 {
   "code": "S6",
+  "sizes": ["s", "w"],
   "componentName": "DotMatrixCard",
   "name": {
     "zh": "点阵占比",

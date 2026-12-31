@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/review-summary-card`
 - Import: `import { ReviewSummaryCard } from '@/components/cards/review-summary-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/review-summary-card.json
 

@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { LineChart } from '@/components/ui/line-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface ControlChartCardProps extends CardTileProps {
+export interface ControlChartCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** What is measured */
   title: string
   /** Unit of the measurements */
@@ -61,29 +61,31 @@ export function ControlChartCard({
       </div>
 
       {/* Samples are placed by index, so two with the same label stay apart */}
-      <LineChart
-        aria-label={title}
-        data={samples.map((s, index) => ({ index, value: s.value }))}
-        xKey="index"
-        series={[{ dataKey: 'value', label: title, unit, color: 'var(--tile-ink)' }]}
-        curve="linear"
-        showDots
-        showGrid={false}
-        showYAxis
-        yDomain={[Math.min(lower, ...values) - pad, Math.max(upper, ...values) + pad]}
-        yAxisProps={{ orientation: 'right', ticks: [lower, target, upper], interval: 0 }}
-        yTickFormatter={(value) => Number(value).toFixed(digits)}
-        xAxisProps={{ interval: 'equidistantPreserveStart' }}
-        xTickFormatter={label}
-        labelFormatter={(index) => label(index)}
-        valueFormatter={(value) => `${Number(value).toFixed(digits)}${unit ? ` ${unit}` : ''}`}
-        bands={[{ y1: lower, y2: upper, hue: 'accent' }]}
-        annotations={[{ y: lower }, { y: upper }]}
-        referenceLine={{ y: target, color: 'var(--tile-accent)' }}
-        markers={samples.flatMap((s, x) => (outside(s.value) ? [{ x, y: s.value, hue: 'coral' as const }] : []))}
-        margin={{ right: 0, left: 0 }}
-        className="h-34"
-      />
+      <div className="relative min-h-34 w-full flex-1">
+        <LineChart
+          aria-label={title}
+          data={samples.map((s, index) => ({ index, value: s.value }))}
+          xKey="index"
+          series={[{ dataKey: 'value', label: title, unit, color: 'var(--tile-ink)' }]}
+          curve="linear"
+          showDots
+          showGrid={false}
+          showYAxis
+          yDomain={[Math.min(lower, ...values) - pad, Math.max(upper, ...values) + pad]}
+          yAxisProps={{ orientation: 'right', ticks: [lower, target, upper], interval: 0 }}
+          yTickFormatter={(value) => Number(value).toFixed(digits)}
+          xAxisProps={{ interval: 'equidistantPreserveStart' }}
+          xTickFormatter={label}
+          labelFormatter={(index) => label(index)}
+          valueFormatter={(value) => `${Number(value).toFixed(digits)}${unit ? ` ${unit}` : ''}`}
+          bands={[{ y1: lower, y2: upper, hue: 'accent' }]}
+          annotations={[{ y: lower }, { y: upper }]}
+          referenceLine={{ y: target, color: 'var(--tile-accent)' }}
+          markers={samples.flatMap((s, x) => (outside(s.value) ? [{ x, y: s.value, hue: 'coral' as const }] : []))}
+          margin={{ right: 0, left: 0 }}
+          className="absolute inset-0 h-full"
+        />
+      </div>
     </Tile>
   )
 }

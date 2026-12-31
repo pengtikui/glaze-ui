@@ -1,5 +1,6 @@
 {
   "code": "S33",
+  "sizes": ["s", "w"],
   "componentName": "SocialCommunityInviteCard",
   "name": {
     "zh": "社区邀请",

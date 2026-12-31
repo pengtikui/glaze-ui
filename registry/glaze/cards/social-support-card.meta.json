@@ -1,5 +1,6 @@
 {
   "code": "S32",
+  "sizes": ["s", "w"],
   "componentName": "SocialSupportCard",
   "name": {
     "zh": "赞赏",

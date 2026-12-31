@@ -6,7 +6,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/in
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface ReceivingScanCardProps extends CardTileProps {
+export interface ReceivingScanCardProps extends CardTileProps<'t' | 'l'> {
   /** Delivery number */
   deliveryNo: string
   /** Who sent the goods */

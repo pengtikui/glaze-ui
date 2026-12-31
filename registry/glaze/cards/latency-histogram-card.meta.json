@@ -1,5 +1,6 @@
 {
   "code": "W85",
+  "sizes": ["w", "t", "l", "f"],
   "componentName": "LatencyHistogramCard",
   "name": {
     "zh": "耗时分布",

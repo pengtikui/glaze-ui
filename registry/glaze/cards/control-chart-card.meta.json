@@ -1,5 +1,6 @@
 {
   "code": "W82",
+  "sizes": ["w", "l", "f"],
   "componentName": "ControlChartCard",
   "name": {
     "zh": "质量控制图",

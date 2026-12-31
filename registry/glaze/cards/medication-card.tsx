@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface MedicationCardProps extends CardTileProps {
+export interface MedicationCardProps extends CardTileProps<'s' | 'w'> {
   /** Medicine name */
   name: string
   /** Amount and how to take it */

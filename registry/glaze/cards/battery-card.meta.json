@@ -1,5 +1,6 @@
 {
   "code": "S15",
+  "sizes": ["s", "w"],
   "componentName": "BatteryCard",
   "name": {
     "zh": "电量",

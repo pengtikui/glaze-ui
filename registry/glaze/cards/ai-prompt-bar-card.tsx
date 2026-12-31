@@ -22,7 +22,7 @@ import {
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface AiPromptBarCardProps extends CardTileProps {
+export interface AiPromptBarCardProps extends CardTileProps<'w' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Hint shown in the empty input */

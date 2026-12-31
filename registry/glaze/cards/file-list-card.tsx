@@ -4,7 +4,7 @@ import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export interface FileListCardProps extends CardTileProps {
+export interface FileListCardProps extends CardTileProps<'w' | 't' | 'l'> {
   /** Heading of the card */
   title: string
   /** Files in display order; `size` and `updated` are preformatted text */
@@ -28,9 +28,9 @@ export function FileListCard({
     code: { icon: <FileCodeIcon weight="duotone" />, hue: 'aqua' as Hue },
   }
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="file-list-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-4', className)} data-slot="file-list-card" {...props}>
       <span className="font-glaze-display text-base font-semibold">{title}</span>
-      <div className="flex flex-col gap-2.5">
+      <div className={cn('grid grid-cols-1 gap-2.5', size === 'w' && 'flex-1 content-evenly @sm:grid-cols-2')}>
         {files.map((f) => {
           const meta = iconMap[f.type]
           return (

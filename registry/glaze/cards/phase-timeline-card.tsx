@@ -8,7 +8,7 @@ export interface PhaseItem {
   state: 'done' | 'cur' | 'todo'
 }
 
-export interface PhaseTimelineCardProps extends CardTileProps {
+export interface PhaseTimelineCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Heading of the timeline */
   title: string
   /** Short text at the right of the heading */

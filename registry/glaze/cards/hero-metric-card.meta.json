@@ -1,5 +1,6 @@
 {
   "code": "L1",
+  "sizes": ["w", "t", "l", "f"],
   "componentName": "HeroMetricCard",
   "name": {
     "zh": "主指标",

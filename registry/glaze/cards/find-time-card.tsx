@@ -6,7 +6,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { useRovingFocus } from '@/lib/controllable'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface FindTimeCardProps extends CardTileProps {
+export interface FindTimeCardProps extends CardTileProps<'l' | 'f'> {
   /** What the meeting is about */
   title: string
   /** Column heads, one per day */

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/status-card`
 - Import: `import { StatusCard } from '@/components/cards/status-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/status-card.json
 
@@ -14,7 +14,7 @@
 import { StatusCard } from '@/components/cards/status-card'
 
 export function Example() {
-  return <StatusCard tone="mint" label="System status" statusText="All normal" status="normal" description="14 services up" animated />
+  return <StatusCard tone="mint" label="System status" statusText="All good" status="normal" description="14 services up" animated />
 }
 ```
 
@@ -38,3 +38,4 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 
 - UI components: [status-dot](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/status-dot.md), [tile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md)
 - Styles and helpers: `@glaze/style`, `@glaze/tokens`
+- npm: `cn`

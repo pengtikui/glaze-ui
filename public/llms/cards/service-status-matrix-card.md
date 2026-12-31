@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/service-status-matrix-card`
 - Import: `import { ServiceStatusMatrixCard } from '@/components/cards/service-status-matrix-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/service-status-matrix-card.json
 
@@ -21,6 +21,8 @@ export function Example() {
       services={[
         { name: 'Identity', region: 'Global', uptime: '100%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
         { name: 'Push', region: 'APAC', uptime: '99.95%', status: 'normal', bars: [1, 1, 1, 1, 0, 1, 1, 1, 1, 1] },
+        { name: 'Payments', region: 'China', uptime: '99.99%', status: 'normal', bars: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] },
+        { name: 'File storage', region: 'Europe', uptime: '99.97%', status: 'normal', bars: [1, 1, 0, 1, 1, 1, 1, 1, 1, 1] },
       ]}
     />
   )

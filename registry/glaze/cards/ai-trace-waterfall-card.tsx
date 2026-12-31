@@ -16,7 +16,7 @@ import {
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, glass } from '@/lib/tokens'
 
-export interface AiTraceWaterfallCardProps extends CardTileProps {
+export interface AiTraceWaterfallCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title: string
   /** Total run duration scale (ms) */

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/release-changelog-card`
 - Import: `import { ReleaseChangelogCard } from '@/components/cards/release-changelog-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/release-changelog-card.json
 

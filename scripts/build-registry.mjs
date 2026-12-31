@@ -36,6 +36,7 @@ import {
   renderPageDoc,
   renderRulesDoc,
   renderSkill,
+  sizeList,
   SKILL_SEARCH_SCRIPT,
 } from './build/agent-docs.mjs'
 import { writeLoaders } from './build/loaders.mjs'
@@ -1084,9 +1085,9 @@ for (const meta of COMPONENTS_CATALOG) {
 // 3. All Cards (specialized component dimension)
 const cardsApiList = []
 
-for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
+for (const [code, componentName, cnName, slots, domain, sizes] of CARDS_CATALOG_RAW) {
   const slug = toKebab(componentName)
-  const size = code[0].toLowerCase() // s | w | t | l | f
+  const size = code[0].toLowerCase() // default size: s | w | t | l | f
   const relPath = `registry/glaze/cards/${slug}.tsx`
   const absPath = path.join(ROOT, relPath)
   if (!fs.existsSync(absPath)) {
@@ -1104,10 +1105,10 @@ for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
       name: slug,
       type: 'registry:component',
       title: `${code} ${cardEnName} (${componentName})`,
-      description: `${cardEnName} (${code} · size ${size.toUpperCase()}) — ${cardEnSlots}`,
+      description: `${cardEnName} (${code} · size ${sizeList(sizes)}) — ${cardEnSlots}`,
       dependencies: deps.dependencies,
       registryDependencies: deps.registryDependencies,
-      categories: ['cards', domain, `size-${size}`],
+      categories: ['cards', domain, ...sizes.map((s) => `size-${s}`)],
       files: [{ path: relPath, type: 'registry:component', target: `components/cards/${slug}.tsx` }],
     },
     new Map([[relPath, content]]),
@@ -1122,6 +1123,7 @@ for (const [code, componentName, cnName, slots, domain] of CARDS_CATALOG_RAW) {
     slots,
     ...(cardEn?.slots ? { slotsEn: cardEn.slots } : {}),
     size,
+    sizes,
     domain,
     dependencies: deps.dependencies,
     registryDependencies: deps.registryDependencies,
@@ -1661,7 +1663,8 @@ Before writing any custom UI, check existing Glaze assets in **top-down order** 
   - \`w\` (2×1, min 200px)
   - \`t\` (1×2, min 416px)
   - \`l\` (2×2, min 416px)
-  - \`f\` (full-width 4×auto)
+  - \`f\` (full-width 4×auto); outside a \`<Grid>\`, it fills its parent with no minimum height
+- A card accepts only the sizes its layout works at: see \`Sizes\` on its page or in [the catalog](/llms/catalog-compact.md) (\`S/W\` = \`s\` or \`w\`; the letter in the code is the default). Any other \`size\` is a type error: pick a card that lists the size you need.
 
 ## Typeset (rendered Markdown, CMS & AI output)
 - Install \`@glaze/typeset\` and \`@import "./typeset.css"\` after \`glaze.css\`. Wrap HTML you do not control in \`<div class="typeset">\`; never hand-style \`h2 / p / ul / table\` of rendered Markdown with utilities.
@@ -1877,14 +1880,14 @@ fs.writeFileSync(path.join(PUBLIC_LLMS_DIR, 'selection-guide.md'), selectionGuid
 const cardsMdLines = [
   `# Glaze ${cardsApiList.length} Specialized Cards Catalog`,
   '',
-  'One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`. The component name links to the card\'s page: a working example and every prop.',
+  'One card of the Bento grid each. Install with `npx shadcn@latest add @glaze/<slug>` and import from `@/components/cards/<slug>`. The component name links to the card\'s page: a working example and every prop. `Sizes` lists the values `size` accepts; the letter in the code is the default.',
   '',
-  '| Code | Component | Registry Name | Size | Domain | Slots / Structure |',
+  '| Code | Component | Registry Name | Sizes | Domain | Slots / Structure |',
   '| --- | --- | --- | --- | --- | --- |',
 ]
 for (const c of cardsApiList) {
   cardsMdLines.push(
-    `| ${c.code} | [\`${c.componentName}\`](/llms/cards/${c.slug}.md) | \`@glaze/${c.slug}\` | ${c.size.toUpperCase()} | ${c.domain} | ${c.enName} — ${c.slotsEn} |`,
+    `| ${c.code} | [\`${c.componentName}\`](/llms/cards/${c.slug}.md) | \`@glaze/${c.slug}\` | ${sizeList(c.sizes)} | ${c.domain} | ${c.enName} — ${c.slotsEn} |`,
   )
 }
 cardsMdLines.push('')
@@ -2138,7 +2141,7 @@ for (const dom of CARD_DOMAIN_CATEGORIES) {
   if (!list.length) continue
   compactLines.push(`### Cards — ${en(dom.en, `CARD_DOMAIN_CATEGORIES.${dom.id}.en`)}`)
   for (const c of list) {
-    compactLines.push(`- \`${c.slug}\` (${c.code} ${c.size.toUpperCase()}, \`${c.componentName}\`): ${c.enName} — ${c.slotsEn}`)
+    compactLines.push(`- \`${c.slug}\` (${c.code} ${sizeList(c.sizes)}, \`${c.componentName}\`): ${c.enName} — ${c.slotsEn}`)
   }
   compactLines.push('')
 }
@@ -2269,7 +2272,7 @@ const catalogIndexJson = {
       registryName: c.slug,
       exportName: c.componentName,
       code: c.code,
-      size: c.size,
+      sizes: c.sizes,
       category: c.domain,
       summary: `${c.enName} — ${c.slotsEn}`,
       keywords: buildKeywords(c.slug, c.domain),

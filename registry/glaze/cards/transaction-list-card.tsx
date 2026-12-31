@@ -25,7 +25,7 @@ export interface TransactionItem {
   time: string
 }
 
-export interface TransactionListCardProps extends CardTileProps {
+export interface TransactionListCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the list */
   title: string
   /** Small caption on the right of the header (defaults to "last N" in Chinese). */

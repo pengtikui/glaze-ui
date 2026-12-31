@@ -1,5 +1,6 @@
 {
   "code": "S22",
+  "sizes": ["s"],
   "componentName": "WaterIntakeCard",
   "name": {
     "zh": "饮水记录",

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/ai-prompt-bar-card`
 - Import: `import { AiPromptBarCard } from '@/components/cards/ai-prompt-bar-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: ai
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-prompt-bar-card.json
 

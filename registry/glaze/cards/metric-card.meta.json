@@ -1,5 +1,6 @@
 {
   "code": "S2",
+  "sizes": ["s"],
   "componentName": "MetricCard",
   "name": {
     "zh": "指标",

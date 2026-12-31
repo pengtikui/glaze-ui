@@ -1,5 +1,6 @@
 {
   "code": "F19",
+  "sizes": ["f"],
   "componentName": "TickerTapeCard",
   "name": {
     "zh": "行情跑马灯",

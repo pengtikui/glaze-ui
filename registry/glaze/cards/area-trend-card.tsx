@@ -4,7 +4,7 @@ import { AreaChart, type AreaSeries } from '@/components/ui/area-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface AreaTrendCardProps extends CardTileProps {
+export interface AreaTrendCardProps extends CardTileProps<'s' | 'w' | 'l'> {
   /** Card title */
   title: string
   /** Current value or summary text on the right */
@@ -89,7 +89,7 @@ export function AreaTrendCard({
         )}
       </div>
 
-      <div className={cn('flex-1 w-full', isMulti ? 'min-h-30' : 'min-h-23')}>
+      <div className={cn('relative w-full flex-1', isMulti ? 'min-h-37.5' : 'min-h-23')}>
         <AreaChart
           data={chartData}
           xKey={xKey}
@@ -101,7 +101,7 @@ export function AreaTrendCard({
           showYAxis={false}
           tone={tone}
           margin={isMulti ? undefined : { top: 6, right: 4, bottom: 2, left: 4 }}
-          className={isMulti ? 'h-37.5' : 'h-full'}
+          className="absolute inset-0 h-full"
         />
       </div>
 

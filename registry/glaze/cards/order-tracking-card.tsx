@@ -12,7 +12,7 @@ export interface OrderTrackingStep {
   time?: string
 }
 
-export interface OrderTrackingCardProps extends CardTileProps {
+export interface OrderTrackingCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Order or tracking number */
   orderNo: string
   /** Carrier name */
@@ -51,6 +51,8 @@ export function OrderTrackingCard({
       ? 'var(--glaze-n25)'
       : glass(0.65)
 
+  const tall = size === 't'
+
   return (
     <Tile
       size={size}
@@ -76,7 +78,7 @@ export function OrderTrackingCard({
         </StatusPill>
       </div>
 
-      <div className="flex items-start">
+      <div className={cn('flex', tall ? 'flex-1 flex-col' : 'items-start')}>
         {steps.map((step, idx) => {
           const isCompleted = idx < currentStep
           const isCurrent = idx === currentStep
@@ -84,7 +86,7 @@ export function OrderTrackingCard({
 
           return (
             <React.Fragment key={`${step.label}-${idx}`}>
-              {idx > 0 && (
+              {idx > 0 && !tall && (
                 <span
                   aria-hidden="true"
                   className="mx-1 mt-[11px] h-0.5 flex-1 rounded-full"
@@ -93,9 +95,23 @@ export function OrderTrackingCard({
                   }}
                 />
               )}
-              <div className="flex min-w-12 shrink-0 flex-col items-center gap-1 text-center">
+              <div
+                className={cn(
+                  'relative flex',
+                  tall
+                    ? 'flex-1 gap-x-3 last:flex-none'
+                    : 'min-w-12 shrink-0 flex-col items-center gap-1 text-center',
+                )}
+              >
+                {tall && idx < steps.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute start-[11px] top-7 bottom-1 w-0.5 rounded-full"
+                    style={{ backgroundColor: idx < currentStep ? theme.accent : theme.track }}
+                  />
+                )}
                 <span
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-full"
+                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
                   style={{
                     backgroundColor: isCompleted
                       ? theme.accent
@@ -118,17 +134,19 @@ export function OrderTrackingCard({
                     />
                   )}
                 </span>
-                <span
-                  className="text-xs leading-tight font-medium whitespace-nowrap"
-                  style={{ color: isReached ? theme.ink : theme.soft }}
-                >
-                  {step.label}
-                </span>
-                {step.time && (
-                  <span className="text-2xs leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
-                    <bdi>{step.time}</bdi>
+                <div className={cn('flex min-w-0 flex-col', tall ? 'gap-0.5' : 'items-center gap-1')}>
+                  <span
+                    className={cn('font-medium', tall ? 'pt-0.5 text-sm leading-5' : 'text-xs leading-tight whitespace-nowrap')}
+                    style={{ color: isReached ? theme.ink : theme.soft }}
+                  >
+                    {step.label}
                   </span>
-                )}
+                  {step.time && (
+                    <span className="text-2xs leading-none whitespace-nowrap tabular-nums text-(--tile-soft)">
+                      <bdi>{step.time}</bdi>
+                    </span>
+                  )}
+                </div>
               </div>
             </React.Fragment>
           )

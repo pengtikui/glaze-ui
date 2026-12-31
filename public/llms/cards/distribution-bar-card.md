@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/distribution-bar-card`
 - Import: `import { DistributionBarCard } from '@/components/cards/distribution-bar-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: metrics
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/distribution-bar-card.json
 
@@ -44,9 +44,9 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `unit?` | `string` | — | Summary unit |
 | `delta?` | `string` | — | Period-over-period or change pill |
 | `deltaStatus?` | `Status` | `'normal'` | Semantic status of the change pill |
-| `segments` | `DistributionSegment[]` | — | Share segments |
+| `segments` | `DistributionSegment[]` | — | Share segments, the legend lists the first four in `s`, two when `total` is set |
 | `layout?` | `'grid' \| 'list'` | — | Detail layout: grid (columns side by side) / list (stacked rows, recommended at L/F size) |
-| `footnote?` | `string` | — | Footnote |
+| `footnote?` | `string` | — | Footnote, not shown in `s` |
 
 ### Types
 
@@ -59,7 +59,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `hue` | `Hue` | No | Segment hue (recommended) |
 | `color` | `string` | No | Custom CSS variable color, kept for compatibility |
 | `amount` | `string` | No | Optional display value (e.g. `¥482K` / `48 GB`) |
-| `detail` | `string` | No | Optional secondary text |
+| `detail` | `string` | No | Optional secondary text, not shown in `s` and `t` |
 
 ## Built from
 

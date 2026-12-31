@@ -1,5 +1,6 @@
 {
   "code": "L4",
+  "sizes": ["t", "l"],
   "componentName": "CalendarCard",
   "name": {
     "zh": "日历",

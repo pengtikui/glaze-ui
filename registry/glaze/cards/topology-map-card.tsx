@@ -21,7 +21,7 @@ import type {
   TopologySelection,
 } from '@/lib/topology'
 
-export interface TopologyMapCardProps extends CardTileProps {
+export interface TopologyMapCardProps extends CardTileProps<'f'> {
   /** Card header title */
   title: string
   /** Optional subtitle describing the architecture or subnet */

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/invoice-match-card`
 - Import: `import { InvoiceMatchCard } from '@/components/cards/invoice-match-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/invoice-match-card.json
 

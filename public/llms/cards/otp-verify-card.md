@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/otp-verify-card`
 - Import: `import { OtpVerifyCard } from '@/components/cards/otp-verify-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: controls
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/otp-verify-card.json
 

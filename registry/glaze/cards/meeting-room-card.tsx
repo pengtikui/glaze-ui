@@ -7,7 +7,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface MeetingRoomCardProps extends CardTileProps {
+export interface MeetingRoomCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Room name */
   room: string
   /** Floor or building */

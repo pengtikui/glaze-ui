@@ -7,7 +7,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface SupportTicketCardProps extends CardTileProps {
+export interface SupportTicketCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Ticket number */
   ticketNo: string
   /** Subject line of the ticket */

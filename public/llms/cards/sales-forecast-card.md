@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/sales-forecast-card`
 - Import: `import { SalesForecastCard } from '@/components/cards/sales-forecast-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: sales
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/sales-forecast-card.json
 
@@ -53,7 +53,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | --- | --- | --- | --- |
 | `label` | `string` | Yes | — |
 | `amount` | `number` | Yes | — |
-| `deals` | `number` | No | Number of deals in the layer |
+| `deals` | `number` | No | Number of deals in the layer, not shown in `t` |
 
 ## Built from
 

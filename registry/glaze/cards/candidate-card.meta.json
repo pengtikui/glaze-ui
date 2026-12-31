@@ -1,5 +1,6 @@
 {
   "code": "T32",
+  "sizes": ["t", "l"],
   "componentName": "CandidateCard",
   "name": {
     "zh": "候选人",

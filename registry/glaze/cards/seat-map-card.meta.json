@@ -1,5 +1,6 @@
 {
   "code": "L39",
+  "sizes": ["l"],
   "componentName": "SeatMapCard",
   "name": {
     "zh": "选座",

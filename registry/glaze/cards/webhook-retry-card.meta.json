@@ -1,5 +1,6 @@
 {
   "code": "W43",
+  "sizes": ["w", "f"],
   "componentName": "WebhookRetryCard",
   "name": {
     "zh": "Webhook 重试",

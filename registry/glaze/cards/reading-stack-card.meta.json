@@ -1,5 +1,6 @@
 {
   "code": "T40",
+  "sizes": ["t", "l"],
   "componentName": "ReadingStackCard",
   "name": {
     "zh": "待读卡堆",

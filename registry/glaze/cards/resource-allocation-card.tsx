@@ -17,7 +17,7 @@ export interface ResourceAllocationTeam {
   quota: string
 }
 
-export interface ResourceAllocationCardProps extends CardTileProps {
+export interface ResourceAllocationCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title: string
   /** Helper text on the right */
@@ -47,7 +47,7 @@ export function ResourceAllocationCard({
       size={size}
       tone={tone}
       data-slot="resource-allocation-card"
-      className={cn('gap-4', className)}
+      className={cn('@container gap-4', className)}
       {...props}
     >
       <div className="flex items-center justify-between gap-2">
@@ -69,7 +69,7 @@ export function ResourceAllocationCard({
         }))}
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid flex-1 auto-rows-fr grid-cols-1 gap-3 @sm:grid-cols-2 @3xl:grid-cols-4">
         {teams.map((t) => (
           <div
             key={t.name}

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/gallery-showcase-card`
 - Import: `import { GalleryShowcaseCard } from '@/components/cards/gallery-showcase-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/gallery-showcase-card.json
 
@@ -48,7 +48,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `subtitle?` | `string` | — | Subtitle or summary data, e.g. `482 photos` / `28 open files · 42K reuses` |
 | `handle?` | `string` | — | Account handle (optional, portfolio mode) |
 | `platform?` | `SocialPlatformId` | — | Design platform preset (renders the platform badge and follow button when passed) |
-| `items` | `GalleryShowcaseItem[]` | — | 2×2 gallery or work items (shows up to 4) |
+| `items` | `GalleryShowcaseItem[]` | — | Gallery or work items: up to four are shown, two in `t` |
 | `following?` | `boolean` | — | Follow state (controlled) |
 | `defaultFollowing?` | `boolean` | `false` | Default follow state |
 | `onFollowChange?` | `(following: boolean) => void` | — | Called when follow is toggled |

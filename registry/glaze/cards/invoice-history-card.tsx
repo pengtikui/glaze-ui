@@ -20,7 +20,7 @@ export interface InvoiceItem {
   date: string
 }
 
-export interface InvoiceHistoryCardProps extends CardTileProps {
+export interface InvoiceHistoryCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Card title */
   title?: string
   /** Subtitle (count or period summary) */

@@ -1,5 +1,6 @@
 {
   "code": "W7",
+  "sizes": ["w", "l", "f"],
   "componentName": "HeatmapCard",
   "name": {
     "zh": "热力图",

@@ -10,7 +10,7 @@ import {
   type Status,
 } from '@/lib/tokens'
 
-export interface SparkMetricCardProps extends CardTileProps {
+export interface SparkMetricCardProps extends CardTileProps<'s' | 'w'> {
   /** Metric name */
   label: string
   /** Main value */

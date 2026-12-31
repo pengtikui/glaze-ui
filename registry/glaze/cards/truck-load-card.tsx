@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface TruckLoadCardProps extends CardTileProps {
+export interface TruckLoadCardProps extends CardTileProps<'w' | 'f'> {
   /** License plate */
   plate: string
   /** Loading dock */

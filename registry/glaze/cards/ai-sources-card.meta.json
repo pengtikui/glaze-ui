@@ -1,5 +1,6 @@
 {
   "code": "T15",
+  "sizes": ["t", "l", "f"],
   "componentName": "AiSourcesCard",
   "name": {
     "zh": "参考来源",

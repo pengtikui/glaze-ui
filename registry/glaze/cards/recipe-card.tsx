@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface RecipeCardProps extends CardTileProps {
+export interface RecipeCardProps extends CardTileProps<'t' | 'l'> {
   /** URL of the dish photo */
   picture: string
   /** Name of the dish */

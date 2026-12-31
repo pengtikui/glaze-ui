@@ -13,7 +13,7 @@ export interface WebhookAttempt {
   code?: string
 }
 
-export interface WebhookRetryCardProps extends CardTileProps {
+export interface WebhookRetryCardProps extends CardTileProps<'w' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Target callback URL */

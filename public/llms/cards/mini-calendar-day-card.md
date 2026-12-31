@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/mini-calendar-day-card`
 - Import: `import { MiniCalendarDayCard } from '@/components/cards/mini-calendar-day-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/mini-calendar-day-card.json
 

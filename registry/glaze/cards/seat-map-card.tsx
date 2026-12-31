@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface SeatMapCardProps extends CardTileProps {
+export interface SeatMapCardProps extends CardTileProps<'l'> {
   /** Show or film name */
   title: string
   /** Time and hall */

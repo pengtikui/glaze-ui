@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/sunburst-card`
 - Import: `import { SunburstCard } from '@/components/cards/sunburst-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default)
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/sunburst-card.json
 

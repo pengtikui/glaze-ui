@@ -33,7 +33,7 @@ export interface OnCallSecondary {
   avatarSrc?: string
 }
 
-export interface OnCallCardProps extends CardTileProps {
+export interface OnCallCardProps extends CardTileProps<'w' | 'f'> {
   /** On-call team name */
   team: string
   /** Schedule name */

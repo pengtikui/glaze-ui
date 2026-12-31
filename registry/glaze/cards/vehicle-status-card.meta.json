@@ -1,5 +1,6 @@
 {
   "code": "L58",
+  "sizes": ["t", "l"],
   "componentName": "VehicleStatusCard",
   "name": {
     "zh": "车况",

@@ -5,7 +5,7 @@
 - Install: `npx shadcn@latest add @glaze/menu-board-card`
 - For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { MenuBoardCard } from '@/components/cards/menu-board-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/menu-board-card.json
 

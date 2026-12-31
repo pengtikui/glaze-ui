@@ -72,7 +72,7 @@ if (json) {
   console.log('No match. Try fewer or broader words, or read references/catalog-compact.md.')
 } else {
   for (const r of results) {
-    const meta = [r.layer, r.code, r.category].filter(Boolean).join(' · ')
+    const meta = [r.layer, r.code, r.sizes && 'sizes ' + r.sizes.join('/'), r.category].filter(Boolean).join(' · ')
     console.log(`${r.registryName}  (${meta})${r.alias ? `  ← shadcn "${r.alias}"` : ''}`)
     console.log(`  ${r.summary}`)
     console.log(`  add: npx shadcn@latest add @glaze/${r.registryName}`)

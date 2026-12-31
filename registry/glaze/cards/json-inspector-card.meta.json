@@ -1,5 +1,6 @@
 {
   "code": "L29",
+  "sizes": ["l", "f"],
   "componentName": "JsonInspectorCard",
   "name": {
     "zh": "JSON 检视",

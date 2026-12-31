@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Barcode } from '@/components/ui/barcode'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface MemberCodeCardProps extends CardTileProps {
+export interface MemberCodeCardProps extends CardTileProps<'s' | 'w'> {
   /** Store or brand name */
   brand: string
   /** Icon in front of the brand */

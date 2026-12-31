@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/queue-number-card`
 - Import: `import { QueueNumberCard } from '@/components/cards/queue-number-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px (default)
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/queue-number-card.json
 

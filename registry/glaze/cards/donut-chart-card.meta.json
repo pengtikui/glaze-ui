@@ -1,5 +1,6 @@
 {
   "code": "L2",
+  "sizes": ["w", "t", "l"],
   "componentName": "DonutChartCard",
   "name": {
     "zh": "环形图",

@@ -3,7 +3,7 @@ import { TrendUpIcon } from '@phosphor-icons/react'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface MetricCardProps extends CardTileProps {
+export interface MetricCardProps extends CardTileProps<'s'> {
   /** Name of the metric */
   label: string
   /** Current value of the metric */

@@ -4,7 +4,7 @@ import { ProgressRing, type ProgressHue } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Status } from '@/lib/tokens'
 
-export interface ServerResourceCardProps extends CardTileProps {
+export interface ServerResourceCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Node or host name */
   nodeName: React.ReactNode
   /** Line under the name, e.g. spec or zone; hidden when omitted */

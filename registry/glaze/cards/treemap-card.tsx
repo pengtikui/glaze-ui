@@ -4,7 +4,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TreemapChart, type TreemapNode } from '@/components/ui/treemap-chart'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface TreemapCardProps extends CardTileProps {
+export interface TreemapCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Subtitle (scope or metric definition) */
@@ -58,12 +58,14 @@ export function TreemapCard({
         )}
       </div>
 
-      <TreemapChart
-        data={data}
-        tone={tone}
-        valueFormatter={valueFormatter}
-        className="min-h-68 flex-1"
-      />
+      <div className="relative min-h-68 flex-1">
+        <TreemapChart
+          data={data}
+          tone={tone}
+          valueFormatter={valueFormatter}
+          className="absolute inset-0 h-full"
+        />
+      </div>
     </Tile>
   )
 }

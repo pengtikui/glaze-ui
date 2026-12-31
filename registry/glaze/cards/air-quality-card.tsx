@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type PastelHue } from '@/lib/tokens'
 
-export interface AirQualityCardProps extends CardTileProps {
+export interface AirQualityCardProps extends CardTileProps<'s' | 'w'> {
   /** Place of the reading */
   location: string
   /** Air quality index, 0–500 */

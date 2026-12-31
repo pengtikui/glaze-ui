@@ -1,5 +1,6 @@
 {
   "code": "F1",
+  "sizes": ["l", "f"],
   "componentName": "DataTableCard",
   "name": {
     "zh": "数据表格",

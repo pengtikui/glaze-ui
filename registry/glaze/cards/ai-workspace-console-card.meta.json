@@ -1,5 +1,6 @@
 {
   "code": "F13",
+  "sizes": ["f"],
   "componentName": "AiWorkspaceConsoleCard",
   "name": {
     "zh": "AI 代码工作区",

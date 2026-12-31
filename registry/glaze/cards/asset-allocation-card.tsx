@@ -15,7 +15,7 @@ export interface AllocationAsset {
   delta?: string
 }
 
-export interface AssetAllocationCardProps extends CardTileProps {
+export interface AssetAllocationCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** Pre-formatted total shown in the donut centre, e.g. `1.2864M`. */
@@ -68,7 +68,7 @@ export function AssetAllocationCard({
       : glass(0.6)
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="asset-allocation-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-4', className)} data-slot="asset-allocation-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="truncate text-base font-semibold">{title}</span>
         <span className="shrink-0 text-sm" style={{ color: theme.soft }}>
@@ -76,24 +76,24 @@ export function AssetAllocationCard({
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col items-center gap-5 sm:flex-row sm:gap-7">
-        <div className="w-50 shrink-0">
+      <div className="flex flex-1 flex-col items-center gap-4 @sm:flex-row @sm:gap-7">
+        <div className="w-36 shrink-0 @sm:w-50">
           <PieChart
             variant="donut"
             data={data}
             tone={tone}
-            className="h-50"
+            className="h-36 @sm:h-50"
             innerRadius="68%"
             outerRadius="94%"
             paddingAngle={3}
             cornerRadius={6}
             centerValue={
-              <span className="block max-w-30 truncate text-xl leading-7 tabular-nums">
+              <span className="block max-w-22 truncate text-base leading-6 tabular-nums @sm:max-w-30 @sm:text-xl @sm:leading-7">
                 {focused ? `${focused.pct}%` : total}
               </span>
             }
             centerLabel={
-              <span className="block max-w-30 truncate">{focused ? focused.name : totalLabel}</span>
+              <span className="block max-w-22 truncate @sm:max-w-30">{focused ? focused.name : totalLabel}</span>
             }
             valueFormatter={(val, itemName) => {
               const found = rows.find((r) => r.name === itemName)
@@ -111,13 +111,13 @@ export function AssetAllocationCard({
             return (
               <li
                 key={row.name}
-                className="flex flex-col justify-center py-0.5"
+                className="flex flex-col justify-center @sm:py-0.5"
                 style={{ borderTop: i === 0 ? 'none' : `1px solid ${divider}` }}
               >
                 <div
                   onMouseEnter={() => setActive(i)}
                   onMouseLeave={() => setActive(null)}
-                  className="-mx-2 flex min-h-9 items-center gap-2.5 rounded-control px-2 text-sm transition-[background-color,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
+                  className="-mx-2 flex min-h-7 items-center gap-2.5 rounded-control @sm:min-h-9 px-2 text-sm transition-[background-color,opacity] duration-150 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none"
                   style={{
                     backgroundColor: active === i ? rowHover : 'transparent',
                     opacity: dimmed ? 0.55 : 1,
@@ -130,12 +130,12 @@ export function AssetAllocationCard({
                   />
                   <span className="min-w-0 flex-1 truncate font-medium">{row.name}</span>
                   <span
-                    className="w-11 shrink-0 text-end whitespace-nowrap tabular-nums"
+                    className="w-11 shrink-0 text-end whitespace-nowrap tabular-nums @max-[17rem]:hidden"
                     style={{ color: theme.soft }}
                   >
                     {row.pct}%
                   </span>
-                  <span className="w-20 shrink-0 text-end font-glaze-display font-bold whitespace-nowrap tabular-nums">
+                  <span className="min-w-15 shrink-0 text-end font-glaze-display @sm:w-20 font-bold whitespace-nowrap tabular-nums">
                     {row.amount}
                   </span>
                   {hasDelta && (

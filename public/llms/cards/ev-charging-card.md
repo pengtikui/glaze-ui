@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/ev-charging-card`
 - Import: `import { EvChargingCard } from '@/components/cards/ev-charging-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: travel
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ev-charging-card.json
 
@@ -47,7 +47,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `level` | `number` | — | Battery level, 0–100 |
 | `target?` | `number` | `100` | Level the charge stops at |
 | `timeLeft` | `string` | — | Time left until the target |
-| `stats` | `{ label: string; value: string }[]` | — | Values in the bottom row, such as power, energy and cost |
+| `stats` | `{ label: string; value: string }[]` | — | Values in the bottom row, such as power, energy and cost, the first two in `s` |
 | `onStop?` | `() => void` | — | Called when the stop charging button is clicked |
 
 ## Built from

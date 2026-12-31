@@ -1,5 +1,6 @@
 {
   "code": "T22",
+  "sizes": ["t", "l", "f"],
   "componentName": "InvoiceHistoryCard",
   "name": {
     "zh": "账单发票",

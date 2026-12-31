@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
-export interface PronunciationCardProps extends CardTileProps {
+export interface PronunciationCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Words of the sentence in order, with their scores */
   words: PronouncedWord[]
   /** Language of the sentence, such as `en` */

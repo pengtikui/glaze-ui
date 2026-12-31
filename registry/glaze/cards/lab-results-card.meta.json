@@ -1,5 +1,6 @@
 {
   "code": "T48",
+  "sizes": ["t", "l"],
   "componentName": "LabResultsCard",
   "name": {
     "zh": "化验单",

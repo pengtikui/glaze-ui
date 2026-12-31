@@ -6,7 +6,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, alpha, glass, type Hue } from '@/lib/tokens'
 
-export interface PollCardProps extends CardTileProps {
+export interface PollCardProps extends CardTileProps<'s' | 'w'> {
   /** Poll question */
   question: string
   /** Poll options */

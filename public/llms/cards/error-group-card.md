@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/error-group-card`
 - Import: `import { ErrorGroupCard } from '@/components/cards/error-group-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/error-group-card.json
 

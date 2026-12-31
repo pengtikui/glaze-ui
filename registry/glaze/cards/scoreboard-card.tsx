@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface ScoreboardCardProps extends Omit<CardTileProps, 'tone'> {
+export interface ScoreboardCardProps extends Omit<CardTileProps<'s' | 'w' | 'f'>, 'tone'> {
   /** Team shown on the left */
   home: ScoreboardTeam
   /** Team shown on the right */

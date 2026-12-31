@@ -9,7 +9,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface MediaPlayerCardProps extends CardTileProps {
+export interface MediaPlayerCardProps extends CardTileProps<'s' | 'w' | 't'> {
   /** Track or podcast episode title */
   title: string
   /** Artist or podcast show name */
@@ -188,6 +188,99 @@ export function MediaPlayerCard({
 
   const elapsedLabel = elapsed ?? (duration ? formatElapsed(duration, progress) : undefined)
 
+  const controls = (
+    <div className={cn('flex shrink-0 items-center', size === 't' ? 'justify-center gap-3' : 'gap-1.5')}>
+      <button
+        type="button"
+        aria-label="上一首"
+        onClick={onPrev}
+        className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
+        style={{ backgroundColor: ctrlBg, color: theme.ink }}
+      >
+        <SkipBackIcon size={14} weight="fill" />
+      </button>
+      <button
+        type="button"
+        aria-label={isPlaying ? '暂停' : '播放'}
+        onClick={togglePlay}
+        className={`glaze-hit-area inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 glaze-focus ${PRESS_CLASS}`}
+        style={{ backgroundColor: theme.ink, color: theme.onInk }}
+      >
+        {isPlaying ? <PauseIcon size={15} weight="fill" /> : <PlayIcon size={15} weight="fill" />}
+      </button>
+      <button
+        type="button"
+        aria-label="下一首"
+        onClick={onNext}
+        className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
+        style={{ backgroundColor: ctrlBg, color: theme.ink }}
+      >
+        <SkipForwardIcon size={14} weight="fill" />
+      </button>
+      {onLikeChange && (
+        <button
+          type="button"
+          aria-pressed={isLiked}
+          aria-label={isLiked ? '取消收藏' : '收藏'}
+          onClick={toggleLike}
+          className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
+          style={{
+            backgroundColor: isLiked ? HUE_PALETTES.rose[500] : ctrlBg,
+            color: isLiked ? 'var(--glaze-on-accent)' : theme.ink,
+          }}
+        >
+          <HeartIcon size={14} weight={isLiked ? 'fill' : 'bold'} />
+        </button>
+      )}
+    </div>
+  )
+
+  const timeline = (
+    <div className="flex flex-col gap-1.5">
+      <Progress aria-label={title} value={progress} />
+      {(elapsedLabel || duration) && (
+        <div className="flex justify-between text-xs tabular-nums" style={{ color: theme.soft }}>
+          <span>{elapsedLabel}</span>
+          <span>{duration}</span>
+        </div>
+      )}
+    </div>
+  )
+
+  if (size === 't') {
+    return (
+      <Tile size="t" tone={tone} data-slot="media-player-card" className={cn('gap-4', className)} {...props}>
+        <div
+          className="relative flex min-h-40 flex-1 items-center justify-center overflow-hidden rounded-inner"
+          style={{
+            background: coverSrc
+              ? undefined
+              : `linear-gradient(135deg, ${palette[300]} 0%, ${palette[500]} 100%)`,
+          }}
+        >
+          {coverSrc ? (
+            <img src={coverSrc} alt={title} className="absolute inset-0 h-full w-full object-cover" />
+          ) : (
+            <span className="size-12 rounded-full glaze-glass-85" />
+          )}
+          {platform && (
+            <span className="absolute end-3 top-3">
+              <SocialPlatformBadge platform={platform} size="xs" />
+            </span>
+          )}
+        </div>
+        <div className="min-w-0">
+          <div className="truncate font-glaze-display text-base font-semibold">{title}</div>
+          <div className="truncate text-xs" style={{ color: theme.soft }}>
+            {preset ? `${artist} · ${preset.label}` : artist}
+          </div>
+        </div>
+        {timeline}
+        {controls}
+      </Tile>
+    )
+  }
+
   return (
     <Tile
       size={size}
@@ -217,60 +310,9 @@ export function MediaPlayerCard({
             </div>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            aria-label="上一首"
-            onClick={onPrev}
-            className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
-            style={{ backgroundColor: ctrlBg, color: theme.ink }}
-          >
-            <SkipBackIcon size={14} weight="fill" />
-          </button>
-          <button
-            type="button"
-            aria-label={isPlaying ? '暂停' : '播放'}
-            onClick={togglePlay}
-            className={`glaze-hit-area inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full hover:opacity-90 glaze-focus ${PRESS_CLASS}`}
-            style={{ backgroundColor: theme.ink, color: theme.onInk }}
-          >
-            {isPlaying ? <PauseIcon size={15} weight="fill" /> : <PlayIcon size={15} weight="fill" />}
-          </button>
-          <button
-            type="button"
-            aria-label="下一首"
-            onClick={onNext}
-            className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full hover:brightness-95 glaze-focus ${PRESS_CLASS}`}
-            style={{ backgroundColor: ctrlBg, color: theme.ink }}
-          >
-            <SkipForwardIcon size={14} weight="fill" />
-          </button>
-          {onLikeChange && (
-            <button
-              type="button"
-              aria-pressed={isLiked}
-              aria-label={isLiked ? '取消收藏' : '收藏'}
-              onClick={toggleLike}
-              className={`glaze-hit-area inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full glaze-focus ${PRESS_CLASS}`}
-              style={{
-                backgroundColor: isLiked ? HUE_PALETTES.rose[500] : ctrlBg,
-                color: isLiked ? 'var(--glaze-on-accent)' : theme.ink,
-              }}
-            >
-              <HeartIcon size={14} weight={isLiked ? 'fill' : 'bold'} />
-            </button>
-          )}
-        </div>
+        {controls}
       </div>
-      <div className="flex flex-col gap-1.5">
-        <Progress aria-label={title} value={progress} />
-        {(elapsedLabel || duration) && (
-          <div className="flex justify-between text-xs tabular-nums" style={{ color: theme.soft }}>
-            <span>{elapsedLabel}</span>
-            <span>{duration}</span>
-          </div>
-        )}
-      </div>
+      {timeline}
     </Tile>
   )
 }

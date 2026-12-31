@@ -3,7 +3,7 @@ import { BarChart } from '@/components/ui/bar-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface HorizontalBarRankCardProps extends CardTileProps {
+export interface HorizontalBarRankCardProps extends CardTileProps<'s' | 'w' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Subtitle on the right */
@@ -47,7 +47,7 @@ export function HorizontalBarRankCard({
           </span>
         )}
       </div>
-      <div className="min-h-32 flex-1 w-full">
+      <div className="relative min-h-33 w-full flex-1">
         <BarChart
           data={data}
           xKey={categoryKey}
@@ -56,9 +56,9 @@ export function HorizontalBarRankCard({
           showGrid
           showXAxis={false}
           showYAxis
-          barSize={14}
+          barSize={size === 'l' ? 28 : 14}
           tone={tone}
-          className="h-33"
+          className="absolute inset-0 h-full"
         />
       </div>
     </Tile>

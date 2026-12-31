@@ -1,5 +1,6 @@
 {
   "code": "W21",
+  "sizes": ["s", "w", "f"],
   "componentName": "MilestoneBannerCard",
   "name": {
     "zh": "里程碑",

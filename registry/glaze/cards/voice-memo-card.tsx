@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface VoiceMemoCardProps extends CardTileProps {
+export interface VoiceMemoCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Name of the recording */
   title: string
   /** When it was recorded */

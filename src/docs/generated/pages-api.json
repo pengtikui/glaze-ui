@@ -301,6 +301,7 @@
       "@glaze/notifications-inbox-block",
       "@glaze/popover",
       "@glaze/progress",
+      "@glaze/progress-card",
       "@glaze/resource-allocation-card",
       "@glaze/roles-permissions-block",
       "@glaze/segmented-control",

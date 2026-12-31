@@ -14,7 +14,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface DateRangeCardProps extends CardTileProps {
+export interface DateRangeCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Card title */
   title?: string
   /** Start date selected at first; no range is selected when omitted */

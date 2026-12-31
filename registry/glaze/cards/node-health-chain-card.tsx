@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from '@phosphor-icons/react'
+import { ArrowDownIcon, ArrowRightIcon } from '@phosphor-icons/react'
 import { cn } from 'cn'
 import { ItemIcon } from '@/components/ui/item-icon'
 import { StatusDot } from '@/components/ui/status-dot'
@@ -17,7 +17,7 @@ export interface HealthChainNode {
   latency: string
 }
 
-export interface NodeHealthChainCardProps extends CardTileProps {
+export interface NodeHealthChainCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Status color of the summary pill */
@@ -42,6 +42,8 @@ export function NodeHealthChainCard({
 }: NodeHealthChainCardProps) {
   const theme = TILE_THEMES[tone]
 
+  const tall = size === 't'
+
   return (
     <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="node-health-chain-card" {...props}>
       <div className="flex items-center justify-between gap-2">
@@ -49,11 +51,11 @@ export function NodeHealthChainCard({
         {summaryLabel && <StatusPill status={summaryStatus} size="sm">{summaryLabel}</StatusPill>}
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+      <div className={cn('flex gap-1.5', tall ? 'flex-1 flex-col justify-between' : 'items-center overflow-x-auto pb-0.5')}>
         {nodes.map((node, idx) => (
-          <div key={node.id} className="flex shrink-0 items-center gap-1.5">
+          <div key={node.id} className={cn('flex shrink-0 items-center gap-1.5', tall && 'flex-col')}>
             <div
-              className="flex items-center gap-2.5 rounded-inner px-3 py-2.5"
+              className={cn('flex items-center gap-2.5 rounded-inner px-3 py-2.5', tall && 'w-full')}
               style={{
                 backgroundColor: theme.dark
                   ? alpha(theme.ink, 8)
@@ -65,7 +67,7 @@ export function NodeHealthChainCard({
               <ItemIcon hue={node.hue} size="sm">
                 <TopologyKindIcon kind={node.kind} />
               </ItemIcon>
-              <div className="flex flex-col">
+              <div className={cn('flex', tall ? 'flex-1 items-center justify-between gap-2' : 'flex-col')}>
                 <span className="flex items-center gap-1.5 text-xs font-medium whitespace-nowrap">
                   <span>{node.label}</span>
                   <StatusDot status={node.status} className="size-1.5" />
@@ -78,9 +80,12 @@ export function NodeHealthChainCard({
                 </span>
               </div>
             </div>
-            {idx < nodes.length - 1 && (
-              <ArrowRightIcon className="rtl:-scale-x-100" size={14} weight="bold" style={{ color: theme.soft }} />
-            )}
+            {idx < nodes.length - 1 &&
+              (tall ? (
+                <ArrowDownIcon size={14} weight="bold" style={{ color: theme.soft }} />
+              ) : (
+                <ArrowRightIcon className="rtl:-scale-x-100" size={14} weight="bold" style={{ color: theme.soft }} />
+              ))}
           </div>
         ))}
       </div>

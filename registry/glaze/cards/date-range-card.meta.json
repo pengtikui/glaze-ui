@@ -1,5 +1,6 @@
 {
   "code": "W27",
+  "sizes": ["s", "w", "f"],
   "componentName": "DateRangeCard",
   "name": {
     "zh": "日期区间",

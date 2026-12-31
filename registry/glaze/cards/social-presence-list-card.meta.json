@@ -1,5 +1,6 @@
 {
   "code": "T17",
+  "sizes": ["t", "l"],
   "componentName": "SocialPresenceListCard",
   "name": {
     "zh": "多平台状态",

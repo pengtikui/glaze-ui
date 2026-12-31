@@ -1,5 +1,6 @@
 {
   "code": "T41",
+  "sizes": ["t", "l"],
   "componentName": "FloorDirectoryCard",
   "name": {
     "zh": "楼层导览",

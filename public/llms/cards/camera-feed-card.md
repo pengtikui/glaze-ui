@@ -5,7 +5,7 @@
 - Install: `npx shadcn@latest add @glaze/camera-feed-card`
 - For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { CameraFeedCard } from '@/components/cards/camera-feed-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default)
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/camera-feed-card.json
 
@@ -24,7 +24,7 @@ export function Example() {
 
 ### CameraFeedCard
 
-Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'tone'>`.
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps<'w' \| 't' \| 'l'>, 'tone'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

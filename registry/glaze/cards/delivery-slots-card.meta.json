@@ -1,5 +1,6 @@
 {
   "code": "T46",
+  "sizes": ["t", "l"],
   "componentName": "DeliverySlotsCard",
   "name": {
     "zh": "配送时段",

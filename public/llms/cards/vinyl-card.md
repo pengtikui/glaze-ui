@@ -5,7 +5,7 @@
 - Install: `npx shadcn@latest add @glaze/vinyl-card`
 - For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { VinylCard } from '@/components/cards/vinyl-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px
 - Domain: media
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/vinyl-card.json
 

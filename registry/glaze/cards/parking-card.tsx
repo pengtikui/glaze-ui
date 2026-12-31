@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface ParkingCardProps extends CardTileProps {
+export interface ParkingCardProps extends CardTileProps<'s' | 'w'> {
   /** Car park name */
   place: string
   /** Space number, such as `B2-117` */

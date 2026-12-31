@@ -1,5 +1,6 @@
 {
   "code": "S47",
+  "sizes": ["s", "w"],
   "componentName": "LeaveBalanceCard",
   "name": {
     "zh": "假期余额",

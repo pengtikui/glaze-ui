@@ -15,7 +15,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, alpha, type Hue } from '@/lib/tokens'
 
-export interface AiGuardrailCardProps extends CardTileProps {
+export interface AiGuardrailCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Blocked event title */
   title: string
   /** Trigger reason or rule description */

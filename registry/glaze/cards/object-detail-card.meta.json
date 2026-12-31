@@ -1,5 +1,6 @@
 {
   "code": "W5",
+  "sizes": ["s", "w", "f"],
   "componentName": "ObjectDetailCard",
   "name": {
     "zh": "对象详情",

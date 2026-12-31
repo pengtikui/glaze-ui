@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue } from '@/lib/tokens'
 
-export interface StoryCardProps extends Omit<CardTileProps, 'tone'> {
+export interface StoryCardProps extends Omit<CardTileProps<'t' | 'l'>, 'tone'> {
   /** Name of the poster, its first character is the avatar text */
   author: string
   /** Color of the avatar */

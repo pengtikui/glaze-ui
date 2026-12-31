@@ -35,7 +35,7 @@ export interface WatchlistGroup {
   items: WatchlistItem[]
 }
 
-export interface WatchlistCardProps extends CardTileProps {
+export interface WatchlistCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Lists of instruments, shown as tabs when there is more than one */
@@ -119,7 +119,7 @@ export function WatchlistCard({
   }
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-3.5', className)} data-slot="watchlist-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-3.5', className)} data-slot="watchlist-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <span className="truncate font-glaze-display text-xl font-semibold">{title}</span>
         {groups.length > 1 && (
@@ -182,7 +182,7 @@ export function WatchlistCard({
                       {item.name}
                     </span>
                   </span>
-                  <span aria-hidden="true" className="hidden w-20 shrink-0 sm:block">
+                  <span aria-hidden="true" className="hidden w-20 shrink-0 @sm:block">
                     <SparkChart
                       data={rebaseSeries(item.points).data}
                       variant="line"
@@ -193,17 +193,19 @@ export function WatchlistCard({
                       tone={tone}
                     />
                   </span>
-                  <span className="w-20 shrink-0 truncate text-end font-glaze-display text-sm font-semibold tabular-nums">
-                    {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
-                  </span>
-                  <span
-                    className="w-17 shrink-0 rounded-full py-0.5 text-center text-xs font-medium whitespace-nowrap tabular-nums"
-                    style={{
-                      backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
-                      color: theme.dark ? pctInk : token.ink,
-                    }}
-                  >
-                    <bdi dir="ltr">{item.changePct > 0 ? '+' : ''}{item.changePct.toFixed(2)}%</bdi>
+                  <span className="flex shrink-0 flex-col items-end @sm:flex-row @sm:items-center @sm:gap-3">
+                    <span className="truncate text-end @sm:w-20 font-glaze-display text-sm font-semibold tabular-nums">
+                      {typeof item.price === 'number' ? item.price.toFixed(2) : item.price}
+                    </span>
+                    <span
+                      className="w-17 rounded-full py-0.5 text-center text-xs font-medium whitespace-nowrap tabular-nums"
+                      style={{
+                        backgroundColor: theme.dark ? alpha(theme.ink, 14) : token.pillBg,
+                        color: theme.dark ? pctInk : token.ink,
+                      }}
+                    >
+                      <bdi dir="ltr">{item.changePct > 0 ? '+' : ''}{item.changePct.toFixed(2)}%</bdi>
+                    </span>
                   </span>
                 </button>
                 <Toggle

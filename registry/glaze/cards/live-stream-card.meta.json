@@ -1,5 +1,6 @@
 {
   "code": "W68",
+  "sizes": ["s", "w", "l", "f"],
   "componentName": "LiveStreamCard",
   "name": {
     "zh": "直播数据",

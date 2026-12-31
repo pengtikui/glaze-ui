@@ -15,7 +15,7 @@ export interface AnalyticsSummaryItem {
   status?: Status
 }
 
-export interface InteractiveAnalyticsCardProps extends CardTileProps {
+export interface InteractiveAnalyticsCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Line under the title; omit to hide it */
@@ -51,7 +51,7 @@ export function InteractiveAnalyticsCard({
   const [chartType, setChartType] = React.useState<'area' | 'line' | 'bar'>('area')
 
   return (
-    <Tile size={size} tone={tone} className={cn('gap-5', className)} data-slot="interactive-analytics-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container gap-5', className)} data-slot="interactive-analytics-card" {...props}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="font-glaze-display text-xl font-semibold">{title}</div>
@@ -73,7 +73,7 @@ export function InteractiveAnalyticsCard({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 @lg:grid-cols-3">
         {summaries.slice(0, 3).map((s) => (
           <div
             key={s.label}

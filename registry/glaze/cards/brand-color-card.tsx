@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getContrastRatio } from '@/lib/color'
 import { DEEP_TILE_HEX } from '@/lib/tokens'
 
-export interface BrandColorCardProps extends CardTileProps {
+export interface BrandColorCardProps extends CardTileProps<'s' | 'w' | 't'> {
   /** Card title */
   title?: string
   /** Initial color */

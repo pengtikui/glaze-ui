@@ -133,6 +133,8 @@ export interface ComponentDocMeta {
   }
 }
 
+type CardSize = 's' | 'w' | 't' | 'l' | 'f'
+
 export interface CardDocMeta {
   code: string
   slug: string
@@ -141,7 +143,10 @@ export interface CardDocMeta {
   enName?: string
   slots: string
   slotsEn?: string
-  size: 's' | 'w' | 't' | 'l' | 'f'
+  /** Default size, the letter of `code` */
+  size: CardSize
+  /** Every size the card's layout works at, the default included */
+  sizes: CardSize[]
   domain: string
   dependencies: string[]
   registryDependencies: string[]

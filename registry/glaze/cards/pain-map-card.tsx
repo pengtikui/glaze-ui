@@ -15,7 +15,7 @@ export interface PainArea {
   level: PainLevel
 }
 
-export interface PainMapCardProps extends CardTileProps {
+export interface PainMapCardProps extends CardTileProps<'t' | 'l'> {
   /** Question above the figure */
   title?: string
   /** Pain levels marked at first, by area id such as `back-waist` */
@@ -80,6 +80,13 @@ export function PainMapCard({
   const part = PARTS.find((p) => p.id === selected)
   const fill = [theme.track, HUE_PALETTES.coral[300], HUE_PALETTES.coral[500], HUE_PALETTES.coral[700]]
 
+  const marked = (['front', 'back'] as const).flatMap((s) =>
+    PARTS.flatMap((p) => {
+      const level = levels[`${s}-${p.id}`]
+      return level ? [{ id: p.id, side: s, label: p[s], level }] : []
+    }),
+  )
+
   const setLevel = (id: string, level: PainLevel) => {
     const next = { ...levels, [`${side}-${id}`]: level }
     setLevels(next)
@@ -99,75 +106,103 @@ export function PainMapCard({
   }
 
   return (
-    <Tile size={size} tone={tone} data-slot="pain-map-card" className={cn('gap-4', className)} {...props}>
-      <div className="flex items-center justify-between gap-2">
-        <span className="truncate text-base font-semibold">{title}</span>
-        <SegmentedControl
-          size="sm"
-          className="shrink-0"
-          dark={theme.dark}
-          aria-label="身体方向"
-          options={[
-            { value: 'front', label: '正面' },
-            { value: 'back', label: '背面' },
-          ]}
-          value={side}
-          onValueChange={(next) => {
-            setSide(next)
-            setSelected(null)
-          }}
-        />
-      </div>
+    <Tile size={size} tone={tone} data-slot="pain-map-card" className={cn('@container', className)} {...props}>
+      <div className={cn('flex flex-1 flex-col gap-4', size === 'l' && '@sm:grid @sm:grid-cols-[auto_minmax(0,1fr)] @sm:grid-rows-[auto_1fr_auto] @sm:gap-x-10')}>
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-base font-semibold">{title}</span>
+          <SegmentedControl
+            size="sm"
+            className="shrink-0"
+            dark={theme.dark}
+            aria-label="身体方向"
+            options={[
+              { value: 'front', label: '正面' },
+              { value: 'back', label: '背面' },
+            ]}
+            value={side}
+            onValueChange={(next) => {
+              setSide(next)
+              setSelected(null)
+            }}
+          />
+        </div>
 
-      <svg viewBox="16 0 128 334" className="mx-auto min-h-0 w-full max-w-40 flex-1">
-        {PARTS.map((p) => {
-          const [x, y, w, h, r] = p.shape
-          const level = levels[`${side}-${p.id}`] ?? 0
-          return (
-            <rect
-              key={p.id}
-              role="button"
-              tabIndex={0}
-              aria-label={`${p[side]}，${LEVELS[level]}`}
-              aria-pressed={p.id === selected}
-              x={x}
-              y={y}
-              width={w}
-              height={h}
-              rx={r}
-              fill={fill[level]}
-              stroke={p.id === selected ? theme.ink : 'transparent'}
-              strokeWidth={2.5}
-              onClick={() => pick(p.id)}
-              onKeyDown={(event) => {
-                if (event.key !== 'Enter' && event.key !== ' ') return
-                event.preventDefault()
-                pick(p.id)
-              }}
-              className="cursor-pointer outline-none transition-[fill] hover:brightness-95 focus-visible:stroke-glaze-accent-500"
-            />
-          )
-        })}
-      </svg>
-
-      <div className="flex flex-col gap-2">
-        <span className="text-sm font-medium" aria-live="polite">
-          {part ? part[side] : '点选痛的部位'}
-        </span>
-        <SegmentedControl
-          aria-label="疼痛程度"
-          className="w-full flex-nowrap"
-          dark={theme.dark}
-          value={part ? String(levels[`${side}-${part.id}`] ?? 0) : ''}
-          onValueChange={(level) => part && setLevel(part.id, Number(level) as PainLevel)}
+        <svg
+          viewBox="16 0 128 334"
+          className={cn('mx-auto min-h-0 w-full max-w-40 flex-1', size === 'l' && '@sm:col-start-1 @sm:row-span-3 @sm:row-start-1 @sm:h-91 @sm:w-auto')}
         >
-          {LEVELS.map((label, i) => (
-            <SegmentedControlItem key={label} value={String(i)} disabled={!part} className="px-1.5 data-disabled:cursor-default data-disabled:opacity-50">
-              {i > 0 && <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: fill[i] }} />}
-              {label}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
+          {PARTS.map((p) => {
+            const [x, y, w, h, r] = p.shape
+            const level = levels[`${side}-${p.id}`] ?? 0
+            return (
+              <rect
+                key={p.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`${p[side]}，${LEVELS[level]}`}
+                aria-pressed={p.id === selected}
+                x={x}
+                y={y}
+                width={w}
+                height={h}
+                rx={r}
+                fill={fill[level]}
+                stroke={p.id === selected ? theme.ink : 'transparent'}
+                strokeWidth={2.5}
+                onClick={() => pick(p.id)}
+                onKeyDown={(event) => {
+                  if (event.key !== 'Enter' && event.key !== ' ') return
+                  event.preventDefault()
+                  pick(p.id)
+                }}
+                className="cursor-pointer outline-none transition-[fill] hover:brightness-95 focus-visible:stroke-glaze-accent-500"
+              />
+            )
+          })}
+        </svg>
+
+        {/* The large card also lists what is marked on both sides */}
+        {size === 'l' && (
+          <ul className="m-0 flex list-none flex-col gap-1 p-0 @max-sm:hidden">
+            {marked.map((area) => (
+              <li key={`${area.side}-${area.id}`}>
+                <button
+                  type="button"
+                  aria-current={(area.side === side && area.id === selected) || undefined}
+                  onClick={() => {
+                    setSide(area.side)
+                    setSelected(area.id)
+                  }}
+                  className="glaze-focus glaze-hit-area -mx-3 flex h-9 w-[calc(100%+--spacing(6))] cursor-pointer items-center gap-2.5 rounded-control px-3 text-sm [--glaze-hit-size:36px] hover:bg-(--tile-track)/50 aria-[current]:bg-(--tile-track)/70"
+                >
+                  <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: fill[area.level] }} />
+                  <span className="min-w-0 flex-1 truncate text-start font-medium">{area.label}</span>
+                  <span className="text-(--tile-soft)">{LEVELS[area.level]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="flex flex-col gap-2">
+          <span className="text-sm font-medium" aria-live="polite">
+            {part ? part[side] : '点选痛的部位'}
+          </span>
+          <SegmentedControl
+            aria-label="疼痛程度"
+            className="w-full flex-nowrap"
+            dark={theme.dark}
+            value={part ? String(levels[`${side}-${part.id}`] ?? 0) : ''}
+            onValueChange={(level) => part && setLevel(part.id, Number(level) as PainLevel)}
+          >
+            {LEVELS.map((label, i) => (
+              <SegmentedControlItem key={label} value={String(i)} disabled={!part} className="px-1.5 data-disabled:cursor-default data-disabled:opacity-50">
+                {i > 0 && <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: fill[i] }} />}
+                {label}
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+        </div>
       </div>
     </Tile>
   )

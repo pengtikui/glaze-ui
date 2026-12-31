@@ -13,7 +13,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface ReturnRequestCardProps extends CardTileProps {
+export interface ReturnRequestCardProps extends CardTileProps<'t' | 'l'> {
   /** Order the items belong to */
   orderNo: string
   /** Items that can still be sent back */

@@ -1,5 +1,6 @@
 {
   "code": "F6",
+  "sizes": ["w", "l", "f"],
   "componentName": "ServiceStatusMatrixCard",
   "name": {
     "zh": "服务状态",

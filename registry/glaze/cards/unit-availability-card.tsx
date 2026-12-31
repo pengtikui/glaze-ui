@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface UnitAvailabilityCardProps extends CardTileProps {
+export interface UnitAvailabilityCardProps extends CardTileProps<'t' | 'l'> {
   /** Building name */
   building: string
   /** Floors from top to bottom */

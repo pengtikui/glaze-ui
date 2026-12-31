@@ -1,5 +1,6 @@
 {
   "code": "S46",
+  "sizes": ["s", "w"],
   "componentName": "ParkingCard",
   "name": {
     "zh": "停车缴费",

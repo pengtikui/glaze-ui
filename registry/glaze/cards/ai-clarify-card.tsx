@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/ai-clarifying-question'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface AiClarifyCardProps extends CardTileProps {
+export interface AiClarifyCardProps extends CardTileProps<'w' | 't' | 'l' | 'f'> {
   /** Clarifying question title */
   title: string
   /** Extra context for the question */

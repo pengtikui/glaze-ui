@@ -1,5 +1,6 @@
 {
   "code": "W61",
+  "sizes": ["s", "w", "f"],
   "componentName": "RideTripCard",
   "name": {
     "zh": "打车行程",

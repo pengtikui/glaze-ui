@@ -1,5 +1,6 @@
 {
   "code": "S1",
+  "sizes": ["s", "w"],
   "componentName": "StatusCard",
   "name": {
     "zh": "状态",

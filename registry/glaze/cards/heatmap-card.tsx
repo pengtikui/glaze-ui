@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { DATAVIZ_PALETTES, type TileTone } from '@/lib/tokens'
 
-export interface HeatmapCardProps extends CardTileProps {
+export interface HeatmapCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Intensity levels 0..4 for 7 days × 24 hours, row by row from Monday 00:00 */

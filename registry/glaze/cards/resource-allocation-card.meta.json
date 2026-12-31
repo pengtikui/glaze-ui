@@ -1,5 +1,6 @@
 {
   "code": "F9",
+  "sizes": ["l", "f"],
   "componentName": "ResourceAllocationCard",
   "name": {
     "zh": "资源分配",

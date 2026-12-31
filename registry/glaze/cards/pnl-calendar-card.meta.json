@@ -1,5 +1,6 @@
 {
   "code": "L31",
+  "sizes": ["t", "l"],
   "componentName": "PnlCalendarCard",
   "name": {
     "zh": "收益日历",

@@ -1,5 +1,6 @@
 {
   "code": "W17",
+  "sizes": ["s", "w", "f"],
   "componentName": "BudgetMeterCard",
   "name": {
     "zh": "预算",

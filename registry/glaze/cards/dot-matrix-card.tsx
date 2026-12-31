@@ -1,7 +1,8 @@
+import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface DotMatrixCardProps extends CardTileProps {
+export interface DotMatrixCardProps extends CardTileProps<'s' | 'w'> {
   /** Name of the metric */
   label: string
   /** Short note opposite the label; omit to hide it */
@@ -25,9 +26,10 @@ export function DotMatrixCard({
   ...props
 }: DotMatrixCardProps) {
   const theme = TILE_THEMES[tone]
-  const cols = total > 10 ? 10 : Math.max(total, 5)
+  const perRow = size === 'w' ? 24 : 10
+  const cols = Math.min(perRow, Math.max(total, 5))
   return (
-    <Tile size={size} tone={tone} data-slot="dot-matrix-card" className={className} {...props}>
+    <Tile size={size} tone={tone} data-slot="dot-matrix-card" className={cn('@container', className)} {...props}>
       <span
         className="flex items-center justify-between gap-2 text-sm font-medium"
         style={{ color: theme.soft }}
@@ -47,7 +49,7 @@ export function DotMatrixCard({
         {Array.from({ length: total }, (_, i) => (
           <span
             key={i}
-            className="h-3.5 w-3.5 rounded-full"
+            className={cn('size-3.5 rounded-full', size === 'w' && '@sm:size-4')}
             style={{
               backgroundColor: i < active ? theme.accent : theme.track,
             }}

@@ -1,5 +1,6 @@
 {
   "code": "F5",
+  "sizes": ["l", "f"],
   "componentName": "PricingPlansCard",
   "name": {
     "zh": "定价方案",

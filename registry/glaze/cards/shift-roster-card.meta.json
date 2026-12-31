@@ -1,5 +1,6 @@
 {
   "code": "F22",
+  "sizes": ["f"],
   "componentName": "ShiftRosterCard",
   "name": {
     "zh": "排班表",

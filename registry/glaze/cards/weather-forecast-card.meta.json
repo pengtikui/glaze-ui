@@ -1,5 +1,6 @@
 {
   "code": "W15",
+  "sizes": ["w", "t", "f"],
   "componentName": "WeatherForecastCard",
   "name": {
     "zh": "天气预报",

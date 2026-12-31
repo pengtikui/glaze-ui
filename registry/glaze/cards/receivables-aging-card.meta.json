@@ -1,5 +1,6 @@
 {
   "code": "W80",
+  "sizes": ["w", "l", "f"],
   "componentName": "ReceivablesAgingCard",
   "name": {
     "zh": "应收账龄",

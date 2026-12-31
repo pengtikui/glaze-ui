@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES } from '@/lib/tokens'
 
-export interface MoonPhaseCardProps extends CardTileProps {
+export interface MoonPhaseCardProps extends CardTileProps<'s' | 'w' | 't' | 'l'> {
   /** Position in the lunar cycle: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter */
   phase: number
   /** Moonrise time */
@@ -38,7 +38,7 @@ export function MoonPhaseCard({ phase, rise, set, size = 's', tone = 'ink', clas
   const name = PHASE_NAMES[Math.round(cycle * 8) % 8]
 
   return (
-    <Tile size={size} tone={tone} data-slot="moon-phase-card" className={cn('justify-end', className)} {...props}>
+    <Tile size={size} tone={tone} data-slot="moon-phase-card" className={cn('@container justify-end', className)} {...props}>
       <svg aria-hidden className="absolute inset-0 size-full">
         {STARS.map(([x, y, radius]) => (
           <circle key={`${x}-${y}`} cx={`${x}%`} cy={`${y}%`} r={radius} fill={theme.soft} />
@@ -48,7 +48,7 @@ export function MoonPhaseCard({ phase, rise, set, size = 's', tone = 'ink', clas
         viewBox="0 0 100 100"
         role="img"
         aria-label={`${name}，照亮 ${lit}%`}
-        className="absolute top-5 end-5 size-32"
+        className={cn('absolute', size === 'l' ? 'top-8 end-8 size-32 @sm:size-72' : 'top-5 end-5 size-32')}
       >
         <circle cx="50" cy="50" r="50" fill={alpha(theme.ink, 12)} />
         <clipPath id={clip}>

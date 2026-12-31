@@ -1,5 +1,6 @@
 {
   "code": "T34",
+  "sizes": ["s", "w", "t", "l"],
   "componentName": "DestinationCard",
   "name": {
     "zh": "目的地",

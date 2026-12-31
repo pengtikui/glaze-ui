@@ -1,5 +1,6 @@
 {
   "code": "T43",
+  "sizes": ["t", "l"],
   "componentName": "UnitAvailabilityCard",
   "name": {
     "zh": "楼栋销控",

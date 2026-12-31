@@ -1,5 +1,6 @@
 {
   "code": "T47",
+  "sizes": ["t", "l"],
   "componentName": "ReceivingScanCard",
   "name": {
     "zh": "扫码收货",

@@ -13,7 +13,7 @@ export interface BarTrendItem {
   highlight?: boolean
 }
 
-export interface BarTrendCardProps extends CardTileProps {
+export interface BarTrendCardProps extends CardTileProps<'w' | 't' | 'l'> {
   /** Card title */
   title: string
   /** Headline summary number */
@@ -72,42 +72,46 @@ export function BarTrendCard({
       size={size}
       tone={tone}
       data-slot="bar-trend-card"
-      className={cn('justify-start gap-3', className)}
+      className={cn('@container', className)}
       {...props}
     >
-      <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
-        {title}
-      </span>
-
-      <span className="flex items-baseline gap-1.5">
-        <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight tabular-nums">
-          {totalValue}
-        </span>
-        {unit && (
-          <span className="text-sm font-semibold" style={{ color: theme.soft }}>
-            {unit}
+      <div className={cn('flex flex-1 flex-col gap-3', size === 'w' && '@sm:flex-row @sm:gap-8')}>
+        <div className="flex min-w-0 flex-col gap-3">
+          <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
+            {title}
           </span>
-        )}
-      </span>
 
-      <div className={cn('flex-1 w-full', isMulti ? 'min-h-56' : 'min-h-48')}>
-        <BarChart
-          data={chartData}
-          xKey={xKey}
-          series={resolvedSeries}
-          highlightKey={isMulti ? undefined : 'highlight'}
-          stacked={stacked}
-          showLegend={isMulti && resolvedSeries.length > 1}
-          showGrid={isMulti}
-          showXAxis
-          showYAxis={false}
-          barSize={isMulti ? 18 : undefined}
-          barCategoryGap={isMulti ? undefined : '18%'}
-          radius={isMulti ? undefined : [8, 8, 4, 4]}
-          margin={isMulti ? undefined : { top: 6, right: 2, bottom: 0, left: 2 }}
-          tone={tone}
-          className={isMulti ? 'h-65.5' : 'h-full'}
-        />
+          <span className="flex items-baseline gap-1.5">
+            <span className="font-glaze-display text-5xl leading-12.5 font-bold tracking-tight tabular-nums">
+              {totalValue}
+            </span>
+            {unit && (
+              <span className="text-sm font-semibold" style={{ color: theme.soft }}>
+                {unit}
+              </span>
+            )}
+          </span>
+        </div>
+
+        <div className={cn('relative min-w-0 flex-1', size === 'w' ? 'min-h-36' : isMulti ? 'min-h-65.5' : 'min-h-48')}>
+          <BarChart
+            data={chartData}
+            xKey={xKey}
+            series={resolvedSeries}
+            highlightKey={isMulti ? undefined : 'highlight'}
+            stacked={stacked}
+            showLegend={isMulti && resolvedSeries.length > 1}
+            showGrid={isMulti}
+            showXAxis
+            showYAxis={false}
+            barSize={isMulti ? 18 : undefined}
+            barCategoryGap={isMulti ? undefined : '18%'}
+            radius={isMulti ? undefined : [8, 8, 4, 4]}
+            margin={isMulti ? undefined : { top: 6, right: 2, bottom: 0, left: 2 }}
+            tone={tone}
+            className="absolute inset-0 h-full"
+          />
+        </div>
       </div>
     </Tile>
   )

@@ -1,7 +1,7 @@
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface CountdownCardProps extends CardTileProps {
+export interface CountdownCardProps extends CardTileProps<'s' | 'w'> {
   /** Caption saying what is being counted down */
   label: string
   /** Amount left, shown large */

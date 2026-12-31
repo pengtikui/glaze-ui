@@ -12,7 +12,7 @@ export interface GithubLanguageStat {
   hue: Hue
 }
 
-export interface SocialGithubContribCardProps extends CardTileProps {
+export interface SocialGithubContribCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** GitHub user or organization name, e.g. pengtikui */
   username: string
   /** Subtitle or repository name */
@@ -23,7 +23,7 @@ export interface SocialGithubContribCardProps extends CardTileProps {
   streak?: string
   /** Total stars; omit to hide the pill */
   stars?: string
-  /** Contribution levels 0–4, one array of 7 days per week, oldest week first */
+  /** Contribution levels 0–4, one array of 7 days per week, oldest week first: the last 18 weeks are drawn, up to 52 in `f` */
   weeks: number[][]
   /** Top language share bar; omit to hide it */
   languages?: GithubLanguageStat[]
@@ -81,8 +81,10 @@ export function SocialGithubContribCard({
     onFollowChange?.(next)
   }
 
+  const shown = weeks.slice(size === 'f' ? -52 : -18)
+
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between gap-3.5', className)} data-slot="social-github-contrib-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3.5', size === 'f' && '@container', className)} data-slot="social-github-contrib-card" {...props}>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <SocialPlatformBadge platform="github" size="sm" />
@@ -133,13 +135,19 @@ export function SocialGithubContribCard({
         </div>
       </div>
 
-      {/* Contribution 7×18 heatmap */}
-      <div className="grid grid-flow-col grid-rows-7 gap-1" aria-label="GitHub 贡献热力图">
-        {weeks.map((col, wIdx) =>
+      {/* One column per week; in `f` the earlier weeks appear as the card gets wider */}
+      <div
+        className={cn('grid grid-flow-col grid-rows-7 gap-1', size === 'f' && 'auto-cols-[minmax(0,1.5rem)]')}
+        aria-label="GitHub 贡献热力图"
+      >
+        {shown.map((col, wIdx) =>
           col.map((lvl, dIdx) => (
             <span
               key={`${wIdx}-${dIdx}`}
-              className="aspect-square w-full rounded-[3px]"
+              className={cn(
+                'aspect-square w-full rounded-[3px]',
+                wIdx < shown.length - 34 ? 'hidden @3xl:block' : wIdx < shown.length - 18 && 'hidden @lg:block',
+              )}
               style={{ backgroundColor: levelColors[Math.min(Math.max(lvl, 0), 4)] }}
               title={`活跃度等级 ${lvl}`}
             />

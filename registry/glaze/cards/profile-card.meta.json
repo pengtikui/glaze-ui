@@ -1,5 +1,6 @@
 {
   "code": "W12",
+  "sizes": ["w", "t", "f"],
   "componentName": "ProfileCard",
   "name": {
     "zh": "个人名片",

@@ -2,7 +2,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { cn } from 'cn'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface HabitTrackerCardProps extends CardTileProps {
+export interface HabitTrackerCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** Habits with one done flag per day of the week, up to 7 */

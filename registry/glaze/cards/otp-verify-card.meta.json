@@ -1,5 +1,6 @@
 {
   "code": "W28",
+  "sizes": ["s", "w", "f"],
   "componentName": "OtpVerifyCard",
   "name": {
     "zh": "两步验证",

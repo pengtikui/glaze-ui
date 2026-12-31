@@ -1,5 +1,6 @@
 {
   "code": "T24",
+  "sizes": ["t", "l"],
   "componentName": "PhotoAdjustCard",
   "name": {
     "zh": "照片调整",

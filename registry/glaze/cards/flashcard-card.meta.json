@@ -1,5 +1,6 @@
 {
   "code": "S45",
+  "sizes": ["s", "w"],
   "componentName": "FlashcardCard",
   "name": {
     "zh": "单词卡",

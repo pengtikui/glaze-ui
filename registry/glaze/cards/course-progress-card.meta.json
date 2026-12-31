@@ -1,5 +1,6 @@
 {
   "code": "W59",
+  "sizes": ["s", "w", "f"],
   "componentName": "CourseProgressCard",
   "name": {
     "zh": "课程进度",

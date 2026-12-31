@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { AreaChart } from '@/components/ui/area-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface UtilityTiersCardProps extends CardTileProps {
+export interface UtilityTiersCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** What is metered and for which period */
   title: string
   /** Icon in front of the title */
@@ -56,7 +56,7 @@ export function UtilityTiersCard({
 
   return (
     <Tile size={size} tone={tone} data-slot="utility-tiers-card" className={cn('gap-4', className)} {...props}>
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
         <div className="flex min-w-0 flex-col">
           <span className="flex items-center gap-1.5 text-sm text-(--tile-soft)">
             {icon}
@@ -76,31 +76,33 @@ export function UtilityTiersCard({
         </div>
       </div>
 
-      <AreaChart
-        aria-label={title}
-        data={points.map((amount) => ({
-          amount,
-          used: amount <= used ? priceAt(amount) : undefined,
-          left: amount >= used ? priceAt(amount) : undefined,
-          price: steps.some((s) => amount === (s.from + s.to) / 2) ? priceAt(amount) : undefined,
-        }))}
-        xKey="amount"
-        series={[
-          { dataKey: 'left', label: '未用', color: 'var(--tile-ink)', fillOpacity: 0.12, strokeWidth: 0 },
-          { dataKey: 'used', label: '已用', color: 'var(--tile-accent)', fillOpacity: 0.9, strokeWidth: 0 },
-          { dataKey: 'price', label: '单价', color: 'transparent', strokeWidth: 0, showLabels: true },
-        ]}
-        curve="stepAfter"
-        gradient={false}
-        showGrid={false}
-        showTooltip={false}
-        yDomain={[0, topPrice]}
-        xAxisProps={{ type: 'number', domain: [0, end], ticks: [0, ...steps.slice(1).map((s) => s.from)], interval: 0, padding: { left: 0, right: 0 } }}
-        xTickFormatter={(amount) => format(Number(amount))}
-        valueFormatter={(price) => `${currency}${price}`}
-        margin={{ top: 22 }}
-        className="h-32"
-      />
+      <div className="relative min-h-32 w-full flex-1">
+        <AreaChart
+          aria-label={title}
+          data={points.map((amount) => ({
+            amount,
+            used: amount <= used ? priceAt(amount) : undefined,
+            left: amount >= used ? priceAt(amount) : undefined,
+            price: steps.some((s) => amount === (s.from + s.to) / 2) ? priceAt(amount) : undefined,
+          }))}
+          xKey="amount"
+          series={[
+            { dataKey: 'left', label: '未用', color: 'var(--tile-ink)', fillOpacity: 0.12, strokeWidth: 0 },
+            { dataKey: 'used', label: '已用', color: 'var(--tile-accent)', fillOpacity: 0.9, strokeWidth: 0 },
+            { dataKey: 'price', label: '单价', color: 'transparent', strokeWidth: 0, showLabels: true },
+          ]}
+          curve="stepAfter"
+          gradient={false}
+          showGrid={false}
+          showTooltip={false}
+          yDomain={[0, topPrice]}
+          xAxisProps={{ type: 'number', domain: [0, end], ticks: [0, ...steps.slice(1).map((s) => s.from)], interval: 0, padding: { left: 0, right: 0 } }}
+          xTickFormatter={(amount) => format(Number(amount))}
+          valueFormatter={(price) => `${currency}${price}`}
+          margin={{ top: 22 }}
+          className="absolute inset-0 h-full"
+        />
+      </div>
     </Tile>
   )
 }

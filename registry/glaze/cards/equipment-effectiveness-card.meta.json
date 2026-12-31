@@ -1,5 +1,6 @@
 {
   "code": "W81",
+  "sizes": ["w", "t", "f"],
   "componentName": "EquipmentEffectivenessCard",
   "name": {
     "zh": "设备综合效率",

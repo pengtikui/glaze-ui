@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/sleep-stages-card`
 - Import: `import { SleepStagesCard } from '@/components/cards/sleep-stages-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: health
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/sleep-stages-card.json
 

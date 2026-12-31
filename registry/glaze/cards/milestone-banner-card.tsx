@@ -4,7 +4,7 @@ import { Progress } from '@/components/ui/progress'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface MilestoneBannerCardProps extends CardTileProps {
+export interface MilestoneBannerCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Version tag above the title */
   version: string
   /** Name of the milestone */

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/market-sentiment-card`
 - Import: `import { MarketSentimentCard } from '@/components/cards/market-sentiment-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/market-sentiment-card.json
 

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/battery-card`
 - Import: `import { BatteryCard } from '@/components/cards/battery-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/battery-card.json
 

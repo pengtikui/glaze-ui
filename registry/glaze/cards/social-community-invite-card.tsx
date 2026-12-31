@@ -8,7 +8,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialCommunityInviteCardProps extends CardTileProps {
+export interface SocialCommunityInviteCardProps extends CardTileProps<'s' | 'w'> {
   /** Community platform (e.g. discord / telegram / zsxq / qq / slack / feishu / wechat) */
   platform?: SocialPlatformId
   /** Community, channel or group name */

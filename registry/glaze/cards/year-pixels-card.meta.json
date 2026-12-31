@@ -1,5 +1,6 @@
 {
   "code": "L45",
+  "sizes": ["l", "f"],
   "componentName": "YearPixelsCard",
   "name": {
     "zh": "年度像素",

@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface NineBoxCardProps extends CardTileProps {
+export interface NineBoxCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** People and the box each one is in */

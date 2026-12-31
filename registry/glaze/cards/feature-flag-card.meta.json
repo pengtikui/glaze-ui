@@ -1,5 +1,6 @@
 {
   "code": "W66",
+  "sizes": ["s", "w", "f"],
   "componentName": "FeatureFlagCard",
   "name": {
     "zh": "功能开关",

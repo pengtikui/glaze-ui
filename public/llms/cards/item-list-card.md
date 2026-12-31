@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/item-list-card`
 - Import: `import { ItemListCard } from '@/components/cards/item-list-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/item-list-card.json
 
@@ -48,17 +48,17 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 
 **`ItemListRow`**
 
-| Field | Type | Required |
-| --- | --- | --- |
-| `id` | `string` | No |
-| `mark` | `React.ReactNode` | Yes |
-| `hue` | `Hue` | Yes |
-| `name` | `string` | Yes |
-| `subtitle` | `string` | Yes |
-| `value` | `string` | Yes |
-| `status` | `Status` | Yes |
-| `statusLabel` | `string` | No |
-| `onClick` | `() => void` | No |
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | `string` | No | — |
+| `mark` | `React.ReactNode` | Yes | — |
+| `hue` | `Hue` | Yes | — |
+| `name` | `string` | Yes | — |
+| `subtitle` | `string` | Yes | Second piece of text after the name, not shown in `t` |
+| `value` | `string` | Yes | — |
+| `status` | `Status` | Yes | — |
+| `statusLabel` | `string` | No | — |
+| `onClick` | `() => void` | No | — |
 
 ## Built from
 

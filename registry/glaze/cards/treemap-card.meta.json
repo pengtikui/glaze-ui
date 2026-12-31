@@ -1,5 +1,6 @@
 {
   "code": "L27",
+  "sizes": ["t", "l", "f"],
   "componentName": "TreemapCard",
   "name": {
     "zh": "矩形树图",

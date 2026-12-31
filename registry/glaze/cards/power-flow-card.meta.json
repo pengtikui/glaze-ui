@@ -1,5 +1,6 @@
 {
   "code": "W40",
+  "sizes": ["w", "l", "f"],
   "componentName": "PowerFlowCard",
   "name": {
     "zh": "能源流向",

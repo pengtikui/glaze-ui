@@ -7,7 +7,7 @@ import { PRESS_CLASS } from '@/lib/motion'
 import { SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, SEMANTIC_TOKENS, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialNewsletterCardProps extends CardTileProps {
+export interface SocialNewsletterCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Platform preset (default newsletter; also substack / wechat-mp / medium / rss) */
   platform?: SocialPlatformId
   /** Newsletter or column title */
@@ -18,9 +18,9 @@ export interface SocialNewsletterCardProps extends CardTileProps {
   subscribers: string
   /** Publishing frequency, e.g. Every Friday; omit to hide it */
   cadence?: string
-  /** Latest issue tag, e.g. Issue 42; omit to hide it */
+  /** Latest issue tag, e.g. Issue 42; omit to hide it; not shown in `s` */
   latestIssue?: string
-  /** Subscriber avatars; omit to hide them */
+  /** Subscriber avatars; omit to hide them; not shown in `s` */
   readerAvatars?: { label: string; hue: Hue; src?: string }[]
   /** Input placeholder */
   placeholder?: string
@@ -68,16 +68,16 @@ export function SocialNewsletterCard({
   }
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between gap-4', className)} data-slot="social-newsletter-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('justify-between', size === 's' ? 'gap-3' : 'gap-4', className)} data-slot="social-newsletter-card" {...props}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
           <SocialPlatformBadge platform={platform} size="md" />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate font-glaze-display text-base leading-snug font-semibold">
+              <span className={cn('font-glaze-display text-base leading-snug font-semibold', size === 's' ? 'line-clamp-2' : 'truncate')}>
                 {title}
               </span>
-              {latestIssue && (
+              {latestIssue && size !== 's' && (
                 <span
                   className="hidden shrink-0 rounded-full px-2 py-0.5 text-xs font-medium sm:inline-flex"
                   style={{ backgroundColor: inputBg, color: theme.ink }}
@@ -94,34 +94,42 @@ export function SocialNewsletterCard({
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-col items-end gap-1 text-end">
-          <div className="flex items-center gap-1.5">
-            {readerAvatars.length > 0 && (
-              <AvatarGroup>
-                {readerAvatars.slice(0, 3).map((m, idx) => (
-                  <Avatar key={idx} hue={m.hue} size="xs">
-                    {m.src && <AvatarImage src={m.src} alt={m.label} />}
-                    <AvatarFallback>{m.label}</AvatarFallback>
-                  </Avatar>
-                ))}
-                {readerAvatars.length > 3 && (
-                  <AvatarGroupCount size="xs" style={{ backgroundColor: inputBg, color: theme.ink }}>
-                    +{readerAvatars.length - 3}
-                  </AvatarGroupCount>
-                )}
-              </AvatarGroup>
+        {size !== 's' && (
+          <div className="flex shrink-0 flex-col items-end gap-1 text-end">
+            <div className="flex items-center gap-1.5">
+              {readerAvatars.length > 0 && (
+                <AvatarGroup>
+                  {readerAvatars.slice(0, 3).map((m, idx) => (
+                    <Avatar key={idx} hue={m.hue} size="xs">
+                      {m.src && <AvatarImage src={m.src} alt={m.label} />}
+                      <AvatarFallback>{m.label}</AvatarFallback>
+                    </Avatar>
+                  ))}
+                  {readerAvatars.length > 3 && (
+                    <AvatarGroupCount size="xs" style={{ backgroundColor: inputBg, color: theme.ink }}>
+                      +{readerAvatars.length - 3}
+                    </AvatarGroupCount>
+                  )}
+                </AvatarGroup>
+              )}
+              <span className="text-xs font-medium tabular-nums">
+                {subscribers}
+              </span>
+            </div>
+            {cadence && (
+              <span className="text-xs font-medium" style={{ color: theme.soft }}>
+                {cadence}
+              </span>
             )}
-            <span className="text-xs font-medium tabular-nums">
-              {subscribers}
-            </span>
           </div>
-          {cadence && (
-            <span className="text-xs font-medium" style={{ color: theme.soft }}>
-              {cadence}
-            </span>
-          )}
-        </div>
+        )}
       </div>
+
+      {size === 's' && (
+        <span className="truncate text-xs font-medium tabular-nums" style={{ color: theme.soft }}>
+          {cadence ? `${subscribers} · ${cadence}` : subscribers}
+        </span>
+      )}
 
       <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <input
@@ -131,7 +139,7 @@ export function SocialNewsletterCard({
             setEmail(e.target.value)
             if (subscribed) setSubscribed(false)
           }}
-          placeholder={subscribed ? '已订阅，请查收确认邮件' : placeholder}
+          placeholder={subscribed ? (size === 's' ? '请查收邮件' : '已订阅，请查收确认邮件') : placeholder}
           aria-label="订阅邮箱"
           className="h-11 min-w-0 flex-1 rounded-full border-0 px-4 text-sm font-medium outline-none glaze-focus"
           style={{
@@ -163,7 +171,7 @@ export function SocialNewsletterCard({
           ) : (
             <>
               <span>{submitLabel}</span>
-              <ArrowRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />
+              {size !== 's' && <ArrowRightIcon className="rtl:-scale-x-100" size={14} weight="bold" />}
             </>
           )}
         </button>

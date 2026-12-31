@@ -1,5 +1,6 @@
 {
   "code": "T29",
+  "sizes": ["t", "l"],
   "componentName": "CartSummaryCard",
   "name": {
     "zh": "购物车",

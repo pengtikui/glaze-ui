@@ -1,5 +1,6 @@
 {
   "code": "W26",
+  "sizes": ["w", "f"],
   "componentName": "AiApprovalCard",
   "name": {
     "zh": "操作审批",

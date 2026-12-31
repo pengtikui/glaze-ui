@@ -1,5 +1,6 @@
 {
   "code": "W18",
+  "sizes": ["s", "w"],
   "componentName": "PomodoroCard",
   "name": {
     "zh": "番茄钟",

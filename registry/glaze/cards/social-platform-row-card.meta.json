@@ -1,5 +1,6 @@
 {
   "code": "W30",
+  "sizes": ["w", "t", "f"],
   "componentName": "SocialPlatformRowCard",
   "name": {
     "zh": "多平台粉丝",

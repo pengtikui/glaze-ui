@@ -1,5 +1,6 @@
 {
   "code": "S31",
+  "sizes": ["s", "t"],
   "componentName": "SocialQrCard",
   "name": {
     "zh": "二维码名片",

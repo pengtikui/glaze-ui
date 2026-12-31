@@ -1,5 +1,6 @@
 {
   "code": "W44",
+  "sizes": ["w", "l", "f"],
   "componentName": "FileDropzoneCard",
   "name": {
     "zh": "文件上传",

@@ -1,5 +1,6 @@
 {
   "code": "T50",
+  "sizes": ["t", "l"],
   "componentName": "GradingRubricCard",
   "name": {
     "zh": "作业评分",

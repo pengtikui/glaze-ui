@@ -14,7 +14,7 @@ export interface MortgageTerms {
   rate: number
 }
 
-export interface MortgageCalculatorCardProps extends CardTileProps {
+export interface MortgageCalculatorCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Terms the sliders start on */
@@ -74,41 +74,46 @@ export function MortgageCalculatorCard({
     { key: 'rate', label: '年利率', text: `${terms.rate.toFixed(2)}%`, min: 1, max: 8, step: 0.05 },
   ] as const
 
+  const tall = size === 't'
+
   return (
-    <Tile size={size} tone={tone} data-slot="mortgage-calculator-card" className={cn('gap-5', className)} {...props}>
+    <Tile size={size} tone={tone} data-slot="mortgage-calculator-card" className={cn(tall ? 'gap-4' : 'gap-5', className)} {...props}>
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div className="flex flex-col">
           <span className="text-sm text-(--tile-soft)">{title} · 每月还</span>
-          <span className="text-5xl font-bold tracking-tight tabular-nums">{money(monthly)}</span>
+          <span className={cn('font-bold tracking-tight tabular-nums', tall ? 'text-4xl' : 'text-5xl')}>{money(monthly)}</span>
         </div>
-        <div className="flex flex-col sm:items-end">
+        <div className={cn('flex', tall ? 'items-baseline gap-2' : 'flex-col sm:items-end')}>
           <span className="text-xs text-(--tile-soft)">利息总额</span>
           <span className="text-lg font-semibold tabular-nums">{money(interest)}</span>
         </div>
       </div>
 
-      <BarChart
-        aria-label={title}
-        data={byYear.map((year, i) => ({ year: i + 1, principal: Math.round(year.principal), interest: Math.round(year.interest) }))}
-        xKey="year"
-        series={[
-          { dataKey: 'principal', label: '本金', color: theme.accent },
-          { dataKey: 'interest', label: '利息', color: alpha(theme.accent, 40) },
-        ]}
-        stacked
-        barCategoryGap={1}
-        showGrid={false}
-        showLegend
-        xAxisProps={{ ticks: [1, Math.round(terms.years / 2), terms.years], interval: 0 }}
-        xTickFormatter={(year) => `第 ${year} 年`}
-        labelFormatter={(year) => `第 ${year} 年`}
-        valueFormatter={(value) => money(Number(value))}
-        animate={false}
-        margin={{ left: 12, right: 16 }}
-        className="h-48"
-      />
+      <div className={tall ? 'relative min-h-16 flex-1' : 'contents'}>
+        <BarChart
+          aria-label={title}
+          data={byYear.map((year, i) => ({ year: i + 1, principal: Math.round(year.principal), interest: Math.round(year.interest) }))}
+          xKey="year"
+          series={[
+            { dataKey: 'principal', label: '本金', color: theme.accent },
+            { dataKey: 'interest', label: '利息', color: alpha(theme.accent, 40) },
+          ]}
+          stacked
+          barCategoryGap={1}
+          showGrid={false}
+          showLegend={!tall}
+          showXAxis={!tall}
+          xAxisProps={{ ticks: [1, Math.round(terms.years / 2), terms.years], interval: 0 }}
+          xTickFormatter={(year) => `第 ${year} 年`}
+          labelFormatter={(year) => `第 ${year} 年`}
+          valueFormatter={(value) => money(Number(value))}
+          animate={false}
+          margin={{ left: 12, right: 16 }}
+          className={tall ? 'absolute inset-0 h-full' : 'h-48'}
+        />
+      </div>
 
-      <div className="flex flex-col gap-3">
+      <div className={cn('flex flex-col', tall ? 'gap-2' : 'gap-3')}>
         {controls.map((control) => (
           <Slider
             key={control.key}
@@ -118,10 +123,10 @@ export function MortgageCalculatorCard({
             step={control.step}
             value={terms[control.key]}
             onValueChange={(value) => update({ [control.key]: value as number })}
-            className="grid grid-cols-[4.5rem_1fr_6.5rem] items-center gap-3"
+            className={cn('grid items-center', tall ? 'grid-cols-2 gap-y-1' : 'grid-cols-[4.5rem_1fr_6.5rem] gap-3')}
           >
             <SliderLabel className="text-sm font-normal text-(--tile-soft)">{control.label}</SliderLabel>
-            <SliderControl>
+            <SliderControl className={tall ? 'order-last col-span-2' : undefined}>
               <SliderTrack className="bg-(--tile-track)">
                 <SliderIndicator />
                 <SliderThumb />

@@ -1,5 +1,6 @@
 {
   "code": "L37",
+  "sizes": ["t", "l"],
   "componentName": "TripItineraryCard",
   "name": {
     "zh": "旅行行程",

@@ -1,5 +1,6 @@
 {
   "code": "S14",
+  "sizes": ["s"],
   "componentName": "WeatherCard",
   "name": {
     "zh": "天气",

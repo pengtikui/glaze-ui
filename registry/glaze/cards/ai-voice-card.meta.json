@@ -1,5 +1,6 @@
 {
   "code": "W46",
+  "sizes": ["w", "t", "f"],
   "componentName": "AiVoiceCard",
   "name": {
     "zh": "AI 语音对话",

@@ -1,5 +1,6 @@
 {
   "code": "W8",
+  "sizes": ["w", "f"],
   "componentName": "AlertBannerCard",
   "name": {
     "zh": "告警横幅",

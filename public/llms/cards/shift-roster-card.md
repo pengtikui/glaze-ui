@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/shift-roster-card`
 - Import: `import { ShiftRosterCard } from '@/components/cards/shift-roster-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/shift-roster-card.json
 

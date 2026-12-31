@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/metric-comparison-table-card`
 - Import: `import { MetricComparisonTableCard } from '@/components/cards/metric-comparison-table-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: metrics
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/metric-comparison-table-card.json
 

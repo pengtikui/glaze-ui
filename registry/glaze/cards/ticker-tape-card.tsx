@@ -13,7 +13,7 @@ export interface TickerTapeItem {
   changePct: number
 }
 
-export interface TickerTapeCardProps extends CardTileProps {
+export interface TickerTapeCardProps extends CardTileProps<'f'> {
   /** Quotes that scroll across the tape */
   items: TickerTapeItem[]
   /** Seconds for one full loop of the tape (default 40). */

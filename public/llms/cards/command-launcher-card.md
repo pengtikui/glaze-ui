@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/command-launcher-card`
 - Import: `import { CommandLauncherCard } from '@/components/cards/command-launcher-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px
 - Domain: controls
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/command-launcher-card.json
 

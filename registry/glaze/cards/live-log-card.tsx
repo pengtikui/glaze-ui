@@ -22,7 +22,7 @@ export interface LiveLogEntry {
   source?: string
 }
 
-export interface LiveLogCardProps extends CardTileProps {
+export interface LiveLogCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title?: string
   /** Service or instance name */

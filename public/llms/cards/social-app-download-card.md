@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-app-download-card`
 - Import: `import { SocialAppDownloadCard } from '@/components/cards/social-app-download-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-app-download-card.json
 
@@ -45,11 +45,11 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `store?` | `'appstore' \| 'googleplay'` | `'appstore'` | App store channel: appstore or googleplay |
 | `appName` | `string` | — | App name |
 | `tagline?` | `string` | — | Developer or app subtitle |
-| `category?` | `string` | — | App category tag, e.g. Productivity · Free; omit to hide it |
+| `category?` | `string` | — | App category tag, e.g. Productivity · Free; omit to hide it; not shown in `s` |
 | `rating?` | `string` | — | Star rating, e.g. 4.9; omit to hide it |
 | `reviewCount?` | `string` | — | Rating count text, e.g. 3.2K ratings; omit to hide it |
-| `versionInfo?` | `string` | — | Version and size info, e.g. v2.4 · 42 MB; omit to hide it |
-| `devices?` | `string[]` | `[]` | Supported platform tags, e.g. ['iOS', 'macOS', 'iPadOS']; omit to hide them |
+| `versionInfo?` | `string` | — | Version and size info, e.g. v2.4 · 42 MB; omit to hide it; not shown in `s` |
+| `devices?` | `string[]` | `[]` | Supported platform tags, e.g. ['iOS', 'macOS', 'iPadOS']; omit to hide them; not shown in `s` |
 | `appIconSrc?` | `string` | — | App icon URL (renders a pastel rounded app icon when not passed) |
 | `appIconHue?` | `Hue` | `'sky'` | App icon background |
 | `href?` | `string` | — | Store download link |

@@ -1,5 +1,6 @@
 {
   "code": "S48",
+  "sizes": ["s", "w", "t"],
   "componentName": "VinylCard",
   "name": {
     "zh": "黑胶唱片",

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/since-last-visit-card`
 - Import: `import { SinceLastVisitCard } from '@/components/cards/since-last-visit-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/since-last-visit-card.json
 

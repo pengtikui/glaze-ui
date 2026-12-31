@@ -6,7 +6,7 @@ import { CopyButton } from '@/components/ui/copy-button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface BookQuoteCardProps extends CardTileProps {
+export interface BookQuoteCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Text of the quote */
   quote: string
   /** Part of the quote to run a marker over */
@@ -41,12 +41,14 @@ export function BookQuoteCard({
   const start = highlight ? quote.indexOf(highlight) : -1
   const button = theme.dark ? 'dark-surface' : 'ghost'
 
+  const tall = size === 't'
+
   return (
-    <Tile size={size} tone={tone} data-slot="book-quote-card" className={cn('gap-4 ps-16', className)} {...props}>
-      <svg viewBox="0 0 40 32" aria-hidden className="absolute top-6 start-5 w-8" fill={theme.accent}>
+    <Tile size={size} tone={tone} data-slot="book-quote-card" className={cn('gap-4', !tall && 'ps-16', className)} {...props}>
+      <svg viewBox="0 0 40 32" aria-hidden className={cn('w-8 shrink-0', !tall && 'absolute top-6 start-5')} fill={theme.accent}>
         <path d="M0 32V18Q0 4 14 0L16 5Q9 8 9 15H17V32ZM22 32V18Q22 4 36 0L38 5Q31 8 31 15H39V32Z" />
       </svg>
-      <blockquote className="m-0 text-2xl leading-9 font-semibold text-pretty">
+      <blockquote className={cn('m-0 font-semibold text-pretty', tall ? 'flex-1 text-2xl leading-10' : 'text-2xl leading-9')}>
         {start < 0 || !highlight ? (
           quote
         ) : (
@@ -60,7 +62,7 @@ export function BookQuoteCard({
         )}
       </blockquote>
       <footer className="flex items-center justify-between gap-3">
-        <span className="min-w-0 truncate text-sm text-(--tile-soft)">
+        <span className={cn('min-w-0 text-sm text-(--tile-soft)', tall ? 'line-clamp-2' : 'truncate')}>
           {[`《${book}》`, author, page && `第 ${page} 页`].filter(Boolean).join(' · ')}
         </span>
         <span className="flex">

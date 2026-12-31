@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/event-timeline-card`
 - Import: `import { EventTimelineCard } from '@/components/cards/event-timeline-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/event-timeline-card.json
 

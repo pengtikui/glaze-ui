@@ -1,5 +1,6 @@
 {
   "code": "T7",
+  "sizes": ["w", "t"],
   "componentName": "ScheduleAgendaCard",
   "name": {
     "zh": "今日日程",

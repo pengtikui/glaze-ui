@@ -17,7 +17,7 @@ export interface QuickSettingItem {
   defaultChecked: boolean
 }
 
-export interface QuickSettingsCardProps extends CardTileProps {
+export interface QuickSettingsCardProps extends CardTileProps<'w' | 't'> {
   /** Card title */
   title: string
   /** Switch settings */
@@ -41,9 +41,9 @@ export function QuickSettingsCard({
   const theme = TILE_THEMES[tone]
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-4', className)} data-slot="quick-settings-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-4', className)} data-slot="quick-settings-card" {...props}>
       <span className="font-glaze-display text-base font-semibold">{title}</span>
-      <div className="flex flex-col gap-3.5">
+      <div className={cn('grid grid-cols-1 gap-3.5', size === 'w' && 'flex-1 content-evenly @sm:grid-cols-2 @sm:gap-x-10')}>
         {settings.map((s) => (
           <div key={s.id} className="flex items-center justify-between gap-3">
             <div className="min-w-0">

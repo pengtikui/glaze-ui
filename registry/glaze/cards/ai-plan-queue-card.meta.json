@@ -1,5 +1,6 @@
 {
   "code": "T14",
+  "sizes": ["t", "l"],
   "componentName": "AiPlanQueueCard",
   "name": {
     "zh": "AI 计划与队列",

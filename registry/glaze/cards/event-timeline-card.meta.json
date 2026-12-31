@@ -1,5 +1,6 @@
 {
   "code": "T2",
+  "sizes": ["t"],
   "componentName": "EventTimelineCard",
   "name": {
     "zh": "事件时间线",

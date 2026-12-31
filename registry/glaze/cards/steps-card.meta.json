@@ -1,5 +1,6 @@
 {
   "code": "W4",
+  "sizes": ["w", "t", "f"],
   "componentName": "StepsCard",
   "name": {
     "zh": "步骤流程",

@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface QuickNoteCardProps extends CardTileProps {
+export interface QuickNoteCardProps extends CardTileProps<'s' | 'w' | 't' | 'l'> {
   /** Card title */
   title?: string
   /** Note content (controlled) */
@@ -53,7 +53,7 @@ export function QuickNoteCard({
         value={text}
         onChange={(e) => handleChange(e.target.value)}
         rows={3}
-        className="w-full resize-none rounded-control glaze-glass-55 px-3 py-2 text-sm leading-relaxed text-(--tile-ink) outline-none focus:glaze-glass-85"
+        className="w-full grow resize-none rounded-control glaze-glass-55 px-3 py-2 text-sm leading-relaxed text-(--tile-ink) outline-none focus:glaze-glass-85"
       />
     </Tile>
   )

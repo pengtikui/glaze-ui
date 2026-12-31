@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/disk-temp-card`
 - Import: `import { DiskTempCard } from '@/components/cards/disk-temp-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/disk-temp-card.json
 

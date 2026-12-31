@@ -2,7 +2,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { cn } from 'cn'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface MiniCalendarDayCardProps extends CardTileProps {
+export interface MiniCalendarDayCardProps extends CardTileProps<'s'> {
   /** Month text in the pill */
   month: string
   /** Day of the month, shown large */

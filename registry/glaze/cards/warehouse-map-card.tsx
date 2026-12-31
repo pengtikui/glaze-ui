@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
-export interface WarehouseMapCardProps extends CardTileProps {
+export interface WarehouseMapCardProps extends CardTileProps<'l' | 'f'> {
   /** Warehouse name */
   name: string
   /** Aisles shown side by side, left to right */

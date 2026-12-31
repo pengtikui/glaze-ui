@@ -2,7 +2,7 @@ import { cn } from 'cn'
 import { Barcode, BarcodeBars } from '@/components/ui/barcode'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface ReceiptCardProps extends CardTileProps {
+export interface ReceiptCardProps extends CardTileProps<'t'> {
   /** Store name at the top of the receipt */
   store: string
   /** Date and time of the purchase */

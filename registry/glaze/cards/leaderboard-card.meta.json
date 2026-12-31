@@ -1,5 +1,6 @@
 {
   "code": "T5",
+  "sizes": ["w", "t"],
   "componentName": "LeaderboardCard",
   "name": {
     "zh": "排行榜",

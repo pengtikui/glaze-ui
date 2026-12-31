@@ -4,7 +4,7 @@ import { BarChart } from '@/components/ui/bar-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha } from '@/lib/tokens'
 
-export interface DealCardProps extends CardTileProps {
+export interface DealCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** What is being sold */
   name: string
   /** Company buying it */
@@ -72,27 +72,29 @@ export function DealCard({
         </div>
       </div>
 
-      <BarChart
-        aria-label={`阶段：${stages[stage].label}`}
-        data={stages.map((s, i) => ({
-          ...s,
-          fill: i === stage ? 'var(--tile-accent)' : i < stage ? alpha('var(--tile-accent)', 45) : 'var(--tile-track)',
-        }))}
-        xKey="label"
-        series={[{ dataKey: 'probability', label: '赢单率', unit: '%', color: 'var(--tile-accent)', showLabels: true }]}
-        barSize={32}
-        showGrid={false}
-        showTooltip={false}
-        valueDomain={[0, 100]}
-        valueFormatter={(value) => `${value}%`}
-        xAxisProps={{ interval: 0 }}
-        onPointClick={(_, index) => {
-          setStage(index)
-          onStageChange?.(index)
-        }}
-        margin={{ left: 0, right: 0 }}
-        className="h-32 cursor-pointer"
-      />
+      <div className="relative min-h-32 w-full flex-1">
+        <BarChart
+          aria-label={`阶段：${stages[stage].label}`}
+          data={stages.map((s, i) => ({
+            ...s,
+            fill: i === stage ? 'var(--tile-accent)' : i < stage ? alpha('var(--tile-accent)', 45) : 'var(--tile-track)',
+          }))}
+          xKey="label"
+          series={[{ dataKey: 'probability', label: '赢单率', unit: '%', color: 'var(--tile-accent)', showLabels: true }]}
+          barSize={32}
+          showGrid={false}
+          showTooltip={false}
+          valueDomain={[0, 100]}
+          valueFormatter={(value) => `${value}%`}
+          xAxisProps={{ interval: 0 }}
+          onPointClick={(_, index) => {
+            setStage(index)
+            onStageChange?.(index)
+          }}
+          margin={{ left: 0, right: 0 }}
+          className="absolute inset-0 h-full cursor-pointer"
+        />
+      </div>
 
       <div className="flex justify-between gap-3 text-sm">
         <span>

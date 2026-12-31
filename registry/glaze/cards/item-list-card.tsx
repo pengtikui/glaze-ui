@@ -10,6 +10,7 @@ export interface ItemListRow {
   mark: React.ReactNode
   hue: Hue
   name: string
+  /** Second piece of text after the name, not shown in `t` */
   subtitle: string
   value: string
   status: Status
@@ -17,7 +18,7 @@ export interface ItemListRow {
   onClick?: () => void
 }
 
-export interface ItemListCardProps extends CardTileProps {
+export interface ItemListCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Short total or note to the right of the heading */
@@ -38,15 +39,17 @@ export function ItemListCard({
   ...props
 }: ItemListCardProps) {
   const theme = TILE_THEMES[tone]
+  const tall = size === 't'
+
   return (
-    <Tile size={size} tone={tone} className={cn('justify-start gap-2 py-6 px-7', className)} data-slot="item-list-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('justify-start gap-2 py-6', tall ? 'px-6' : 'px-7', className)} data-slot="item-list-card" {...props}>
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-base font-semibold">{title}</span>
         <span className="text-sm" style={{ color: theme.soft }}>
           {summary}
         </span>
       </div>
-      <div className="flex flex-col">
+      <div className={cn('flex flex-col', tall && 'flex-1 *:flex-1')}>
         {rows.map((row, i) => (
           <button
             key={row.id ?? i}
@@ -58,18 +61,32 @@ export function ItemListCard({
             <ItemIcon hue={row.hue} size="sm" className="w-7.5 h-7.5 rounded-icon text-sm">
               {row.mark}
             </ItemIcon>
-            <span className="flex-1 min-w-0 flex items-baseline gap-2">
-              <span className="text-sm font-semibold text-glaze-n900 truncate">
-                {row.name}
+            {tall ? (
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="text-sm font-semibold text-glaze-n900 truncate">{row.name}</span>
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-sm text-glaze-n700 whitespace-nowrap">{row.value}</span>
+                  <StatusPill status={row.status} size="sm">
+                    {row.statusLabel}
+                  </StatusPill>
+                </span>
               </span>
-              <span className="text-xs text-glaze-n600 truncate">
-                {row.subtitle}
-              </span>
-            </span>
-            <span className="text-sm text-glaze-n700 shrink-0 whitespace-nowrap">{row.value}</span>
-            <StatusPill status={row.status} size="sm">
-              {row.statusLabel}
-            </StatusPill>
+            ) : (
+              <>
+                <span className="flex-1 min-w-0 flex items-baseline gap-2">
+                  <span className="text-sm font-semibold text-glaze-n900 truncate">
+                    {row.name}
+                  </span>
+                  <span className="text-xs text-glaze-n600 truncate">
+                    {row.subtitle}
+                  </span>
+                </span>
+                <span className="text-sm text-glaze-n700 shrink-0 whitespace-nowrap">{row.value}</span>
+                <StatusPill status={row.status} size="sm">
+                  {row.statusLabel}
+                </StatusPill>
+              </>
+            )}
           </button>
         ))}
       </div>

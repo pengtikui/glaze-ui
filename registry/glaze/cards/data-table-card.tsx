@@ -41,10 +41,10 @@ export interface DataTableRow {
   updatedAt: string
 }
 
-export interface DataTableCardProps extends CardTileProps {
+export interface DataTableCardProps extends CardTileProps<'l' | 'f'> {
   /** Table heading, also used in the search placeholder */
   title: string
-  /** Rows of the table, 6 per page */
+  /** Rows of the table: 6 per page, 4 in `l`, where the group and update time columns start hidden */
   rows: DataTableRow[]
   /** Choices of the state filter, the 'all' entry labels the unfiltered state */
   filterOptions?: { value: TaskFilterState; label: string }[]
@@ -99,7 +99,7 @@ export function DataTableCard({
           header: '进度',
           meta: { label: '进度', numeric: true },
           cell: (ctx) => (
-            <span className="flex min-w-36 items-center gap-2.5">
+            <span className={cn('flex items-center gap-2.5', size === 'l' ? 'min-w-24' : 'min-w-36')}>
               <Progress
                 aria-label={ctx.row.original.name}
                 value={ctx.getValue()}
@@ -129,14 +129,19 @@ export function DataTableCard({
           cell: (ctx) => <span className="text-(--tile-soft)">{ctx.getValue()}</span>,
         }),
       ] as DataTableColumnDef<DataTableRow, unknown>[],
-    [],
+    [size],
   )
 
   const [density, setDensity] = React.useState<TableDensity>('comfortable')
+  const pageSize = size === 'l' ? 4 : 6
   const table = useDataTable({
     data: rows,
     columns,
-    initialState: { pagination: { pageIndex: 0, pageSize: 6 } },
+    initialState: {
+      pagination: { pageIndex: 0, pageSize },
+      // `l` is half as wide: the group and the update time start hidden and stay in the column menu
+      columnVisibility: size === 'l' ? { group: false, updatedAt: false } : {},
+    },
   })
 
   return (
@@ -146,7 +151,7 @@ export function DataTableCard({
         {headerAction && <DataTableActions>{headerAction}</DataTableActions>}
       </DataTableHeader>
       <DataTableToolbar>
-        <DataTableSearch table={table} placeholder={`搜索 ${title}…`} />
+        <DataTableSearch table={table} placeholder={`搜索 ${title}…`} className={size === 'l' ? 'max-w-40' : undefined} />
         <DataTableFacetFilter
           table={table}
           columnId="stateKey"
@@ -157,12 +162,12 @@ export function DataTableCard({
         />
         <DataTableResetFilters table={table} />
         <div className="ms-auto flex flex-wrap items-center gap-2">
-          <DataTableDensityToggle value={density} onValueChange={setDensity} />
+          {size !== 'l' && <DataTableDensityToggle value={density} onValueChange={setDensity} />}
           <DataTableColumnToggle table={table} />
         </div>
       </DataTableToolbar>
-      <DataTable table={table} density={density} />
-      {rows.length > 6 && <DataTablePagination table={table} />}
+      <DataTable table={table} density={density} className={size === 'l' ? 'min-w-120' : undefined} />
+      {rows.length > pageSize && <DataTablePagination table={table} />}
     </Tile>
   )
 }

@@ -1,5 +1,6 @@
 {
   "code": "L28",
+  "sizes": ["l", "f"],
   "componentName": "AiTraceWaterfallCard",
   "name": {
     "zh": "AI 链路瀑布",

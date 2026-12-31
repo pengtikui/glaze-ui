@@ -5,7 +5,7 @@ import { HueTag } from '@/components/ui/hue-tag'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface AiSourcesCardProps extends CardTileProps {
+export interface AiSourcesCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Line under the heading, e.g. the query that was searched; omit to hide it */

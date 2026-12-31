@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/receiving-scan-card`
 - Import: `import { ReceivingScanCard } from '@/components/cards/receiving-scan-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: industry
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/receiving-scan-card.json
 

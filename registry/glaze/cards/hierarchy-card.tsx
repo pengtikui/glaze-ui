@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { cn } from 'cn'
 import { TreeStructureIcon } from '@phosphor-icons/react'
 import { HueTag } from '@/components/ui/hue-tag'
 import { ItemIcon } from '@/components/ui/item-icon'
@@ -26,7 +27,7 @@ export interface HierarchyGroup {
   children: HierarchyChild[]
 }
 
-export interface HierarchyCardProps extends CardTileProps {
+export interface HierarchyCardProps extends CardTileProps<'l' | 'f'> {
   /** Name of the root node */
   rootTitle: string
   /** Line under the root name */
@@ -49,10 +50,12 @@ export function HierarchyCard({
   className,
   ...props
 }: HierarchyCardProps) {
+  const large = size === 'l'
+
   return (
     <Tile size={size} tone={tone} data-slot="hierarchy-card" className={className} {...props}>
       <div className="overflow-x-auto">
-        <div className="min-w-215 flex items-start text-sm leading-4.5">
+        <div className={cn('flex text-sm leading-4.5', large ? 'flex-col gap-3' : 'min-w-215 items-start')}>
         {/* Root Node */}
         <div className="shrink-0 w-47 h-16 px-3 flex items-center gap-2.5 glaze-on-dark rounded-inner bg-glaze-sky-dark text-glaze-n0">
           <ItemIcon onTone="sky-dark" size="sm">
@@ -67,20 +70,22 @@ export function HierarchyCard({
         </div>
 
         {/* Horizontal connector from root */}
-        <div
-          aria-hidden="true"
-          className="shrink-0 w-7 h-0.5 mt-7.75 bg-glaze-n300"
-        />
+        {!large && (
+          <div
+            aria-hidden="true"
+            className="shrink-0 w-7 h-0.5 mt-7.75 bg-glaze-n300"
+          />
+        )}
 
         {/* Groups Column */}
-        <div className="flex-1 min-w-0 flex flex-col gap-3">
+        <div className={cn('flex min-w-0 flex-1 flex-col gap-3', large && 'ps-6')}>
           {groups.map((group, idx) => {
             const isFirst = idx === 0
             const isLast = idx === groups.length - 1
             return (
               <div
                 key={idx}
-                className="relative ms-7 p-3.5 rounded-inner bg-glaze-n25 flex flex-col gap-3"
+                className={cn('relative ms-7 flex flex-col rounded-inner bg-glaze-n25', large ? 'gap-2 px-3.5 py-3' : 'gap-3 p-3.5')}
                 style={{
                   boxShadow: group.highlightWarning
                     ? 'inset 0 0 0 1.5px var(--glaze-coral-300)'
@@ -88,14 +93,14 @@ export function HierarchyCard({
                 }}
               >
                 {/* Vertical tree branch spine */}
-                {!(isFirst && isLast) && (
+                {(large || !(isFirst && isLast)) && (
                   <span
                     aria-hidden="true"
                     className="absolute -start-7 w-0.5 bg-glaze-n300"
                     style={{
-                      top: isFirst ? '32px' : '0px',
+                      top: isFirst ? (large ? '-12px' : '32px') : '0px',
                       bottom: isLast ? 'auto' : '-12px',
-                      height: isLast ? '33px' : 'auto',
+                      height: isLast ? (large && isFirst ? '45px' : '33px') : 'auto',
                     }}
                   />
                 )}
@@ -106,11 +111,11 @@ export function HierarchyCard({
                 />
 
                 {/* Group Header */}
-                <div className="flex items-center gap-3 min-h-9">
+                <div className={cn('flex min-h-9 items-center gap-3', large && 'flex-wrap gap-y-2')}>
                   <ItemIcon hue={group.hue} size="sm" className="text-sm">
                     {group.mark}
                   </ItemIcon>
-                  <span className="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <span className={cn('flex min-w-0 flex-1 flex-col gap-0.5', large && 'basis-24')}>
                     <b className="text-base font-semibold text-(--tile-ink)">
                       {group.name}
                     </b>
@@ -124,7 +129,7 @@ export function HierarchyCard({
                 </div>
 
                 {/* Group Children */}
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(175px,100%),1fr))] gap-x-4 gap-y-2.5 pt-3 border-t border-glaze-n100">
+                <div className={cn('grid grid-cols-[repeat(auto-fill,minmax(min(175px,100%),1fr))] gap-x-4 gap-y-2.5 border-t border-glaze-n100', large ? 'pt-2' : 'pt-3')}>
                   {group.children.map((c, ci) => {
                     const isWarn = c.status === 'warn'
                     const isOff = c.status === 'off'

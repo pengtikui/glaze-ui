@@ -1,5 +1,6 @@
 {
   "code": "W71",
+  "sizes": ["s", "w"],
   "componentName": "StampRewardCard",
   "name": {
     "zh": "集章卡",

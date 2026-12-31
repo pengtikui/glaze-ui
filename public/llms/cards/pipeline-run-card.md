@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/pipeline-run-card`
 - Import: `import { PipelineRunCard } from '@/components/cards/pipeline-run-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/pipeline-run-card.json
 

@@ -3,7 +3,10 @@
   "name": "kpi-strip-card",
   "type": "registry:component",
   "title": "F4 KPI Strip (KpiStripCard)",
-  "description": "KPI Strip (F4 · size F) — 4-column full-width headline numbers and period deltas",
+  "description": "KPI Strip (F4 · size T/L/F) — 4-column full-width headline numbers and period deltas",
+  "dependencies": [
+    "cn"
+  ],
   "registryDependencies": [
     "@glaze/status-pill",
     "@glaze/style",
@@ -13,6 +16,8 @@
   "categories": [
     "cards",
     "metrics",
+    "size-t",
+    "size-l",
     "size-f"
   ],
   "files": [
@@ -20,7 +25,7 @@
       "path": "registry/glaze/cards/kpi-strip-card.tsx",
       "type": "registry:component",
       "target": "components/cards/kpi-strip-card.tsx",
-      "content": "import { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Status, TileTone } from '@/lib/tokens'\n\nexport interface KpiStripCardProps extends CardTileProps {\n  /** Metrics shown side by side; only the first 4 are shown */\n  metrics: { label: string; value: string; delta: string; status: Status; sub?: string }[]\n  /** Card background */\n  tone?: TileTone\n}\n\nexport function KpiStripCard({\n  metrics,\n  tone = 'white',\n  size = 'f',\n  className,\n  ...props\n}: KpiStripCardProps) {\n  return (\n    <Tile size={size} tone={tone} data-slot=\"kpi-strip-card\" className={className} {...props}>\n      <div className=\"grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n        {metrics.slice(0, 4).map((m, i) => (\n          <div\n            key={m.label}\n            className={i > 0 ? 'lg:border-s lg:border-glaze-n150 lg:ps-6' : ''}\n          >\n            <div className=\"flex items-center justify-between gap-2\">\n              <span className=\"text-sm font-medium text-(--tile-soft)\">{m.label}</span>\n              <StatusPill status={m.status} showDot={false} size=\"sm\">{m.delta}</StatusPill>\n            </div>\n            <div className=\"mt-2 font-glaze-display text-3xl leading-none font-bold tracking-tight text-(--tile-ink)\">\n              <bdi>{m.value}</bdi>\n            </div>\n            {m.sub && <div className=\"mt-1.5 text-xs text-(--tile-soft)\"><bdi>{m.sub}</bdi></div>}\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
+      "content": "import { cn } from 'cn'\nimport { StatusPill } from '@/components/ui/status-pill'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport type { Status, TileTone } from '@/lib/tokens'\n\nexport interface KpiStripCardProps extends CardTileProps<'t' | 'l' | 'f'> {\n  /** Metrics shown side by side; only the first 4 are shown */\n  metrics: { label: string; value: string; delta: string; status: Status; sub?: string }[]\n  /** Card background */\n  tone?: TileTone\n}\n\nexport function KpiStripCard({\n  metrics,\n  tone = 'white',\n  size = 'f',\n  className,\n  ...props\n}: KpiStripCardProps) {\n  const large = size === 'l'\n\n  return (\n    <Tile size={size} tone={tone} data-slot=\"kpi-strip-card\" className={cn('@container', className)} {...props}>\n      <div className={cn('grid flex-1 grid-cols-1 content-between gap-x-6 gap-y-5 @sm:grid-cols-2 @3xl:grid-cols-4', large && '@sm:-m-6 @sm:auto-rows-fr @sm:content-stretch @sm:gap-0')}>\n        {metrics.slice(0, 4).map((m, i) => (\n          <div\n            key={m.label}\n            className={cn(\n              i > 0 && '@3xl:border-s @3xl:border-glaze-n150 @3xl:ps-6',\n              // Two by two, divided by a cross\n              large && 'flex flex-col justify-center @sm:px-6',\n              large && i % 2 === 1 && '@sm:border-s @sm:border-glaze-n150',\n              large && i > 1 && '@sm:border-t @sm:border-glaze-n150',\n            )}\n          >\n            <div className=\"flex items-center justify-between gap-2\">\n              <span className=\"text-sm font-medium text-(--tile-soft)\">{m.label}</span>\n              <StatusPill status={m.status} showDot={false} size=\"sm\">{m.delta}</StatusPill>\n            </div>\n            <div className={cn('mt-2 font-glaze-display text-3xl leading-none font-bold tracking-tight text-(--tile-ink)', large && '@sm:text-4xl @sm:leading-none')}>\n              <bdi>{m.value}</bdi>\n            </div>\n            {m.sub && <div className=\"mt-1.5 text-xs text-(--tile-soft)\"><bdi>{m.sub}</bdi></div>}\n          </div>\n        ))}\n      </div>\n    </Tile>\n  )\n}\n"
     }
   ]
 }

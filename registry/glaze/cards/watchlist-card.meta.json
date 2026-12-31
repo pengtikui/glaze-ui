@@ -1,5 +1,6 @@
 {
   "code": "L23",
+  "sizes": ["t", "l", "f"],
   "componentName": "WatchlistCard",
   "name": {
     "zh": "自选股",

@@ -1,5 +1,6 @@
 {
   "code": "T38",
+  "sizes": ["t", "l"],
   "componentName": "RecipeCard",
   "name": {
     "zh": "菜谱",

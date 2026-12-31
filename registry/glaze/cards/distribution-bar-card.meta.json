@@ -1,5 +1,6 @@
 {
   "code": "W9",
+  "sizes": ["s", "w", "t", "l", "f"],
   "componentName": "DistributionBarCard",
   "name": {
     "zh": "分布条",

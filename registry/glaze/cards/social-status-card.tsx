@@ -6,7 +6,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, HUE_PALETTES, SEMANTIC_TOKENS, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
-export interface SocialStatusCardProps extends CardTileProps {
+export interface SocialStatusCardProps extends CardTileProps<'s'> {
   /** Social platform preset (65 major platforms available) */
   platform?: SocialPlatformId
   /** Platform name override */

@@ -1,5 +1,6 @@
 {
   "code": "W72",
+  "sizes": ["s", "w", "f"],
   "componentName": "ScoreboardCard",
   "name": {
     "zh": "比分",

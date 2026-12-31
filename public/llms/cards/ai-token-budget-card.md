@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/ai-token-budget-card`
 - Import: `import { AiTokenBudgetCard } from '@/components/cards/ai-token-budget-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px
 - Domain: ai
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ai-token-budget-card.json
 

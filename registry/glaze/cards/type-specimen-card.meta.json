@@ -1,5 +1,6 @@
 {
   "code": "S52",
+  "sizes": ["s", "w", "t", "l"],
   "componentName": "TypeSpecimenCard",
   "name": {
     "zh": "字体样张",

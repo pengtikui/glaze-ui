@@ -1,5 +1,6 @@
 {
   "code": "L19",
+  "sizes": ["t", "l", "f"],
   "componentName": "QuickFormCard",
   "name": {
     "zh": "快捷表单",

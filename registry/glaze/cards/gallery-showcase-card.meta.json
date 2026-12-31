@@ -1,5 +1,6 @@
 {
   "code": "L11",
+  "sizes": ["t", "l", "f"],
   "componentName": "GalleryShowcaseCard",
   "name": {
     "zh": "相册与作品集",

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/keypad-card`
 - Import: `import { KeypadCard } from '@/components/cards/keypad-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px
 - Domain: controls
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/keypad-card.json
 

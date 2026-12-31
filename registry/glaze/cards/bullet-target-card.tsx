@@ -3,7 +3,7 @@ import { BulletChart, type BulletItem } from '@/components/ui/bullet-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface BulletTargetCardProps extends CardTileProps {
+export interface BulletTargetCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Card title */
   title: string
   /** Subtitle (period or metric definition) */
@@ -43,7 +43,7 @@ export function BulletTargetCard({
         )}
       </div>
 
-      <BulletChart items={items} hue={hue} tone={tone} />
+      <BulletChart items={items} hue={hue} tone={tone} className={cn(size === 't' && 'flex-1 justify-evenly')} />
     </Tile>
   )
 }

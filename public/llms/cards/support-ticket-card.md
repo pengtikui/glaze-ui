@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/support-ticket-card`
 - Import: `import { SupportTicketCard } from '@/components/cards/support-ticket-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: sales
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/support-ticket-card.json
 

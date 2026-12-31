@@ -1,5 +1,6 @@
 {
   "code": "T1",
+  "sizes": ["w", "t", "l"],
   "componentName": "BarListCard",
   "name": {
     "zh": "排行列表",

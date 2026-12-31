@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/scoreboard-card`
 - Import: `import { ScoreboardCard } from '@/components/cards/scoreboard-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: health
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/scoreboard-card.json
 
@@ -34,7 +34,7 @@ export function Example() {
 
 ### ScoreboardCard
 
-Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'tone'>`.
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps<'s' \| 'w' \| 'f'>, 'tone'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

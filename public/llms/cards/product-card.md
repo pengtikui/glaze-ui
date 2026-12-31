@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/product-card`
 - Import: `import { ProductCard } from '@/components/cards/product-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/product-card.json
 

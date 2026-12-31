@@ -13,6 +13,9 @@ export const SIZE_SPECS = {
   f: { span: 'full width', minHeight: 'auto' },
 }
 
+/** Sizes a card supports, as printed in catalogs: `S/W`. */
+export const sizeList = (sizes) => sizes.map((s) => s.toUpperCase()).join('/')
+
 /** Markdown link for one entry of a section's `inherits`. */
 export function inheritLink(link, base) {
   if (link.kind === 'local') return `\`${link.label}\` (this page)`
@@ -102,7 +105,10 @@ export function demoPhotoNote(code) {
 }
 
 export function renderCardDoc(card, { base, propDesc }) {
-  const size = SIZE_SPECS[card.size]
+  const sizes = card.sizes.map((s) => {
+    const { span, minHeight } = SIZE_SPECS[s]
+    return `\`${s}\` ${span}, min height ${minHeight}${s === card.size && card.sizes.length > 1 ? ' (default)' : ''}`
+  })
   return [
     `# ${card.componentName}`,
     '',
@@ -111,7 +117,7 @@ export function renderCardDoc(card, { base, propDesc }) {
     `- Install: \`npx shadcn@latest add @glaze/${card.slug}\``,
     ...demoPhotoNote(card.example),
     `- Import: \`import { ${card.componentName} } from '@/components/cards/${card.slug}'\``,
-    `- Size: \`${card.size}\` — ${size.span} in the 4-column \`<Grid>\`, min height ${size.minHeight}`,
+    `- Sizes in the 4-column \`<Grid>\`: ${sizes.join('; ')}`,
     `- Domain: ${card.domain}`,
     `- Source: ${base}/r/${card.slug}.json`,
     '',
@@ -468,7 +474,7 @@ node scripts/search.mjs sheet                      # shadcn/ui names are mapped 
 
 1. **Pages (${counts.pages})** — whole screens with navigation and a chosen palette. Templates: install, then edit.
 2. **Blocks (${counts.blocks})** — a business section such as sign-in, a table with create / edit / delete, pricing, approvals, a chat workbench. Data goes in through props.
-3. **Cards (${counts.cards})** — one card of the Bento grid, sizes \`S\` 1×1, \`W\` 2×1, \`T\` 1×2, \`L\` 2×2, \`F\` full width. Data goes in through props.
+3. **Cards (${counts.cards})** — one card of the Bento grid, sizes \`S\` 1×1, \`W\` 2×1, \`T\` 1×2, \`L\` 2×2, \`F\` full width. Each card accepts only the sizes listed for it. Data goes in through props.
 4. **UI components (${counts.ui})** — controls, forms, overlays, navigation, ${charts} charts, ${ai} AI parts, ${topology} topology parts. Compose \`<Tile>\` + UI components only when no block or card fits.
 
 Then **read the item's own page before using it**. It has the install command, a working example and every prop:
@@ -629,7 +635,7 @@ if (json) {
   console.log('No match. Try fewer or broader words, or read references/catalog-compact.md.')
 } else {
   for (const r of results) {
-    const meta = [r.layer, r.code, r.category].filter(Boolean).join(' · ')
+    const meta = [r.layer, r.code, r.sizes && 'sizes ' + r.sizes.join('/'), r.category].filter(Boolean).join(' · ')
     console.log(\`\${r.registryName}  (\${meta})\${r.alias ? \`  ← shadcn "\${r.alias}"\` : ''}\`)
     console.log(\`  \${r.summary}\`)
     console.log(\`  add: npx shadcn@latest add @glaze/\${r.registryName}\`)

@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface RatingCardProps extends CardTileProps {
+export interface RatingCardProps extends CardTileProps<'s'> {
   /** Caption saying what is rated */
   label: string
   /** Score out of 5 as text, e.g. 4.8; also fills the stars */

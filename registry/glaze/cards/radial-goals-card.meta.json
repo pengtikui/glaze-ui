@@ -1,5 +1,6 @@
 {
   "code": "T13",
+  "sizes": ["t", "l"],
   "componentName": "RadialGoalsCard",
   "name": {
     "zh": "多环目标",

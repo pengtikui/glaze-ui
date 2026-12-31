@@ -1,5 +1,6 @@
 {
   "code": "L34",
+  "sizes": ["l", "f"],
   "componentName": "GeoRegionCard",
   "name": {
     "zh": "区域分布",

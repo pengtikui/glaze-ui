@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/heatmap-card`
 - Import: `import { HeatmapCard } from '@/components/cards/heatmap-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/heatmap-card.json
 

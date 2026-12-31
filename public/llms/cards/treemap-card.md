@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/treemap-card`
 - Import: `import { TreemapCard } from '@/components/cards/treemap-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: charts
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/treemap-card.json
 

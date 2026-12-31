@@ -3,7 +3,7 @@
   "name": "heatmap-card",
   "type": "registry:component",
   "title": "W7 Activity Heatmap (HeatmapCard)",
-  "description": "Activity Heatmap (W7 · size W) — 7×24 intensity matrix grid",
+  "description": "Activity Heatmap (W7 · size W/L/F) — 7×24 intensity matrix grid",
   "dependencies": [
     "cn"
   ],
@@ -15,14 +15,16 @@
   "categories": [
     "cards",
     "charts",
-    "size-w"
+    "size-w",
+    "size-l",
+    "size-f"
   ],
   "files": [
     {
       "path": "registry/glaze/cards/heatmap-card.tsx",
       "type": "registry:component",
       "target": "components/cards/heatmap-card.tsx",
-      "content": "import { HeatmapChart } from '@/components/ui/heatmap-chart'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { DATAVIZ_PALETTES, type TileTone } from '@/lib/tokens'\n\nexport interface HeatmapCardProps extends CardTileProps {\n  /** Heading of the card */\n  title: string\n  /** Intensity levels 0..4 for 7 days × 24 hours, row by row from Monday 00:00 */\n  matrix: number[]\n  /** Time labels under the grid, from left to right */\n  axisLabels?: string[]\n  /** Card background */\n  tone?: TileTone\n}\n\nconst DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n\nexport function HeatmapCard({\n  title,\n  matrix,\n  axisLabels = ['00:00', '06:00', '12:00', '18:00', '23:00'],\n  tone = 'white',\n  size = 'w',\n  className,\n  ...props\n}: HeatmapCardProps) {\n  const levels = DATAVIZ_PALETTES.heatmapLevels\n\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-start gap-3 py-5.5', className)} data-slot=\"heatmap-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <span className=\"flex items-center gap-1 text-xs text-(--tile-soft)\">\n          <span>Less</span>\n          {levels.map((c, i) => (\n            <span key={i} className=\"h-2.5 w-2.5 rounded-[3px]\" style={{ backgroundColor: c }} />\n          ))}\n          <span>More</span>\n        </span>\n      </div>\n      <HeatmapChart\n        values={matrix}\n        rows={7}\n        columns={24}\n        axisLabels={axisLabels}\n        tone={tone}\n        className=\"flex-1\"\n        cellTooltip={({ row, col, level }) =>\n          `${DAY_NAMES[row]} ${String(col).padStart(2, '0')}:00 · Activity ${level}/4`\n        }\n      />\n    </Tile>\n  )\n}\n"
+      "content": "import { HeatmapChart } from '@/components/ui/heatmap-chart'\nimport { cn } from 'cn'\nimport { Tile, type CardTileProps } from '@/components/ui/tile'\nimport { DATAVIZ_PALETTES, type TileTone } from '@/lib/tokens'\n\nexport interface HeatmapCardProps extends CardTileProps<'w' | 'l' | 'f'> {\n  /** Heading of the card */\n  title: string\n  /** Intensity levels 0..4 for 7 days × 24 hours, row by row from Monday 00:00 */\n  matrix: number[]\n  /** Time labels under the grid, from left to right */\n  axisLabels?: string[]\n  /** Card background */\n  tone?: TileTone\n}\n\nconst DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']\n\nexport function HeatmapCard({\n  title,\n  matrix,\n  axisLabels = ['00:00', '06:00', '12:00', '18:00', '23:00'],\n  tone = 'white',\n  size = 'w',\n  className,\n  ...props\n}: HeatmapCardProps) {\n  const levels = DATAVIZ_PALETTES.heatmapLevels\n\n  return (\n    <Tile size={size} tone={tone} className={cn('justify-start gap-3 py-5.5', className)} data-slot=\"heatmap-card\" {...props}>\n      <div className=\"flex items-center justify-between gap-2\">\n        <span className=\"text-base font-semibold\">{title}</span>\n        <span className=\"flex items-center gap-1 text-xs text-(--tile-soft)\">\n          <span>Less</span>\n          {levels.map((c, i) => (\n            <span key={i} className=\"h-2.5 w-2.5 rounded-[3px]\" style={{ backgroundColor: c }} />\n          ))}\n          <span>More</span>\n        </span>\n      </div>\n      <HeatmapChart\n        values={matrix}\n        rows={7}\n        columns={24}\n        axisLabels={axisLabels}\n        tone={tone}\n        className=\"flex-1\"\n        cellTooltip={({ row, col, level }) =>\n          `${DAY_NAMES[row]} ${String(col).padStart(2, '0')}:00 · Activity ${level}/4`\n        }\n      />\n    </Tile>\n  )\n}\n"
     }
   ]
 }

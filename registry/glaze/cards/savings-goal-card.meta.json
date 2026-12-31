@@ -1,5 +1,6 @@
 {
   "code": "S38",
+  "sizes": ["s", "w"],
   "componentName": "SavingsGoalCard",
   "name": {
     "zh": "储蓄目标",

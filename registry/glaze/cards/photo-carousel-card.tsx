@@ -3,7 +3,7 @@ import { Carousel, CarouselContent, CarouselIndicators, CarouselItem, CarouselNe
 import { Lightbox, LightboxTrigger } from '@/components/ui/lightbox'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface PhotoCarouselCardProps extends Omit<CardTileProps, 'tone'> {
+export interface PhotoCarouselCardProps extends Omit<CardTileProps<'s' | 'w' | 't' | 'l'>, 'tone'> {
   /** Album name */
   title: string
   /** Place or date below the name */

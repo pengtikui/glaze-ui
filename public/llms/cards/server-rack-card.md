@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/server-rack-card`
 - Import: `import { ServerRackCard } from '@/components/cards/server-rack-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default); `f` full width, min height auto
 - Domain: ops
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/server-rack-card.json
 
@@ -38,7 +38,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `rackName` | `string` | — | Name of the rack |
-| `blades` | `{ id: string; role: string; load: number; status: Status; temp: string }[]` | — | Blades listed top to bottom; load is from 0 to 100 |
+| `blades` | `{ id: string; role: string; load: number; status: Status; temp: string }[]` | — | Blades listed top to bottom; load is from 0 to 100, and `t` shows the temperature without the load bar |
 | `tone?` | `TileTone` | `'ink'` | Card background |
 
 ## Built from

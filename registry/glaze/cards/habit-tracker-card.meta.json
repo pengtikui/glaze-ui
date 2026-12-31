@@ -1,5 +1,6 @@
 {
   "code": "T10",
+  "sizes": ["t", "l"],
   "componentName": "HabitTrackerCard",
   "name": {
     "zh": "习惯打卡",

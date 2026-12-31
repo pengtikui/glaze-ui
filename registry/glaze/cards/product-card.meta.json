@@ -1,5 +1,6 @@
 {
   "code": "T28",
+  "sizes": ["w", "t", "l"],
   "componentName": "ProductCard",
   "name": {
     "zh": "商品",

@@ -1,5 +1,6 @@
 {
   "code": "L40",
+  "sizes": ["l", "f"],
   "componentName": "ErrorGroupCard",
   "name": {
     "zh": "错误聚合",

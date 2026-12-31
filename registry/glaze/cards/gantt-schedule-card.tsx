@@ -2,7 +2,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { cn } from 'cn'
 import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface GanttScheduleCardProps extends CardTileProps {
+export interface GanttScheduleCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading of the schedule */
   title: string
   /** Column labels of the timeline, in order */
@@ -23,13 +23,13 @@ export function GanttScheduleCard({
   ...props
 }: GanttScheduleCardProps) {
   return (
-    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="gantt-schedule-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('gap-4', size === 'l' && 'justify-start', className)} data-slot="gantt-schedule-card" {...props}>
       <div className="flex items-center justify-between gap-4">
         <span className="font-glaze-display text-xl font-semibold">{title}</span>
       </div>
-      <div className="flex flex-col gap-3">
+      <div className={cn('flex flex-col gap-3', size === 'l' && 'flex-1')}>
         <div className="hidden items-center gap-4 sm:flex">
-          <div className="w-36 shrink-0 text-xs font-medium text-(--tile-soft)">任务</div>
+          <div className={cn('shrink-0 text-xs font-medium text-(--tile-soft)', size === 'l' ? 'w-26 sm:w-34' : 'w-36')}>任务</div>
           <div
             className="grid flex-1 text-xs font-medium text-(--tile-soft)"
             style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
@@ -40,8 +40,8 @@ export function GanttScheduleCard({
           </div>
         </div>
         {lanes.map((lane) => (
-          <div key={lane.name} className="flex items-center gap-4">
-            <div className="w-36 shrink-0">
+          <div key={lane.name} className={cn('flex items-center gap-4', size === 'l' && 'max-h-24 flex-1')}>
+            <div className={cn('shrink-0', size === 'l' ? 'w-26 sm:w-34' : 'w-36')}>
               <div className="truncate text-sm font-semibold text-(--tile-ink)">{lane.name}</div>
               <div className="truncate text-xs text-(--tile-soft)">{lane.owner}</div>
               <span className="sr-only">{lane.startPct}% – {lane.startPct + lane.widthPct}%</span>

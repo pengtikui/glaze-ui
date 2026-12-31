@@ -1,5 +1,6 @@
 {
   "code": "S11",
+  "sizes": ["s"],
   "componentName": "SwitchCard",
   "name": {
     "zh": "开关",

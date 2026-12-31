@@ -1,5 +1,6 @@
 {
   "code": "W63",
+  "sizes": ["s", "w"],
   "componentName": "CouponCard",
   "name": {
     "zh": "优惠券",

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/member-code-card`
 - Import: `import { MemberCodeCard } from '@/components/cards/member-code-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default)
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/member-code-card.json
 

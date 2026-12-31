@@ -3,5 +3,9 @@
   "服务可用性": "Service uptime",
   "身份认证": "Identity",
   "全球": "Global",
-  "亚太": "APAC"
+  "亚太": "APAC",
+  "支付网关": "Payments",
+  "华东": "China",
+  "文件存储": "File storage",
+  "欧洲": "Europe"
 }

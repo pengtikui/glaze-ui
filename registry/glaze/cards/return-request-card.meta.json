@@ -1,5 +1,6 @@
 {
   "code": "L56",
+  "sizes": ["t", "l"],
   "componentName": "ReturnRequestCard",
   "name": {
     "zh": "退货申请",

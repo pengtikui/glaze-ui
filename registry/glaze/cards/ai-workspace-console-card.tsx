@@ -47,7 +47,7 @@ export interface AiWorkspaceFileEntry {
   diff?: boolean
 }
 
-export interface AiWorkspaceConsoleCardProps extends CardTileProps {
+export interface AiWorkspaceConsoleCardProps extends CardTileProps<'f'> {
   /** Heading of the card */
   title?: string
   /** Line under the heading; omit to hide it */
@@ -141,7 +141,7 @@ export function AiWorkspaceConsoleCard({
   }
 
   return (
-    <Tile size={size} tone={tone} className={cn('gap-4', className)} data-slot="ai-workspace-console-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container gap-4', className)} data-slot="ai-workspace-console-card" {...props}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <span className="font-glaze-display text-xl font-semibold">{title}</span>
@@ -162,8 +162,8 @@ export function AiWorkspaceConsoleCard({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="flex flex-col gap-3 lg:col-span-4">
+      <div className="grid grid-cols-1 gap-4 @3xl:grid-cols-12">
+        <div className="flex flex-col gap-3 @3xl:col-span-4">
           <TreeView
             value={selectedPath}
             onValueChange={(p) => {
@@ -184,7 +184,7 @@ export function AiWorkspaceConsoleCard({
           )}
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="@3xl:col-span-8">
           {activeFile && (
             <AiArtifact className="bg-glaze-n25/60">
               <AiArtifactHeader>

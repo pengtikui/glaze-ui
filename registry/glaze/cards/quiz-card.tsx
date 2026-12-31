@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
-export interface QuizCardProps extends CardTileProps {
+export interface QuizCardProps extends CardTileProps<'t' | 'l'> {
   /** Questions in order */
   questions: QuizQuestion[]
   /** Called with the number of right answers after the last question */

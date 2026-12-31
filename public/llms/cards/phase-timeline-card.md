@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/phase-timeline-card`
 - Import: `import { PhaseTimelineCard } from '@/components/cards/phase-timeline-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px; `f` full width, min height auto (default)
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/phase-timeline-card.json
 

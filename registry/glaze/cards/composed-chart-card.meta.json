@@ -1,5 +1,6 @@
 {
   "code": "L13",
+  "sizes": ["t", "l", "f"],
   "componentName": "ComposedChartCard",
   "name": {
     "zh": "双轴组合图",

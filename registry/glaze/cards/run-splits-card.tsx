@@ -1,7 +1,7 @@
 import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface RunSplitsCardProps extends CardTileProps {
+export interface RunSplitsCardProps extends CardTileProps<'t' | 'l'> {
   /** Name of the run */
   title: string
   /** Date and time */

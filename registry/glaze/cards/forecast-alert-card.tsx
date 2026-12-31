@@ -10,7 +10,7 @@ export interface ForecastAlertPoint {
   forecast?: number
 }
 
-export interface ForecastAlertCardProps extends CardTileProps {
+export interface ForecastAlertCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Current usage summary, e.g. "82.4 / 100 GB" */
@@ -63,19 +63,21 @@ export function ForecastAlertCard({
         </StatusPill>
       </div>
 
-      <LineChart
-        data={data}
-        xKey="label"
-        tone={tone}
-        series={[
-          { dataKey: 'actual', label: '实际用量', hue: 'periwinkle' },
-          { dataKey: 'forecast', label: '预测趋势', hue, dashed: true },
-        ]}
-        referenceLine={{ y: limit, label: `配额 ${limit}`, color: HUE_PALETTES.coral[500] }}
-        annotations={todayPoint ? [{ x: todayPoint, label: '今日', hue: 'periwinkle' }] : undefined}
-        showGrid={false}
-        className="h-30"
-      />
+      <div className="relative min-h-30 w-full flex-1">
+        <LineChart
+          data={data}
+          xKey="label"
+          tone={tone}
+          series={[
+            { dataKey: 'actual', label: '实际用量', hue: 'periwinkle' },
+            { dataKey: 'forecast', label: '预测趋势', hue, dashed: true },
+          ]}
+          referenceLine={{ y: limit, label: `配额 ${limit}`, color: HUE_PALETTES.coral[500] }}
+          annotations={todayPoint ? [{ x: todayPoint, label: '今日', hue: 'periwinkle' }] : undefined}
+          showGrid={false}
+          className="absolute inset-0 h-full"
+        />
+      </div>
     </Tile>
   )
 }

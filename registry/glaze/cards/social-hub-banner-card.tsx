@@ -39,7 +39,7 @@ export interface SocialHubFeaturedLink {
   href?: string
 }
 
-export interface SocialHubBannerCardProps extends CardTileProps {
+export interface SocialHubBannerCardProps extends CardTileProps<'f'> {
   /** Creator name */
   name: string
   /** Main account handle */
@@ -155,10 +155,10 @@ export function SocialHubBannerCard({
       size={size}
       tone={tone}
       data-slot="social-hub-banner-card"
-      className={cn('gap-5', className)}
+      className={cn('@container gap-5', className)}
       {...props}
     >
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 @3xl:flex-row @3xl:items-center">
         <div className="flex min-w-0 items-start gap-4">
           <Avatar hue={avatarHue} size="lg"><AvatarImage src={avatarSrc} alt={name} /><AvatarFallback>{initials}</AvatarFallback></Avatar>
           <div className="flex min-w-0 flex-col gap-1.5">
@@ -204,7 +204,7 @@ export function SocialHubBannerCard({
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-3 lg:flex-nowrap">
+        <div className="flex shrink-0 flex-wrap items-center gap-3 @3xl:flex-nowrap">
           <div
             className="flex items-baseline gap-2 rounded-inner px-4 py-2.5"
             style={{ backgroundColor: surfaceBg }}
@@ -285,7 +285,7 @@ export function SocialHubBannerCard({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 @sm:grid-cols-2 @3xl:grid-cols-4">
         {visiblePlatforms.map((item) => {
           const preset = getSocialPlatform(item.platform)
           const hue = item.hue ?? preset.hue

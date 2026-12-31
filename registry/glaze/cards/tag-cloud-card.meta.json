@@ -1,5 +1,6 @@
 {
   "code": "S25",
+  "sizes": ["s", "w"],
   "componentName": "TagCloudCard",
   "name": {
     "zh": "标签云",

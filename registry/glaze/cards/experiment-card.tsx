@@ -23,7 +23,7 @@ export interface ExperimentVariant {
   hue?: Hue
 }
 
-export interface ExperimentCardProps extends CardTileProps {
+export interface ExperimentCardProps extends CardTileProps<'w' | 'f'> {
   /** Experiment name */
   title: string
   /** Experiment status */

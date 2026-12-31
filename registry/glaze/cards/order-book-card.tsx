@@ -14,7 +14,7 @@ export interface OrderBookLevel {
   size: number
 }
 
-export interface OrderBookCardProps extends CardTileProps {
+export interface OrderBookCardProps extends CardTileProps<'t' | 'l'> {
   /** Ticker / stock code shown in the header (e.g. `600519`). */
   symbol: string
   /** Latest traded price, shown between the sell and buy sides */

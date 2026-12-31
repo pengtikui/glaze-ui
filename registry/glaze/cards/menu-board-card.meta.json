@@ -1,5 +1,6 @@
 {
   "code": "F26",
+  "sizes": ["f"],
   "componentName": "MenuBoardCard",
   "name": {
     "zh": "菜单板",

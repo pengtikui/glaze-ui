@@ -1,5 +1,6 @@
 {
   "code": "W52",
+  "sizes": ["w", "f"],
   "componentName": "ApiKeyCard",
   "name": {
     "zh": "API 密钥",

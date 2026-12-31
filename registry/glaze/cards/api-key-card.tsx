@@ -8,7 +8,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, glass, TILE_THEMES, type Status, type TileTone } from '@/lib/tokens'
 
-export interface ApiKeyCardProps extends CardTileProps {
+export interface ApiKeyCardProps extends CardTileProps<'w' | 'f'> {
   /** Key name */
   name: string
   /** Key prefix (kept when masked) */

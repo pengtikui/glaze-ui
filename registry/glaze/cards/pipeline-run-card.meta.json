@@ -1,5 +1,6 @@
 {
   "code": "F21",
+  "sizes": ["l", "f"],
   "componentName": "PipelineRunCard",
   "name": {
     "zh": "CI/CD 流水线",

@@ -1,5 +1,6 @@
 {
   "code": "S27",
+  "sizes": ["s", "w"],
   "componentName": "AiTokenBudgetCard",
   "name": {
     "zh": "Token 用量",

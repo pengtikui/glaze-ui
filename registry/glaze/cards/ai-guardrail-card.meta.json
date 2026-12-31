@@ -1,5 +1,6 @@
 {
   "code": "W47",
+  "sizes": ["w", "t", "f"],
   "componentName": "AiGuardrailCard",
   "name": {
     "zh": "AI 安全护栏",

@@ -2,7 +2,7 @@
  * `pnpm run new`: start a registry item with every file it needs, so nothing is left out.
  *
  *   pnpm run new ui <slug> --category <id> [--after <slug>]
- *   pnpm run new card <slug> --size <s|w|t|l|f> --domain <id>
+ *   pnpm run new card <slug> --size <s|w|t|l|f>[,<other sizes>] --domain <id>   the first size is the default
  *   pnpm run new block <slug> --category <id> [--after <slug>]
  *   pnpm run new page <slug> --category <id>
  *
@@ -132,7 +132,10 @@ export default demo`,
 
   card({ name, flags }) {
     const slug = name.endsWith('-card') ? name : `${name}-card`
-    const size = oneOf('size', flags.size, ['s', 'w', 't', 'l', 'f'])
+    const allSizes = ['s', 'w', 't', 'l', 'f']
+    const picked = String(flags.size ?? '').split(',').map((s) => oneOf('size', s || undefined, allSizes))
+    const size = picked[0]
+    const sizes = allSizes.filter((s) => picked.includes(s))
     const domain = oneOf('domain', flags.domain, ids(site.cardDomains))
     const Name = pascal(slug)
     const letter = size.toUpperCase()
@@ -149,7 +152,7 @@ export default demo`,
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface ${Name}Props extends CardTileProps {
+export interface ${Name}Props extends CardTileProps<${sizes.map((s) => `'${s}'`).join(' | ')}> {
   /** Name of the figure */
   label: string
   /** The figure itself */
@@ -172,7 +175,7 @@ export function ${Name}({ label, value, tone = 'white', size = '${size}', classN
     )
     write(
       `registry/glaze/cards/${slug}.meta.json`,
-      json({ code, componentName: Name, name: { zh: 'TODO', en: 'TODO' }, slots: { zh: 'TODO', en: 'TODO' }, domain }),
+      json({ code, sizes, componentName: Name, name: { zh: 'TODO', en: 'TODO' }, slots: { zh: 'TODO', en: 'TODO' }, domain }),
     )
     write(
       `src/docs/examples/card-previews/${slug}.tsx`,
@@ -186,6 +189,7 @@ export default preview`,
     write(`scripts/i18n/examples-en/card-previews/${slug}.json`, json({ 今日订单: 'Orders today' }))
     return [
       `Code ${code} (the next free one for size ${letter}).`,
+      `Sizes: ${sizes.join(', ')}. List a size only when the card fills it: no clipped text, no large blank area. Change "sizes" in the meta file and CardTileProps<…> together.`,
       `Fill in the TODO text of registry/glaze/cards/${slug}.meta.json: "name" without a size word, "slots" as "A · B · C".`,
       `Chinese default copy inside the card goes to scripts/i18n/examples-en/cards/${slug}.json.`,
       `The preview may import registry code and npm packages only; it is published as the card's example.`,
@@ -340,7 +344,7 @@ export function ${Name}() {
 
 const { kind, name, flags } = parseArgs(process.argv.slice(2))
 if (!KINDS[kind] || !name) {
-  fail('usage: pnpm run new <ui|card|block|page> <slug> [--category <id>] [--size <s|w|t|l|f>] [--domain <id>] [--after <slug>]')
+  fail('usage: pnpm run new <ui|card|block|page> <slug> [--category <id>] [--size <s|w|t|l|f>[,…]] [--domain <id>] [--after <slug>]')
 }
 if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(name)) fail(`"${name}" must be kebab-case`)
 

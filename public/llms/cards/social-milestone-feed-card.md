@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-milestone-feed-card`
 - Import: `import { SocialMilestoneFeedCard } from '@/components/cards/social-milestone-feed-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-milestone-feed-card.json
 

@@ -1,5 +1,6 @@
 {
   "code": "S20",
+  "sizes": ["s"],
   "componentName": "MiniCalendarDayCard",
   "name": {
     "zh": "今日日期",

@@ -1,5 +1,6 @@
 {
   "code": "S34",
+  "sizes": ["s", "w"],
   "componentName": "QuoteCard",
   "name": {
     "zh": "行情报价",

@@ -26,7 +26,7 @@ export interface MultiMetricItem {
   hue?: Hue
 }
 
-export interface MultiMetricCardProps extends CardTileProps {
+export interface MultiMetricCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Optional title at the top of the card */
   title?: string
   /** Metrics shown side by side (2–4 recommended) */
@@ -43,6 +43,8 @@ export function MultiMetricCard({
 }: MultiMetricCardProps) {
   const theme = TILE_THEMES[tone]
 
+  const tall = size === 't'
+
   return (
     <Tile
       size={size}
@@ -58,8 +60,8 @@ export function MultiMetricCard({
       )}
 
       <div
-        className="grid"
-        style={{ gridTemplateColumns: `repeat(${Math.max(items.length, 1)}, minmax(0, 1fr))` }}
+        className={cn('grid', tall && 'flex-1 auto-rows-fr')}
+        style={{ gridTemplateColumns: tall ? undefined : `repeat(${Math.max(items.length, 1)}, minmax(0, 1fr))` }}
       >
         {items.map((m, i) => {
           const deltaColor = m.deltaStatus
@@ -74,12 +76,16 @@ export function MultiMetricCard({
           return (
             <div
               key={m.label}
-              className="flex min-w-0 flex-col gap-1"
-              style={{
-                paddingInlineStart: i === 0 ? 0 : 18,
-                paddingInlineEnd: i === items.length - 1 ? 0 : 18,
-                borderInlineStart: i === 0 ? 'none' : `1px solid ${theme.divider}`,
-              }}
+              className={cn('flex min-w-0 flex-col gap-1', tall && 'justify-center py-1')}
+              style={
+                tall
+                  ? { borderBlockStart: i === 0 ? 'none' : `1px solid ${theme.divider}` }
+                  : {
+                      paddingInlineStart: i === 0 ? 0 : 18,
+                      paddingInlineEnd: i === items.length - 1 ? 0 : 18,
+                      borderInlineStart: i === 0 ? 'none' : `1px solid ${theme.divider}`,
+                    }
+              }
             >
               <span className="truncate text-xs font-medium" style={{ color: theme.soft }}>
                 {m.label}

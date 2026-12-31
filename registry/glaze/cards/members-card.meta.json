@@ -1,5 +1,6 @@
 {
   "code": "S12",
+  "sizes": ["s", "w"],
   "componentName": "MembersCard",
   "name": {
     "zh": "成员",

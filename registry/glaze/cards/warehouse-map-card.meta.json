@@ -1,5 +1,6 @@
 {
   "code": "L46",
+  "sizes": ["l", "f"],
   "componentName": "WarehouseMapCard",
   "name": {
     "zh": "库位图",

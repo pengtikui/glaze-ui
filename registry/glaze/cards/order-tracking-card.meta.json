@@ -1,5 +1,6 @@
 {
   "code": "W50",
+  "sizes": ["w", "t", "f"],
   "componentName": "OrderTrackingCard",
   "name": {
     "zh": "订单物流",

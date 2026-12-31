@@ -1,5 +1,6 @@
 {
   "code": "S39",
+  "sizes": ["s", "w"],
   "componentName": "PollCard",
   "name": {
     "zh": "快速投票",

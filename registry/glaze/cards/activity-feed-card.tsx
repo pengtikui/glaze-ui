@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import type { Hue, TileTone } from '@/lib/tokens'
 
-export interface ActivityFeedCardProps extends CardTileProps {
+export interface ActivityFeedCardProps extends CardTileProps<'t' | 'l'> {
   /** Heading of the card */
   title: string
   /** Activities in display order: who did what to which target, and when */

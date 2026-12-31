@@ -3,7 +3,7 @@ import { GaugeChart, RadialChart, type RadialChartItem } from '@/components/ui/r
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES } from '@/lib/tokens'
 
-export interface RingCardProps extends CardTileProps {
+export interface RingCardProps extends CardTileProps<'s' | 'w' | 't'> {
   /** Metric label */
   label: string
   /** Single-ring numerator (completed amount) */
@@ -61,24 +61,24 @@ export function RingCard({
           )}
         </div>
 
-        <div className="flex flex-1 items-center justify-between gap-2">
-          <div className="w-28 shrink-0">
+        <div className={cn('flex flex-1 items-center justify-between gap-2', size === 'w' && 'gap-10', size === 't' && 'flex-col justify-around gap-4')}>
+          <div className={cn('shrink-0', size === 't' ? 'w-48' : 'w-28')}>
             <RadialChart
               data={rings}
               tone={tone}
-              className="h-28"
+              className={size === 't' ? 'h-48' : 'h-28'}
               innerRadius="38%"
               outerRadius="96%"
-              barSize={8}
+              barSize={size === 't' ? 13 : 8}
               centerValue={score}
               centerLabel={scoreLabel}
             />
           </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className={cn('flex min-w-0 flex-col gap-1.5', size === 't' ? 'w-full gap-2.5' : 'flex-1')}>
             {rings.slice(0, 3).map((r, i) => {
               const c = r.color ?? (r.hue ? HUE_PALETTES[r.hue][500] : theme.accent)
               return (
-                <div key={r.name ?? i} className="flex items-center justify-between gap-1.5 text-xs">
+                <div key={r.name ?? i} className={cn('flex items-center justify-between gap-1.5', size === 's' ? 'text-xs' : 'text-sm')}>
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: c }} />
                     <span className="truncate" style={{ color: theme.soft }}>
@@ -107,10 +107,10 @@ export function RingCard({
       size={size}
       tone={tone}
       data-slot="ring-card"
-      className={cn('flex-row items-center justify-between gap-3', className)}
+      className={cn('justify-between gap-3', size === 't' ? 'flex-col-reverse' : 'flex-row items-center', className)}
       {...props}
     >
-      <span className="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+      <span className={cn('flex min-w-0 flex-col', size === 't' ? 'gap-2' : 'flex-1 justify-between self-stretch')}>
         <span className="truncate text-sm font-medium" style={{ color: theme.soft }}>
           {label}
         </span>
@@ -143,7 +143,8 @@ export function RingCard({
         color={theme.accent}
         trackColor={theme.track}
         tone={tone}
-        barSize={11}
+        barSize={size === 't' ? 20 : size === 'w' ? 15 : 11}
+        className={cn(size === 't' && 'my-auto size-52 self-center', size === 'w' && 'size-36')}
       />
     </Tile>
   )

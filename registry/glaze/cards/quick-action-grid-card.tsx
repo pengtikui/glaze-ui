@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface QuickActionGridCardProps extends CardTileProps {
+export interface QuickActionGridCardProps extends CardTileProps<'s' | 'w' | 't'> {
   /** Heading of the card */
   label: string
   /** Buttons of the 2 by 2 grid; only the first four are shown */

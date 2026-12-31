@@ -1,5 +1,6 @@
 {
   "code": "S4",
+  "sizes": ["s", "w", "t"],
   "componentName": "RingCard",
   "name": {
     "zh": "环形进度与评分",

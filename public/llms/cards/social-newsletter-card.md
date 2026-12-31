@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/social-newsletter-card`
 - Import: `import { SocialNewsletterCard } from '@/components/cards/social-newsletter-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: social
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/social-newsletter-card.json
 
@@ -49,8 +49,8 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | `description?` | `string` | — | Short intro |
 | `subscribers` | `string` | — | Subscriber count text, e.g. 18.4K readers |
 | `cadence?` | `string` | — | Publishing frequency, e.g. Every Friday; omit to hide it |
-| `latestIssue?` | `string` | — | Latest issue tag, e.g. Issue 42; omit to hide it |
-| `readerAvatars?` | `{ label: string; hue: Hue; src?: string }[]` | `[]` | Subscriber avatars; omit to hide them |
+| `latestIssue?` | `string` | — | Latest issue tag, e.g. Issue 42; omit to hide it; not shown in `s` |
+| `readerAvatars?` | `{ label: string; hue: Hue; src?: string }[]` | `[]` | Subscriber avatars; omit to hide them; not shown in `s` |
 | `placeholder?` | `string` | `'Email address'` | Input placeholder |
 | `submitLabel?` | `string` | `'Subscribe'` | Button text |
 | `onSubscribe?` | `(email: string) => void` | — | Called when an email is submitted |

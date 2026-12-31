@@ -1,5 +1,6 @@
 {
   "code": "W41",
+  "sizes": ["w", "l", "f"],
   "componentName": "SinceLastVisitCard",
   "name": {
     "zh": "上次访问至今",

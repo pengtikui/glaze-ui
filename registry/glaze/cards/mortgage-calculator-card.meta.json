@@ -1,5 +1,6 @@
 {
   "code": "L55",
+  "sizes": ["t", "l", "f"],
   "componentName": "MortgageCalculatorCard",
   "name": {
     "zh": "房贷试算",

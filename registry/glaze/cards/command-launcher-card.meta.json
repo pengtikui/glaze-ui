@@ -1,5 +1,6 @@
 {
   "code": "W13",
+  "sizes": ["w", "t", "l"],
   "componentName": "CommandLauncherCard",
   "name": {
     "zh": "命令搜索",

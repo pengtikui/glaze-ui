@@ -5,7 +5,7 @@
 - Install: `npx shadcn@latest add @glaze/photo-carousel-card`
 - For the example photos, run `npx shadcn@latest add @glaze/scenes` or use your own image URLs.
 - Import: `import { PhotoCarouselCard } from '@/components/cards/photo-carousel-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default)
 - Domain: media
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/photo-carousel-card.json
 
@@ -36,7 +36,7 @@ export function Example() {
 
 ### PhotoCarouselCard
 
-Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps, 'tone'>`.
+Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/llms/components/tile.md). Narrowed as `Omit<CardTileProps<'s' \| 'w' \| 't' \| 'l'>, 'tone'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

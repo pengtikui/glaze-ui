@@ -4,7 +4,7 @@ import { Slider } from '@/components/ui/slider'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type TileTone } from '@/lib/tokens'
 
-export interface MoodCardProps extends Omit<CardTileProps, 'tone'> {
+export interface MoodCardProps extends Omit<CardTileProps<'s' | 'w'>, 'tone'> {
   /** Mood at first, from 0 (awful) to 100 (great) */
   defaultValue?: number
   /** Called while the slider moves */

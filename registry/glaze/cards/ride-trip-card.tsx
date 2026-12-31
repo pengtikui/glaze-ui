@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface RideTripCardProps extends CardTileProps {
+export interface RideTripCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** What the car is doing, such as `Driver on the way` */
   status: string
   /** Minutes until the next stop */
@@ -14,7 +14,7 @@ export interface RideTripCardProps extends CardTileProps {
   progress: number
   /** Driver shown with avatar, name and rating */
   driver: { name: string; initials: string; rating: number; hue?: Hue }
-  /** Model and color */
+  /** Model and color, not shown in `s` */
   car: string
   /** License plate */
   plate: string
@@ -65,16 +65,18 @@ export function RideTripCard({
         </span>
       </div>
 
-      <div className="flex items-center gap-3">
-        <Avatar hue={driver.hue} size="md">
-          <AvatarFallback>{driver.initials}</AvatarFallback>
-        </Avatar>
+      <div className={cn('flex items-center', size === 's' ? 'gap-2' : 'gap-3')}>
+        {size !== 's' && (
+          <Avatar hue={driver.hue} size="md">
+            <AvatarFallback>{driver.initials}</AvatarFallback>
+          </Avatar>
+        )}
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-base font-semibold">{plate}</span>
           <span className="flex items-center gap-1 truncate text-sm text-(--tile-soft)">
             {driver.name}
             <StarIcon size={12} weight="fill" aria-hidden />
-            {driver.rating} · {car}
+            {size === 's' ? driver.rating : `${driver.rating} · ${car}`}
           </span>
         </div>
         <Button size="icon" variant={button} aria-label="发消息" onClick={onMessage}>

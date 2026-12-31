@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/truck-load-card`
 - Import: `import { TruckLoadCard } from '@/components/cards/truck-load-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `f` full width, min height auto
 - Domain: industry
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/truck-load-card.json
 

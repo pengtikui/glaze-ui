@@ -1,5 +1,6 @@
 {
   "code": "W39",
+  "sizes": ["s", "w"],
   "componentName": "BankCardCard",
   "name": {
     "zh": "银行卡",

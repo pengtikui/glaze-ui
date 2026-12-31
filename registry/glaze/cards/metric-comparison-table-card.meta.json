@@ -1,5 +1,6 @@
 {
   "code": "F11",
+  "sizes": ["l", "f"],
   "componentName": "MetricComparisonTableCard",
   "name": {
     "zh": "指标对比表",

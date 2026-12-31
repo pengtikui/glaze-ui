@@ -1,5 +1,6 @@
 {
   "code": "W1",
+  "sizes": ["s", "w", "l"],
   "componentName": "AreaTrendCard",
   "name": {
     "zh": "面积趋势",

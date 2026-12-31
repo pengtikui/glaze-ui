@@ -18,7 +18,7 @@ export interface CommandLauncherItem {
   group?: string
 }
 
-export interface CommandLauncherCardProps extends CardTileProps {
+export interface CommandLauncherCardProps extends CardTileProps<'w' | 't' | 'l'> {
   /** Heading of the card */
   title?: string
   /** Hint shown in the empty search field */

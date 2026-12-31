@@ -1,5 +1,6 @@
 {
   "code": "S8",
+  "sizes": ["s", "w"],
   "componentName": "QuickEntryCard",
   "name": {
     "zh": "快捷入口",

@@ -4,7 +4,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { WaterfallChart, type WaterfallItem } from '@/components/ui/waterfall-chart'
 import { TILE_THEMES, type Hue, type Status } from '@/lib/tokens'
 
-export interface WaterfallChartCardProps extends CardTileProps {
+export interface WaterfallChartCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title: string
   /** Subtitle (metric definition or time range) */

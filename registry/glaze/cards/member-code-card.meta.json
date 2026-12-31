@@ -1,5 +1,6 @@
 {
   "code": "W56",
+  "sizes": ["s", "w"],
   "componentName": "MemberCodeCard",
   "name": {
     "zh": "会员码",

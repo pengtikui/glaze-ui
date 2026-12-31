@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/gauge-card`
 - Import: `import { GaugeCard } from '@/components/cards/gauge-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px
 - Domain: metrics
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/gauge-card.json
 

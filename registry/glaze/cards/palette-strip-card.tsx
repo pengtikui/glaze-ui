@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { formatColor, getContrastRatio, type Hsva } from '@/lib/color'
 
-export interface PaletteStripCardProps extends Omit<CardTileProps, 'tone'> {
+export interface PaletteStripCardProps extends Omit<CardTileProps<'s' | 'w' | 't' | 'l'>, 'tone'> {
   /** Five or so hex colors shown at first */
   defaultColors: string[]
   /** Called with the new colors after shuffling */

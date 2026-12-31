@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/seat-map-card`
 - Import: `import { SeatMapCard } from '@/components/cards/seat-map-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px
 - Domain: travel
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/seat-map-card.json
 

@@ -1,5 +1,6 @@
 {
   "code": "T18",
+  "sizes": ["t", "l"],
   "componentName": "SocialMilestoneFeedCard",
   "name": {
     "zh": "涨粉里程碑",

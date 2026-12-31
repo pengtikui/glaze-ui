@@ -1,5 +1,6 @@
 {
   "code": "T20",
+  "sizes": ["t", "l"],
   "componentName": "OrderBookCard",
   "name": {
     "zh": "买卖盘口",

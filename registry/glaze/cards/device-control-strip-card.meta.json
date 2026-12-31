@@ -1,5 +1,6 @@
 {
   "code": "W20",
+  "sizes": ["w", "t", "f"],
   "componentName": "DeviceControlStripCard",
   "name": {
     "zh": "设备开关",

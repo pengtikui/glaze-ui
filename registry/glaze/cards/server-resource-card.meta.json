@@ -1,5 +1,6 @@
 {
   "code": "W16",
+  "sizes": ["w", "t", "f"],
   "componentName": "ServerResourceCard",
   "name": {
     "zh": "服务器资源",

@@ -3,7 +3,7 @@ import { BarChart } from '@/components/ui/bar-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha } from '@/lib/tokens'
 
-export interface EquipmentEffectivenessCardProps extends CardTileProps {
+export interface EquipmentEffectivenessCardProps extends CardTileProps<'w' | 't' | 'f'> {
   /** Machine or line name */
   machine: string
   /** Shift or day measured */
@@ -48,53 +48,57 @@ export function EquipmentEffectivenessCard({
   const worst = Math.max(...steps.map((s) => s.lost))
 
   return (
-    <Tile size={size} tone={tone} data-slot="equipment-effectiveness-card" className={cn('gap-5 sm:flex-row sm:items-stretch', className)} {...props}>
-      <div className="flex shrink-0 justify-between gap-2 sm:w-32 sm:flex-col">
-        <div className="flex min-w-0 flex-col">
-          <span className="truncate text-base font-semibold">{machine}</span>
-          {period && <span className="truncate text-sm text-(--tile-soft)">{period}</span>}
+    <Tile size={size} tone={tone} data-slot="equipment-effectiveness-card" className={cn('@container', className)} {...props}>
+      <div className="flex flex-1 flex-col gap-5 @sm:flex-row">
+        <div className="flex shrink-0 justify-between gap-2 @sm:w-32 @sm:flex-col">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate text-base font-semibold">{machine}</span>
+            {period && <span className="truncate text-sm text-(--tile-soft)">{period}</span>}
+          </div>
+          <div className="flex flex-col @max-sm:items-end">
+            <span className="text-5xl font-bold tracking-tight tabular-nums">{Math.round(oee)}%</span>
+            {target !== undefined && <span className="text-xs text-(--tile-soft)">目标 {target}%</span>}
+          </div>
         </div>
-        <div className="flex flex-col max-sm:items-end">
-          <span className="text-5xl font-bold tracking-tight tabular-nums">{Math.round(oee)}%</span>
-          {target !== undefined && <span className="text-xs text-(--tile-soft)">目标 {target}%</span>}
-        </div>
-      </div>
 
-      <div className="flex min-w-0 flex-1 items-center gap-3">
-        <BarChart
-          aria-label={machine}
-          data={steps.map((step) => ({
-            label: `${step.label} ${step.rate}%`,
-            kept: step.to,
-            lost: step.lost === worst ? undefined : step.from - step.to,
-            worst: step.lost === worst ? step.from - step.to : undefined,
-          }))}
-          xKey="label"
-          series={[
-            { dataKey: 'kept', label: '剩余', color: 'var(--tile-accent)' },
-            { dataKey: 'lost', label: '损失', color: alpha('var(--tile-ink)', 30) },
-            { dataKey: 'worst', label: '损失', color: 'var(--glaze-coral-500)' },
-          ]}
-          orientation="horizontal"
-          stacked
-          radius={3}
-          barSize={20}
-          showGrid={false}
-          showXAxis={false}
-          showYAxis
-          valueDomain={[0, 100]}
-          referenceLine={target === undefined ? undefined : { value: target, color: 'var(--tile-ink)' }}
-          valueFormatter={(value) => `${Math.round(Number(value))}%`}
-          margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-          className="h-38 min-w-0 flex-1"
-        />
-        <ul className="m-0 flex h-38 shrink-0 list-none flex-col p-0 text-sm tabular-nums">
-          {steps.map((step) => (
-            <li key={step.label} className={cn('flex flex-1 items-center justify-end', step.lost === worst ? 'text-glaze-coral-300' : 'text-(--tile-soft)')}>
-              −{step.lost} 分钟
-            </li>
-          ))}
-        </ul>
+        <div className="flex min-h-38 min-w-0 flex-1 items-stretch gap-3">
+          <div className="relative min-w-0 flex-1">
+            <BarChart
+              aria-label={machine}
+              data={steps.map((step) => ({
+                label: `${step.label} ${step.rate}%`,
+                kept: step.to,
+                lost: step.lost === worst ? undefined : step.from - step.to,
+                worst: step.lost === worst ? step.from - step.to : undefined,
+              }))}
+              xKey="label"
+              series={[
+                { dataKey: 'kept', label: '剩余', color: 'var(--tile-accent)' },
+                { dataKey: 'lost', label: '损失', color: alpha('var(--tile-ink)', 30) },
+                { dataKey: 'worst', label: '损失', color: 'var(--glaze-coral-500)' },
+              ]}
+              orientation="horizontal"
+              stacked
+              radius={3}
+              barSize={20}
+              showGrid={false}
+              showXAxis={false}
+              showYAxis
+              valueDomain={[0, 100]}
+              referenceLine={target === undefined ? undefined : { value: target, color: 'var(--tile-ink)' }}
+              valueFormatter={(value) => `${Math.round(Number(value))}%`}
+              margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+              className="absolute inset-0 h-full"
+            />
+          </div>
+          <ul className="m-0 flex shrink-0 list-none flex-col p-0 text-sm tabular-nums">
+            {steps.map((step) => (
+              <li key={step.label} className={cn('flex flex-1 items-center justify-end', step.lost === worst ? 'text-glaze-coral-300' : 'text-(--tile-soft)')}>
+                −{step.lost} 分钟
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Tile>
   )

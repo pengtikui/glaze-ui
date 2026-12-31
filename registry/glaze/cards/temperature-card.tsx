@@ -5,7 +5,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { PRESS_CLASS } from '@/lib/motion'
 import { alpha, TILE_THEMES, glass } from '@/lib/tokens'
 
-export interface TemperatureCardProps extends CardTileProps {
+export interface TemperatureCardProps extends CardTileProps<'s'> {
   /** Room or device name */
   room: string
   /** Target temperature (controlled) */

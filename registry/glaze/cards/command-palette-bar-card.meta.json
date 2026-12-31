@@ -1,5 +1,6 @@
 {
   "code": "F10",
+  "sizes": ["f"],
   "componentName": "CommandPaletteBarCard",
   "name": {
     "zh": "命令栏",

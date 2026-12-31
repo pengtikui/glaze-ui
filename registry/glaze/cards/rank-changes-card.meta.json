@@ -1,5 +1,6 @@
 {
   "code": "L59",
+  "sizes": ["l", "f"],
   "componentName": "RankChangesCard",
   "name": {
     "zh": "名次变化",

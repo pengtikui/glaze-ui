@@ -1,5 +1,6 @@
 {
   "code": "L49",
+  "sizes": ["l", "f"],
   "componentName": "TimesheetCard",
   "name": {
     "zh": "工时表",

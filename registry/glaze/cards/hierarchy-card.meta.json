@@ -1,5 +1,6 @@
 {
   "code": "F2",
+  "sizes": ["l", "f"],
   "componentName": "HierarchyCard",
   "name": {
     "zh": "层级结构",

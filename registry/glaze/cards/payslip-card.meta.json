@@ -1,5 +1,6 @@
 {
   "code": "T44",
+  "sizes": ["t", "l"],
   "componentName": "PayslipCard",
   "name": {
     "zh": "工资条",

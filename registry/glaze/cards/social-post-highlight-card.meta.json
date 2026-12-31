@@ -1,5 +1,6 @@
 {
   "code": "W31",
+  "sizes": ["w", "t", "f"],
   "componentName": "SocialPostHighlightCard",
   "name": {
     "zh": "置顶动态",

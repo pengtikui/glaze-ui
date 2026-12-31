@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/ticker-tape-card`
 - Import: `import { TickerTapeCard } from '@/components/cards/ticker-tape-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `f` full width, min height auto
 - Domain: finance
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/ticker-tape-card.json
 

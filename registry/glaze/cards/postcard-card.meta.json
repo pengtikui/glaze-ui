@@ -1,5 +1,6 @@
 {
   "code": "W73",
+  "sizes": ["w", "l"],
   "componentName": "PostcardCard",
   "name": {
     "zh": "明信片",

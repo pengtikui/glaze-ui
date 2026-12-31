@@ -292,7 +292,7 @@ export function HealthReportPage() {
         <HabitTrackerCard
           key={`habits-${index}`}
           tone="white"
-          size="s"
+          className="row-auto min-h-50"
           title="习惯"
           habits={[
             { name: '喝水 2L', hue: 'accent', days: week.habits.water },

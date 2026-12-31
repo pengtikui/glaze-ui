@@ -5,7 +5,7 @@ import { BatteryChargingIcon, HouseIcon, LightningIcon, SunIcon } from '@phospho
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface PowerFlowCardProps extends CardTileProps {
+export interface PowerFlowCardProps extends CardTileProps<'w' | 'l' | 'f'> {
   /** Heading of the card */
   title?: string
   /** Solar output (kW) */
@@ -97,8 +97,9 @@ export function PowerFlowCard({
     return () => ro.disconnect()
   }, [])
 
+  const large = size === 'l'
   const colGap = 40
-  const rowGap = 20
+  const rowGap = large ? 72 : 20
   const cellW = Math.max(1, (box.w - colGap) / 2)
   const cellH = Math.max(1, (box.h - rowGap) / 2)
   const topY = cellH / 2
@@ -137,7 +138,7 @@ export function PowerFlowCard({
   ]
 
   return (
-    <Tile size={size} tone={tone} className={cn('justify-between gap-3', className)} data-slot="power-flow-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('justify-between gap-3', large && '@container', className)} data-slot="power-flow-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="font-glaze-display text-base font-semibold" style={{ color: theme.ink }}>
           {title}
@@ -147,7 +148,7 @@ export function PowerFlowCard({
         </span>
       </div>
 
-      <div ref={gridRef} className="relative grid grid-cols-2 gap-x-10 gap-y-5">
+      <div ref={gridRef} className={cn('relative grid grid-cols-2 gap-x-10', large ? 'flex-1 auto-rows-fr gap-y-18' : 'gap-y-5')}>
         <svg
           aria-hidden="true"
           viewBox={`0 0 ${box.w} ${box.h}`}
@@ -174,23 +175,31 @@ export function PowerFlowCard({
           return (
             <div
               key={node.id}
-              className="relative z-10 flex items-center gap-2.5 rounded-control px-3 py-2"
+              className={cn(
+                'relative z-10 flex items-center',
+                large
+                  ? 'flex-col items-start justify-center gap-2 rounded-inner p-3 @sm:flex-row @sm:items-center @sm:justify-start @sm:gap-4 @sm:px-5 @sm:py-4'
+                  : 'gap-2.5 rounded-control px-3 py-2',
+              )}
               style={{
                 backgroundColor: theme.dark ? alpha(theme.ink, 10) : p[50],
               }}
             >
               <span
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-icon"
+                className={cn(
+                  'inline-flex shrink-0 items-center justify-center rounded-icon',
+                  large ? 'size-12 [&_svg]:size-6' : 'size-8',
+                )}
                 style={{ backgroundColor: p[100], color: p[700] }}
               >
                 {node.icon}
               </span>
-              <div className="min-w-0">
-                <div className="truncate text-2xs font-medium" style={{ color: theme.soft }}>
+              <div className="max-w-full min-w-0">
+                <div className={cn('truncate font-medium', large ? 'text-sm' : 'text-2xs')} style={{ color: theme.soft }}>
                   {node.label}
                 </div>
                 <div
-                  className="truncate text-sm font-semibold tabular-nums"
+                  className={cn('truncate font-semibold tabular-nums', large ? 'text-base @sm:text-2xl' : 'text-sm')}
                   style={{ color: theme.ink }}
                 >
                   {node.value}

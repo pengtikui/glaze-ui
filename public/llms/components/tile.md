@@ -135,7 +135,7 @@ Also takes the props of [useRender (`render` prop)](https://base-ui.com/react/ut
 
 ### Types
 
-- `CardTileProps` = `Omit< TileProps, \| 'children' \| 'title' \| 'color' \| 'defaultValue' \| 'onChange' \| 'onSelect' \| 'onSubmit' \| 'onCopy' \| 'onPlay' \| 'onToggle' >` — Base Tile props for all cards; omits native events and attributes that often clash with card props.
+- `CardTileProps` = `Omit< TileProps, \| 'size' \| 'children' \| 'title' \| 'color' \| 'defaultValue' \| 'onChange' \| 'onSelect' \| 'onSubmit' \| 'onCopy' \| 'onPlay' \| 'onToggle' > & { /** Grid size, one of those the card supports */ size?: Size }` — Base Tile props for all cards; omits native events and attributes that often clash with card props. `Size` lists the grid sizes the card's layout works at: `CardTileProps<'s' | 'w'>`.
 
 ### Data Attributes
 

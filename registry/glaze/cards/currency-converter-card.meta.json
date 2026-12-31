@@ -1,5 +1,6 @@
 {
   "code": "W38",
+  "sizes": ["w", "t", "f"],
   "componentName": "CurrencyConverterCard",
   "name": {
     "zh": "汇率换算",

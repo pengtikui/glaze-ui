@@ -1,5 +1,6 @@
 {
   "code": "F20",
+  "sizes": ["l", "f"],
   "componentName": "CohortRetentionCard",
   "name": {
     "zh": "留存矩阵",

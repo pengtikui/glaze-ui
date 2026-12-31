@@ -33,7 +33,7 @@ export interface AiAssistantTurn {
   duration?: number
 }
 
-export interface AiAssistantCardProps extends CardTileProps {
+export interface AiAssistantCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Assistant name shown in the header */
   title: string
   /** Model name shown in the header pill; omit to hide it */

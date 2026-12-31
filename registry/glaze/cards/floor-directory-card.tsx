@@ -4,7 +4,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface FloorDirectoryCardProps extends CardTileProps {
+export interface FloorDirectoryCardProps extends CardTileProps<'t' | 'l'> {
   /** Building name */
   building: string
   /** Floors from top to bottom */

@@ -1,5 +1,6 @@
 {
   "code": "W53",
+  "sizes": ["w", "f"],
   "componentName": "OnCallCard",
   "name": {
     "zh": "值班排班",

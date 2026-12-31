@@ -1,5 +1,6 @@
 {
   "code": "W83",
+  "sizes": ["w", "t", "f"],
   "componentName": "PronunciationCard",
   "name": {
     "zh": "发音评测",

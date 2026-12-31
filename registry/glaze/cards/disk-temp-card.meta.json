@@ -1,5 +1,6 @@
 {
   "code": "S24",
+  "sizes": ["s"],
   "componentName": "DiskTempCard",
   "name": {
     "zh": "硬件温度",

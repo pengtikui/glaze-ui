@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/prize-wheel-card`
 - Import: `import { PrizeWheelCard } from '@/components/cards/prize-wheel-card'`
-- Size: `l` — 2 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px (default)
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/prize-wheel-card.json
 

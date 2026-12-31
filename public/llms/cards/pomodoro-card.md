@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/pomodoro-card`
 - Import: `import { PomodoroCard } from '@/components/cards/pomodoro-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px; `w` 2 × 1, min height 200px (default)
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/pomodoro-card.json
 

@@ -1,5 +1,6 @@
 {
   "code": "L17",
+  "sizes": ["t", "l", "f"],
   "componentName": "AiTraceInspectorCard",
   "name": {
     "zh": "AI 执行过程",

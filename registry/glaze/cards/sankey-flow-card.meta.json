@@ -1,5 +1,6 @@
 {
   "code": "L26",
+  "sizes": ["l", "f"],
   "componentName": "SankeyFlowCard",
   "name": {
     "zh": "桑基流向",

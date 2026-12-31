@@ -5,7 +5,7 @@ import { StatusPill } from '@/components/ui/status-pill'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, TILE_THEMES, type Status, type TileTone, glass } from '@/lib/tokens'
 
-export interface CodeDeployCardProps extends CardTileProps {
+export interface CodeDeployCardProps extends CardTileProps<'s' | 'w' | 'f'> {
   /** Repository name */
   repo: string
   /** Deployed branch */

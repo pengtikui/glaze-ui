@@ -1,5 +1,6 @@
 {
   "code": "S41",
+  "sizes": ["s", "w"],
   "componentName": "AirQualityCard",
   "name": {
     "zh": "空气质量",

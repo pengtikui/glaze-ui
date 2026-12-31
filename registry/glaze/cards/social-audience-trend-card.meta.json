@@ -1,5 +1,6 @@
 {
   "code": "L20",
+  "sizes": ["t", "l", "f"],
   "componentName": "SocialAudienceTrendCard",
   "name": {
     "zh": "涨粉趋势",

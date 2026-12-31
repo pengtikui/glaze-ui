@@ -5,7 +5,7 @@ import { ItemIcon } from '@/components/ui/item-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, glass, type Hue } from '@/lib/tokens'
 
-export interface HoldActionCardProps extends CardTileProps {
+export interface HoldActionCardProps extends CardTileProps<'s' | 'w'> {
   /** Action title */
   title: string
   /** Impact of the action */

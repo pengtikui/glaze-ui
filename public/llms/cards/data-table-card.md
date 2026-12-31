@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/data-table-card`
 - Import: `import { DataTableCard } from '@/components/cards/data-table-card'`
-- Size: `f` — full width in the 4-column `<Grid>`, min height auto
+- Sizes in the 4-column `<Grid>`: `l` 2 × 2, min height 416px; `f` full width, min height auto (default)
 - Domain: workspace
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/data-table-card.json
 
@@ -72,7 +72,7 @@ Also takes the props of [CardTile](https://raw.githubusercontent.com/pengtikui/g
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `title` | `string` | — | Table heading, also used in the search placeholder |
-| `rows` | `DataTableRow[]` | — | Rows of the table, 6 per page |
+| `rows` | `DataTableRow[]` | — | Rows of the table: 6 per page, 4 in `l`, where the group and update time columns start hidden |
 | `filterOptions?` | `{ value: TaskFilterState; label: string }[]` | `[ { value: 'all', label: 'All' }, { value: 'doing', label: 'In progress' }, { value: 'done', label: 'Done' }, ]` | Choices of the state filter, the 'all' entry labels the unfiltered state |
 | `tone?` | `TileTone` | `'white'` | Card background |
 | `headerAction?` | `React.ReactNode` | — | Content on the right side of the header, omit to hide |

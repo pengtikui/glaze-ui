@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { LineChart } from '@/components/ui/line-chart'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 
-export interface RankChangesCardProps extends CardTileProps {
+export interface RankChangesCardProps extends CardTileProps<'l' | 'f'> {
   /** Heading of the card */
   title: string
   /** Column heads, oldest first */
@@ -48,7 +48,7 @@ export function RankChangesCard({
   const drawn = [...series].sort((a, b) => Number(a.name === active) - Number(b.name === active))
 
   return (
-    <Tile size={size} tone={tone} data-slot="rank-changes-card" className={cn('gap-4', className)} {...props}>
+    <Tile size={size} tone={tone} data-slot="rank-changes-card" className={cn('@container gap-4', className)} {...props}>
       <div className="flex items-baseline justify-between gap-3">
         <span className="truncate text-lg font-semibold">{title}</span>
         {current && (
@@ -80,7 +80,7 @@ export function RankChangesCard({
           className="h-80 min-w-0 flex-1"
         />
         {/* Each name stands level with the end of its line */}
-        <div className="flex h-80 w-24 shrink-0 flex-col sm:w-32" style={{ paddingBottom: AXIS_HEIGHT }}>
+        <div className="flex h-80 w-24 shrink-0 flex-col @sm:w-32" style={{ paddingBottom: AXIS_HEIGHT }}>
           {[...series].sort((a, b) => a.ranks[a.ranks.length - 1] - b.ranks[b.ranks.length - 1]).map((s) => (
             <span key={s.name} className="flex min-h-0 flex-1 items-center">
               <button

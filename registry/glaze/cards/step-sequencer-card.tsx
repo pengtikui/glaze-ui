@@ -6,7 +6,7 @@ import { ScrubSlider, ScrubSliderInput, ScrubSliderLabel } from '@/components/ui
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, type Hue } from '@/lib/tokens'
 
-export interface StepSequencerCardProps extends Omit<CardTileProps, 'tone'> {
+export interface StepSequencerCardProps extends Omit<CardTileProps<'f'>, 'tone'> {
   /** Name of the pattern, shown next to the play button */
   title: string
   /** Instrument rows of the sequencer; `name` must be unique */

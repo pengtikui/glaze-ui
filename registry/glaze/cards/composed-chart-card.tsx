@@ -13,7 +13,7 @@ export interface ComposedChartHighlight {
   hue?: Hue
 }
 
-export interface ComposedChartCardProps extends CardTileProps {
+export interface ComposedChartCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Card title */
   title: string
   /** Subtitle (data range or metric definition) */

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/delivery-slots-card`
 - Import: `import { DeliverySlotsCard } from '@/components/cards/delivery-slots-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: commerce
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/delivery-slots-card.json
 

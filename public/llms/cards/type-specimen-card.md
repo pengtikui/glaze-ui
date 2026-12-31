@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/type-specimen-card`
 - Import: `import { TypeSpecimenCard } from '@/components/cards/type-specimen-card'`
-- Size: `s` — 1 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `s` 1 × 1, min height 200px (default); `w` 2 × 1, min height 200px; `t` 1 × 2, min height 416px; `l` 2 × 2, min height 416px
 - Domain: media
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/type-specimen-card.json
 

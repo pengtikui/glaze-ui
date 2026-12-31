@@ -1,5 +1,6 @@
 {
   "code": "L5",
+  "sizes": ["w", "t", "l", "f"],
   "componentName": "GroupedBarChartCard",
   "name": {
     "zh": "分组柱状图",

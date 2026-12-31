@@ -4003,7 +4003,10 @@
       "registryName": "status-card",
       "exportName": "StatusCard",
       "code": "S1",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "ops",
       "summary": "System Status — Label · large status text · status dot",
       "keywords": [
@@ -4031,7 +4034,9 @@
       "registryName": "metric-card",
       "exportName": "MetricCard",
       "code": "S2",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "metrics",
       "summary": "KPI Metric — Label · primary figure · unit · icon",
       "keywords": [
@@ -4057,7 +4062,10 @@
       "registryName": "progress-card",
       "exportName": "ProgressCard",
       "code": "S3",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "metrics",
       "summary": "Progress & Quota — Label · percentage or used/total · linear progress bar · caption",
       "keywords": [
@@ -4081,7 +4089,11 @@
       "registryName": "ring-card",
       "exportName": "RingCard",
       "code": "S4",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w",
+        "t"
+      ],
       "category": "metrics",
       "summary": "Ring Progress & Score — Single or multi-ring radial progress · center metric · legend",
       "keywords": [
@@ -4105,7 +4117,10 @@
       "registryName": "spark-metric-card",
       "exportName": "SparkMetricCard",
       "code": "S5",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "metrics",
       "summary": "Sparkline Metric — KPI · delta pill · area, bar, or line sparkline",
       "keywords": [
@@ -4132,7 +4147,10 @@
       "registryName": "dot-matrix-card",
       "exportName": "DotMatrixCard",
       "code": "S6",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "metrics",
       "summary": "Dot Matrix — Label · 24-dot matrix · summary stat",
       "keywords": [
@@ -4158,7 +4176,9 @@
       "registryName": "gauge-card",
       "exportName": "GaugeCard",
       "code": "S7",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "metrics",
       "summary": "Arc Gauge — Label · arc gauge · percentage",
       "keywords": [
@@ -4182,7 +4202,10 @@
       "registryName": "quick-entry-card",
       "exportName": "QuickEntryCard",
       "code": "S8",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "controls",
       "summary": "Quick Entry — Icon or platform badge · title · count badge · arrow",
       "keywords": [
@@ -4208,7 +4231,10 @@
       "registryName": "compare-card",
       "exportName": "CompareCard",
       "code": "S9",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "metrics",
       "summary": "Two-Item Compare — Paired comparison bars · delta",
       "keywords": [
@@ -4232,7 +4258,10 @@
       "registryName": "countdown-card",
       "exportName": "CountdownCard",
       "code": "S10",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "life",
       "summary": "Countdown — Event name · days remaining · progress blocks",
       "keywords": [
@@ -4258,7 +4287,9 @@
       "registryName": "switch-card",
       "exportName": "SwitchCard",
       "code": "S11",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "controls",
       "summary": "Quick Switch — Icon · live Switch toggle",
       "keywords": [
@@ -4282,7 +4313,10 @@
       "registryName": "members-card",
       "exportName": "MembersCard",
       "code": "S12",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "workspace",
       "summary": "Team Members — Headcount · avatar group · activity note",
       "keywords": [
@@ -4310,7 +4344,9 @@
       "registryName": "clock-card",
       "exportName": "ClockCard",
       "code": "S13",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "life",
       "summary": "World Clock — City · live time · date",
       "keywords": [
@@ -4336,7 +4372,9 @@
       "registryName": "weather-card",
       "exportName": "WeatherCard",
       "code": "S14",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "life",
       "summary": "Weather — City · temperature · feels-like and humidity",
       "keywords": [
@@ -4362,7 +4400,10 @@
       "registryName": "battery-card",
       "exportName": "BatteryCard",
       "code": "S15",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "life",
       "summary": "Battery Level — Device · 5-cell charge bar · remaining runtime",
       "keywords": [
@@ -4389,7 +4430,9 @@
       "registryName": "temperature-card",
       "exportName": "TemperatureCard",
       "code": "S16",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "life",
       "summary": "Thermostat — Room · interactive +/- temperature controls",
       "keywords": [
@@ -4416,7 +4459,10 @@
       "registryName": "streak-card",
       "exportName": "StreakCard",
       "code": "S17",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "life",
       "summary": "Daily Streak — Day count · 7-day completion dots",
       "keywords": [
@@ -4443,7 +4489,9 @@
       "registryName": "rating-card",
       "exportName": "RatingCard",
       "code": "S18",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "metrics",
       "summary": "Star Rating — Large score · 5-star display · review count",
       "keywords": [
@@ -4468,7 +4516,10 @@
       "registryName": "slider-control-card",
       "exportName": "SliderControlCard",
       "code": "S19",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "controls",
       "summary": "Slider Control — Live value · embedded Slider",
       "keywords": [
@@ -4493,7 +4544,9 @@
       "registryName": "mini-calendar-day-card",
       "exportName": "MiniCalendarDayCard",
       "code": "S20",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "life",
       "summary": "Today Date — Month pill · oversized day number · event count",
       "keywords": [
@@ -4522,7 +4575,10 @@
       "registryName": "health-pulse-card",
       "exportName": "HealthPulseCard",
       "code": "S21",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "health",
       "summary": "Heart Rate — Large BPM value · ECG sparkline",
       "keywords": [
@@ -4538,7 +4594,9 @@
       "registryName": "water-intake-card",
       "exportName": "WaterIntakeCard",
       "code": "S22",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "health",
       "summary": "Water Intake — Cup count · interactive +1 increment",
       "keywords": [
@@ -4555,7 +4613,9 @@
       "registryName": "signal-strength-card",
       "exportName": "SignalStrengthCard",
       "code": "S23",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "ops",
       "summary": "Signal Strength — SSID · 4-bar signal indicator · latency",
       "keywords": [
@@ -4584,7 +4644,9 @@
       "registryName": "disk-temp-card",
       "exportName": "DiskTempCard",
       "code": "S24",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "ops",
       "summary": "Hardware Temp — Temperature · vertical thermometer bar · device name",
       "keywords": [
@@ -4613,7 +4675,10 @@
       "registryName": "tag-cloud-card",
       "exportName": "TagCloudCard",
       "code": "S25",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "workspace",
       "summary": "Tag Cloud — Title · multi-hue HueTag cluster",
       "keywords": [
@@ -4642,7 +4707,11 @@
       "registryName": "quick-action-grid-card",
       "exportName": "QuickActionGridCard",
       "code": "S26",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w",
+        "t"
+      ],
       "category": "controls",
       "summary": "Quick Actions — 4 high-density shortcut buttons",
       "keywords": [
@@ -4669,7 +4738,10 @@
       "registryName": "ai-token-budget-card",
       "exportName": "AiTokenBudgetCard",
       "code": "S27",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "ai",
       "summary": "Token Budget — Radial token usage · cache hit rate · cost",
       "keywords": [
@@ -4698,7 +4770,9 @@
       "registryName": "ai-agent-status-card",
       "exportName": "AiAgentStatusCard",
       "code": "S28",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "ai",
       "summary": "Agent Status — Model badge · status dot · active subagent count",
       "keywords": [
@@ -4726,7 +4800,9 @@
       "registryName": "social-follower-card",
       "exportName": "SocialFollowerCard",
       "code": "S29",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "social",
       "summary": "Followers — Platform preset · follower count · growth pill · follow button",
       "keywords": [
@@ -4750,7 +4826,9 @@
       "registryName": "social-status-card",
       "exportName": "SocialStatusCard",
       "code": "S30",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "social",
       "summary": "Social Status — Platform badge · status dot · current activity",
       "keywords": [
@@ -4775,7 +4853,10 @@
       "registryName": "social-qr-card",
       "exportName": "SocialQrCard",
       "code": "S31",
-      "size": "s",
+      "sizes": [
+        "s",
+        "t"
+      ],
       "category": "social",
       "summary": "QR Contact — Brand badge · adaptive dot QR code · one-click handle copy",
       "keywords": [
@@ -4799,7 +4880,10 @@
       "registryName": "social-support-card",
       "exportName": "SocialSupportCard",
       "code": "S32",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "social",
       "summary": "Creator Support — Supporter avatars · goal progress bar · tiered tip options",
       "keywords": [
@@ -4824,7 +4908,10 @@
       "registryName": "social-community-invite-card",
       "exportName": "SocialCommunityInviteCard",
       "code": "S33",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "social",
       "summary": "Community Invite — Online status dot · member avatars · one-click join button",
       "keywords": [
@@ -4849,7 +4936,10 @@
       "registryName": "quote-card",
       "exportName": "QuoteCard",
       "code": "S34",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "finance",
       "summary": "Market Quote — Ticker/pair · change pill · last price · intraday sparkline · high/low",
       "keywords": [
@@ -4875,7 +4965,9 @@
       "registryName": "market-sentiment-card",
       "exportName": "MarketSentimentCard",
       "code": "S35",
-      "size": "s",
+      "sizes": [
+        "s"
+      ],
       "category": "finance",
       "summary": "Market Sentiment — Sentiment pill · 4-segment arc gauge with needle · prior day/week delta",
       "keywords": [
@@ -4901,7 +4993,10 @@
       "registryName": "hold-action-card",
       "exportName": "HoldActionCard",
       "code": "S36",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "controls",
       "summary": "Hold to Confirm — Risky action note · press-and-hold confirmation button",
       "keywords": [
@@ -4926,7 +5021,10 @@
       "registryName": "ssl-cert-expiry-card",
       "exportName": "SslCertExpiryCard",
       "code": "S37",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "ops",
       "summary": "SSL Certificate — Domain · days left · auto-renew status · expiry bar",
       "keywords": [
@@ -4955,7 +5053,10 @@
       "registryName": "savings-goal-card",
       "exportName": "SavingsGoalCard",
       "code": "S38",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "finance",
       "summary": "Savings Goal — Saved amount · target percentage · progress bar · monthly contribution",
       "keywords": [
@@ -4981,7 +5082,10 @@
       "registryName": "poll-card",
       "exportName": "PollCard",
       "code": "S39",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "workspace",
       "summary": "Quick Poll — Question · votable option bars · live percentages and vote counts",
       "keywords": [
@@ -5008,7 +5112,11 @@
       "registryName": "brand-color-card",
       "exportName": "BrandColorCard",
       "code": "S40",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w",
+        "t"
+      ],
       "category": "controls",
       "summary": "Brand Color — Color sample · contrast ratio · color picker",
       "keywords": [
@@ -5034,7 +5142,10 @@
       "registryName": "air-quality-card",
       "exportName": "AirQualityCard",
       "code": "S41",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "life",
       "summary": "Air Quality — Location · AQI and level · six-level scale · pollutant readings",
       "keywords": [
@@ -5062,7 +5173,10 @@
       "registryName": "medication-card",
       "exportName": "MedicationCard",
       "code": "S42",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "health",
       "summary": "Medication Reminder — Medicine and dosage · doses of the day · take button",
       "keywords": [
@@ -5078,7 +5192,10 @@
       "registryName": "blood-pressure-card",
       "exportName": "BloodPressureCard",
       "code": "S43",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "health",
       "summary": "Blood Pressure — Systolic and diastolic · normal range scale · pulse and time",
       "keywords": [
@@ -5095,7 +5212,10 @@
       "registryName": "reading-progress-card",
       "exportName": "ReadingProgressCard",
       "code": "S44",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "learning",
       "summary": "Reading Progress — Cover · title and author · page progress · time left",
       "keywords": [
@@ -5112,7 +5232,10 @@
       "registryName": "flashcard-card",
       "exportName": "FlashcardCard",
       "code": "S45",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "learning",
       "summary": "Flashcard — Word and pronunciation · reveal meaning · known or not",
       "keywords": [
@@ -5128,7 +5251,10 @@
       "registryName": "parking-card",
       "exportName": "ParkingCard",
       "code": "S46",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "travel",
       "summary": "Parking — Space and car park · time parked · fee · pay button",
       "keywords": [
@@ -5144,7 +5270,10 @@
       "registryName": "leave-balance-card",
       "exportName": "LeaveBalanceCard",
       "code": "S47",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "workspace",
       "summary": "Leave Balance — Kinds of leave · days left and granted · progress bars",
       "keywords": [
@@ -5173,7 +5302,11 @@
       "registryName": "vinyl-card",
       "exportName": "VinylCard",
       "code": "S48",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w",
+        "t"
+      ],
       "category": "media",
       "summary": "Vinyl Record — Record label cover · track and artist · spins while playing",
       "keywords": [
@@ -5189,7 +5322,12 @@
       "registryName": "moon-phase-card",
       "exportName": "MoonPhaseCard",
       "code": "S49",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w",
+        "t",
+        "l"
+      ],
       "category": "life",
       "summary": "Moon Phase — Moon shape · phase name · moonrise and moonset",
       "keywords": [
@@ -5217,7 +5355,10 @@
       "registryName": "wind-compass-card",
       "exportName": "WindCompassCard",
       "code": "S50",
-      "size": "s",
+      "sizes": [
+        "s",
+        "t"
+      ],
       "category": "life",
       "summary": "Wind Compass — Compass · wind direction and speed · gusts",
       "keywords": [
@@ -5245,7 +5386,10 @@
       "registryName": "mood-card",
       "exportName": "MoodCard",
       "code": "S51",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "health",
       "summary": "Mood — Face · mood slider · color that follows the mood",
       "keywords": [
@@ -5261,7 +5405,12 @@
       "registryName": "type-specimen-card",
       "exportName": "TypeSpecimenCard",
       "code": "S52",
-      "size": "s",
+      "sizes": [
+        "s",
+        "w",
+        "t",
+        "l"
+      ],
       "category": "media",
       "summary": "Type Specimen — Large letters · typeface name · weights",
       "keywords": [
@@ -5278,7 +5427,11 @@
       "registryName": "area-trend-card",
       "exportName": "AreaTrendCard",
       "code": "W1",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "l"
+      ],
       "category": "charts",
       "summary": "Area Trend — Single or stacked area chart · current value · legend",
       "keywords": [
@@ -5303,7 +5456,11 @@
       "registryName": "line-trend-card",
       "exportName": "LineTrendCard",
       "code": "W2",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "l"
+      ],
       "category": "charts",
       "summary": "Line Trend & Target — Dual-line comparison or target reference line · status pill",
       "keywords": [
@@ -5328,7 +5485,11 @@
       "registryName": "app-launcher-card",
       "exportName": "AppLauncherCard",
       "code": "W3",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "controls",
       "summary": "App Launcher — 8-tile colorful app shortcut grid",
       "keywords": [
@@ -5353,7 +5514,11 @@
       "registryName": "steps-card",
       "exportName": "StepsCard",
       "code": "W4",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Step Flow — Numbered progress steps · active step indicator",
       "keywords": [
@@ -5381,7 +5546,11 @@
       "registryName": "object-detail-card",
       "exportName": "ObjectDetailCard",
       "code": "W5",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "Object Details — Icon · title · key-value attributes",
       "keywords": [
@@ -5410,7 +5579,11 @@
       "registryName": "multi-metric-card",
       "exportName": "MultiMetricCard",
       "code": "W6",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "metrics",
       "summary": "Multi-Metric — 3-column metrics · optional deltas and mini bars",
       "keywords": [
@@ -5436,7 +5609,11 @@
       "registryName": "heatmap-card",
       "exportName": "HeatmapCard",
       "code": "W7",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Activity Heatmap — 7×24 intensity matrix grid",
       "keywords": [
@@ -5461,7 +5638,10 @@
       "registryName": "alert-banner-card",
       "exportName": "AlertBannerCard",
       "code": "W8",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "Alert Banner — Title · description · action button",
       "keywords": [
@@ -5490,7 +5670,13 @@
       "registryName": "distribution-bar-card",
       "exportName": "DistributionBarCard",
       "code": "W9",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "t",
+        "l",
+        "f"
+      ],
       "category": "metrics",
       "summary": "Distribution Bar — Stacked proportional color bar · horizontal legend or vertical breakdown",
       "keywords": [
@@ -5515,7 +5701,11 @@
       "registryName": "media-player-card",
       "exportName": "MediaPlayerCard",
       "code": "W10",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "t"
+      ],
       "category": "life",
       "summary": "Media Player — Cover art · play/pause/skip · scrubber bar · compact S mode",
       "keywords": [
@@ -5542,7 +5732,11 @@
       "registryName": "uptime-strip-card",
       "exportName": "UptimeStripCard",
       "code": "W11",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "30-Day Uptime — 30 daily availability bars · hover tooltip",
       "keywords": [
@@ -5570,7 +5764,11 @@
       "registryName": "profile-card",
       "exportName": "ProfileCard",
       "code": "W12",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "social",
       "summary": "Profile Bio — Verified avatar · bio/role · follow/share actions or 3-column stats",
       "keywords": [
@@ -5594,7 +5792,11 @@
       "registryName": "command-launcher-card",
       "exportName": "CommandLauncherCard",
       "code": "W13",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "controls",
       "summary": "Command Search — Inline fuzzy command filtering and execution",
       "keywords": [
@@ -5618,7 +5820,11 @@
       "registryName": "flight-route-card",
       "exportName": "FlightRouteCard",
       "code": "W14",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "travel",
       "summary": "Flight Route — Airport codes · dashed flight path · gate info",
       "keywords": [
@@ -5635,7 +5841,11 @@
       "registryName": "weather-forecast-card",
       "exportName": "WeatherForecastCard",
       "code": "W15",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "life",
       "summary": "5-Day Forecast — 5-day high/low temperatures and precipitation chance",
       "keywords": [
@@ -5662,7 +5872,11 @@
       "registryName": "server-resource-card",
       "exportName": "ServerResourceCard",
       "code": "W16",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "ops",
       "summary": "Server Resources — Node name · status · resource usage rings",
       "keywords": [
@@ -5690,7 +5904,11 @@
       "registryName": "budget-meter-card",
       "exportName": "BudgetMeterCard",
       "code": "W17",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "commerce",
       "summary": "Budget Meter — Threshold-aware semantic Meter · category tags",
       "keywords": [
@@ -5717,7 +5935,10 @@
       "registryName": "pomodoro-card",
       "exportName": "PomodoroCard",
       "code": "W18",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "life",
       "summary": "Pomodoro Timer — Live countdown timer · start/reset controls",
       "keywords": [
@@ -5743,7 +5964,12 @@
       "registryName": "quick-note-card",
       "exportName": "QuickNoteCard",
       "code": "W19",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "t",
+        "l"
+      ],
       "category": "life",
       "summary": "Quick Note — Editable note area · character count",
       "keywords": [
@@ -5771,7 +5997,11 @@
       "registryName": "device-control-strip-card",
       "exportName": "DeviceControlStripCard",
       "code": "W20",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "life",
       "summary": "Device Switches — 3 toggleable smart device switches",
       "keywords": [
@@ -5800,7 +6030,11 @@
       "registryName": "milestone-banner-card",
       "exportName": "MilestoneBannerCard",
       "code": "W21",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Milestone — Version tag · progress bar · owner avatars",
       "keywords": [
@@ -5829,7 +6063,11 @@
       "registryName": "code-deploy-card",
       "exportName": "CodeDeployCard",
       "code": "W22",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "Deployment Status — Repository · branch · commit SHA · build duration",
       "keywords": [
@@ -5857,7 +6095,10 @@
       "registryName": "notification-digest-card",
       "exportName": "NotificationDigestCard",
       "code": "W23",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "workspace",
       "summary": "Notification Digest — Unread count · category tags · latest preview",
       "keywords": [
@@ -5886,7 +6127,12 @@
       "registryName": "horizontal-bar-rank-card",
       "exportName": "HorizontalBarRankCard",
       "code": "W24",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Horizontal Bar Rank — Rounded horizontal bar chart · hover tooltips",
       "keywords": [
@@ -5913,7 +6159,10 @@
       "registryName": "ai-prompt-bar-card",
       "exportName": "AiPromptBarCard",
       "code": "W25",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Prompt Bar — Model selector · reasoning and web-search toggles · quick suggestions",
       "keywords": [
@@ -5941,7 +6190,10 @@
       "registryName": "ai-approval-card",
       "exportName": "AiApprovalCard",
       "code": "W26",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "ai",
       "summary": "Agent Approval — Risk level · command preview · approve/reject buttons",
       "keywords": [
@@ -5969,7 +6221,11 @@
       "registryName": "date-range-card",
       "exportName": "DateRangeCard",
       "code": "W27",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Date Range — Cross-month range selection and quick preset switcher",
       "keywords": [
@@ -5998,7 +6254,11 @@
       "registryName": "otp-verify-card",
       "exportName": "OtpVerifyCard",
       "code": "W28",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "controls",
       "summary": "Two-Factor Verify — 6-digit verification code input with live validation",
       "keywords": [
@@ -6024,7 +6284,11 @@
       "registryName": "node-health-chain-card",
       "exportName": "NodeHealthChainCard",
       "code": "W29",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "ops",
       "summary": "Service Chain — Upstream dependency chain with hop latency",
       "keywords": [
@@ -6054,7 +6318,11 @@
       "registryName": "social-platform-row-card",
       "exportName": "SocialPlatformRowCard",
       "code": "W30",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "social",
       "summary": "Platform Followers — Total audience · 4-platform follower counts and growth rates",
       "keywords": [
@@ -6080,7 +6348,11 @@
       "registryName": "social-post-highlight-card",
       "exportName": "SocialPostHighlightCard",
       "code": "W31",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "social",
       "summary": "Pinned Post — Account handle · pinned post body · interactive like and engagement counts",
       "keywords": [
@@ -6106,7 +6378,11 @@
       "registryName": "social-newsletter-card",
       "exportName": "SocialNewsletterCard",
       "code": "W32",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "social",
       "summary": "Newsletter Signup — Reader avatars · latest issue · pill email input and subscribe button",
       "keywords": [
@@ -6130,7 +6406,11 @@
       "registryName": "social-video-drop-card",
       "exportName": "SocialVideoDropCard",
       "code": "W33",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "social",
       "summary": "Latest Video — Pastel thumbnail · subscribe and watch-later controls · view metrics",
       "keywords": [
@@ -6156,7 +6436,11 @@
       "registryName": "social-github-contrib-card",
       "exportName": "SocialGithubContribCard",
       "code": "W34",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "social",
       "summary": "GitHub Contributions — 7×18 contribution heatmap · streak · language bar and follow button",
       "keywords": [
@@ -6182,7 +6466,11 @@
       "registryName": "social-app-download-card",
       "exportName": "SocialAppDownloadCard",
       "code": "W35",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "social",
       "summary": "App Download — App icon · star rating · interactive install/download button",
       "keywords": [
@@ -6208,7 +6496,11 @@
       "registryName": "portfolio-summary-card",
       "exportName": "PortfolioSummaryCard",
       "code": "W36",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Portfolio Summary — Total equity · PnL pill and return rate · timeframe switcher · NAV area chart",
       "keywords": [
@@ -6234,7 +6526,12 @@
       "registryName": "sector-heatmap-card",
       "exportName": "SectorHeatmapCard",
       "code": "W37",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Sector Heatmap — Trend legend bar · sector grid tiles · name and percentage change",
       "keywords": [
@@ -6261,7 +6558,11 @@
       "registryName": "currency-converter-card",
       "exportName": "CurrencyConverterCard",
       "code": "W38",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "finance",
       "summary": "Currency Converter — Amount input · source/target currency selects · swap button · converted output",
       "keywords": [
@@ -6287,7 +6588,10 @@
       "registryName": "bank-card-card",
       "exportName": "BankCardCard",
       "code": "W39",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "finance",
       "summary": "Bank Card — Bank and network · chip · masked number with reveal toggle · available balance",
       "keywords": [
@@ -6312,7 +6616,11 @@
       "registryName": "power-flow-card",
       "exportName": "PowerFlowCard",
       "code": "W40",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "life",
       "summary": "Energy Flow — Solar, battery, grid, and load nodes with animated power flow dots",
       "keywords": [
@@ -6340,7 +6648,11 @@
       "registryName": "since-last-visit-card",
       "exportName": "SinceLastVisitCard",
       "code": "W41",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Since Last Visit — Delta event pill · trend area chart with last-visit reference line",
       "keywords": [
@@ -6368,7 +6680,11 @@
       "registryName": "forecast-alert-card",
       "exportName": "ForecastAlertCard",
       "code": "W42",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "commerce",
       "summary": "Quota Forecast Alert — Usage summary · alert pill · dashed forecast curve and quota threshold line",
       "keywords": [
@@ -6395,7 +6711,10 @@
       "registryName": "webhook-retry-card",
       "exportName": "WebhookRetryCard",
       "code": "W43",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "Webhook Retry — Endpoint URL · backoff retry timeline · error code and retry button",
       "keywords": [
@@ -6424,7 +6743,11 @@
       "registryName": "file-dropzone-card",
       "exportName": "FileDropzoneCard",
       "code": "W44",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "controls",
       "summary": "File Dropzone — Drag-and-drop area · format limit note · queued file list",
       "keywords": [
@@ -6450,7 +6773,11 @@
       "registryName": "bullet-target-card",
       "exportName": "BulletTargetCard",
       "code": "W45",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "charts",
       "summary": "Target Bullet Chart — Actual vs target markers across multiple metrics with range bands",
       "keywords": [
@@ -6476,7 +6803,11 @@
       "registryName": "ai-voice-card",
       "exportName": "AiVoiceCard",
       "code": "W46",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Voice — Animated voice orb and audio bars · state switcher · live captions",
       "keywords": [
@@ -6503,7 +6834,11 @@
       "registryName": "ai-guardrail-card",
       "exportName": "AiGuardrailCard",
       "code": "W47",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Guardrail — Matched policy type · redacted excerpt · allow/block controls",
       "keywords": [
@@ -6530,7 +6865,12 @@
       "registryName": "ai-clarify-card",
       "exportName": "AiClarifyCard",
       "code": "W48",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "l",
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Clarify — Shortcut-enabled option picker · custom follow-up input",
       "keywords": [
@@ -6558,7 +6898,11 @@
       "registryName": "subscription-plan-card",
       "exportName": "SubscriptionPlanCard",
       "code": "W49",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "commerce",
       "summary": "Current Plan — Plan tier · renewal date · seat usage bar · upgrade action",
       "keywords": [
@@ -6584,7 +6928,11 @@
       "registryName": "order-tracking-card",
       "exportName": "OrderTrackingCard",
       "code": "W50",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "commerce",
       "summary": "Order Tracking — Order ID · carrier · horizontal milestone track · ETA",
       "keywords": [
@@ -6609,7 +6957,10 @@
       "registryName": "experiment-card",
       "exportName": "ExperimentCard",
       "code": "W51",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "charts",
       "summary": "A/B Experiment — Variant vs control conversion rates · confidence · rollout button",
       "keywords": [
@@ -6634,7 +6985,10 @@
       "registryName": "api-key-card",
       "exportName": "ApiKeyCard",
       "code": "W52",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "API Key — Masked key reveal · one-click copy · scopes · rotate button",
       "keywords": [
@@ -6663,7 +7017,10 @@
       "registryName": "on-call-card",
       "exportName": "OnCallCard",
       "code": "W53",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "On-Call Rotation — Primary/backup responder avatars · handoff countdown · page button",
       "keywords": [
@@ -6692,7 +7049,10 @@
       "registryName": "approval-request-card",
       "exportName": "ApprovalRequestCard",
       "code": "W54",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Approval Request — Requester avatar · summary · amount/scope · approve/reject actions",
       "keywords": [
@@ -6720,7 +7080,11 @@
       "registryName": "nps-score-card",
       "exportName": "NpsScoreCard",
       "code": "W55",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "metrics",
       "summary": "NPS Score — NPS figure · promoter/passive/detractor 3-segment distribution bar",
       "keywords": [
@@ -6744,7 +7108,10 @@
       "registryName": "member-code-card",
       "exportName": "MemberCodeCard",
       "code": "W56",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "commerce",
       "summary": "Membership Barcode — Brand and level · points · barcode",
       "keywords": [
@@ -6771,7 +7138,10 @@
       "registryName": "swipe-transfer-card",
       "exportName": "SwipeTransferCard",
       "code": "W57",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "finance",
       "summary": "Transfer Confirmation — Recipient and account · amount · slide to confirm",
       "keywords": [
@@ -6798,7 +7168,12 @@
       "registryName": "sleep-stages-card",
       "exportName": "SleepStagesCard",
       "code": "W58",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "l",
+        "f"
+      ],
       "category": "health",
       "summary": "Sleep Stages — Time asleep · awake, REM, light, and deep stages over the night",
       "keywords": [
@@ -6815,7 +7190,11 @@
       "registryName": "course-progress-card",
       "exportName": "CourseProgressCard",
       "code": "W59",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "learning",
       "summary": "Course Progress — Course and current chapter · progress per chapter · continue button",
       "keywords": [
@@ -6832,7 +7211,10 @@
       "registryName": "hotel-stay-card",
       "exportName": "HotelStayCard",
       "code": "W60",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "travel",
       "summary": "Hotel Stay — Hotel and address · check-in and check-out · room type · directions and call",
       "keywords": [
@@ -6849,7 +7231,11 @@
       "registryName": "ride-trip-card",
       "exportName": "RideTripCard",
       "code": "W61",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "travel",
       "summary": "Ride Trip — Status and arrival · car position · driver and plate · contact buttons",
       "keywords": [
@@ -6866,7 +7252,11 @@
       "registryName": "ev-charging-card",
       "exportName": "EvChargingCard",
       "code": "W62",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "travel",
       "summary": "EV Charging — Battery level and time left · target level · power, energy, and cost · stop button",
       "keywords": [
@@ -6883,7 +7273,10 @@
       "registryName": "coupon-card",
       "exportName": "CouponCard",
       "code": "W63",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "commerce",
       "summary": "Coupon — Amount and condition · scope · expiry date · claim button",
       "keywords": [
@@ -6909,7 +7302,11 @@
       "registryName": "support-ticket-card",
       "exportName": "SupportTicketCard",
       "code": "W64",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "sales",
       "summary": "Support Ticket — Number and subject · priority · response deadline · customer · accept button",
       "keywords": [
@@ -6926,7 +7323,11 @@
       "registryName": "meeting-room-card",
       "exportName": "MeetingRoomCard",
       "code": "W65",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Meeting Room — Room and capacity · current status · bookings of the day · book button",
       "keywords": [
@@ -6955,7 +7356,11 @@
       "registryName": "feature-flag-card",
       "exportName": "FeatureFlagCard",
       "code": "W66",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "ops",
       "summary": "Feature Flag — Key and environment · on or off · rollout percentage · segments always on",
       "keywords": [
@@ -6984,7 +7389,11 @@
       "registryName": "loan-repayment-card",
       "exportName": "LoanRepaymentCard",
       "code": "W67",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "finance",
       "summary": "Loan Repayment — Principal left · installments paid · next payment · repay early",
       "keywords": [
@@ -7011,7 +7420,12 @@
       "registryName": "live-stream-card",
       "exportName": "LiveStreamCard",
       "code": "W68",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "l",
+        "f"
+      ],
       "category": "social",
       "summary": "Live Stream — Time on air · current viewers · viewer trend · likes and sales",
       "keywords": [
@@ -7037,7 +7451,11 @@
       "registryName": "book-quote-card",
       "exportName": "BookQuoteCard",
       "code": "W69",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "media",
       "summary": "Book Quote — Quote with a highlight · book and author · copy and like",
       "keywords": [
@@ -7054,7 +7472,11 @@
       "registryName": "voice-memo-card",
       "exportName": "VoiceMemoCard",
       "code": "W70",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "media",
       "summary": "Voice Memo — Draggable waveform · playback position · length",
       "keywords": [
@@ -7071,7 +7493,10 @@
       "registryName": "stamp-reward-card",
       "exportName": "StampRewardCard",
       "code": "W71",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "commerce",
       "summary": "Stamp Card — Shop · stamps · how many are left for the reward",
       "keywords": [
@@ -7098,7 +7523,11 @@
       "registryName": "scoreboard-card",
       "exportName": "ScoreboardCard",
       "code": "W72",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "health",
       "summary": "Scoreboard — Score of both teams · match clock · goals",
       "keywords": [
@@ -7114,7 +7543,10 @@
       "registryName": "postcard-card",
       "exportName": "PostcardCard",
       "code": "W73",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l"
+      ],
       "category": "travel",
       "summary": "Postcard — Picture · stamp and postmark · message · address",
       "keywords": [
@@ -7130,7 +7562,10 @@
       "registryName": "sun-path-card",
       "exportName": "SunPathCard",
       "code": "W74",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "life",
       "summary": "Sunrise and Sunset — Day length · path of the sun · sunrise and sunset times",
       "keywords": [
@@ -7158,7 +7593,10 @@
       "registryName": "truck-load-card",
       "exportName": "TruckLoadCard",
       "code": "W75",
-      "size": "w",
+      "sizes": [
+        "w",
+        "f"
+      ],
       "category": "industry",
       "summary": "Truck Load — Plate and dock · pallet spaces · pallets per stop",
       "keywords": [
@@ -7175,7 +7613,10 @@
       "registryName": "asset-label-card",
       "exportName": "AssetLabelCard",
       "code": "W76",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w"
+      ],
       "category": "industry",
       "summary": "Asset Label — Part number · Data Matrix code · fields · warning stripe",
       "keywords": [
@@ -7192,7 +7633,12 @@
       "registryName": "palette-strip-card",
       "exportName": "PaletteStripCard",
       "code": "W77",
-      "size": "w",
+      "sizes": [
+        "s",
+        "w",
+        "t",
+        "l"
+      ],
       "category": "controls",
       "summary": "Color Palette — Five color strips · lock and shuffle · click to copy",
       "keywords": [
@@ -7218,7 +7664,11 @@
       "registryName": "support-queue-card",
       "exportName": "SupportQueueCard",
       "code": "W78",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "sales",
       "summary": "Support Queue — People waiting · longest wait · status and time per agent",
       "keywords": [
@@ -7235,7 +7685,11 @@
       "registryName": "deal-card",
       "exportName": "DealCard",
       "code": "W79",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "sales",
       "summary": "Deal — Amount and weighted amount · clickable stages and win rate · days in stage",
       "keywords": [
@@ -7251,7 +7705,11 @@
       "registryName": "receivables-aging-card",
       "exportName": "ReceivablesAgingCard",
       "code": "W80",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Receivables Aging — Amount per age band · customers who owe · reminder button",
       "keywords": [
@@ -7278,7 +7736,11 @@
       "registryName": "equipment-effectiveness-card",
       "exportName": "EquipmentEffectivenessCard",
       "code": "W81",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "industry",
       "summary": "Equipment Effectiveness — OEE · losses in availability, performance and quality · target",
       "keywords": [
@@ -7295,7 +7757,11 @@
       "registryName": "control-chart-card",
       "exportName": "ControlChartCard",
       "code": "W82",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "industry",
       "summary": "Control Chart — Measurements · control limits · points out of limits",
       "keywords": [
@@ -7312,7 +7778,11 @@
       "registryName": "pronunciation-card",
       "exportName": "PronunciationCard",
       "code": "W83",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "learning",
       "summary": "Pronunciation — Score per word · phonetics and tip · listen and retry",
       "keywords": [
@@ -7328,7 +7798,11 @@
       "registryName": "utility-tiers-card",
       "exportName": "UtilityTiersCard",
       "code": "W84",
-      "size": "w",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "life",
       "summary": "Utility Tiers — Usage this year · stepped price chart · left until next tier · cost",
       "keywords": [
@@ -7356,7 +7830,12 @@
       "registryName": "latency-histogram-card",
       "exportName": "LatencyHistogramCard",
       "code": "W85",
-      "size": "w",
+      "sizes": [
+        "w",
+        "t",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Latency Histogram — Latency histogram · P50, P95 and P99 markers",
       "keywords": [
@@ -7383,7 +7862,11 @@
       "registryName": "bar-list-card",
       "exportName": "BarListCard",
       "code": "T1",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "metrics",
       "summary": "Ranked Bar List — Total metric · ranked horizontal progress rows",
       "keywords": [
@@ -7409,7 +7892,9 @@
       "registryName": "event-timeline-card",
       "exportName": "EventTimelineCard",
       "code": "T2",
-      "size": "t",
+      "sizes": [
+        "t"
+      ],
       "category": "workspace",
       "summary": "Event Timeline — Timestamps · status dots · event descriptions",
       "keywords": [
@@ -7438,7 +7923,11 @@
       "registryName": "bar-trend-card",
       "exportName": "BarTrendCard",
       "code": "T3",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "charts",
       "summary": "Bar Trend — Headline number · single or stacked vertical bar chart",
       "keywords": [
@@ -7463,7 +7952,10 @@
       "registryName": "checklist-card",
       "exportName": "ChecklistCard",
       "code": "T4",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t"
+      ],
       "category": "workspace",
       "summary": "Checklist — Checkboxes · completion count · category tags",
       "keywords": [
@@ -7490,7 +7982,10 @@
       "registryName": "leaderboard-card",
       "exportName": "LeaderboardCard",
       "code": "T5",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t"
+      ],
       "category": "workspace",
       "summary": "Leaderboard — Rank badges · avatars · scores",
       "keywords": [
@@ -7518,7 +8013,11 @@
       "registryName": "file-list-card",
       "exportName": "FileListCard",
       "code": "T6",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "workspace",
       "summary": "Recent Files — File type icons · file sizes and timestamps",
       "keywords": [
@@ -7547,7 +8046,10 @@
       "registryName": "schedule-agenda-card",
       "exportName": "ScheduleAgendaCard",
       "code": "T7",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t"
+      ],
       "category": "workspace",
       "summary": "Daily Agenda — Color markers · time slots · meeting locations",
       "keywords": [
@@ -7575,7 +8077,10 @@
       "registryName": "disk-partitions-card",
       "exportName": "DiskPartitionsCard",
       "code": "T8",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "ops",
       "summary": "Disk Partitions — Per-volume Meters · mount paths",
       "keywords": [
@@ -7604,7 +8109,10 @@
       "registryName": "contact-list-card",
       "exportName": "ContactListCard",
       "code": "T9",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t"
+      ],
       "category": "workspace",
       "summary": "Contacts — Avatars · roles · online status dots",
       "keywords": [
@@ -7633,7 +8141,10 @@
       "registryName": "habit-tracker-card",
       "exportName": "HabitTrackerCard",
       "code": "T10",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "life",
       "summary": "Habit Tracker — Multiple habits × 7-day pill completion grid",
       "keywords": [
@@ -7660,7 +8171,10 @@
       "registryName": "quick-settings-card",
       "exportName": "QuickSettingsCard",
       "code": "T11",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t"
+      ],
       "category": "controls",
       "summary": "Quick Settings — Multiple live Switch preference rows",
       "keywords": [
@@ -7686,7 +8200,10 @@
       "registryName": "funnel-card",
       "exportName": "FunnelCard",
       "code": "T12",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "charts",
       "summary": "Conversion Funnel — 4 tapered stage bars · conversion percentages",
       "keywords": [
@@ -7711,7 +8228,10 @@
       "registryName": "radial-goals-card",
       "exportName": "RadialGoalsCard",
       "code": "T13",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "charts",
       "summary": "Radial Goals — 3-ring radial progress · goal breakdown rows",
       "keywords": [
@@ -7738,7 +8258,10 @@
       "registryName": "ai-plan-queue-card",
       "exportName": "AiPlanQueueCard",
       "code": "T14",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "ai",
       "summary": "AI Plan & Queue — Stage progress bar · execution steps · pending task queue",
       "keywords": [
@@ -7767,7 +8290,11 @@
       "registryName": "ai-sources-card",
       "exportName": "AiSourcesCard",
       "code": "T15",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "ai",
       "summary": "Reference Sources — Matched documents · relevance scores · snippet links",
       "keywords": [
@@ -7795,7 +8322,10 @@
       "registryName": "social-links-stack-card",
       "exportName": "SocialLinksStackCard",
       "code": "T16",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "social",
       "summary": "Link Stack — Avatar header · stacked pill links · social icon footer",
       "keywords": [
@@ -7821,7 +8351,10 @@
       "registryName": "social-presence-list-card",
       "exportName": "SocialPresenceListCard",
       "code": "T17",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "social",
       "summary": "Multi-Platform Presence — Overall availability status · live platform activity and follower rows",
       "keywords": [
@@ -7847,7 +8380,10 @@
       "registryName": "social-milestone-feed-card",
       "exportName": "SocialMilestoneFeedCard",
       "code": "T18",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "social",
       "summary": "Follower Milestones — Cross-platform achievement timeline · platform icons and stat pills",
       "keywords": [
@@ -7872,7 +8408,10 @@
       "registryName": "market-movers-card",
       "exportName": "MarketMoversCard",
       "code": "T19",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "finance",
       "summary": "Market Movers — List switcher · ranked rows with ticker, price, and percent change",
       "keywords": [
@@ -7898,7 +8437,10 @@
       "registryName": "order-book-card",
       "exportName": "OrderBookCard",
       "code": "T20",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "finance",
       "summary": "Order Book — 5 ask depth levels · last price and spread · 5 bid depth levels",
       "keywords": [
@@ -7925,7 +8467,10 @@
       "registryName": "transaction-list-card",
       "exportName": "TransactionListCard",
       "code": "T21",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "finance",
       "summary": "Transactions — Type icon · title/memo · signed amount · timestamp",
       "keywords": [
@@ -7952,7 +8497,11 @@
       "registryName": "invoice-history-card",
       "exportName": "InvoiceHistoryCard",
       "code": "T22",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "commerce",
       "summary": "Invoice History — Billing period · amount · payment status pill · invoice download",
       "keywords": [
@@ -7978,7 +8527,10 @@
       "registryName": "event-ticket-card",
       "exportName": "EventTicketCard",
       "code": "T23",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t"
+      ],
       "category": "life",
       "summary": "Event Ticket — Event and venue · date and seat · entry QR code",
       "keywords": [
@@ -8006,7 +8558,10 @@
       "registryName": "photo-adjust-card",
       "exportName": "PhotoAdjustCard",
       "code": "T24",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "controls",
       "summary": "Photo Adjustments — Photo preview · exposure, contrast, and saturation · reset",
       "keywords": [
@@ -8032,7 +8587,10 @@
       "registryName": "nutrition-card",
       "exportName": "NutritionCard",
       "code": "T25",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "health",
       "summary": "Nutrition — Calories left · protein, carbs, and fat · meals of the day",
       "keywords": [
@@ -8048,7 +8606,10 @@
       "registryName": "quiz-card",
       "exportName": "QuizCard",
       "code": "T26",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "learning",
       "summary": "Quiz — Question progress · options with right or wrong · score",
       "keywords": [
@@ -8064,7 +8625,10 @@
       "registryName": "transit-board-card",
       "exportName": "TransitBoardCard",
       "code": "T27",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "travel",
       "summary": "Transit Board — Stop · lines and directions · minutes to arrival · next departure",
       "keywords": [
@@ -8081,7 +8645,11 @@
       "registryName": "product-card",
       "exportName": "ProductCard",
       "code": "T28",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Product — Picture · color options · price and rating · favorite · add to cart",
       "keywords": [
@@ -8107,7 +8675,10 @@
       "registryName": "cart-summary-card",
       "exportName": "CartSummaryCard",
       "code": "T29",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Cart Summary — Products and quantities · shipping · total · checkout button",
       "keywords": [
@@ -8134,7 +8705,11 @@
       "registryName": "review-summary-card",
       "exportName": "ReviewSummaryCard",
       "code": "T30",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Review Summary — Average score · distribution of five ratings · frequent keywords",
       "keywords": [
@@ -8161,7 +8736,10 @@
       "registryName": "split-bill-card",
       "exportName": "SplitBillCard",
       "code": "T31",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "finance",
       "summary": "Split Bill — Total and received · amount per person · payment status · remind button",
       "keywords": [
@@ -8188,7 +8766,10 @@
       "registryName": "candidate-card",
       "exportName": "CandidateCard",
       "code": "T32",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "workspace",
       "summary": "Candidate — Name and position · hiring stage · key facts · skills · advance or reject",
       "keywords": [
@@ -8216,7 +8797,10 @@
       "registryName": "ai-memory-card",
       "exportName": "AiMemoryCard",
       "code": "T33",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "ai",
       "summary": "AI Memory — Remembered facts with dates · main switch · delete each one",
       "keywords": [
@@ -8244,7 +8828,12 @@
       "registryName": "destination-card",
       "exportName": "DestinationCard",
       "code": "T34",
-      "size": "t",
+      "sizes": [
+        "s",
+        "w",
+        "t",
+        "l"
+      ],
       "category": "travel",
       "summary": "Destination — Full-bleed picture · place and region · price · save",
       "keywords": [
@@ -8260,7 +8849,10 @@
       "registryName": "story-card",
       "exportName": "StoryCard",
       "code": "T35",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "social",
       "summary": "Story — Full-bleed picture · segmented progress · moves on by itself",
       "keywords": [
@@ -8285,7 +8877,11 @@
       "registryName": "lyrics-card",
       "exportName": "LyricsCard",
       "code": "T36",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "media",
       "summary": "Lyrics — Lyrics lit line by line · track · play button",
       "keywords": [
@@ -8301,7 +8897,9 @@
       "registryName": "receipt-card",
       "exportName": "ReceiptCard",
       "code": "T37",
-      "size": "t",
+      "sizes": [
+        "t"
+      ],
       "category": "commerce",
       "summary": "Receipt — Store · items · total and payment · barcode",
       "keywords": [
@@ -8327,7 +8925,10 @@
       "registryName": "recipe-card",
       "exportName": "RecipeCard",
       "code": "T38",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "life",
       "summary": "Recipe — Picture · servings that scale amounts · ingredients",
       "keywords": [
@@ -8354,7 +8955,9 @@
       "registryName": "keypad-card",
       "exportName": "KeypadCard",
       "code": "T39",
-      "size": "t",
+      "sizes": [
+        "t"
+      ],
       "category": "controls",
       "summary": "Door Keypad — Code dots · number keys · opened and wrong states",
       "keywords": [
@@ -8379,7 +8982,10 @@
       "registryName": "reading-stack-card",
       "exportName": "ReadingStackCard",
       "code": "T40",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "media",
       "summary": "Reading Stack — Pile of articles · swipe to keep or skip · progress",
       "keywords": [
@@ -8396,7 +9002,10 @@
       "registryName": "floor-directory-card",
       "exportName": "FloorDirectoryCard",
       "code": "T41",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Floor Directory — Building section · shops · lift position",
       "keywords": [
@@ -8423,7 +9032,10 @@
       "registryName": "account-health-card",
       "exportName": "AccountHealthCard",
       "code": "T42",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "sales",
       "summary": "Account Health — Health score · radar chart of the factors · renewal date and amount",
       "keywords": [
@@ -8440,7 +9052,10 @@
       "registryName": "unit-availability-card",
       "exportName": "UnitAvailabilityCard",
       "code": "T43",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "sales",
       "summary": "Unit Availability — Floors and units · for sale, reserved, sold · area and price",
       "keywords": [
@@ -8457,7 +9072,10 @@
       "registryName": "payslip-card",
       "exportName": "PayslipCard",
       "code": "T44",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "workspace",
       "summary": "Payslip — Net pay with a hide button · earnings and deductions · pay date",
       "keywords": [
@@ -8485,7 +9103,10 @@
       "registryName": "queue-number-card",
       "exportName": "QueueNumberCard",
       "code": "T45",
-      "size": "t",
+      "sizes": [
+        "w",
+        "t"
+      ],
       "category": "commerce",
       "summary": "Queue Number — Your number · now serving · people ahead · expected wait",
       "keywords": [
@@ -8512,7 +9133,10 @@
       "registryName": "delivery-slots-card",
       "exportName": "DeliverySlotsCard",
       "code": "T46",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Delivery Slots — Days · time slots and fees · full slots · confirm",
       "keywords": [
@@ -8539,7 +9163,10 @@
       "registryName": "receiving-scan-card",
       "exportName": "ReceivingScanCard",
       "code": "T47",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "industry",
       "summary": "Receiving Scan — Scan field · expected and received · over and short",
       "keywords": [
@@ -8556,7 +9183,10 @@
       "registryName": "lab-results-card",
       "exportName": "LabResultsCard",
       "code": "T48",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "health",
       "summary": "Lab Results — Tests and values · position in the reference range · high and low",
       "keywords": [
@@ -8573,7 +9203,10 @@
       "registryName": "pain-map-card",
       "exportName": "PainMapCard",
       "code": "T49",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "health",
       "summary": "Pain Map — Front and back body figure · tap an area · pain level",
       "keywords": [
@@ -8590,7 +9223,10 @@
       "registryName": "grading-rubric-card",
       "exportName": "GradingRubricCard",
       "code": "T50",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "learning",
       "summary": "Grading Rubric — Student and assignment · points per criterion · total",
       "keywords": [
@@ -8607,7 +9243,10 @@
       "registryName": "route-options-card",
       "exportName": "RouteOptionsCard",
       "code": "T51",
-      "size": "t",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "travel",
       "summary": "Route Options — Start and end · legs of each option · fare · go",
       "keywords": [
@@ -8624,7 +9263,12 @@
       "registryName": "hero-metric-card",
       "exportName": "HeroMetricCard",
       "code": "L1",
-      "size": "l",
+      "sizes": [
+        "w",
+        "t",
+        "l",
+        "f"
+      ],
       "category": "metrics",
       "summary": "Hero Metric — Dark surface · trend line · 3 secondary metrics",
       "keywords": [
@@ -8650,7 +9294,11 @@
       "registryName": "donut-chart-card",
       "exportName": "DonutChartCard",
       "code": "L2",
-      "size": "l",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "charts",
       "summary": "Donut Chart — Multi-segment donut · center total · legend",
       "keywords": [
@@ -8677,7 +9325,11 @@
       "registryName": "item-list-card",
       "exportName": "ItemListCard",
       "code": "L3",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Item List — Icons · titles · status pill rows",
       "keywords": [
@@ -8706,7 +9358,10 @@
       "registryName": "calendar-card",
       "exportName": "CalendarCard",
       "code": "L4",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "workspace",
       "summary": "Calendar — Month switcher · event dots · date selection",
       "keywords": [
@@ -8733,7 +9388,12 @@
       "registryName": "grouped-bar-chart-card",
       "exportName": "GroupedBarChartCard",
       "code": "L5",
-      "size": "l",
+      "sizes": [
+        "w",
+        "t",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Grouped Bar Chart — Two-tone side-by-side grouped bars",
       "keywords": [
@@ -8760,7 +9420,10 @@
       "registryName": "kanban-mini-card",
       "exportName": "KanbanMiniCard",
       "code": "L6",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Mini Kanban — Column counters · stacked task cards",
       "keywords": [
@@ -8788,7 +9451,10 @@
       "registryName": "activity-feed-card",
       "exportName": "ActivityFeedCard",
       "code": "L7",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "workspace",
       "summary": "Activity Feed — Avatars · action targets · timestamps",
       "keywords": [
@@ -8817,7 +9483,11 @@
       "registryName": "server-rack-card",
       "exportName": "ServerRackCard",
       "code": "L8",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "Server Rack — Dark rack bay · status LEDs · load bars",
       "keywords": [
@@ -8845,7 +9515,11 @@
       "registryName": "floor-plan-sensor-card",
       "exportName": "FloorPlanSensorCard",
       "code": "L9",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "life",
       "summary": "Room Sensors — 4-room temperature, humidity, and lighting status",
       "keywords": [
@@ -8874,7 +9548,10 @@
       "registryName": "chat-preview-card",
       "exportName": "ChatPreviewCard",
       "code": "L10",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "workspace",
       "summary": "Chat Preview — Team message thread · quick reply input",
       "keywords": [
@@ -8903,7 +9580,11 @@
       "registryName": "gallery-showcase-card",
       "exportName": "GalleryShowcaseCard",
       "code": "L11",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "social",
       "summary": "Gallery Showcase — 2×2 media tiles or interactive portfolio gallery",
       "keywords": [
@@ -8928,7 +9609,11 @@
       "registryName": "incident-log-card",
       "exportName": "IncidentLogCard",
       "code": "L12",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "Incident Log — Incident IDs · affected services · status badges",
       "keywords": [
@@ -8955,7 +9640,11 @@
       "registryName": "composed-chart-card",
       "exportName": "ComposedChartCard",
       "code": "L13",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Dual-Axis Composed Chart — Bar, area, and line series with dual Y-axes · supports L/F sizes",
       "keywords": [
@@ -8982,7 +9671,11 @@
       "registryName": "scatter-bubble-card",
       "exportName": "ScatterBubbleCard",
       "code": "L14",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Scatter & Bubble Chart — Multi-series X/Y points · Z-axis bubble sizing",
       "keywords": [
@@ -9009,7 +9702,10 @@
       "registryName": "multi-radar-compare-card",
       "exportName": "MultiRadarCompareCard",
       "code": "L15",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "charts",
       "summary": "Radar Compare — Single/dual series radar · polygon or circular grid toggle",
       "keywords": [
@@ -9037,7 +9733,11 @@
       "registryName": "ai-assistant-card",
       "exportName": "AiAssistantCard",
       "code": "L16",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Assistant — Collapsible streaming reasoning · message stream · live composer",
       "keywords": [
@@ -9065,7 +9765,11 @@
       "registryName": "ai-trace-inspector-card",
       "exportName": "AiTraceInspectorCard",
       "code": "L17",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Trace Inspector — Chain-of-thought steps · retrieval chips · tool inputs and outputs",
       "keywords": [
@@ -9093,7 +9797,10 @@
       "registryName": "service-mesh-card",
       "exportName": "ServiceMeshCard",
       "code": "L18",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "Service Mesh — Core KPI strip · compact interactive topology preview",
       "keywords": [
@@ -9122,7 +9829,11 @@
       "registryName": "quick-form-card",
       "exportName": "QuickFormCard",
       "code": "L19",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "controls",
       "summary": "Quick Form — Lightweight ticket submission with live validation",
       "keywords": [
@@ -9148,7 +9859,11 @@
       "registryName": "social-audience-trend-card",
       "exportName": "SocialAudienceTrendCard",
       "code": "L20",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "social",
       "summary": "Audience Trend — Platform segmented switcher · area trend · engagement rate and daily net gain",
       "keywords": [
@@ -9174,7 +9889,11 @@
       "registryName": "candlestick-chart-card",
       "exportName": "CandlestickChartCard",
       "code": "L21",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Candlestick Chart — Timeframe switcher · OHLC candles + MA5 + volume bars · hover crosshair",
       "keywords": [
@@ -9201,7 +9920,10 @@
       "registryName": "asset-allocation-card",
       "exportName": "AssetAllocationCard",
       "code": "L22",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "finance",
       "summary": "Asset Allocation — Donut chart with center total · legend rows with weight, value, and delta",
       "keywords": [
@@ -9228,7 +9950,11 @@
       "registryName": "watchlist-card",
       "exportName": "WatchlistCard",
       "code": "L23",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Watchlist — Group switcher · sparklines · last price · percent change · star toggle",
       "keywords": [
@@ -9254,7 +9980,10 @@
       "registryName": "trade-ticket-card",
       "exportName": "TradeTicketCard",
       "code": "L24",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "finance",
       "summary": "Trade Ticket — Buy/sell toggle · order type · stepped quantity · position presets · fee summary",
       "keywords": [
@@ -9281,7 +10010,10 @@
       "registryName": "waterfall-chart-card",
       "exportName": "WaterfallChartCard",
       "code": "L25",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Waterfall Chart — Positive/negative step bars and total columns for financial attribution",
       "keywords": [
@@ -9308,7 +10040,10 @@
       "registryName": "sankey-flow-card",
       "exportName": "SankeyFlowCard",
       "code": "L26",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Sankey Flow — Multi-level nodes and proportional flow bands for funnels and cost allocation",
       "keywords": [
@@ -9335,7 +10070,11 @@
       "registryName": "treemap-card",
       "exportName": "TreemapCard",
       "code": "L27",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Treemap — Proportional area blocks for storage, market cap, or cost share",
       "keywords": [
@@ -9361,7 +10100,10 @@
       "registryName": "ai-trace-waterfall-card",
       "exportName": "AiTraceWaterfallCard",
       "code": "L28",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Trace Waterfall — Multi-stage span latency waterfall · click to inspect details",
       "keywords": [
@@ -9389,7 +10131,10 @@
       "registryName": "json-inspector-card",
       "exportName": "JsonInspectorCard",
       "code": "L29",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "JSON Inspector — Collapsible structured JSON tree · one-click payload copy",
       "keywords": [
@@ -9418,7 +10163,10 @@
       "registryName": "live-log-card",
       "exportName": "LiveLogCard",
       "code": "L30",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "Live Log Stream — Dark monospace log stream · level filter · pause and clear controls",
       "keywords": [
@@ -9446,7 +10194,10 @@
       "registryName": "pnl-calendar-card",
       "exportName": "PnlCalendarCard",
       "code": "L31",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "finance",
       "summary": "PnL Calendar — Monthly daily profit/loss heatmap · win rate and net monthly return",
       "keywords": [
@@ -9472,7 +10223,11 @@
       "registryName": "holdings-card",
       "exportName": "HoldingsCard",
       "code": "L32",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Holdings — Share quantity · cost vs market price · unrealized PnL · weight bars",
       "keywords": [
@@ -9498,7 +10253,11 @@
       "registryName": "onboarding-checklist-card",
       "exportName": "OnboardingChecklistCard",
       "code": "L33",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Onboarding Checklist — Activation progress bar · interactive step checklist and quick actions",
       "keywords": [
@@ -9526,7 +10285,10 @@
       "registryName": "geo-region-card",
       "exportName": "GeoRegionCard",
       "code": "L34",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Regional Distribution — Region code badges · proportional bars · values and YoY change",
       "keywords": [
@@ -9553,7 +10315,11 @@
       "registryName": "globe-visitors-card",
       "exportName": "GlobeVisitorsCard",
       "code": "L35",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Live Visitors — People online · list of cities · draggable globe",
       "keywords": [
@@ -9580,7 +10346,10 @@
       "registryName": "run-splits-card",
       "exportName": "RunSplitsCard",
       "code": "L36",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "health",
       "summary": "Run Splits — Distance, time, pace, and heart rate · pace bar per kilometer",
       "keywords": [
@@ -9597,7 +10366,10 @@
       "registryName": "trip-itinerary-card",
       "exportName": "TripItineraryCard",
       "code": "L37",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "travel",
       "summary": "Trip Itinerary — Trip and dates · one tab per day · times, places, and transport",
       "keywords": [
@@ -9614,7 +10386,11 @@
       "registryName": "stock-level-card",
       "exportName": "StockLevelCard",
       "code": "L38",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "commerce",
       "summary": "Stock Levels — Products and stock · safety stock marker · days of cover · reorder button",
       "keywords": [
@@ -9641,7 +10417,9 @@
       "registryName": "seat-map-card",
       "exportName": "SeatMapCard",
       "code": "L39",
-      "size": "l",
+      "sizes": [
+        "l"
+      ],
       "category": "travel",
       "summary": "Seat Map — Show and time · seat map · selected seats · confirm with price",
       "keywords": [
@@ -9658,7 +10436,10 @@
       "registryName": "error-group-card",
       "exportName": "ErrorGroupCard",
       "code": "L40",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "Error Groups — Error and source · trend of events · affected users · mark as resolved",
       "keywords": [
@@ -9687,7 +10468,12 @@
       "registryName": "photo-carousel-card",
       "exportName": "PhotoCarouselCard",
       "code": "L41",
-      "size": "l",
+      "sizes": [
+        "s",
+        "w",
+        "t",
+        "l"
+      ],
       "category": "media",
       "summary": "Photo Carousel — Edge-to-edge pictures · album name · click to enlarge",
       "keywords": [
@@ -9704,7 +10490,11 @@
       "registryName": "camera-feed-card",
       "exportName": "CameraFeedCard",
       "code": "L42",
-      "size": "l",
+      "sizes": [
+        "w",
+        "t",
+        "l"
+      ],
       "category": "life",
       "summary": "Camera Feed — Live picture · pan and tilt pad · zoom",
       "keywords": [
@@ -9732,7 +10522,10 @@
       "registryName": "prize-wheel-card",
       "exportName": "PrizeWheelCard",
       "code": "L43",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Prize Wheel — Wheel of prizes · spins left · result",
       "keywords": [
@@ -9759,7 +10552,10 @@
       "registryName": "sunburst-card",
       "exportName": "SunburstCard",
       "code": "L44",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "charts",
       "summary": "Sunburst — Two rings of shares · items per group",
       "keywords": [
@@ -9785,7 +10581,10 @@
       "registryName": "year-pixels-card",
       "exportName": "YearPixelsCard",
       "code": "L45",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "health",
       "summary": "Year in Pixels — One pixel per day · year picker · filter by level",
       "keywords": [
@@ -9802,7 +10601,10 @@
       "registryName": "warehouse-map-card",
       "exportName": "WarehouseMapCard",
       "code": "L46",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "industry",
       "summary": "Warehouse Map — Shelves from above · how full each bin is · docks",
       "keywords": [
@@ -9819,7 +10621,11 @@
       "registryName": "sales-forecast-card",
       "exportName": "SalesForecastCard",
       "code": "L47",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "sales",
       "summary": "Sales Forecast — Quota line · closed, committed and possible deals stacked · gap",
       "keywords": [
@@ -9835,7 +10641,11 @@
       "registryName": "call-analysis-card",
       "exportName": "CallAnalysisCard",
       "code": "L48",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "sales",
       "summary": "Call Analysis — Talk track and share per speaker · playhead · key moments",
       "keywords": [
@@ -9852,7 +10662,10 @@
       "registryName": "timesheet-card",
       "exportName": "TimesheetCard",
       "code": "L49",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Timesheet — Hours per project and day · daily totals and overtime · submit",
       "keywords": [
@@ -9880,7 +10693,10 @@
       "registryName": "find-time-card",
       "exportName": "FindTimeCard",
       "code": "L50",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Find a Time — Everyone’s free time overlaid · pick a slot · who is busy",
       "keywords": [
@@ -9909,7 +10725,10 @@
       "registryName": "workload-card",
       "exportName": "WorkloadCard",
       "code": "L51",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Workload — Load per person and week · full-capacity line · overload marker",
       "keywords": [
@@ -9937,7 +10756,10 @@
       "registryName": "nine-box-card",
       "exportName": "NineBoxCard",
       "code": "L52",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "workspace",
       "summary": "Nine-Box Grid — Performance and potential grid · move people by drag or arrow keys",
       "keywords": [
@@ -9966,7 +10788,10 @@
       "registryName": "invoice-match-card",
       "exportName": "InvoiceMatchCard",
       "code": "L53",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Invoice Match — Order, receipt and invoice line by line · mismatches · amount to pay",
       "keywords": [
@@ -9993,7 +10818,10 @@
       "registryName": "receipt-scan-card",
       "exportName": "ReceiptScanCard",
       "code": "L54",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Receipt Scan — Document and fields linked both ways · fields to check · editable",
       "keywords": [
@@ -10020,7 +10848,11 @@
       "registryName": "mortgage-calculator-card",
       "exportName": "MortgageCalculatorCard",
       "code": "L55",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "finance",
       "summary": "Mortgage Calculator — Amount, term and rate sliders · monthly payment · principal and interest per year",
       "keywords": [
@@ -10047,7 +10879,10 @@
       "registryName": "return-request-card",
       "exportName": "ReturnRequestCard",
       "code": "L56",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Return Request — Pick items and quantity · reason · refund amount",
       "keywords": [
@@ -10074,7 +10909,10 @@
       "registryName": "table-map-card",
       "exportName": "TableMapCard",
       "code": "L57",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "commerce",
       "summary": "Table Map — Tables and seats · time seated · tables to clear",
       "keywords": [
@@ -10101,7 +10939,10 @@
       "registryName": "vehicle-status-card",
       "exportName": "VehicleStatusCard",
       "code": "L58",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "travel",
       "summary": "Vehicle Status — Top view with tire pressure · doors · range · lock",
       "keywords": [
@@ -10118,7 +10959,10 @@
       "registryName": "rank-changes-card",
       "exportName": "RankChangesCard",
       "code": "L59",
-      "size": "l",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Rank Changes — Rank per period as lines · highlight one series",
       "keywords": [
@@ -10145,7 +10989,10 @@
       "registryName": "ai-image-variations-card",
       "exportName": "AiImageVariationsCard",
       "code": "L60",
-      "size": "l",
+      "sizes": [
+        "t",
+        "l"
+      ],
       "category": "ai",
       "summary": "Image Variations — Prompt · candidates · refine the one you pick",
       "keywords": [
@@ -10174,7 +11021,10 @@
       "registryName": "data-table-card",
       "exportName": "DataTableCard",
       "code": "F1",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Data Table — Full-width table with sorting, search, filters, and column visibility",
       "keywords": [
@@ -10203,7 +11053,10 @@
       "registryName": "hierarchy-card",
       "exportName": "HierarchyCard",
       "code": "F2",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "Hierarchy Tree — Root node · branching child node tree",
       "keywords": [
@@ -10231,7 +11084,11 @@
       "registryName": "phase-timeline-card",
       "exportName": "PhaseTimelineCard",
       "code": "F3",
-      "size": "f",
+      "sizes": [
+        "s",
+        "w",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Phase Timeline — Horizontal milestone nodes with connecting track",
       "keywords": [
@@ -10260,7 +11117,11 @@
       "registryName": "kpi-strip-card",
       "exportName": "KpiStripCard",
       "code": "F4",
-      "size": "f",
+      "sizes": [
+        "t",
+        "l",
+        "f"
+      ],
       "category": "metrics",
       "summary": "KPI Strip — 4-column full-width headline numbers and period deltas",
       "keywords": [
@@ -10285,7 +11146,10 @@
       "registryName": "pricing-plans-card",
       "exportName": "PricingPlansCard",
       "code": "F5",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "commerce",
       "summary": "Pricing Plans — 3-column plan comparison · highlighted recommended tier",
       "keywords": [
@@ -10311,7 +11175,11 @@
       "registryName": "service-status-matrix-card",
       "exportName": "ServiceStatusMatrixCard",
       "code": "F6",
-      "size": "f",
+      "sizes": [
+        "w",
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "Service Status Matrix — Per-service uptime strips and status pills",
       "keywords": [
@@ -10341,7 +11209,10 @@
       "registryName": "gantt-schedule-card",
       "exportName": "GanttScheduleCard",
       "code": "F7",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "workspace",
       "summary": "Gantt Schedule — Multi-lane timeline bars · assignees",
       "keywords": [
@@ -10369,7 +11240,11 @@
       "registryName": "release-changelog-card",
       "exportName": "ReleaseChangelogCard",
       "code": "F8",
-      "size": "f",
+      "sizes": [
+        "w",
+        "t",
+        "f"
+      ],
       "category": "ops",
       "summary": "Release Changelog — 3-column release cards · highlight lists",
       "keywords": [
@@ -10398,7 +11273,10 @@
       "registryName": "resource-allocation-card",
       "exportName": "ResourceAllocationCard",
       "code": "F9",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "metrics",
       "summary": "Resource Allocation — Stacked share bar · 4 department quotas and avatars",
       "keywords": [
@@ -10424,7 +11302,9 @@
       "registryName": "command-palette-bar-card",
       "exportName": "CommandPaletteBarCard",
       "code": "F10",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "controls",
       "summary": "Command Bar — Dark command trigger bar · ⌘K palette dialog",
       "keywords": [
@@ -10450,7 +11330,10 @@
       "registryName": "metric-comparison-table-card",
       "exportName": "MetricComparisonTableCard",
       "code": "F11",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "metrics",
       "summary": "Metric Comparison Table — Horizontal metric matrix · best-value highlights",
       "keywords": [
@@ -10477,7 +11360,10 @@
       "registryName": "interactive-analytics-card",
       "exportName": "InteractiveAnalyticsCard",
       "code": "F12",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Multi-View Analytics — Instant area/line/bar switcher · 3-KPI summary strip",
       "keywords": [
@@ -10504,7 +11390,9 @@
       "registryName": "ai-workspace-console-card",
       "exportName": "AiWorkspaceConsoleCard",
       "code": "F13",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "ai",
       "summary": "AI Code Workspace — Changed file tree · code/diff review · terminal output",
       "keywords": [
@@ -10533,7 +11421,9 @@
       "registryName": "ai-model-eval-card",
       "exportName": "AiModelEvalCard",
       "code": "F14",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "ai",
       "summary": "Model Evaluation — Latency, throughput, and reasoning score table · one-click primary route switch",
       "keywords": [
@@ -10561,7 +11451,9 @@
       "registryName": "topology-map-card",
       "exportName": "TopologyMapCard",
       "code": "F15",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "ops",
       "summary": "Network Topology — Live traffic edges · upstream/downstream path trace · zoom toolbar",
       "keywords": [
@@ -10589,7 +11481,9 @@
       "registryName": "split-compare-card",
       "exportName": "SplitCompareCard",
       "code": "F16",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "ops",
       "summary": "Split Compare — Side-by-side canary configuration and metric comparison with draggable divider",
       "keywords": [
@@ -10618,7 +11512,9 @@
       "registryName": "social-hub-banner-card",
       "exportName": "SocialHubBannerCard",
       "code": "F17",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "social",
       "summary": "Social Hub Banner — Creator profile · total followers · 4-column platform grid · featured bar",
       "keywords": [
@@ -10644,7 +11540,9 @@
       "registryName": "stock-screener-card",
       "exportName": "StockScreenerCard",
       "code": "F18",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "finance",
       "summary": "Stock Screener — Search + sector filter · multi-metric columns · 7-day sparklines · pagination",
       "keywords": [
@@ -10670,7 +11568,9 @@
       "registryName": "ticker-tape-card",
       "exportName": "TickerTapeCard",
       "code": "F19",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "finance",
       "summary": "Ticker Tape — Live label pill + status dot · continuous marquee quote strip",
       "keywords": [
@@ -10697,7 +11597,10 @@
       "registryName": "cohort-retention-card",
       "exportName": "CohortRetentionCard",
       "code": "F20",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "charts",
       "summary": "Cohort Retention — Weekly/monthly cohort retention heatmap table",
       "keywords": [
@@ -10724,7 +11627,10 @@
       "registryName": "pipeline-run-card",
       "exportName": "PipelineRunCard",
       "code": "F21",
-      "size": "f",
+      "sizes": [
+        "l",
+        "f"
+      ],
       "category": "ops",
       "summary": "CI/CD Pipeline — Multi-stage build and deploy chain · durations, statuses, and retry action",
       "keywords": [
@@ -10753,7 +11659,9 @@
       "registryName": "shift-roster-card",
       "exportName": "ShiftRosterCard",
       "code": "F22",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "workspace",
       "summary": "Shift Roster — Staff · shifts of the week · color and hours per shift",
       "keywords": [
@@ -10782,7 +11690,9 @@
       "registryName": "departure-board-card",
       "exportName": "DepartureBoardCard",
       "code": "F23",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "travel",
       "summary": "Departure Board — Time and flight · destination · gate · remark",
       "keywords": [
@@ -10799,7 +11709,9 @@
       "registryName": "tournament-bracket-card",
       "exportName": "TournamentBracketCard",
       "code": "F24",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "health",
       "summary": "Tournament Bracket — Matches and scores by round · lines to the next round · champion",
       "keywords": [
@@ -10816,7 +11728,9 @@
       "registryName": "step-sequencer-card",
       "exportName": "StepSequencerCard",
       "code": "F25",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "media",
       "summary": "Step Sequencer — Tracks · 16 steps · tempo · playback",
       "keywords": [
@@ -10833,7 +11747,9 @@
       "registryName": "menu-board-card",
       "exportName": "MenuBoardCard",
       "code": "F26",
-      "size": "f",
+      "sizes": [
+        "f"
+      ],
       "category": "commerce",
       "summary": "Menu Board — Restaurant · dishes by section · prices · spicy and vegetarian marks",
       "keywords": [

@@ -1,5 +1,6 @@
 {
   "code": "T37",
+  "sizes": ["t"],
   "componentName": "ReceiptCard",
   "name": {
     "zh": "购物小票",

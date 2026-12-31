@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { alpha, HUE_PALETTES, TILE_THEMES, type Hue, type TileTone, glass } from '@/lib/tokens'
 
-export interface ScheduleAgendaCardProps extends CardTileProps {
+export interface ScheduleAgendaCardProps extends CardTileProps<'w' | 't'> {
   /** Heading naming the day */
   dateLabel: string
   /** Events in display order, each with time, title, room and color */
@@ -27,16 +27,16 @@ export function ScheduleAgendaCard({
       ? 'var(--glaze-n25)'
       : glass(0.75)
   return (
-    <Tile size={size} tone={tone} className={cn('p-5 justify-start gap-3', className)} data-slot="schedule-agenda-card" {...props}>
+    <Tile size={size} tone={tone} className={cn('@container justify-start gap-3 p-5', className)} data-slot="schedule-agenda-card" {...props}>
       <div className="flex items-center justify-between gap-2">
         <span className="truncate font-glaze-display text-base font-semibold">{dateLabel}</span>
         <CalendarBlankIcon size={18} weight="duotone" className="shrink-0" style={{ color: theme.accent }} />
       </div>
-      <div className="flex flex-col gap-2.5">
+      <div className={cn('flex flex-col gap-2.5', size === 'w' && 'flex-1 @sm:flex-row')}>
         {events.map((ev) => (
           <div
             key={`${ev.time}-${ev.title}`}
-            className="flex gap-2.5 rounded-inner px-3 py-2"
+            className={cn('flex min-w-0 gap-2.5 rounded-inner px-3 py-2', size === 'w' && 'flex-1 @sm:py-3')}
             style={{ backgroundColor: cardBg }}
           >
             <span

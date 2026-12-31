@@ -3,7 +3,7 @@ import { cn } from 'cn'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES } from '@/lib/tokens'
 
-export interface TypeSpecimenCardProps extends CardTileProps {
+export interface TypeSpecimenCardProps extends CardTileProps<'s' | 'w' | 't' | 'l'> {
   /** Typeface name */
   name: string
   /** CSS font-family; inherits the page font when omitted */
@@ -37,7 +37,7 @@ export function TypeSpecimenCard({
 
   return (
     <Tile size={size} tone={tone} data-slot="type-specimen-card" className={cn('justify-end p-0', className)} {...props}>
-      <svg viewBox="0 0 260 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label={sample} className="absolute inset-0 size-full">
+      <svg viewBox="0 26 260 156" preserveAspectRatio="xMidYMid meet" role="img" aria-label={sample} className="absolute inset-x-0 top-0 h-[calc(100%-(--spacing(11)))] w-full">
         <text x="132" y="142" textAnchor="middle" fontSize="150" letterSpacing="-6" fontWeight={weight} fill={theme.ink} style={{ fontFamily }}>
           {sample}
         </text>

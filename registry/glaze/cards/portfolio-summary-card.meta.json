@@ -1,5 +1,6 @@
 {
   "code": "W36",
+  "sizes": ["w", "l", "f"],
   "componentName": "PortfolioSummaryCard",
   "name": {
     "zh": "投资组合",

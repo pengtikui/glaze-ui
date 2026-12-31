@@ -7,7 +7,7 @@ import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { getSocialPlatform, SocialPlatformBadge, type SocialPlatformId } from '@/lib/social'
 import { alpha, glass, HUE_PALETTES, TILE_THEMES, type Hue } from '@/lib/tokens'
 
-export interface QuickEntryCardProps extends CardTileProps {
+export interface QuickEntryCardProps extends CardTileProps<'s' | 'w'> {
   /** Entry title */
   title: string
   /** Subtitle, domain or account handle */

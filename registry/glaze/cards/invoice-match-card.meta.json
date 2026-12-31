@@ -1,5 +1,6 @@
 {
   "code": "L53",
+  "sizes": ["l", "f"],
   "componentName": "InvoiceMatchCard",
   "name": {
     "zh": "三单核对",

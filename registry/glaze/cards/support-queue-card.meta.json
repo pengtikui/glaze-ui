@@ -1,5 +1,6 @@
 {
   "code": "W78",
+  "sizes": ["w", "t", "f"],
   "componentName": "SupportQueueCard",
   "name": {
     "zh": "坐席状态",

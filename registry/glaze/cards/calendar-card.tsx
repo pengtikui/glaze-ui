@@ -4,7 +4,7 @@ import { Calendar, CalendarDayButton } from '@/components/ui/calendar'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface CalendarCardProps extends CardTileProps {
+export interface CalendarCardProps extends CardTileProps<'t' | 'l'> {
   /** Card title */
   title?: string
   /** Year of the month shown at first; the current year when omitted */

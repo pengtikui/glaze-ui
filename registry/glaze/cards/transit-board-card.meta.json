@@ -1,5 +1,6 @@
 {
   "code": "T27",
+  "sizes": ["t", "l"],
   "componentName": "TransitBoardCard",
   "name": {
     "zh": "公交到站",

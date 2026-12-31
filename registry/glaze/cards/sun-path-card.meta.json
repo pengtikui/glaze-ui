@@ -1,5 +1,6 @@
 {
   "code": "W74",
+  "sizes": ["s", "w"],
   "componentName": "SunPathCard",
   "name": {
     "zh": "日出日落",

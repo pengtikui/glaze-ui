@@ -1,5 +1,6 @@
 {
   "code": "L52",
+  "sizes": ["t", "l"],
   "componentName": "NineBoxCard",
   "name": {
     "zh": "绩效九宫格",

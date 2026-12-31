@@ -11,7 +11,7 @@ import {
   type Status,
 } from '@/lib/tokens'
 
-export interface GeoRegionCardProps extends CardTileProps {
+export interface GeoRegionCardProps extends CardTileProps<'l' | 'f'> {
   /** Card title */
   title: string
   /** Optional subtitle on the right */

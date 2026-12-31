@@ -1,5 +1,6 @@
 {
   "code": "F24",
+  "sizes": ["f"],
   "componentName": "TournamentBracketCard",
   "name": {
     "zh": "淘汰赛对阵",

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/power-flow-card`
 - Import: `import { PowerFlowCard } from '@/components/cards/power-flow-card'`
-- Size: `w` — 2 × 1 in the 4-column `<Grid>`, min height 200px
+- Sizes in the 4-column `<Grid>`: `w` 2 × 1, min height 200px (default); `l` 2 × 2, min height 416px; `f` full width, min height auto
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/power-flow-card.json
 

@@ -27,7 +27,7 @@ export interface GalleryShowcaseItem {
   href?: string
 }
 
-export interface GalleryShowcaseCardProps extends CardTileProps {
+export interface GalleryShowcaseCardProps extends CardTileProps<'t' | 'l' | 'f'> {
   /** Card title (album mode) or author/studio name (portfolio mode) */
   title: string
   /** Subtitle or summary data, e.g. `482 photos` / `28 open files · 42K reuses` */
@@ -36,7 +36,7 @@ export interface GalleryShowcaseCardProps extends CardTileProps {
   handle?: string
   /** Design platform preset (renders the platform badge and follow button when passed) */
   platform?: SocialPlatformId
-  /** 2×2 gallery or work items (shows up to 4) */
+  /** Gallery or work items: up to four are shown, two in `t` */
   items: GalleryShowcaseItem[]
   /** Follow state (controlled) */
   following?: boolean
@@ -141,12 +141,16 @@ export function GalleryShowcaseCard({
     onFollowChange?.(next)
   }
 
+  const tall = size === 't'
+  const shown = items.slice(0, tall ? 2 : 4)
+  const grid = tall ? 'auto-rows-fr' : size === 'f' ? 'grid-cols-1 @sm:grid-cols-2 @3xl:grid-cols-4' : 'grid-cols-2'
+
   return (
     <Tile
       size={size}
       tone={tone}
       data-slot="gallery-showcase-card"
-      className={cn('justify-between gap-4', className)}
+      className={cn('justify-between gap-4', size === 'f' && '@container', className)}
       {...props}
     >
       <div className="flex items-center justify-between gap-3">
@@ -157,7 +161,7 @@ export function GalleryShowcaseCard({
               <span className={cn('truncate font-glaze-display font-semibold', isShowcaseMode ? 'text-base' : 'text-xl')}>
                 {title}
               </span>
-              {handle && (
+              {handle && !tall && (
                 <span className="truncate font-glaze-mono text-xs" style={{ color: theme.soft }}>
                   {handle}
                 </span>
@@ -176,14 +180,19 @@ export function GalleryShowcaseCard({
             type="button"
             onClick={toggleFollow}
             aria-pressed={isFollowing}
-            className={`glaze-hit-area inline-flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-3 text-xs font-medium whitespace-nowrap glaze-focus ${PRESS_CLASS}`}
+            aria-label={tall ? '关注' : undefined}
+            className={cn(
+              'glaze-hit-area inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full text-xs font-medium whitespace-nowrap glaze-focus',
+              tall ? 'w-8' : 'px-3',
+              PRESS_CLASS,
+            )}
             style={{
               backgroundColor: isFollowing ? softSurface : theme.ink,
               color: isFollowing ? theme.ink : theme.onInk,
             }}
           >
             {isFollowing ? <CheckIcon size={14} weight="bold" /> : <PlusIcon size={14} weight="bold" />}
-            <span>{isFollowing ? '已关注' : '关注'}</span>
+            {!tall && <span>{isFollowing ? '已关注' : '关注'}</span>}
           </button>
         ) : !isShowcaseMode && subtitle ? (
           <span className="shrink-0 text-xs font-medium" style={{ color: theme.soft }}>
@@ -193,8 +202,8 @@ export function GalleryShowcaseCard({
       </div>
 
       {isShowcaseMode ? (
-        <div className="grid flex-1 grid-cols-2 gap-2.5">
-          {items.slice(0, 4).map((shot) => {
+        <div className={cn('grid flex-1 gap-2.5', grid)}>
+          {shown.map((shot) => {
             const p = HUE_PALETTES[shot.hue]
             const liked = Boolean(likedIds[shot.id])
             const saved = Boolean(savedIds[shot.id])
@@ -207,7 +216,10 @@ export function GalleryShowcaseCard({
                 <button
                   type="button"
                   onClick={() => onSelect?.(shot)}
-                  className="group relative h-24 w-full cursor-pointer overflow-hidden rounded-inner text-start glaze-focus"
+                  className={cn(
+                    'group relative w-full cursor-pointer overflow-hidden rounded-inner text-start glaze-focus',
+                    tall ? 'min-h-24 flex-1' : size === 'f' ? 'h-36' : 'h-24',
+                  )}
                   style={{
                     background: shot.imageSrc
                       ? undefined
@@ -252,7 +264,7 @@ export function GalleryShowcaseCard({
                         <span>{shot.likes + (liked ? 1 : 0)}</span>
                       </button>
                     )}
-                    {shot.views && (
+                    {shot.views && !tall && (
                       <span
                         className="hidden items-center gap-0.5 text-2xs tabular-nums sm:inline-flex"
                         style={{ color: theme.soft }}
@@ -278,8 +290,8 @@ export function GalleryShowcaseCard({
           })}
         </div>
       ) : (
-        <div className="grid flex-1 grid-cols-2 gap-3">
-          {items.slice(0, 4).map((al) => (
+        <div className={cn('grid flex-1 gap-3', grid, size === 'f' && 'auto-rows-[minmax(8rem,1fr)]')}>
+          {shown.map((al) => (
             <button
               key={al.id}
               type="button"

@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/habit-tracker-card`
 - Import: `import { HabitTrackerCard } from '@/components/cards/habit-tracker-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: life
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/habit-tracker-card.json
 

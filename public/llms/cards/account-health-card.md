@@ -4,7 +4,7 @@
 
 - Install: `npx shadcn@latest add @glaze/account-health-card`
 - Import: `import { AccountHealthCard } from '@/components/cards/account-health-card'`
-- Size: `t` — 1 × 2 in the 4-column `<Grid>`, min height 416px
+- Sizes in the 4-column `<Grid>`: `t` 1 × 2, min height 416px (default); `l` 2 × 2, min height 416px
 - Domain: sales
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/account-health-card.json
 

@@ -1,5 +1,6 @@
 {
   "code": "S19",
+  "sizes": ["s", "w"],
   "componentName": "SliderControlCard",
   "name": {
     "zh": "滑块",

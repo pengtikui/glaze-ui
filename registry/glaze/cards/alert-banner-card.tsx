@@ -6,7 +6,7 @@ import { FeatureIcon } from '@/components/ui/feature-icon'
 import { Tile, type CardTileProps } from '@/components/ui/tile'
 import { HUE_PALETTES, TILE_THEMES, type Hue, type TileTone } from '@/lib/tokens'
 
-export interface AlertBannerCardProps extends CardTileProps {
+export interface AlertBannerCardProps extends CardTileProps<'w' | 'f'> {
   /** Headline of the alert */
   title: string
   /** Detail line under the headline */

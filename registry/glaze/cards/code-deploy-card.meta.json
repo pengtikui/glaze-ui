@@ -1,5 +1,6 @@
 {
   "code": "W22",
+  "sizes": ["s", "w", "f"],
   "componentName": "CodeDeployCard",
   "name": {
     "zh": "部署状态",

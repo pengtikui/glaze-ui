@@ -1,5 +1,6 @@
 {
   "code": "F7",
+  "sizes": ["l", "f"],
   "componentName": "GanttScheduleCard",
   "name": {
     "zh": "甘特图",
