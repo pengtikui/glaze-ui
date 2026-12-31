@@ -18,7 +18,7 @@ import {
   useChartTheme,
   type ChartConfig,
 } from '@/components/ui/chart'
-import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, inkOn, type Hue, type TileTone } from '@/lib/tokens'
 
 export interface TreemapNode {
   name: string
@@ -71,8 +71,8 @@ const DEFAULT_CELL_STYLES: readonly ResolvedNodeStyle[] = [
   },
   {
     fill: HUE_PALETTES.accent[500],
-    titleColor: 'var(--glaze-on-accent)',
-    valueColor: 'var(--glaze-on-accent)',
+    titleColor: 'var(--glaze-on-accent-ink)',
+    valueColor: 'var(--glaze-on-accent-ink)',
     dotColor: HUE_PALETTES.accent[500],
   },
   {
@@ -99,8 +99,8 @@ function resolveNodeStyle(node: TreemapNode | undefined, index: number): Resolve
   if (node?.color) {
     return {
       fill: node.color,
-      titleColor: 'var(--glaze-on-accent)',
-      valueColor: 'var(--glaze-on-accent)',
+      titleColor: inkOn(node.color),
+      valueColor: inkOn(node.color),
       dotColor: node.color,
     }
   }

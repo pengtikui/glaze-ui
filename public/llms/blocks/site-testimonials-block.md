@@ -2,7 +2,7 @@
 
 > Testimonials — Customer quotes in large type, one at a time.
 
-- A color for each quote
+- Each quote can take its own background
 - Company names switch quotes
 - A result or a picture beside the quote
 

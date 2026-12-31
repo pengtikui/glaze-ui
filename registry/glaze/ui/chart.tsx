@@ -3,6 +3,7 @@ import {
   Brush,
   DefaultZIndexes,
   ErrorBar,
+  Label,
   LabelList,
   Legend as RechartsLegend,
   pattern,
@@ -927,19 +928,24 @@ export interface ChartValueLabelsProps {
   position?: React.ComponentProps<typeof LabelList>['position']
   /** Formats numeric and text label values */
   formatter?: (value: number | string, name?: string) => React.ReactNode
-  /** Text color of the labels */
-  color?: string
+  /** Text color of the labels; a function picks it for each data point by index */
+  color?: string | ((index: number) => string)
 }
 
 /** Value labels of a Bar, Line, Area or Scatter */
 export function ChartValueLabels({ dataKey, position = 'top', formatter, color }: ChartValueLabelsProps) {
   const { theme } = useChart()
+  const colorOf = typeof color === 'function' ? color : undefined
   return (
     <LabelList
       dataKey={dataKey}
       position={position}
       offset={position === 'top' ? 7 : 6}
-      fill={color ?? theme.tile.ink}
+      fill={typeof color === 'string' ? color : theme.tile.ink}
+      // Labels on fills of different depths each need their own color
+      content={
+        colorOf ? (label) => <Label {...label} content={undefined} fill={colorOf(Number(label.index))} /> : undefined
+      }
       stroke="none"
       fontSize={12}
       fontWeight={600}

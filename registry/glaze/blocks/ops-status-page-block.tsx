@@ -64,7 +64,7 @@ export interface StatusPageIncident {
 const DAY_CLASSES: Record<Status, string> = {
   normal: 'bg-glaze-mint-500',
   info: 'bg-glaze-sky-500',
-  warning: 'bg-glaze-lemon-500',
+  warning: 'bg-glaze-peach-500',
   error: 'bg-glaze-coral-500',
   disabled: 'bg-glaze-n100',
 }
@@ -133,7 +133,7 @@ export function OpsStatusPageBlock({
   return (
     <section data-slot="ops-status-page-block" className={cn('flex flex-col gap-4', className)} {...props}>
       <Tile
-        tone={overall === 'normal' ? 'mint' : overall === 'warning' ? 'lemon' : 'coral'}
+        tone={overall === 'normal' ? 'mint' : overall === 'warning' ? 'peach' : 'coral'}
         className="min-h-0 flex-row flex-wrap items-center justify-between gap-4 p-6"
       >
         <span className="flex items-center gap-3">

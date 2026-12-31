@@ -64,7 +64,7 @@ node scripts/build/upstream.mjs verify                        # 联网检查 API
 ```
 
 - 改了 `registry/glaze/**`（含 `*.meta.json`）、`scripts/catalog/**`、`scripts/rules/**` 或 `src/docs/examples/**` 后，**必须**跑 `pnpm run check`，并把生成文件一起提交。
-- 交付前跑 `pnpm run check && pnpm run typecheck`；动了构建脚本、路由或 Astro 配置时再跑 `pnpm run build`。新增条目，或者改了结构、交互、颜色、布局，还要跑 `pnpm run build && pnpm run check:a11y`；它会逐页扫描，时间较长，中途可以先用 `pnpm run check:a11y --smoke` 只测主要交互。第一次运行前装浏览器：`pnpm exec playwright install chromium`。Cloudflare 的线上构建命令是 `pnpm run typecheck && pnpm run build`，任一失败都不会部署。
+- 交付前跑 `pnpm run check && pnpm run typecheck`；动了构建脚本、路由或 Astro 配置时再跑 `pnpm run build`。新增条目，或者改了结构、交互、颜色、布局，还要跑 `pnpm run build && pnpm run check:a11y`；它会逐页扫描，时间较长，中途可以先用 `pnpm run check:a11y --smoke` 只测主要交互，`--tones` 只数区块和页面的卡片颜色。第一次运行前装浏览器：`pnpm exec playwright install chromium`。Cloudflare 的线上构建命令是 `pnpm run typecheck && pnpm run build`，任一失败都不会部署。
 - 不要手动 `pnpm run deploy`。推送 `main` 后由 Cloudflare Workers Builds 自动部署（配置在 Cloudflare 控制台，仓库里没有 CI）。
 - `scripts/sync-simple-icons.mjs` 会联网拉取 Simple Icons 并覆盖 `registry/glaze/assets/simple-icons/` 与 `lib/social-icons.ts`，只在需要增减社交平台图标时运行。
 
@@ -394,7 +394,7 @@ Agent 装好一个区块后，要能不改文件就换上真实数据、拿到�
 
 - **不写死颜色**：不要 `bg-[#…]`、`text-white`、`bg-white`、`bg-white/60`、`${hex}40`。用 `bg-glaze-*` / `text-glaze-*` 工具类、`var(--glaze-*)`，以及 `@/lib/tokens` 的 `HUE_PALETTES`、`TILE_THEMES`、`SEMANTIC_TOKENS`、`DATAVIZ_PALETTES`、`glass()`、`alpha()`。
 - 暗色由 `<html>` 上的 `.dark` 驱动。暗色下深浅对调：`n0` 始终是卡片表面，`n900` 始终是正文；`100` 底配 `700/900` 字在两种模式下都成立。
-- 反色填充（主按钮、Tooltip、选中态）用 `bg-glaze-inverse text-glaze-on-inverse`；Tabs、SegmentedControl 这类装选项的轨道 `bg-glaze-rail`（半透明，放在页面背景、白卡和彩色卡上都看得见；次级按钮和 Toggle 也用它，悬停时 `bg-glaze-rail-hover`；`<Tile>` 和 `glaze-on-dark` 里已经配好，其他中等深浅或深色的底上，在容器上加 `[--glaze-rail:var(--glaze-n50)] [--glaze-rail-hover:var(--glaze-n100)]` 换成实心底色），进度条、滑块的槽 `bg-glaze-track`，轨道上的浮起胶囊 `bg-glaze-raised`，遮罩 `bg-glaze-scrim`。柔彩 `<Tile>` 里的反色填充自动换成这张卡的深色，不用另写。`bg-glaze-<hue>-700/900` 上的字用 `text-glaze-on-inverse`。`500` 档底色上不放小字（白字只有 3:1 左右）：带字的色块（数字角标、选中的标记）用 `bg-glaze-<hue>-700 text-glaze-on-inverse`，确实要用 `500` 底时配 `text-glaze-ink`；`500` 底上的图标、开关滑块用 `text-glaze-on-accent` / `bg-glaze-on-accent`（两种模式都是白色）。
+- 反色填充（主按钮、Tooltip、选中态）用 `bg-glaze-inverse text-glaze-on-inverse`；Tabs、SegmentedControl 这类装选项的轨道 `bg-glaze-rail`（半透明，放在页面背景、白卡和彩色卡上都看得见；次级按钮和 Toggle 也用它，悬停时 `bg-glaze-rail-hover`；`<Tile>` 和 `glaze-on-dark` 里已经配好，其他中等深浅或深色的底上，在容器上加 `[--glaze-rail:var(--glaze-n50)] [--glaze-rail-hover:var(--glaze-n100)]` 换成实心底色），进度条、滑块的槽 `bg-glaze-track`，轨道上的浮起胶囊 `bg-glaze-raised`，遮罩 `bg-glaze-scrim`。柔彩 `<Tile>` 里的反色填充自动换成这张卡的深色，不用另写。`bg-glaze-<hue>-700/900` 上的字用 `text-glaze-on-inverse`。`500` 档底色上不放小字（白字只有 3:1 左右）：带字的色块（数字角标、选中的标记）用 `bg-glaze-<hue>-700 text-glaze-on-inverse`，确实要用 `500` 底时配 `text-glaze-on-accent-ink`（两种模式都是深色；图表里按底色取字色用 `inkOn(fill)`）；`500` 底上的图标、开关滑块用 `text-glaze-on-accent` / `bg-glaze-on-accent`（两种模式都是白色）。
 - 阴影只用 `shadow-glaze-subtle`（小控件、浮起胶囊）、`shadow-glaze-knob`（滑块圆点）、`shadow-glaze-overlay` / `shadow-glaze-modal`（浮层），不写 `shadow-[…rgba(…)]`。
 - 始终深色的区域（深色卡片、代码块、深色气泡、图片上的遮罩角标）加 `glaze-on-dark`，底色用 `bg-glaze-ink` / `bg-glaze-{sky,lilac,aqua}-dark`；区域内白字白底写 `text-glaze-n0`、`bg-glaze-n0/15`，深色卡片里写 `theme.ink`、`alpha(theme.ink, 15)`。
 - 柔彩卡片上的白色玻璃层用 `glass(0.6)` 或 `glaze-glass-60`；随卡片主题变化的前景色用 `theme.ink` / `theme.onInk`，判断白卡用 `theme.id === 'white'`。
@@ -404,7 +404,7 @@ Agent 装好一个区块后，要能不改文件就换上真实数据、拿到�
 - **强调色只有一个，读 `accent`**：焦点环、选中态、链接、进度、图表第一个系列一律写 `glaze-accent-*`（`bg-glaze-accent-100`、`text-glaze-accent-700`、`ring-glaze-accent-500`、`HUE_PALETTES.accent`），带 `hue` 参数的组件默认 `hue = 'accent'`（`hue-default` 检查）。不要在这些位置写死 `periwinkle` 或别的颜色；焦点环和选中描边由 `accent-ring` 检查，选中底色、链接、进度这几处脚本查不了，写的时候自己对一遍。
 - `accent` 默认指向 periwinkle。换色在容器上加 `glaze-accent-<色>`（9 种之一），或者自己给 `--glaze-accent-50…900` 赋值；应用级写在 `<html>` 上，浮层才能跟着变。
 - `Hue` = 9 种柔彩色（`PastelHue`）+ `accent`；`TileTone` 15 种，`Status` 5 种，类型都在 `lib/tokens.ts`，不要另造。
-- **卡片配色按三档模式选 `BENTO_PALETTES`**：页面根元素定一个 `glaze-accent-<色>` 作为控件强调色，卡片底色从 `lib/tokens.ts` 的 `BENTO_PALETTES` 选档——`restrained`（`monochrome-pro`：约 70% 白卡、20% `accent`、≤2 深色，适合金融/运维/后台）、`harmonious`（`mineral-cool` / `glaze-studio`：约 55% 白卡、2–3 种邻近柔彩 + 1 张同色系深色，适合协作/AI/分析）、`expressive`（`botanical` / `warm-editorial` / `pastel-bento`：约 40–45% 白卡、3 种协调柔彩 + 1 张深色，适合个人 OS/智能家居/创作者/展示页）。一屏（一个标签页）里的柔彩不超过 3 种。
+- **卡片配色按三档模式选 `BENTO_PALETTES`**：页面根元素定一个 `glaze-accent-<色>` 作为控件强调色，卡片底色从 `lib/tokens.ts` 的 `BENTO_PALETTES` 选档——`restrained`（`monochrome-pro`：约 70% 白卡、20% `accent`、≤2 深色，适合金融/运维/后台）、`harmonious`（`mineral-cool` / `glaze-studio`：约 55% 白卡、2–3 种邻近柔彩 + 1 张同色系深色，适合协作/AI/分析）、`expressive`（`botanical` / `warm-editorial` / `pastel-bento`：约 40–45% 白卡、3 种协调柔彩 + 1 张深色，适合个人 OS/智能家居/创作者/展示页）。一屏（一个标签页）里的柔彩不超过 3 种，状态色也算在内，深色卡不超过 2 张（`check:a11y` 检查）。
 - **区块不写死色系**：区块里的卡片用白卡、`accent` 和至多一张深色卡，放进哪个页面就跟哪个页面的强调色；其他颜色只表示状态（`mint` 正常、`peach` 警告、`coral` 故障）。
 - **多色排布四约束**：大/密集卡（`L`/`T`/`F` 表格、表单、长列表、多系列图）用 `tone="white"`；柔彩落在 `S`/`W` 重点卡；相邻不重复同柔彩、不紧贴两张深色卡；金融/运维页不把 `coral`/`mint` 当纯装饰底色。
 - 图表系列默认取 `DATAVIZ_PALETTES.series`（强调色、强调色深、中性灰、强调色浅，第五个系列起才换色系）；只有互不相关的类别才显式传 `DATAVIZ_PALETTES.categorical`。

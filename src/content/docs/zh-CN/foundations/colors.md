@@ -63,7 +63,7 @@ interactiveWidget: foundations-colors
 | `700` | 浅底上的标签、链接、图标前景 | `text-glaze-accent-700` |
 | `900` | 浅底上的标题与正文 | `text-glaze-accent-900` |
 
-`100` 底配 `700` 或 `900` 字在浅色与暗色下对比度都成立。`500` 底上白字的对比度只有 3:1 左右，不放小字：带字的色块用 `bg-glaze-<色>-700 text-glaze-on-inverse`，`500` 底上的图标和开关滑块用 `text-glaze-on-accent`（两种模式都是白色）。
+`100` 底配 `700` 或 `900` 字在浅色与暗色下对比度都成立。`500` 底上白字的对比度只有 3:1 左右，不放小字：带字的色块用 `bg-glaze-<色>-700 text-glaze-on-inverse`，确实要放在 `500` 底上的字用 `text-glaze-on-accent-ink`（两种模式都是深色），`500` 底上的图标和开关滑块用 `text-glaze-on-accent`（两种模式都是白色）。
 
 ## 卡片配色与多色配方
 

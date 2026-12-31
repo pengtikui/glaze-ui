@@ -50,8 +50,8 @@ const DEFAULT_TESTIMONIALS: SiteTestimonial[] = [
     quote: '以前周日晚上排班要两个小时，现在店长喝杯咖啡就排完了。',
     name: '顾念慈',
     role: '运营负责人',
-    hue: 'peach',
-    tone: 'peach',
+    hue: 'accent',
+    tone: 'accent',
     result: { value: '9 分钟', label: '排完一周的班' },
   },
   {
@@ -59,8 +59,8 @@ const DEFAULT_TESTIMONIALS: SiteTestimonial[] = [
     quote: '教练自己换课，前台不用再接三十个电话。',
     name: '陆野',
     role: '创始人',
-    hue: 'sky',
-    tone: 'sky-dark',
+    hue: 'accent',
+    tone: 'ink',
     picture: SCENES.gym,
   },
   {
@@ -68,8 +68,8 @@ const DEFAULT_TESTIMONIALS: SiteTestimonial[] = [
     quote: '节日前一周最怕缺人，去年情人节第一次没有让客人等。',
     name: '许小满',
     role: '店主',
-    hue: 'rose',
-    tone: 'rose',
+    hue: 'accent',
+    tone: 'white',
     picture: SCENES.flowers,
   },
   {
@@ -77,8 +77,8 @@ const DEFAULT_TESTIMONIALS: SiteTestimonial[] = [
     quote: '工时和工资对得上，月底再也不用翻聊天记录。',
     name: '贺知秋',
     role: '财务',
-    hue: 'mint',
-    tone: 'mint',
+    hue: 'accent',
+    tone: 'accent',
     result: { value: '0 次', label: '今年的工资更正' },
   },
   {
@@ -86,8 +86,8 @@ const DEFAULT_TESTIMONIALS: SiteTestimonial[] = [
     quote: '新人第一天就知道几点到、站哪儿、找谁。',
     name: '温以宁',
     role: '门店经理',
-    hue: 'lilac',
-    tone: 'lilac',
+    hue: 'accent',
+    tone: 'white',
     result: { value: '−38%', label: '三个月内离职' },
   },
 ]
@@ -134,7 +134,7 @@ export function SiteTestimonialsBlock({
 
         <CarouselContent>
           {testimonials.map((item, index) => {
-            const { dark } = TILE_THEMES[item.tone]
+            const { dark, id } = TILE_THEMES[item.tone]
             return (
               <CarouselItem key={item.company} className="basis-[92%] lg:basis-[84%]">
                 <Tile
@@ -152,7 +152,7 @@ export function SiteTestimonialsBlock({
                       </p>
                     </blockquote>
                     <figcaption className="flex items-center gap-3">
-                      <Avatar size="lg" hue={item.hue} className={dark ? undefined : 'bg-glaze-n0'}>
+                      <Avatar size="lg" hue={item.hue} className={dark || id === 'white' ? undefined : 'bg-glaze-n0'}>
                         <AvatarFallback>{item.name.slice(0, 1)}</AvatarFallback>
                       </Avatar>
                       <span className="flex min-w-0 flex-col">

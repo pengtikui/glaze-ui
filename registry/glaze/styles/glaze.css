@@ -71,6 +71,7 @@
   --color-glaze-inverse-hover: var(--glaze-inverse-hover);
   --color-glaze-on-inverse: var(--glaze-on-inverse);
   --color-glaze-on-accent: var(--glaze-on-accent);
+  --color-glaze-on-accent-ink: var(--glaze-on-accent-ink);
   --color-glaze-raised: var(--glaze-raised);
   --color-glaze-track: var(--glaze-track);
   --color-glaze-rail: var(--glaze-rail);
@@ -309,8 +310,10 @@
   --glaze-aqua-dark-soft: #A1E0D9;
   --glaze-ink-soft: #CDD2DA;
 
-  /* on-accent — text and knobs on saturated 500 fills (Switch, Checkbox, active chips); white in both themes */
+  /* on-accent     — icons and knobs on saturated 500 fills (Switch, Checkbox, active chips); white in both themes
+     on-accent-ink — text on a 500 fill (chart labels, swatches); dark in both themes, at least 4.5:1 on every hue */
   --glaze-on-accent: #FFFFFF;
+  --glaze-on-accent-ink: #1B1F27;
 
   /* Elevation */
   --glaze-shadow-subtle: 0 1px 2px rgba(16, 24, 40, 0.08);
@@ -461,6 +464,7 @@
   --glaze-ink-soft: #CDD2DA;
 
   --glaze-on-accent: #FFFFFF;
+  --glaze-on-accent-ink: #1B1F27;
 
   /* Elevated neutrals */
   --glaze-e0: #1F2229;

@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { SunburstChart as RechartsSunburstChart } from 'recharts'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, inkOn, type Hue, type TileTone } from '@/lib/tokens'
 import { ChartContainer, ChartTooltip, useChartTheme, type ChartConfig } from '@/components/ui/chart'
 
 export interface SunburstNode {
@@ -62,7 +62,7 @@ function resolveNode(node: SunburstNode, hue: Hue, depth: number, parents: strin
     name: node.name,
     value: children?.length ? children.reduce((sum, c) => sum + c.value, 0) : (node.value ?? 0),
     fill: HUE_PALETTES[own][shade],
-    ink: depth === 0 ? 'var(--glaze-on-accent)' : HUE_PALETTES[own][900],
+    ink: inkOn(HUE_PALETTES[own][shade]),
     path,
     source: node,
     children,

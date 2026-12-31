@@ -105,6 +105,34 @@ export function alpha(color: string, percent: number): string {
 }
 
 /**
+ * Text color that stays readable on a fill, in both themes: `on-inverse` on the 700 / 900 steps,
+ * the fixed dark `on-accent-ink` on 500, the family's own 900 on the light steps. A hex color
+ * gets whichever of the two fixed inks contrasts more; anything else falls back to white.
+ */
+export function inkOn(fill: string): string {
+  const token = /^var\(--glaze-([a-z]+)-?(\d+)\)$/.exec(fill.trim())
+  if (token) {
+    const [, name, step] = token
+    const level = Number(step)
+    if (name === 'n' || name === 'e') return glazeVar(level <= 400 ? 'n900' : 'n0')
+    if (level >= 700) return glazeVar('on-inverse')
+    if (level === 500) return glazeVar('on-accent-ink')
+    return glazeVar(`${name}-900`)
+  }
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(fill.trim())?.[1]
+  if (hex) {
+    const full = hex.length === 3 ? hex.replace(/./g, '$&$&') : hex
+    const [r, g, b] = [0, 2, 4].map((at) => {
+      const channel = parseInt(full.slice(at, at + 2), 16) / 255
+      return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    }) as [number, number, number]
+    // Above this luminance dark text contrasts more than white
+    if (0.2126 * r + 0.7152 * g + 0.0722 * b > 0.2) return glazeVar('on-accent-ink')
+  }
+  return glazeVar('on-accent')
+}
+
+/**
  * Translucent white "glass" fill for inner blocks on pastel tiles.
  * `glass(0.68)` is 68% white in light mode and thins automatically to a faint
  * highlight on the deep tinted tiles of dark mode (`--glaze-glass-k`).

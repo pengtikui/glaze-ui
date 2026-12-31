@@ -63,7 +63,7 @@ The 9 colors are `sky`, `mint`, `peach`, `lilac`, `rose`, `lemon`, `aqua`, `peri
 | `700` | Labels, links, icons on light tints | `text-glaze-accent-700` |
 | `900` | Headings and body text on light tints | `text-glaze-accent-900` |
 
-A `100` fill paired with `700` or `900` text keeps contrast in both light and dark mode. White text on a `500` fill only reaches about 3:1, so small text does not go there: a filled chip with text uses `bg-glaze-<hue>-700 text-glaze-on-inverse`; icons and switch thumbs on a `500` fill use `text-glaze-on-accent` (white in both modes).
+A `100` fill paired with `700` or `900` text keeps contrast in both light and dark mode. White text on a `500` fill only reaches about 3:1, so small text does not go there: a filled chip with text uses `bg-glaze-<hue>-700 text-glaze-on-inverse`; text that must sit on a `500` fill uses `text-glaze-on-accent-ink` (dark in both modes); icons and switch thumbs on a `500` fill use `text-glaze-on-accent` (white in both modes).
 
 ## Card Tones & Multi-Tone Bento Recipes
 

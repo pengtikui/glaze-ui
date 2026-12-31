@@ -5,7 +5,7 @@ import {
   RadialBarChart as RechartsRadialBarChart,
 } from 'recharts'
 import { cn } from 'cn'
-import { DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import { DATAVIZ_PALETTES, HUE_PALETTES, inkOn, type Hue, type TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
@@ -181,7 +181,13 @@ export function RadialChart({
             animationDuration={CHART_ANIMATION_DURATION}
             animationEasing={CHART_ANIMATION_EASING}
           >
-            {showLabels && <ChartValueLabels dataKey="name" position="insideStart" color="var(--glaze-on-accent)" />}
+            {showLabels && (
+              <ChartValueLabels
+                dataKey="name"
+                position="insideStart"
+                color={(index) => inkOn(resolvedData[index]?.fill ?? '')}
+              />
+            )}
           </RadialBar>
         )}
         {(centerValue !== undefined || centerLabel !== undefined) && (

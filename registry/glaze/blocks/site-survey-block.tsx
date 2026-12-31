@@ -43,8 +43,8 @@ export interface SiteSurveyQuestion {
   name: string
   /** The question itself */
   title: string
-  /** Background color while this question is shown */
-  tone: Hue
+  /** Background color while this question is shown; the page accent when omitted */
+  tone?: Hue
   /** `text` list of answers, `picture` image grid, `scale` 0 to 10, `open` free text */
   type: 'text' | 'picture' | 'scale' | 'open'
   /** Needs an answer and cannot be skipped */
@@ -63,7 +63,6 @@ const DEFAULT_QUESTIONS: SiteSurveyQuestion[] = [
   {
     name: 'company',
     title: '这次和谁一起住的？',
-    tone: 'peach',
     type: 'text',
     required: true,
     choices: [
@@ -76,7 +75,6 @@ const DEFAULT_QUESTIONS: SiteSurveyQuestion[] = [
   {
     name: 'moments',
     title: '哪些画面你会记得？',
-    tone: 'sky',
     type: 'picture',
     multiple: true,
     choices: [
@@ -91,7 +89,6 @@ const DEFAULT_QUESTIONS: SiteSurveyQuestion[] = [
   {
     name: 'recommend',
     title: '会推荐给朋友吗？',
-    tone: 'lemon',
     type: 'scale',
     required: true,
     scaleLabels: ['不会', '一定会'],
@@ -99,7 +96,6 @@ const DEFAULT_QUESTIONS: SiteSurveyQuestion[] = [
   {
     name: 'wish',
     title: '只能改一件事，你希望是什么？',
-    tone: 'lilac',
     type: 'open',
     placeholder: '比如：枕头太高了',
   },
@@ -144,7 +140,7 @@ export function SiteSurveyBlock({
       size="f"
       data-slot="site-survey-block"
       className={cn(
-        `glaze-accent-${tone}`,
+        tone !== 'accent' && `glaze-accent-${tone}`,
         'min-h-170 justify-start p-6 transition-colors duration-500 motion-reduce:transition-none sm:p-10',
         className,
       )}

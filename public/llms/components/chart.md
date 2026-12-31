@@ -675,7 +675,7 @@ No props.
 | `dataKey?` | `string` | — | Field shown as the label; the plotted value when omitted |
 | `position?` | `React.ComponentProps<typeof LabelList>['position']` | `'top'` | Where the label sits relative to its shape |
 | `formatter?` | `(value: number \| string, name?: string) => React.ReactNode` | — | Formats numeric and text label values |
-| `color?` | `string` | — | Text color of the labels |
+| `color?` | `string \| ((index: number) => string)` | — | Text color of the labels; a function picks it for each data point by index |
 
 ### useChartInteraction
 

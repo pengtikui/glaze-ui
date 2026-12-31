@@ -2,7 +2,7 @@
 
 > Survey — A satisfaction survey with one question per screen.
 
-- Background changes with each question
+- Each question can take its own background
 - Picture answers and a 0–10 scale
 - Works from the keyboard
 
@@ -46,7 +46,7 @@ Also takes the props of [Tile](https://raw.githubusercontent.com/pengtikui/glaze
 | --- | --- | --- | --- |
 | `name` | `string` | Yes | Form field name, also the key of its answers in onComplete |
 | `title` | `string` | Yes | The question itself |
-| `tone` | `Hue` | Yes | Background color while this question is shown |
+| `tone` | `Hue` | No | Background color while this question is shown; the page accent when omitted |
 | `type` | `'text' \| 'picture' \| 'scale' \| 'open'` | Yes | `text` list of answers, `picture` image grid, `scale` 0 to 10, `open` free text |
 | `required` | `boolean` | No | Needs an answer and cannot be skipped |
 | `multiple` | `boolean` | No | Lets several choices be picked |

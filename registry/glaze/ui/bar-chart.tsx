@@ -13,7 +13,7 @@ import {
   type YAxisProps,
 } from 'recharts'
 import { cn } from 'cn'
-import { HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import { HUE_PALETTES, inkOn, type Hue, type TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
@@ -318,7 +318,7 @@ export function BarChart({
           <ChartValueLabels
             dataKey={s.dataKey}
             position={stackId !== undefined ? 'center' : isHorizontal ? 'right' : 'top'}
-            color={stackId !== undefined ? 'var(--glaze-on-accent)' : undefined}
+            color={stackId !== undefined ? inkOn(s.resolvedColor) : undefined}
             formatter={valueFormatter}
           />
         )}

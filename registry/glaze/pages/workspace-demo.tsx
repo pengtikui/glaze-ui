@@ -380,7 +380,7 @@ export function WorkspaceDemoPage() {
           />
 
           <CodeDeployCard
-            tone="sky"
+            tone="white"
             repo="order-center-web"
             branch="feat/refund-flow"
             commit="a8f31c2"

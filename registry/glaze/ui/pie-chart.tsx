@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Pie, PieChart as RechartsPieChart, Sector, type PieLabelRenderProps, type PieSectorShapeProps } from 'recharts'
 import { cn } from 'cn'
-import { DATAVIZ_PALETTES, HUE_PALETTES, type Hue, type TileTone } from '@/lib/tokens'
+import { DATAVIZ_PALETTES, HUE_PALETTES, inkOn, type Hue, type TileTone } from '@/lib/tokens'
 import {
   CHART_ANIMATION_DURATION,
   CHART_ANIMATION_EASING,
@@ -184,7 +184,7 @@ export function PieChart({
         dominantBaseline="central"
         fontSize={12}
         fontWeight={700}
-        fill="var(--glaze-on-accent)"
+        fill={inkOn(resolvedData[Number(label.index)]?.color ?? '')}
         stroke="none"
         pointerEvents="none"
       >

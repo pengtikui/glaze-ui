@@ -903,7 +903,7 @@
   "TanStack Form instance created with `useForm()`": "用 `useForm()` 创建的 TanStack Form 实例",
   "Tasks in the queue, grouped by whether they are completed": "队列里的任务，按是否完成分组",
   "Text at rest, or a function that gets the status and returns the text; `undefined` keeps the default": "静止时的文字；也可以传函数，按状态返回文字，返回 `undefined` 时用默认文字",
-  "Text color of the labels": "标签文字颜色",
+  "Text color of the labels; a function picks it for each data point by index": "标签文字颜色；传函数时按数据点的序号逐个取色",
   "Text of the input": "输入框的文字",
   "Text on the slices: name and share `outside` with a line, or the share `inside`": "扇区上的文字：`outside` 用引线显示名称和占比，`inside` 在扇区内显示占比",
   "Text or link in the code": "二维码里的文字或链接",

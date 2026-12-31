@@ -104,7 +104,7 @@ export function SiteHeaderBlock({
   secondaryAction = { label: '找营地', href: '#camps' },
   picture = { src: SCENES.dawn, alt: '日出时的群山' },
   facts = DEFAULT_FACTS,
-  tone = 'lemon',
+  tone = 'accent',
   onSignIn,
   className,
   ...props

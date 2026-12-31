@@ -12,8 +12,8 @@
   },
   "highlights": [
     {
-      "zh": "每题换一种底色",
-      "en": "Background changes with each question"
+      "zh": "每题可以单独指定底色",
+      "en": "Each question can take its own background"
     },
     {
       "zh": "图片多选与 0–10 打分",

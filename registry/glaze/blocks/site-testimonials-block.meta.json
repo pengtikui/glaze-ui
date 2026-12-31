@@ -12,8 +12,8 @@
   },
   "highlights": [
     {
-      "zh": "每条评价一种底色",
-      "en": "A color for each quote"
+      "zh": "每条评价可以单独指定底色",
+      "en": "Each quote can take its own background"
     },
     {
       "zh": "点品牌名直接切换",

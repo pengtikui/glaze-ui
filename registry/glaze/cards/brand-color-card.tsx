@@ -39,7 +39,7 @@ export function BrandColorCard({
       <div
         className={cn(
           'flex min-h-14 flex-1 items-center justify-center rounded-inner text-sm font-medium',
-          onWhite >= onInk ? 'text-glaze-on-accent' : 'text-glaze-ink',
+          onWhite >= onInk ? 'text-glaze-on-accent' : 'text-glaze-on-accent-ink',
         )}
         style={{ backgroundColor: color }}
       >

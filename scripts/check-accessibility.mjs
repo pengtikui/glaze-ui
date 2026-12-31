@@ -1,6 +1,7 @@
 /**
  * Run after pnpm run build and pnpm exec playwright install chromium.
- * pnpm run check:a11y scans the built site. --smoke runs the interaction checks alone.
+ * pnpm run check:a11y scans the built site. --smoke runs the interaction checks alone,
+ * --tones only counts the card colors of blocks and pages.
  */
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
@@ -43,6 +44,7 @@ const server = createServer(async (request, response) => {
   }
 })
 
+const tonesOnly = process.argv.includes('--tones')
 const axePath = fileURLToPath(import.meta.resolve('axe-core/axe.min.js'))
 const desktop = { width: 1440, height: 940 }
 let pages = 0
@@ -108,7 +110,56 @@ async function scan(page, name, contrastOnly = false) {
   for (const issue of issues) report(name, ...issue)
 }
 
-async function scanTabs(page, url) {
+const PASTELS = ['sky', 'mint', 'peach', 'lilac', 'rose', 'lemon', 'aqua', 'periwinkle', 'coral']
+// In a block these mark a state (healthy, warning, failure) next to the accent
+const STATUS_HUES = ['mint', 'peach', 'coral']
+const MAX_PASTELS = 3
+const MAX_DEEP = 2
+
+/** Card colors on screen: pages keep to three pastel families, blocks to the accent and status hues. */
+async function checkTones(page, name, url) {
+  const kind = /^\/view\/(pages|blocks)\/[^?]*$/.exec(url)?.[1]
+  if (!kind) return
+  const { families, deep } = await page.evaluate((pastels) => {
+    const families = new Set()
+    let deep = 0
+    for (const tile of document.querySelectorAll('[data-tone][style*="--tile-bg"]')) {
+      if (!tile.checkVisibility()) continue
+      let tone = tile.dataset.tone
+      if (tone === 'white') continue
+      if (tone === 'ink' || tone.endsWith('-dark')) {
+        deep++
+        continue
+      }
+      if (tone === 'accent') {
+        // The accent is one of the nine families unless the app brought its own scale
+        const style = getComputedStyle(tile)
+        const value = (hue) => style.getPropertyValue(`--glaze-${hue}-500`).trim().toLowerCase()
+        tone = pastels.find((hue) => value(hue) === value('accent')) ?? 'accent'
+      }
+      families.add(tone)
+    }
+    return { families: [...families].sort(), deep }
+  }, PASTELS)
+  if (process.env.GLAZE_TONES_DEBUG) console.log('TONES', name, families.join(','), 'deep=' + deep)
+  if (kind === 'pages' && families.length > MAX_PASTELS) {
+    report(name, 'card colors', `${families.length} pastel families on one screen (${families.join(', ')}); keep to ${MAX_PASTELS}`)
+  }
+  if (deep > MAX_DEEP) report(name, 'card colors', `${deep} deep cards on one screen; keep to ${MAX_DEEP}`)
+  if (kind === 'blocks') {
+    const accent = await page.evaluate((pastels) => {
+      const style = getComputedStyle(document.querySelector('[data-tone]') ?? document.body)
+      const value = (hue) => style.getPropertyValue(`--glaze-${hue}-500`).trim().toLowerCase()
+      return pastels.find((hue) => value(hue) === value('accent')) ?? 'accent'
+    }, PASTELS)
+    const extra = families.filter((hue) => hue !== accent && !STATUS_HUES.includes(hue))
+    if (extra.length) {
+      report(name, 'card colors', `block cards use ${extra.join(', ')}; use white, accent, one deep card, or a status hue`)
+    }
+  }
+}
+
+async function scanTabs(page, url, visit) {
   const groups = page.locator('[role=tablist]')
   // Visit inner tab sets before changing any outer tab panels.
   for (let i = await groups.count() - 1; i >= 0; i--) {
@@ -124,7 +175,7 @@ async function scanTabs(page, url) {
       await page.waitForTimeout(320)
       await settle(page)
       assert.equal(await tab.getAttribute('aria-selected'), 'true', `${url} ${label}`)
-      await scan(page, `${url} [${i}/${j} ${label}]`)
+      await visit(`${url} [${i}/${j} ${label}]`)
       tabs++
     }
     if (selected >= 0 && await items.nth(selected).getAttribute('aria-selected') !== 'true') {
@@ -136,6 +187,11 @@ async function scanTabs(page, url) {
 
 async function checkPage(page, url) {
   await load(page, url)
+  await checkTones(page, url, url)
+  if (tonesOnly) {
+    await scanTabs(page, url, (name) => checkTones(page, name, url))
+    return
+  }
   await page.addScriptTag({ path: axePath })
   await scan(page, url)
   await page.emulateMedia({ colorScheme: 'dark' })
@@ -145,7 +201,12 @@ async function checkPage(page, url) {
   await scan(page, url + ' [dark]', true)
   await page.emulateMedia({ colorScheme: 'light' })
   await settle(page)
-  if (url.startsWith('/view/')) await scanTabs(page, url)
+  if (url.startsWith('/view/')) {
+    await scanTabs(page, url, async (name) => {
+      await scan(page, name)
+      await checkTones(page, name, url)
+    })
+  }
   await page.setViewportSize({ width: 320, height: 800 })
   await page.waitForTimeout(300)
   await settle(page)
@@ -175,9 +236,9 @@ try {
   })
   context.setDefaultTimeout(12000)
   context.on('page', (page) => page.on('pageerror', (error) => report(page.url(), error.message)))
-  await checkInteractions(context, load)
+  if (!tonesOnly) await checkInteractions(context, load)
   if (!process.argv.includes('--smoke')) {
-    const queue = [...urls]
+    const queue = tonesOnly ? urls.filter((url) => /^\/view\/(pages|blocks)\/[^?]*$/.test(url)) : [...urls]
     const worker = async () => {
       let page = await context.newPage()
       while (queue.length) {

@@ -6,7 +6,7 @@
 - Import from: `@/components/ui/bar-chart`
 - Exports: `BarChart`
 - npm dependencies: `cn`, `recharts`
-- Registry dependencies: `@glaze/chart`, `@glaze/style`, `@glaze/tokens`
+- Registry dependencies: `@glaze/chart`, `@glaze/tokens`
 - Source: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/bar-chart.json · examples as files: https://raw.githubusercontent.com/pengtikui/glaze-ui/main/public/r/bar-chart-demo.json
 
 ## Usage
